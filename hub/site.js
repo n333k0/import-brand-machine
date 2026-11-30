@@ -98,7 +98,7 @@ window.HUB_SITE = {
    "label": "Campañas",
    "group": "contenido",
    "stop": 5,
-   "exists": false
+   "exists": true
   },
   {
    "id": "referencias-campanas",

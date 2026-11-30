@@ -666,6 +666,8 @@ Las dos primeras son «La casa sale a pasear» y «A 40 centímetros». Sumadas 
 **Qué hago con las otras.** «El nudo» conviene guardarlo para cuando exista el test de tracción: es un buen capítulo de prueba adentro de cualquiera de las dos. «Casting abierto» sirve como formato para producir fotos con clientes. «La reunión de las siete» y «Se eligieron» son las que dejaría afuera. Para los creativos tomé las cuatro mejor puntuadas. «Sacame a pasear» y «Casting abierto» empatan en 18; elegí la primera porque empuja más la venta y abre un tono que las otras tres no tienen.
 
 
+**Las campañas, desarrolladas.** Ver `campanas-v001.html`: seis campañas (Del techo a la vereda, Primer paseo, Votá tu barrio, ¿Y con las manos qué hacés?, La vuelta larga, Aprobada a mordiscos) con sistema gráfico y avisos armados.
+
 ## Creativos
 
 Cuatro territorios, cuatro formatos, 16 fotos distintas. Cada pieza existe en el sistema A (Poppins bold) y en el B (Futura al estilo ikon). Fuente: los artboards HTML/CSS de `narrativas-v001.html`; exportados con Chrome headless.
