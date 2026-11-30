@@ -14,7 +14,7 @@ def tone(path):
     # share of pixels where each colour reaches 3:1
     white=sum((1.05)/(L+.05)>=3 for L in Ls)/len(Ls)
     black=sum((L+.05)/(.05)>=3 for L in Ls)/len(Ls)
-    return 'light' if white>=black-0.05 else 'dark'
+    return 'dark' if black>white+0.25 else 'light'  # white unless black reads clearly better
 out={os.path.basename(f):tone(f) for f in sorted(glob.glob('images/*.png'))}
 OVERRIDE={'63-sheepdog-stack-pink.png':'light'}  # owner's call, 2026-11-30
 out.update(OVERRIDE)
