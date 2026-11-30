@@ -4,16 +4,16 @@
    The ikon mark is always logo/logo-ikon.svg, used as a mask so it takes the lockup's text colour:
    INU, BY and ikon are one colour. White version: add .inv (or just set color).
    All numbers below are measured from rendered ink (see captures.html):
-   --gap1/--gap2  box gaps that give the same ink-to-ink distance on both sides of BY
+   --gap1/--gap2  box gaps that give the same ink-to-ink distance on both sides of BY (≈0.30 of the INU cap height, owner 2026-11-30)
    --by-up/--ik-up lift BY and ikon so the ink centres of all three sit on one horizontal line
    --s1/--s2, --by-x/--ik-x  the same for the stacked variant (one vertical axis, equal ink gaps) */
 .lk{--f:'Bagel Fat One',Poppins,sans-serif;--w:400;--ls:.01em;--tt:none;--ikh:.5637em;
-  --gap1:.4041em;--gap2:.4491em;--by-up:.2645em;--ik-up:.0797em;
+  --gap1:.1784em;--gap2:.1983em;--by-up:.2645em;--ik-up:.0797em;
   --s1:.1172em;--s2:.1697em;--by-x:-.0063em;--ik-x:.01em;
   display:inline-flex;align-items:baseline;line-height:1;white-space:nowrap;color:#111;text-decoration:none}
 .lk .inu{font-family:var(--f);font-weight:var(--w);letter-spacing:var(--ls);margin-right:calc(var(--ls)*-1);text-transform:var(--tt)}
 .lk .lk-by{display:inline-flex;align-items:baseline;gap:var(--gap2);margin-left:var(--gap1)}
-.lk .by{font-family:Poppins,sans-serif;font-weight:600;font-size:.28em;letter-spacing:.16em;margin-right:-.16em;position:relative;top:calc(var(--by-up)*-1/.28)}
+.lk .by{font-family:Poppins,sans-serif;font-weight:600;font-size:.28em;letter-spacing:.12em;margin-right:-.12em;position:relative;top:calc(var(--by-up)*-1/.28)}
 .lk .ik{display:block;flex:none;height:var(--ikh);aspect-ratio:97.4/36;background:currentColor;
   -webkit-mask:url(../logo/logo-ikon.svg) center/contain no-repeat;mask:url(../logo/logo-ikon.svg) center/contain no-repeat;
   position:relative;top:calc(var(--ik-up)*-1)}
@@ -25,5 +25,5 @@
 .lk.stack .ik{top:0;left:var(--ik-x)}
 /* version B · Futura */
 .t-futura .lk{--f:Futura,'Jost','League Spartan',sans-serif;--w:700;--ls:.03em;--tt:lowercase;
-  --gap1:.4296em;--gap2:.5146em;--by-up:.2932em;--ik-up:.116em;--s1:.1215em;--s2:.2065em;--by-x:-.0187em;--ik-x:.0013em}
+  --gap1:.1726em;--gap2:.2165em;--by-up:.2932em;--ik-up:.116em;--s1:.1215em;--s2:.2065em;--by-x:-.0187em;--ik-x:.0013em}
 .t-futura .lk .by{font-family:Futura,'Jost','League Spartan',sans-serif;font-weight:500}

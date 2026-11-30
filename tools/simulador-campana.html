@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de campaña · Import → Brand → Sell</title>
+<meta name="description" content="Simulador de pauta paga para INU: presupuesto, CPM, CTR, conversión y ticket; devuelve clics, órdenes, CAC, ROAS, contribución después de pauta y CPA de equilibrio, con tres piezas y las reglas de corte y escala de los días 1 a 14.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../hub/hub.css">
+<link rel="stylesheet" href="tools.css">
+<style>
+.chip.e-f::before, .chip.e-q::before { background: #E0A100; }
+#funnel svg { display: block; width: 100%; height: auto; }
+table.dias td, table.dias th { text-align: center; padding-right: .35rem; padding-left: .35rem; }
+table.dias td:first-child, table.dias th:first-child { text-align: left; }
+table.dias td.ds { font-family: var(--mono); font-size: .66rem; line-height: 1.25; min-width: 2.6rem; }
+table.dias td.es { background: var(--accent-soft); color: var(--accent-ink); }
+table.dias td.ko { background: var(--card-2); color: var(--grey-2); }
+table.dias td.cut { background: #F6DED8; color: #B4442C; }
+.var { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem; padding: .7rem 0; border-top: 1px solid var(--paper); }
+.var:first-of-type { border-top: 0; }
+.var .vh { display: flex; gap: .6rem; align-items: center; }
+.var .vh b { font-family: var(--mono); font-size: .72rem; color: var(--accent-ink); }
+.var .vh input { flex: 1 1 auto; }
+.vg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: .4rem; }
+.vg label { font-size: .72rem; color: var(--grey); display: grid; gap: .2rem; }
+.vg .num { width: 100%; }
+table.sens td.pos { color: #2E7A4F; }
+</style>
+</head>
+<body>
+
+<header class="tm">
+  <nav class="tm-row" aria-label="Herramientas">
+    <a class="home" href="index.html">Tablero</a>
+    <a href="calculadora.html">Calculadora</a>
+    <a href="validacion-precio.html">Validación de precio</a>
+    <a href="puntaje-producto.html">Puntaje</a>
+    <a href="stock-reposicion.html">Stock</a>
+    <a href="plan-contenido.html">Contenido</a>
+    <a href="simulador-campana.html" aria-current="page">Campaña</a>
+    <a href="costo-creativo.html">Costo creativo</a>
+    <span class="sep"></span>
+    <a href="#entradas">Supuestos</a>
+    <a href="#resultado">Resultado</a>
+    <a href="#piezas">Tres piezas</a>
+    <a href="#sensibilidad">Sensibilidad</a>
+    <a href="#cuenta">De dónde sale</a>
+    <a href="#supuestos">Validación</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="own-bar noprint"><span class="chip e-p" style="cursor:default" data-own-n></span><span class="src">Los números de pantalla ya no son los del plan.</span><button class="btn" type="button" data-restore>Volver a valores con fuente</button></div>
+  <div class="kp" aria-live="polite">
+    <div><span>Órdenes</span><b id="k1">—</b></div>
+    <div><span>CAC</span><b id="k2">—</b></div>
+    <div><span>ROAS</span><b id="k3">—</b></div>
+    <div><span>Después de pauta</span><b id="k4">—</b></div>
+  </div>
+</header>
+
+<main>
+<section class="ph">
+  <div class="meta"><span class="pill accent">Herramienta 06</span><span class="pill">Meta · INU El Kit</span><span class="pill warn">Supuestos sin medir</span></div>
+  <h1>Simulador de campaña</h1>
+  <p class="sub">Cuánto trae la pauta con un presupuesto por día: impresiones, clics, órdenes, CAC, ROAS y lo que queda después de pagar los avisos, con el margen de la calculadora. Abajo, tres piezas compiten durante 14 días con las reglas de corte y escala del plan.</p>
+  <p class="aviso"><b>Todavía no corrió un solo aviso.</b> El CPM no está medido: el de partida es el que hace cerrar el CAC medio del plan (US$ 9) con su CTR de 1% y su conversión de 1,2%. Los primeros tres días de pauta real reemplazan casi todos los supuestos de esta página.</p>
+  <noscript><p class="aviso" style="grid-column:1/-1">Los resultados se calculan en el navegador. Sin JavaScript se leen las fórmulas y las reglas de abajo.</p></noscript>
+  <div class="meta noprint" style="align-items:center"><span class="label">Nivel de pauta del plan</span><div class="seg acc" id="tiers"><button type="button" data-t="10">Lean · US$ 300/mes</button><button type="button" data-t="30">Base · US$ 900/mes</button><button type="button" data-t="66.7">Ambicioso · US$ 2.000/mes</button></div></div>
+</section>
+
+<section class="sec split" id="entradas">
+  <div class="stack" id="grupos"></div>
+
+  <div class="stack" id="resultado">
+    <div class="grid g3">
+      <div class="c fig hl"><div class="l">Órdenes en el período</div><div class="v" id="o_ord">—</div><div class="s" id="o_ordS">—</div><button class="chip e-n noprint" type="button" data-why="ord" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">CAC</div><div class="v" id="o_cac">—</div><div class="s" id="o_cacS">—</div><button class="chip e-n noprint" type="button" data-why="cac" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">ROAS</div><div class="v" id="o_roas">—</div><div class="s" id="o_roasS">—</div><button class="chip e-n noprint" type="button" data-why="roas" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Contribución después de pauta</div><div class="v" id="o_neta">—</div><div class="s" id="o_netaS">—</div><button class="chip e-n noprint" type="button" data-why="neta" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">CPA de equilibrio</div><div class="v" id="o_be">—</div><div class="s" id="o_beS">—</div><button class="chip e-n noprint" type="button" data-why="be" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Ticket promedio</div><div class="v" id="o_aov">—</div><div class="s" id="o_aovS">—</div><button class="chip e-n noprint" type="button" data-why="aov" style="margin-top:.6rem">¿De dónde sale?</button></div>
+    </div>
+    <div class="c">
+      <h3>Embudo <small id="funSub"></small></h3>
+      <div id="funnel" role="img" aria-label="Embudo de impresiones a órdenes"></div>
+    </div>
+    <div class="c">
+      <h3>Línea por línea <small>en el período</small></h3>
+      <div class="tw"><table class="t" id="tLin"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="piezas">
+  <div class="sh"><h2>Tres piezas, días 1 a 14</h2><p>Cada pieza es un conjunto con su presupuesto de testeo. Se lee a los 7 días o a las 3.000 impresiones, lo que pase primero. Se corta con ARS 15.000 gastados sin una compra, con retención a 3 segundos menor a 25% o con CTR menor a 0,8%. Pasa a escala con 3 compras en 7 días a CAC de ARS 10.000 o menos, y sube 20% cada 3 días mientras el CAC siga en 12.000 o menos. Nunca se sostiene con CAC arriba de 16.000.</p></div>
+  <div class="split">
+    <div class="c"><h3>Piezas <small>CTR, conversión y retención supuestos</small></h3><div id="vars"></div>
+      <div class="f"><label for="i_vBud">Presupuesto de testeo por pieza <span data-own-for="i_vBud"></span></label><span class="nw"><input class="num wide" type="number" min="0" step="any" id="i_vBud" data-k="vBud"><i>ARS/día</i></span><input type="range" data-r="vBud" min="1000" max="40000" step="100" aria-label="Presupuesto por pieza"><div class="nt">El nivel base testea con 3 conjuntos de US$ 4 por día.</div></div>
+      <div class="f"><label for="i_fat">Caída del CTR por semana (fatiga) <span data-own-for="i_fat"></span></label><span class="nw"><input class="num" type="number" min="0" step="any" id="i_fat" data-k="fat"><i>%</i></span><input type="range" data-r="fat" min="0" max="50" step="1" aria-label="Fatiga"><div class="nt">El plan rota una pieza cuando el CTR cae 30% con frecuencia mayor a 3.</div></div>
+    </div>
+    <div class="stack">
+      <div class="c"><h3>Día por día <small>presupuesto del día en miles de ARS</small></h3><div class="tw"><table class="t dias" id="tDias"></table></div>
+        <div class="lg l3" style="margin-top:.8rem"><div><i style="background:var(--card)"></i><span>En testeo</span></div><div><i style="background:var(--accent-soft)"></i><span>En escala</span></div><div><i style="background:#F6DED8"></i><span>Día del corte</span></div></div>
+      </div>
+      <div class="c"><h3>Resultado de los 14 días</h3><div class="tw"><table class="t" id="tVar"></table></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sensibilidad">
+  <div class="sh"><h2>Sensibilidad</h2><p>Cada celda es el resultado del período cambiando CTR y conversión, con el presupuesto y el CPM cargados. La celda marcada es la más cercana a lo cargado.</p></div>
+  <div class="c">
+    <div class="seg noprint" data-seg="sens" style="margin-bottom:.8rem"><button type="button" data-v="cac">CAC, ARS</button><button type="button" data-v="neta">Después de pauta, ARS</button><button type="button" data-v="ord">Órdenes</button></div>
+    <div class="tw"><table class="t sens" id="tSens"></table></div>
+    <div class="btns noprint" style="margin-top:1rem">
+      <button class="btn solid" type="button" id="bCsv">Exportar CSV</button>
+      <button class="btn" type="button" id="bLink">Copiar link</button>
+      <button class="btn" type="button" id="bPrint">Imprimir</button>
+      <button class="btn" type="button" data-restore>Volver a valores con fuente</button>
+      <span class="src" id="msg" role="status" style="align-self:center"></span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cuenta">
+  <div class="sh"><h2>¿De dónde sale este número?</h2><p>Paso a paso con los valores cargados ahora.</p></div>
+  <div class="c" id="whyBox"></div>
+</section>
+
+<section class="sec" id="supuestos">
+  <div class="sh"><h2>Supuestos y validación</h2><p>Casi nada está medido: no hay pauta corriendo. Tocá el estado para ver la fuente.</p></div>
+  <div class="c" id="supBox"></div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="sh"><h2>Preguntas que te pueden hacer</h2><p>Con los valores del nivel base del plan.</p></div>
+  <div class="c faq" id="faqBox"></div>
+</section>
+
+<section class="sec" id="formulas">
+  <div class="sh"><h2>Fórmulas</h2></div>
+  <div class="c">
+    <ul class="d">
+      <li><b>Impresiones</b> = gasto ÷ CPM × 1.000. <b>Clics</b> = impresiones × CTR. <b>Órdenes</b> = clics × conversión de la página.</li>
+      <li><b>CAC</b> = gasto ÷ órdenes = CPM ÷ (1.000 × CTR × conversión). No depende del presupuesto en este modelo: en la realidad sube al escalar.</li>
+      <li><b>Ticket</b> = parte de kits × precio del kit + resto × precio de la correa. <b>ROAS</b> = venta con IVA ÷ gasto.</li>
+      <li><b>Contribución antes de pauta por orden</b> = la de la <a href="calculadora.html">calculadora</a> para el kit y para la correa suelta (escenario base, courier), ponderada por la mezcla, con las devoluciones cargadas acá.</li>
+      <li><b>Después de pauta</b> = órdenes × contribución por orden − gasto. <b>CPA de equilibrio</b> = contribución por orden. <b>ROAS de equilibrio</b> = ticket ÷ contribución por orden.</li>
+      <li><b>Piezas</b>: valores esperados día por día, sin sorteo; "3 compras en 7 días" quiere decir 3 órdenes esperadas.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="ft">Import → Brand → Sell · herramientas · 30-11-2026 · supuestos sin medir</footer>
+
+<script src="modelo.js"></script>
+<script src="evidencia.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = M.fmt, $ = function (id) { return document.getElementById(id); }, GTM = E.GTM;
+  E.EST.f = 'A confirmar'; E.EST.q = 'A cotizar';
+  E.SRC['gtm-kpi'] = { c: 'Plan INU', t: 'Plan INU v001 · KPIs y tablero', h: GTM + '#kpis', f: '30-11-2026',
+    x: 'CAC (pauta ÷ órdenes totales): referencia ARS 14.670, objetivo ARS 10.000; si supera 16.000 durante 2 semanas, la pauta baja a la mitad. Órdenes con kit 65%, mínimo 55%. Conversión de la tienda: 1,2% de las sesiones; si queda debajo de 0,8% con más de 1.500 sesiones, se arregla la página antes de comprar tráfico. Retención del gancho y CTR por pieza: 30% a los 3 segundos; CTR de 1%; si ninguna pieza llega a 25% y 0,8%, la tanda siguiente cambia el gancho.' };
+  E.SRC['gtm-reglas'] = { c: 'Plan INU', t: 'Plan INU v001 · Pauta: tres niveles y reglas para cortar y escalar', h: GTM + '#gtm', f: '30-11-2026',
+    x: 'Lean US$ 300/mes: 2 conjuntos, 2 piezas, US$ 5 por día cada uno; unas 33 órdenes por mes a CAC medio. Base US$ 900/mes: testeo US$ 12 por día (3 conjuntos de US$ 4) + escala US$ 13 + retargeting US$ 5; unas 100 órdenes por mes. Ambicioso US$ 2.000/mes. Lectura a los 7 días o a las 3.000 impresiones. Se corta si gastó ARS 15.000 sin una compra, si el gancho retiene menos de 25% a los 3 segundos después de 3.000 impresiones, o si el CTR queda debajo de 0,8%. Pasa a escala con 3 compras o más en 7 días a un CAC de ARS 10.000 o menos. Se sube 20% cada 3 días mientras el CAC siga en 12.000 o menos. Se rota cuando la frecuencia pasa de 3 en 7 días y el CTR cae 30%. Nunca se sostiene una pieza con CAC arriba de ARS 16.000.' };
+  E.SRC['comp-cac'] = { c: 'Competencia', t: 'Competencia v001 · Chequeo de realidad y remate de avisos', h: '../brands/inu-by-ikon/competencia-v001.html', f: '30-11-2026',
+    x: 'Con el nivel base (US$ 900 por mes) y CAC de US$ 9 salen 100 órdenes pagas por mes. El CAC de US$ 9 está sin probar y hoy hay al menos siete anunciantes pujando por "correa manos libres perro", varios con 25–50% de descuento. Si el CAC real es US$ 14, a fin de mayo son unas 250 órdenes [ESTIMACIÓN]. Tamaño del remate (AR, activos, 30-11-2026): "arnés perro" ~130, "kit de paseo perro" ~51, "correa manos libres perro" ~18.' };
+  E.SRC['ref-meta'] = { c: 'Referencias', t: 'Referencias de campañas v001 · Qué se pauta hoy en Meta', h: '../brands/inu-by-ikon/referencias-campanas-v001.html', f: '30-11-2026',
+    x: 'Manda el video vertical corto: de las piezas argentinas relevantes, la mayoría dura entre 12 y 35 segundos. Una misma marca corre entre tres y seis piezas a la vez con el mismo texto y distinto video. Cuotas y transferencia van en la última línea. La biblioteca muestra anuncios activos; no muestra inversión ni resultados.' };
+
+  /* [clave, etiqueta, unidad, min, max, paso, default, nota, estado, fuente, quién, cómo, cuenta] */
+  var GR = [
+    { t: 'Presupuesto', f: [
+      ['bud', 'Presupuesto por día', 'ARS', 5000, 150000, 100, 48900, 'Nivel base: US$ 900 por mes ÷ 30 días = US$ 30 por día.', 'e', 'gtm-reglas', 'Fundador', 'Es una decisión: el nivel sube solo si el anterior sostuvo un CAC de 12.000 o menos durante 4 semanas.', 'US$ 900 ÷ 30 = US$ 30 × 1.630 = ARS 48.900.'],
+      ['dias', 'Días del período', 'días', 1, 90, 1, 30, '', 'e', 'propio', 'Fundador', 'Un mes de pauta.'],
+      ['fx', 'Tipo de cambio', 'ARS/USD', 800, 3000, 5, 1630, '', 'v', 'bna', 'Fundador', 'Banco Nación el día que se carga la tarjeta.']
+    ] },
+    { t: 'Embudo', f: [
+      ['cpm', 'CPM (costo cada mil impresiones)', 'ARS', 300, 8000, 10, 1760, 'No medido. Es el CPM que hace cerrar el CAC medio del plan con su CTR y su conversión.', 's', 'gtm-kpi', 'Test de mercado', 'Leerlo en el administrador de anuncios después de 3 días de pauta.', 'CAC medio US$ 9 × 1.630 = ARS 14.670.\nCPM = CAC × CTR × conversión × 1.000 = 14.670 × 1% × 1,2% × 1.000 = ARS 1.760 (US$ 1,08).'],
+      ['ctr', 'CTR (clics ÷ impresiones)', '%', 0.2, 4, 0.05, 1, 'Referencia del plan: 1%; se corta debajo de 0,8%.', 'e', 'gtm-kpi', 'Test de mercado', 'CTR de enlace por pieza a las 3.000 impresiones.'],
+      ['conv', 'Conversión de la página', '%', 0.2, 5, 0.05, 1.2, 'Órdenes ÷ sesiones. Se toma cada clic como una sesión.', 'e', 'gtm-kpi', 'Test de mercado', 'Órdenes ÷ sesiones en Tiendanube con más de 1.500 sesiones.']
+    ] },
+    { t: 'Ticket y margen', f: [
+      ['mix', 'Órdenes con kit', '%', 0, 100, 1, 65, 'El resto son correas sueltas.', 'e', 'gtm-kpi', 'Test de mercado', 'Órdenes con kit ÷ órdenes totales.'],
+      ['pKit', 'Precio del kit', 'ARS', 30000, 120000, 500, 68000, 'IVA incluido. Competencia propone 74.900.', 'e', 'gtm-oferta', 'Test de mercado', 'Puerta falsa con tres precios; ver "Validación de precio".'],
+      ['pCor', 'Precio de la correa suelta', 'ARS', 20000, 90000, 500, 45000, 'Competencia propone 52–55 mil.', 'e', 'gtm-oferta', 'Test de mercado', 'Igual que el kit.'],
+      ['devol', 'Devoluciones y fallas', '%', 0, 15, 0.5, 3, 'Sobre el ingreso neto, como en la calculadora.', 'e', 'gtm-sup', 'Test de mercado', 'Devoluciones y fallas de las primeras 100 órdenes.']
+    ] }
+  ];
+  var VDEF = [['Manos libres · mate (IA)', 1.6, 1.2, 32], ['Del techo a la vereda (real)', 1.0, 1.2, 30], ['Aprobada a mordiscos (IA)', 0.7, 1.2, 22]];
+  var DEF = { sens: 'cac', vBud: 6520, fat: 10 };
+  GR.forEach(function (g) { g.f.forEach(function (f) { DEF[f[0]] = f[6]; }); });
+  VDEF.forEach(function (v, i) { DEF['vn' + i] = v[0]; DEF['vc' + i] = v[1]; DEF['vv' + i] = v[2]; DEF['vr' + i] = v[3]; });
+  var S = {}; for (var k0 in DEF) S[k0] = DEF[k0];
+  var EXTRA = { vBud: ['Presupuesto de testeo por pieza', 'ARS/día', 6520, 'e', 'gtm-reglas', 'Fundador', 'Nivel base: 3 conjuntos de US$ 4 por día.', 'US$ 4 × 1.630 = ARS 6.520.'], fat: ['Caída del CTR por semana (fatiga)', '%', 10, 'e', 'propio', 'Test de mercado', 'Comparar el CTR de la semana 1 y la 2 de cada pieza.', 'El plan no da una tasa: rota con CTR −30% y frecuencia mayor a 3.'] };
+
+  function fieldHtml(f) {
+    var k = f[0];
+    E.X['f:' + k] = function () { return E.esc('Valor con fuente: ' + String(f[6]).replace('.', ',') + ' ' + f[2] + (+S[k] !== +f[6] ? '\nValor cargado ahora: ' + String(S[k]).replace('.', ',') + ' (valor propio)' : '') + (f[12] ? '\n\n' + f[12] : '') + '\n\nQuién lo valida: ' + f[10] + '. ' + f[11]); };
+    return '<div class="f"><label for="i_' + k + '">' + f[1] + ' <span data-own-for="i_' + k + '">' + E.chip(f[8], f[9], 'f:' + k) + '</span></label><span class="nw"><input class="num' + (f[2] === 'ARS' ? ' wide' : '') + '" type="number" inputmode="decimal" step="any" min="0" id="i_' + k + '" data-k="' + k + '" data-def="' + f[6] + '" value="' + f[6] + '"><i>' + f[2] + '</i></span>' +
+      '<input type="range" data-r="' + k + '" min="' + f[3] + '" max="' + f[4] + '" step="' + f[5] + '" value="' + f[6] + '" aria-label="' + E.esc(f[1]) + '">' + (f[7] ? '<div class="nt">' + f[7] + '</div>' : '') + '</div>';
+  }
+  function build() {
+    $('grupos').innerHTML = GR.map(function (g) { return '<div class="c"><h3>' + g.t + '</h3>' + g.f.map(fieldHtml).join('') + '</div>'; }).join('');
+    $('vars').innerHTML = VDEF.map(function (v, i) {
+      return '<div class="var"><div class="vh"><b>' + 'ABC'[i] + '</b><input class="num" type="text" id="i_vn' + i + '" data-t="vn' + i + '" maxlength="40" aria-label="Nombre de la pieza ' + 'ABC'[i] + '"></div><div class="vg">' +
+        '<label>CTR, %<input class="num" type="number" step="any" min="0" id="i_vc' + i + '" data-k="vc' + i + '" data-def="' + v[1] + '" value="' + v[1] + '"></label>' +
+        '<label>Conversión, %<input class="num" type="number" step="any" min="0" id="i_vv' + i + '" data-k="vv' + i + '" data-def="' + v[2] + '" value="' + v[2] + '"></label>' +
+        '<label>Retención 3 s, %<input class="num" type="number" step="any" min="0" id="i_vr' + i + '" data-k="vr' + i + '" data-def="' + v[3] + '" value="' + v[3] + '"></label></div></div>';
+    }).join('') + '<p class="src">Ejemplos para ver las reglas en acción: ninguna pieza corrió todavía. ' + E.chip('e', 'propio') + '</p>';
+    ['vBud', 'fat'].forEach(function (k) {
+      var x = EXTRA[k]; $('i_' + k).dataset.def = x[2]; $('i_' + k).value = x[2];
+      E.X['f:' + k] = function () { return E.esc('Valor con fuente: ' + x[2] + ' ' + x[1] + '\n\n' + x[7] + '\n\nQuién lo valida: ' + x[5] + '. ' + x[6]); };
+      document.querySelector('[data-own-for="i_' + k + '"]').innerHTML = E.chip(x[3], x[4], 'f:' + k);
+    });
+  }
+
+  /* ---------- modelo ---------- */
+  function margen() {
+    var kit = M.calc(M.mk({ precio: S.pKit, devol: S.devol, fx: S.fx })), cor = M.calc(M.mk(Object.assign({}, M.PRESETS.correa, { precio: S.pCor, devol: S.devol, fx: S.fx })));
+    var m = S.mix / 100;
+    return { kit: kit.contribU, cor: cor.contribU, c: m * kit.contribU + (1 - m) * cor.contribU, aov: m * S.pKit + (1 - m) * S.pCor };
+  }
+  function embudo(o) {
+    o = o || {}; var cpm = o.cpm || S.cpm, ctr = (o.ctr != null ? o.ctr : S.ctr) / 100, conv = (o.conv != null ? o.conv : S.conv) / 100, bud = o.bud || S.bud, d = S.dias, mg = o.mg || margen();
+    var gasto = bud * d, imp = gasto / cpm * 1000, cl = imp * ctr, ord = cl * conv, venta = ord * mg.aov, contrib = ord * mg.c;
+    return { gasto: gasto, imp: imp, cl: cl, ord: ord, cac: ord > 0 ? gasto / ord : Infinity, venta: venta, roas: gasto > 0 ? venta / gasto : Infinity, contrib: contrib, neta: contrib - gasto, be: mg.c, roasBe: mg.c > 0 ? mg.aov / mg.c : Infinity, mg: mg };
+  }
+
+  /* las tres piezas, días 1 a 14, con las reglas del plan */
+  function piezas() {
+    var V = [0, 1, 2].map(function (i) { return { i: i, n: S['vn' + i], ctr: S['vc' + i] / 100, conv: S['vv' + i] / 100, ret: S['vr' + i], b: S.vBud, st: 'test', gasto: 0, imp: 0, ord: 0, dias: [], dEsc: 0, dCut: 0, motivo: '', ultSubida: 0 }; });
+    for (var d = 1; d <= 14; d++) {
+      V.forEach(function (v) {
+        if (v.st === 'cortada') { v.dias.push({ st: 'ko' }); return; }
+        var ctr = v.ctr * Math.pow(1 - S.fat / 100, (d - 1) / 7), imp = v.b / S.cpm * 1000, ord = imp * ctr * v.conv;
+        v.gasto += v.b; v.imp += imp; v.ord += ord;
+        v.dias.push({ st: v.st, b: v.b, ord: ord, g: v.b, ctr: ctr });
+        var u7 = v.dias.slice(-7).filter(function (x) { return x.g; }), o7 = u7.reduce(function (a, x) { return a + x.ord; }, 0), g7 = u7.reduce(function (a, x) { return a + x.g; }, 0), cac7 = o7 > 0 ? g7 / o7 : Infinity;
+        var leida = d >= 7 || v.imp >= 3000, motivo = '';
+        if (v.gasto >= 15000 && v.ord < 1) motivo = 'ARS 15.000 gastados sin una compra';
+        else if (leida && v.ret < 25) motivo = 'retención a 3 s de ' + String(v.ret).replace('.', ',') + '%, menos de 25%';
+        else if (leida && ctr < 0.008) motivo = 'CTR de ' + F.pct1(ctr) + ', menos de 0,8%';
+        else if (leida && cac7 > 16000) motivo = 'CAC de ' + F.ars(cac7) + ', más de 16.000';
+        if (motivo) { v.st = 'cortada'; v.dCut = d; v.motivo = motivo; v.dias[v.dias.length - 1].st = 'cut'; return; }
+        if (v.st === 'test' && o7 >= 3 && cac7 <= 10000) { v.st = 'escala'; v.dEsc = d; v.ultSubida = d; }
+        else if (v.st === 'escala' && d - v.ultSubida >= 3 && cac7 <= 12000) { v.b = v.b * 1.2; v.ultSubida = d; }
+        v.cac7 = cac7;
+      });
+    }
+    return V;
+  }
+
+  /* ---------- render ---------- */
+  var R, PV;
+  function n1(x) { return isFinite(x) ? (Math.round(x * 10) / 10).toLocaleString('es-AR') : '—'; }
+  function render() {
+    R = embudo(); PV = piezas();
+    var neg = function (el, v) { el.classList.toggle('neg', v < 0); };
+    $('k1').textContent = F.n0(R.ord); $('k2').textContent = F.ars(R.cac); $('k3').textContent = isFinite(R.roas) ? F.n2(R.roas) : '—'; $('k4').textContent = F.ars(R.neta); neg($('k4'), R.neta); neg($('k2'), R.be - R.cac);
+    $('o_ord').textContent = F.n0(R.ord); $('o_ordS').textContent = n1(R.ord / S.dias) + ' por día · ' + F.n0(R.cl) + ' clics · ' + F.n0(R.imp) + ' impresiones';
+    $('o_cac').textContent = F.ars(R.cac); neg($('o_cac'), R.be - R.cac); $('o_cacS').textContent = F.usd(R.cac / S.fx) + ' · objetivo del plan ARS 10.000, techo 16.000';
+    $('o_roas').textContent = isFinite(R.roas) ? F.n2(R.roas) : '—'; $('o_roasS').textContent = 'Para empatar hace falta ' + (isFinite(R.roasBe) ? F.n2(R.roasBe) : '—') + ' · venta ' + F.ars(R.venta);
+    $('o_neta').textContent = F.ars(R.neta); neg($('o_neta'), R.neta); $('o_netaS').textContent = F.usd(R.neta / S.fx) + ' · ' + F.ars(R.ord > 0 ? R.neta / R.ord : 0) + ' por orden';
+    $('o_be').textContent = F.ars(R.be); $('o_beS').textContent = 'Lo que deja una orden antes de pauta: kit ' + F.ars(R.mg.kit) + ', correa ' + F.ars(R.mg.cor);
+    $('o_aov').textContent = F.ars(R.mg.aov); $('o_aovS').textContent = S.mix + '% kits a ' + F.n0(S.pKit) + ' y ' + (100 - S.mix) + '% correas a ' + F.n0(S.pCor);
+    funnel();
+    var t = '<thead><tr><th>En ' + S.dias + ' días</th><th>ARS</th><th>USD</th></tr></thead><tbody>';
+    [['Venta con IVA', R.venta], ['Contribución antes de pauta (' + F.n0(R.ord) + ' órdenes × ' + F.n0(R.mg.c) + ')', R.contrib], ['Pauta', -R.gasto], ['Contribución después de pauta', R.neta, 'tot']].forEach(function (l) { t += '<tr' + (l[2] ? ' class="tot"' : '') + '><td>' + l[0] + '</td><td' + (l[1] < 0 ? ' class="neg"' : '') + '>' + F.n0(l[1]) + '</td><td>' + F.n0(l[1] / S.fx) + '</td></tr>'; });
+    $('tLin').innerHTML = t + '</tbody>';
+    renderDias(); renderSens(); renderWhy(); renderSup(); persist();
+  }
+  function funnel() {
+    var W = 640, H = 230, rows = [['Impresiones', R.imp, ''], ['Clics', R.cl, 'CTR ' + F.pct1(S.ctr / 100)], ['Órdenes', R.ord, 'conversión ' + F.pct1(S.conv / 100)], ['Después de pauta', R.neta, 'CAC ' + F.ars(R.cac)]];
+    var wds = [1, .74, .5, .3], s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
+    rows.forEach(function (r, i) {
+      var w = (W - 20) * wds[i], x = (W - w) / 2, y = 6 + i * 56, w2 = (W - 20) * (wds[i + 1] || wds[i] * .8), x2 = (W - w2) / 2, last = i === 3;
+      s += '<path d="M' + x + ' ' + y + ' H' + (x + w) + ' L' + (x2 + w2) + ' ' + (y + 46) + ' H' + x2 + ' Z" fill="' + (last ? (r[1] < 0 ? '#F6DED8' : '#E3E8FF') : ['#2A2A2A', '#6E6E6E', '#7B93FF'][i]) + '"/>';
+      s += '<text x="' + W / 2 + '" y="' + (y + 21) + '" text-anchor="middle" font-size="11" fill="' + (last ? '#2A2A2A' : '#fff') + '">' + r[0].toUpperCase() + '</text>';
+      s += '<text x="' + W / 2 + '" y="' + (y + 37) + '" text-anchor="middle" font-size="13" fill="' + (last ? (r[1] < 0 ? '#B4442C' : '#3F57D8') : '#fff') + '">' + (last ? F.ars(r[1]) : F.n0(r[1])) + (r[2] ? '  ·  ' + r[2] : '') + '</text>';
+    });
+    $('funnel').innerHTML = s + '</svg>';
+    $('funSub').textContent = F.ars(R.gasto) + ' de pauta en ' + S.dias + ' días';
+  }
+  function renderDias() {
+    var h = '<thead><tr><th>Pieza</th>'; for (var d = 1; d <= 14; d++) h += '<th>' + d + '</th>'; h += '</tr></thead><tbody>';
+    PV.forEach(function (v) {
+      h += '<tr><td>' + 'ABC'[v.i] + ' · ' + E.esc(v.n) + '</td>';
+      v.dias.forEach(function (x) { h += x.st === 'ko' ? '<td class="ds ko">—</td>' : '<td class="ds ' + (x.st === 'escala' ? 'es' : x.st === 'cut' ? 'cut' : '') + '" title="' + F.ars(x.b) + ' · ' + n1(x.ord) + ' órdenes">' + n1(x.b / 1000) + '</td>'; });
+      h += '</tr>';
+    });
+    $('tDias').innerHTML = h + '</tbody>';
+    var t = '<thead><tr><th>Pieza</th><th>Estado</th><th>Gasto</th><th>Órdenes</th><th>CAC</th><th>Por qué</th></tr></thead><tbody>', tg = 0, to = 0;
+    PV.forEach(function (v) {
+      tg += v.gasto; to += v.ord;
+      var est = v.st === 'cortada' ? 'Cortada el día ' + v.dCut : v.st === 'escala' ? 'Escala desde el día ' + v.dEsc : 'Sigue en testeo';
+      var por = v.st === 'cortada' ? v.motivo : v.st === 'escala' ? '3+ compras en 7 días a CAC ≤ 10.000; termina en ' + F.ars(v.b) + ' por día' : 'CAC entre 10.000 y 16.000: ni se corta ni escala';
+      t += '<tr><td>' + 'ABC'[v.i] + ' · ' + E.esc(v.n) + '</td><td>' + est + '</td><td>' + F.n0(v.gasto) + '</td><td>' + n1(v.ord) + '</td><td' + (v.ord > 0 && v.gasto / v.ord > R.be ? ' class="neg"' : '') + '>' + (v.ord > 0 ? F.n0(v.gasto / v.ord) : '—') + '</td><td style="white-space:normal;min-width:14rem;text-align:left">' + por + '</td></tr>';
+    });
+    t += '<tr class="tot"><td>Total</td><td></td><td>' + F.n0(tg) + '</td><td>' + n1(to) + '</td><td>' + (to > 0 ? F.n0(tg / to) : '—') + '</td><td style="text-align:left">Después de pauta: ' + F.ars(to * R.mg.c - tg) + '</td></tr>';
+    $('tVar').innerHTML = t + '</tbody>';
+  }
+  var CTRS = [0.6, 0.8, 1, 1.2, 1.5, 2], CONVS = [0.6, 0.8, 1, 1.2, 1.5, 2];
+  function near(a, v) { var b = 0; a.forEach(function (x, i) { if (Math.abs(x - v) < Math.abs(a[b] - v)) b = i; }); return b; }
+  function renderSens() {
+    var mg = margen(), ri = near(CTRS, S.ctr), ci = near(CONVS, S.conv);
+    var h = '<thead><tr><th>CTR ↓ · conversión →</th>' + CONVS.map(function (c, j) { return '<th' + (j === ci ? ' class="on"' : '') + '>' + String(c).replace('.', ',') + '%</th>'; }).join('') + '</tr></thead><tbody>';
+    CTRS.forEach(function (ct, i) {
+      h += '<tr><td>' + String(ct).replace('.', ',') + '%</td>';
+      CONVS.forEach(function (cv, j) {
+        var r = embudo({ ctr: ct, conv: cv, mg: mg }), v = S.sens === 'cac' ? r.cac : S.sens === 'neta' ? r.neta : r.ord;
+        h += '<td class="' + (i === ri && j === ci ? 'on ' : '') + (r.neta < 0 ? 'neg' : 'pos') + '">' + F.n0(v) + '</td>';
+      });
+      h += '</tr>';
+    });
+    $('tSens').innerHTML = h + '</tbody>';
+    document.querySelectorAll('[data-seg="sens"] button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === S.sens ? 'true' : 'false'); });
+  }
+
+  function c(t) { return '<code>' + t + '</code>'; }
+  function renderWhy() {
+    var mg = R.mg, m = S.mix / 100, A = PV[0];
+    E.why($('whyBox'), [
+      ['Órdenes en el período', F.n0(R.ord), [
+        'Gasto = ' + c(F.n0(S.bud) + ' × ' + S.dias + ' días = ARS ' + F.n0(R.gasto)),
+        'Impresiones = gasto ÷ CPM × 1.000 = ' + c(F.n0(R.gasto) + ' ÷ ' + F.n0(S.cpm) + ' × 1.000 = ' + F.n0(R.imp)),
+        'Clics = ' + c(F.n0(R.imp) + ' × ' + String(S.ctr).replace('.', ',') + '% = ' + F.n0(R.cl)),
+        'Órdenes = ' + c(F.n0(R.cl) + ' × ' + String(S.conv).replace('.', ',') + '% = ' + n1(R.ord))
+      ], 'ord'],
+      ['CAC', F.ars(R.cac), ['CAC = gasto ÷ órdenes = ' + c(F.n0(R.gasto) + ' ÷ ' + n1(R.ord) + ' = ARS ' + F.n0(R.cac)), 'Es lo mismo que ' + c('CPM ÷ (1.000 × CTR × conversión) = ' + F.n0(S.cpm) + ' ÷ (1.000 × ' + String(S.ctr).replace('.', ',') + '% × ' + String(S.conv).replace('.', ',') + '%)') + ': no cambia con el presupuesto en este modelo.', 'En dólares: ' + c(F.n0(R.cac) + ' ÷ ' + F.n0(S.fx) + ' = US$ ' + F.n2(R.cac / S.fx)) + '. El plan supone US$ 9 de CAC medio.'], 'cac'],
+      ['ROAS', isFinite(R.roas) ? F.n2(R.roas) : '—', ['Venta = órdenes × ticket = ' + c(n1(R.ord) + ' × ' + F.n0(mg.aov) + ' = ARS ' + F.n0(R.venta)), 'ROAS = venta ÷ gasto = ' + c(F.n0(R.venta) + ' ÷ ' + F.n0(R.gasto) + ' = ' + F.n2(R.roas)), 'ROAS de equilibrio = ticket ÷ contribución por orden = ' + c(F.n0(mg.aov) + ' ÷ ' + F.n0(mg.c) + ' = ' + F.n2(R.roasBe))], 'roas'],
+      ['Contribución después de pauta', F.ars(R.neta), ['Contribución por orden = ' + c(F.pct(m) + ' × ' + F.n0(mg.kit) + ' + ' + F.pct(1 - m) + ' × ' + F.n0(mg.cor) + ' = ' + F.n0(mg.c)) + ' (calculadora, escenario base por courier, devoluciones ' + String(S.devol).replace('.', ',') + '%)', 'Antes de pauta = ' + c(n1(R.ord) + ' × ' + F.n0(mg.c) + ' = ' + F.n0(R.contrib)), 'Después de pauta = ' + c(F.n0(R.contrib) + ' − ' + F.n0(R.gasto) + ' = ARS ' + F.n0(R.neta))], 'neta'],
+      ['CPA de equilibrio', F.ars(R.be), ['Es la contribución antes de pauta de una orden promedio: ' + c(F.n0(mg.c)) + '. Pagar eso por cada orden deja el resultado en cero.', 'Solo kits: ' + c(F.n0(mg.kit)) + ' (el techo del plan, 16.000, sale de acá). Solo correas: ' + c(F.n0(mg.cor)) + '.'], 'be'],
+      ['Ticket promedio', F.ars(mg.aov), ['Ticket = ' + c(F.pct(m) + ' × ' + F.n0(S.pKit) + ' + ' + F.pct(1 - m) + ' × ' + F.n0(S.pCor) + ' = ' + F.n0(mg.aov)), 'Precios con IVA, sin cuotas ni descuento por transferencia.'], 'aov'],
+      ['Pieza A en los 14 días', A.st === 'escala' ? 'escala el día ' + A.dEsc : A.st === 'cortada' ? 'cortada el día ' + A.dCut : 'en testeo', [
+        'Por día: ' + c(F.n0(S.vBud) + ' ÷ ' + F.n0(S.cpm) + ' × 1.000 = ' + F.n0(S.vBud / S.cpm * 1000) + ' impresiones') + ', ' + c('× ' + String(S.vc0).replace('.', ',') + '% × ' + String(S.vv0).replace('.', ',') + '% = ' + F.n2(S.vBud / S.cpm * 1000 * S.vc0 / 100 * S.vv0 / 100) + ' órdenes') + ' el día 1 (el CTR cae ' + S.fat + '% por semana).',
+        'CAC del día 1 = ' + c(F.n0(S.vBud) + ' ÷ ' + F.n2(S.vBud / S.cpm * 1000 * S.vc0 / 100 * S.vv0 / 100) + ' = ' + F.n0(S.cpm / (1000 * S.vc0 / 100 * S.vv0 / 100))),
+        'Pasa a escala cuando junta 3 órdenes en los últimos 7 días con CAC de 10.000 o menos; después sube 20% cada 3 días mientras el CAC de 7 días quede en 12.000 o menos.'
+      ], 'pa']
+    ]);
+  }
+  function renderSup() {
+    var rows = [];
+    GR.forEach(function (g) { g.f.forEach(function (f) { rows.push([f[1], String(S[f[0]]).replace('.', ',') + ' ' + f[2], +S[f[0]] !== +f[6] ? 'p' : f[8], f[10], f[11], f[9], 'f:' + f[0]]); }); });
+    ['vBud', 'fat'].forEach(function (k) { var x = EXTRA[k]; rows.push([x[0], String(S[k]).replace('.', ',') + ' ' + x[1], +S[k] !== +x[2] ? 'p' : x[3], x[5], x[6], x[4], 'f:' + k]); });
+    rows.push(['CTR, conversión y retención de las tres piezas', 'ejemplos', 'e', 'Test de mercado', 'Primera tanda: una pieza real contra una de IA con el mismo gancho.', 'propio']);
+    rows.push(['Margen por orden (kit y correa)', F.ars(R.mg.kit) + ' / ' + F.ars(R.mg.cor), 'e', 'Despachante y contador', 'Los supuestos de la calculadora: derechos, IVA de courier, cuotas.', 'gtm-kit']);
+    rows.push(['Reglas de corte y escala', 'las del plan', 'e', 'Fundador', 'Revisarlas después de la primera tanda con datos reales.', 'gtm-reglas']);
+    rows.push(['Competencia en el remate', '7+ anunciantes', 'v', 'Fundador', 'Biblioteca de anuncios de Meta, una vez por mes.', 'comp-cac']);
+    E.tabla($('supBox'), rows);
+  }
+  function faq() {
+    var b = embudo({ cpm: 1760, ctr: 1, conv: 1.2, bud: 48900, mg: (function () { var o = { pKit: S.pKit, pCor: S.pCor, mix: S.mix, devol: S.devol, fx: S.fx }; S.pKit = 68000; S.pCor = 45000; S.mix = 65; S.devol = 3; S.fx = 1630; var r = margen(); for (var k in o) S[k] = o[k]; return r; })() });
+    E.faq($('faqBox'), [
+      ['¿Cuánto vende el nivel base?', 'Con US$ 900 por mes y CAC de US$ 9, unas ' + F.n0(b.ord) + ' órdenes por mes: el mismo número del plan. El CAC sale de suponer CPM de ARS 1.760, CTR de 1% y conversión de 1,2%; ninguno de los tres está medido.', 'gtm-reglas'],
+      ['¿La pauta gana plata?', 'Al CAC medio del plan, casi nada: la orden promedio (65% kits, 35% correas) deja ' + F.ars(b.mg.c) + ' antes de pauta y la pauta cuesta ' + F.ars(b.cac) + ' por orden. El kit solo deja ' + F.ars(b.mg.kit) + '; la correa suelta pierde con pauta. Por eso el plan empuja el kit y busca CAC de 10.000.', 'gtm-kit'],
+      ['¿De dónde sale el CPM?', 'No hay CPM medido para esta cuenta. El de partida es el que hace que el CTR de 1% y la conversión de 1,2% del plan den su CAC medio de US$ 9. Con tres días de pauta se reemplaza por el real.', 'gtm-kpi', 's'],
+      ['¿Qué pasa si el CAC real es US$ 14?', 'Con el mismo presupuesto salen unas 64 órdenes por mes en vez de 100, y cada orden pierde unos ARS 8.150. Competencia estima que con ese CAC a fin de mayo serían unas 250 órdenes y no 360.', 'comp-cac'],
+      ['¿Por qué cortar una pieza tan rápido?', 'Porque el plan testea con poco: US$ 4 por día por pieza. Con ARS 15.000 gastados sin compra, o CTR debajo de 0,8% a las 3.000 impresiones, la pieza tiene muy poca chance de llegar a CAC de 10.000, y esa plata rinde más en la siguiente tanda.', 'gtm-reglas'],
+      ['¿Escalar no sube el CAC?', 'En la realidad sí, y este modelo no lo muestra salvo por la caída del CTR por fatiga. Por eso la regla sube 20% cada 3 días y frena si el CAC pasa de 12.000.', 'gtm-reglas'],
+      ['¿Qué formatos se pautan en la categoría?', 'Video vertical corto de 12 a 35 segundos, tres a seis piezas a la vez con el mismo texto, y cuotas y transferencia en la última línea.', 'ref-meta', 'v']
+    ]);
+  }
+
+  /* ---------- estado ---------- */
+  function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function dec(h) { try { var b = h.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
+  function diff() { var d = {}; for (var k in DEF) if (S[k] !== DEF[k]) d[k] = S[k]; return d; }
+  function apply(d) { if (!d || typeof d !== 'object') return false; for (var k in d) if (k in DEF && typeof d[k] === typeof DEF[k]) S[k] = d[k]; return true; }
+  var KEY = 'ibm.campana.v1', pt;
+  function persist() { clearTimeout(pt); pt = setTimeout(function () { var d = diff(); try { history.replaceState(null, '', Object.keys(d).length ? '#s=' + enc(d) : location.pathname + location.search); } catch (e) {} M.ls.set(KEY, d); }, 150); }
+  function load() { var m = /[#&]s=([^&]*)/.exec(location.hash); if (m && apply(dec(m[1]))) return; apply(M.ls.get(KEY)); }
+  function sync() {
+    document.querySelectorAll('[data-k]').forEach(function (el) { if (document.activeElement !== el) el.value = S[el.dataset.k]; });
+    document.querySelectorAll('[data-t]').forEach(function (el) { if (el.tagName === 'INPUT' && document.activeElement !== el) el.value = S[el.dataset.t]; });
+    document.querySelectorAll('[data-r]').forEach(function (el) { el.value = S[el.dataset.r]; });
+    document.querySelectorAll('#tiers button').forEach(function (b) { b.setAttribute('aria-pressed', Math.abs(+b.dataset.t * S.fx - S.bud) < 200 ? 'true' : 'false'); });
+    E.watch();
+  }
+  function say(t) { $('msg').textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { $('msg').textContent = ''; }, 3500); }
+  function csv() {
+    function n(x) { return isFinite(x) ? (Math.round(x * 100) / 100).toString().replace('.', ',') : ''; }
+    var L = [['Sección', 'Concepto', 'Valor', 'Unidad']];
+    GR.forEach(function (g) { g.f.forEach(function (f) { L.push(['Supuesto', f[1], n(S[f[0]]), f[2]]); }); });
+    [['Gasto', R.gasto, 'ARS'], ['Impresiones', R.imp, ''], ['Clics', R.cl, ''], ['Órdenes', R.ord, ''], ['CAC', R.cac, 'ARS'], ['Ticket', R.mg.aov, 'ARS'], ['Venta con IVA', R.venta, 'ARS'], ['ROAS', R.roas, 'x'], ['Contribución antes de pauta', R.contrib, 'ARS'], ['Contribución después de pauta', R.neta, 'ARS'], ['CPA de equilibrio', R.be, 'ARS'], ['ROAS de equilibrio', R.roasBe, 'x']].forEach(function (x) { L.push(['Resultado', x[0], n(x[1]), x[2]]); });
+    PV.forEach(function (v) { L.push(['Pieza ' + 'ABC'[v.i], v.n, v.st === 'cortada' ? 'cortada día ' + v.dCut + ': ' + v.motivo : v.st === 'escala' ? 'escala desde día ' + v.dEsc : 'testeo', 'gasto ' + n(v.gasto) + ' · órdenes ' + n(v.ord)]); });
+    L.push(['Link', location.href]);
+    var txt = '﻿' + L.map(function (l) { return l.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'simulador-campana-inu.csv'; document.body.appendChild(a); a.click(); a.remove();
+    return txt;
+  }
+
+  build(); load(); sync(); render(); faq();
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.dataset.t && el.tagName === 'INPUT') { S[el.dataset.t] = el.value; renderDias(); persist(); return; }
+    var k = el.dataset.k || el.dataset.r; if (!k) return;
+    var v = parseFloat(el.value); if (!isFinite(v) || v < 0) return;
+    S[k] = v;
+    if (el.dataset.r) { var n = $('i_' + k); if (n) n.value = v; E.watch(); } else { var r = document.querySelector('[data-r="' + k + '"]'); if (r) r.value = v; }
+    sync(); render();
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.why) { var d = $('why-' + b.dataset.why); if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); } return; }
+    if (b.hasAttribute('data-restore')) { setTimeout(function () { for (var k in DEF) S[k] = DEF[k]; sync(); render(); }, 0); return; }
+    if (b.dataset.t && b.closest('#tiers')) { S.bud = Math.round(+b.dataset.t * S.fx / 100) * 100; sync(); render(); return; }
+    var g = b.closest('[data-seg]'); if (g) { S[g.dataset.seg] = b.dataset.v; renderSens(); persist(); return; }
+    if (b.id === 'bCsv') { csv(); say('CSV descargado.'); return; }
+    if (b.id === 'bPrint') { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); window.print(); return; }
+    if (b.id === 'bLink') { var u = location.href; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { say('Link copiado.'); }, function () { say('Copialo de la barra de direcciones.'); }); else say('Copialo de la barra de direcciones.'); }
+  });
+  window.addEventListener('hashchange', function () { var m = /[#&]s=([^&]*)/.exec(location.hash); if (m) { var d = dec(m[1]); if (d) { for (var k in DEF) S[k] = DEF[k]; apply(d); sync(); render(); } } });
+  window.__camp = { S: S, get R() { return R; }, get PV() { return PV; }, csv: csv, render: render, sync: sync, embudo: embudo };
+})();
+</script>
+<script src="../hub/nav.js" data-pos="bottom" defer></script>
+</body>
+</html>

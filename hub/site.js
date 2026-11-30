@@ -69,6 +69,14 @@ window.HUB_SITE = {
    "exists": true
   },
   {
+   "id": "narrativas-v002",
+   "href": "brands/inu-by-ikon/narrativas-v002.html",
+   "label": "Más narrativas",
+   "group": "marca",
+   "stop": 3,
+   "exists": false
+  },
+  {
    "id": "imagenes",
    "href": "index.html#images",
    "label": "Imágenes",
@@ -96,6 +104,14 @@ window.HUB_SITE = {
    "id": "campanas",
    "href": "brands/inu-by-ikon/campanas-v001.html",
    "label": "Campañas",
+   "group": "contenido",
+   "stop": 5,
+   "exists": true
+  },
+  {
+   "id": "campanas-graficas",
+   "href": "brands/inu-by-ikon/campanas-graficas-v001.html",
+   "label": "Campañas gráficas: stories, perros que hablan, afiches",
    "group": "contenido",
    "stop": 5,
    "exists": true
@@ -213,6 +229,38 @@ window.HUB_SITE = {
    "exists": true
   },
   {
+   "id": "stock-reposicion",
+   "href": "tools/stock-reposicion.html",
+   "label": "Stock y reposición",
+   "group": "negocio",
+   "stop": 7,
+   "exists": true
+  },
+  {
+   "id": "plan-contenido",
+   "href": "tools/plan-contenido.html",
+   "label": "Plan de contenido",
+   "group": "negocio",
+   "stop": 7,
+   "exists": true
+  },
+  {
+   "id": "simulador-campana",
+   "href": "tools/simulador-campana.html",
+   "label": "Simulador de campaña",
+   "group": "negocio",
+   "stop": 7,
+   "exists": true
+  },
+  {
+   "id": "costo-creativo",
+   "href": "tools/costo-creativo.html",
+   "label": "Costo por creatividad",
+   "group": "negocio",
+   "stop": 7,
+   "exists": false
+  },
+  {
    "id": "preguntas-socio",
    "href": "company/preguntas-socio-v001.html",
    "label": "Preguntas del socio",
@@ -253,6 +301,14 @@ window.HUB_SITE = {
    "exists": true
   },
   {
+   "id": "landing-pages",
+   "href": "brands/inu-by-ikon/landing-pages-v001.html",
+   "label": "Landing pages de campaña",
+   "group": "tienda",
+   "stop": 6,
+   "exists": false
+  },
+  {
    "id": "captures",
    "href": "brands/inu-by-ikon/captures.html",
    "label": "Capturas",
@@ -266,6 +322,14 @@ window.HUB_SITE = {
    "label": "Conceptos web v001",
    "group": "tienda",
    "stop": 6,
+   "exists": true
+  },
+  {
+   "id": "primer-vistazo",
+   "href": "company/primer-vistazo-v001.html",
+   "label": "Primer vistazo a las próximas marcas",
+   "group": "otras",
+   "stop": 8,
    "exists": true
   },
   {
