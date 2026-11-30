@@ -1,13 +1,29 @@
 /* INU by ikon · lockup partial (CSS half). The HTML half lives in lockup.js.
    Swap the logo here and in lockup.js only: every page reads these two files.
-   Default: "Soga" (Bagel Fat One). ikon mark is always logo/logo-ikon.svg, never redrawn. */
-.lk{--f:'Bagel Fat One';--w:400;--ls:.01em;--cap:.73;
-  /* --gap1/--gap2: box gaps tuned so the INK-to-ink distance on both sides of BY is the same (target .62 of INU's cap height).
-     --by-up / --ik-up lift BY and the ikon mark so their ink is centred on the midline of INU's cap height. Measured values. */
-  --gap1:.4em;--gap2:.4475em;--by-up:.267em;--ik-up:.081em;
-  display:inline-flex;align-items:baseline;gap:0;line-height:1;white-space:nowrap;color:#111;text-decoration:none}
-.lk .inu{font-family:var(--f),Poppins,sans-serif;font-weight:var(--w);letter-spacing:var(--ls);margin-right:calc(var(--ls)*-1)}
+   Default "Soga" (Bagel Fat One); .t-futura on <html> switches INU to Futura (version B).
+   The ikon mark is always logo/logo-ikon.svg, used as a mask so it takes the lockup's text colour:
+   INU, BY and ikon are one colour. White version: add .inv (or just set color).
+   All numbers below are measured from rendered ink (see captures.html):
+   --gap1/--gap2  box gaps that give the same ink-to-ink distance on both sides of BY
+   --by-up/--ik-up lift BY and ikon so the ink centres of all three sit on one horizontal line
+   --s1/--s2, --by-x/--ik-x  the same for the stacked variant (one vertical axis, equal ink gaps) */
+.lk{--f:'Bagel Fat One',Poppins,sans-serif;--w:400;--ls:.01em;--tt:none;--ikh:.5637em;
+  --gap1:.4041em;--gap2:.4491em;--by-up:.2645em;--ik-up:.0797em;
+  --s1:.1172em;--s2:.1697em;--by-x:-.0063em;--ik-x:.01em;
+  display:inline-flex;align-items:baseline;line-height:1;white-space:nowrap;color:#111;text-decoration:none}
+.lk .inu{font-family:var(--f);font-weight:var(--w);letter-spacing:var(--ls);margin-right:calc(var(--ls)*-1);text-transform:var(--tt)}
 .lk .lk-by{display:inline-flex;align-items:baseline;gap:var(--gap2);margin-left:var(--gap1)}
 .lk .by{font-family:Poppins,sans-serif;font-weight:600;font-size:.28em;letter-spacing:.16em;margin-right:-.16em;position:relative;top:calc(var(--by-up)*-1/.28)}
-.lk .ik{display:block;height:calc(var(--cap)*.74*1.0435em);aspect-ratio:97.4/36;width:auto;max-width:none;position:relative;top:calc(var(--ik-up)*-1)}
-.lk.inv{color:#fff}.lk.inv .ik{filter:invert(1)}
+.lk .ik{display:block;flex:none;height:var(--ikh);aspect-ratio:97.4/36;background:currentColor;
+  -webkit-mask:url(../logo/logo-ikon.svg) center/contain no-repeat;mask:url(../logo/logo-ikon.svg) center/contain no-repeat;
+  position:relative;top:calc(var(--ik-up)*-1)}
+.lk.inv{color:#fff}
+/* stacked: INU, BY beneath, ikon beneath BY, on one vertical axis */
+.lk.stack{flex-direction:column;align-items:center}
+.lk.stack .lk-by{flex-direction:column;align-items:center;gap:var(--s2);margin:var(--s1) 0 0}
+.lk.stack .by{top:0;left:calc(var(--by-x)/.28)}
+.lk.stack .ik{top:0;left:var(--ik-x)}
+/* version B · Futura */
+.t-futura .lk{--f:Futura,'Jost','League Spartan',sans-serif;--w:700;--ls:.03em;--tt:lowercase;
+  --gap1:.4296em;--gap2:.5146em;--by-up:.2932em;--ik-up:.116em;--s1:.1215em;--s2:.2065em;--by-x:-.0187em;--ik-x:.0013em}
+.t-futura .lk .by{font-family:Futura,'Jost','League Spartan',sans-serif;font-weight:500}

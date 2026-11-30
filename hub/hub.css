@@ -197,12 +197,10 @@ main { padding: 0 var(--g); }
 .lock { display: inline-flex; align-items: center; gap: .52em; font-family: var(--inu); line-height: 1; white-space: nowrap; color: #111; }
 .lock .inu { font-weight: 700; letter-spacing: -.02em; }
 .lock .by { font-size: .36em; font-weight: 500; letter-spacing: .22em; margin-right: -.22em; }
-.lock .ik { height: .7em; width: auto; aspect-ratio: 97.4 / 36; max-width: none; }
+.lock .ik { height: .7em; width: auto; aspect-ratio: 97.4 / 36; max-width: none; object-fit: none; object-position: -999em 0; background: currentColor; -webkit-mask: url(../brands/inu-by-ikon/logo/logo-ikon.svg) center / contain no-repeat; mask: url(../brands/inu-by-ikon/logo/logo-ikon.svg) center / contain no-repeat; }
 .lock.inv { color: #fff; }
-.lock.inv .ik { filter: invert(1); }
 .tile .lock { position: absolute; left: 6%; top: 4.5%; font-size: clamp(14px, 1.9vw, 34px); pointer-events: none; }
 .tile.light .lock { color: #fff; }
-.tile.light .lock .ik { filter: invert(1); }
 
 .plate.inu-plate { background: var(--pc); color: var(--pt); font-family: var(--inu); }
 .plate.inu-plate .top { border-bottom-color: color-mix(in srgb, var(--pt) 28%, transparent); align-items: center; }
@@ -211,7 +209,6 @@ main { padding: 0 var(--g); }
 .plate.inu-plate h2 { font-family: var(--inu); font-weight: 700; color: var(--pt); font-size: clamp(2.3rem, 5.8vw, 6.9rem); line-height: .98; letter-spacing: -.04em; }
 .plate.inu-plate p { color: var(--pt); font-size: 1rem; }
 .on-dark { --pt: #fff; }
-.on-dark .lock .ik { filter: invert(1); }
 .on-light { --pt: #111; }
 
 /* brand in one screen */

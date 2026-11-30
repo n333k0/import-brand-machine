@@ -139,10 +139,55 @@ window.HUB = {
     "h": 1120
    },
    {
+    "src": "brands/inu-by-ikon/images/39-palermo-amigas.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/39-palermo-amigas.jpg",
+    "n": "39",
+    "label": "palermo amigas",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
     "src": "brands/inu-by-ikon/images/56-beach-sunset-butter.png",
     "thumb": "brands/inu-by-ikon/images/_thumbs/56-beach-sunset-butter.jpg",
     "n": "56",
     "label": "beach sunset butter",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/57-manos-ocupadas-cafe-cobalt.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/57-manos-ocupadas-cafe-cobalt.jpg",
+    "n": "57",
+    "label": "manos ocupadas cafe cobalt",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/58-manos-ocupadas-mate-sage.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/58-manos-ocupadas-mate-sage.jpg",
+    "n": "58",
+    "label": "manos ocupadas mate sage",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/59-lluvia-paraguas-cobalt.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/59-lluvia-paraguas-cobalt.jpg",
+    "n": "59",
+    "label": "lluvia paraguas cobalt",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/60-costanera-running-lime.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/60-costanera-running-lime.jpg",
+    "n": "60",
+    "label": "costanera running lime",
     "tone": "dark",
     "w": 896,
     "h": 1120
@@ -263,6 +308,96 @@ window.HUB = {
     "tone": "light",
     "w": 896,
     "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/74-dachshund-speed-sky.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/74-dachshund-speed-sky.jpg",
+    "n": "74",
+    "label": "dachshund speed sky",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/75-labrador-spiral-tangerine.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/75-labrador-spiral-tangerine.jpg",
+    "n": "75",
+    "label": "labrador spiral tangerine",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/76-chihuahua-throne-pink.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/76-chihuahua-throne-pink.jpg",
+    "n": "76",
+    "label": "chihuahua throne pink",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/77-callejero-barber-butter.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/77-callejero-barber-butter.jpg",
+    "n": "77",
+    "label": "callejero barber butter",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/78-mujer-weimaraner-sky.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/78-mujer-weimaraner-sky.jpg",
+    "n": "78",
+    "label": "mujer weimaraner sky",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/79-mujer-pomerania-butter.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/79-mujer-pomerania-butter.jpg",
+    "n": "79",
+    "label": "mujer pomerania butter",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/80-mujer-bernes-emerald.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/80-mujer-bernes-emerald.jpg",
+    "n": "80",
+    "label": "mujer bernes emerald",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/81-embarazada-galgo-lilac.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/81-embarazada-galgo-lilac.jpg",
+    "n": "81",
+    "label": "embarazada galgo lilac",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/82-xolo-red.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/82-xolo-red.jpg",
+    "n": "82",
+    "label": "xolo red",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/83-mujer-terranova-plum.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/83-mujer-terranova-plum.jpg",
+    "n": "83",
+    "label": "mujer terranova plum",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
    }
   ],
   "product": [
@@ -272,6 +407,15 @@ window.HUB = {
     "n": "04",
     "label": "leashes lamp",
     "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/40-product-heart-knot.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/40-product-heart-knot.jpg",
+    "n": "40",
+    "label": "product heart knot",
+    "tone": "light",
     "w": 896,
     "h": 1120
    },
