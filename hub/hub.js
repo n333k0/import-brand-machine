@@ -101,10 +101,19 @@
     return f;
   }
   // Spare cells in the last row become flat INU colour plates: no clip is dropped, no row has a hole.
-  var FILL = [['#07399C', 1], ['#FB2980', 0], ['#FED869', 0], ['#015F3D', 1], ['#CBABDC', 0], ['#FC6A21', 0]];
-  var fillAt = 0;
-  function filler(text, aspect) {
-    var col = FILL[fillAt++ % FILL.length];
+  // Each plate takes a barrio colour that is not the background of a clip in its row (read from the
+  // clip names) and not the colour of the plate beside it: no same-on-same.
+  var FILL = [['#07399C', 1, /cobalt|blue|azul/], ['#FB2980', 0, /pink|rosa/], ['#FED869', 0, /butter|yellow|amarill/], ['#015F3D', 1, /emerald|green|verde/],
+              ['#CBABDC', 0, /lilac|lila/], ['#FC6A21', 0, /tangerine|orange|naranja/], ['#C10715', 1, /red|rojo/], ['#7BB5DA', 0, /sky|celeste/], ['#4A1332', 1, /plum|ciruela/], ['#91977B', 0, /sage|salvia/]];
+  var fillAt = 0, lastFill = null;
+  function filler(text, aspect, near) {
+    near = (near || '').toLowerCase();
+    var col = FILL[fillAt % FILL.length];
+    for (var t = 0; t < FILL.length; t++) {
+      var c = FILL[(fillAt + t) % FILL.length];
+      if (c !== lastFill && !c[2].test(near)) { col = c; fillAt += t; break; }
+    }
+    fillAt++; lastFill = col;
     var p = el('div', 'filler ' + (col[1] ? 'on-dark' : 'on-light'));
     p.style.background = col[0]; p.style.color = col[1] ? '#fff' : '#111';
     if (aspect) p.style.aspectRatio = String(aspect);
@@ -122,7 +131,8 @@
     list.forEach(function (it) { box.appendChild(videoTile(it)); });
     var spare = (COLS - (list.length % COLS)) % COLS;
     var ar = list[list.length - 1].aspect;
-    for (var i = 0; i < spare; i++) box.appendChild(filler(i === 0 ? fillText : 'AI-generated. Labelled as such wherever it runs.', ar));
+    var near = list.slice(-COLS).map(function (it) { return it.label + ' ' + it.src + ' ' + (it.poster || ''); }).join(' ');
+    for (var i = 0; i < spare; i++) box.appendChild(filler(i === 0 ? fillText : 'AI-generated. Labelled as such wherever it runs.', ar, near));
     var cnt = $('vc-' + key);
     if (cnt) cnt.textContent = list.length + (list.length === 1 ? ' clip' : ' clips');
     return list.length;
@@ -138,7 +148,8 @@
     box.style.setProperty('--cols', cols);
     list.forEach(function (it) { box.appendChild(videoTile(it)); });
     var spare = (cols - ((list.length + 1) % cols)) % cols;
-    for (var i = 0; i < spare; i++) box.appendChild(filler('The next reel lands here.', list[0].aspect));
+    var nearR = list.map(function (it) { return it.label + ' ' + it.src + ' ' + (it.poster || ''); }).join(' ');
+    for (var i = 0; i < spare; i++) box.appendChild(filler('The next reel lands here.', list[0].aspect, nearR));
     var cnt = $('vc-reels');
     if (cnt) cnt.textContent = list.length + (list.length === 1 ? ' reel' : ' reels');
     return list.length;

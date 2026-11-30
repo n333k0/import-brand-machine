@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de contenido · Import → Brand → Sell</title>
+<meta name="description" content="Generador de calendario de contenido para INU by ikon: semanas, canales y campaña; devuelve la grilla de piezas con formato, objetivo, archivo existente a reusar, lo que falta generar o filmar y los créditos.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../hub/hub.css">
+<link rel="stylesheet" href="tools.css">
+<style>
+.chip.e-f::before, .chip.e-q::before { background: #E0A100; }
+.chk { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chk label { display: inline-flex; align-items: center; gap: .4em; font-family: var(--mono); font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; color: var(--graphite); border: 1px solid var(--line); border-radius: .6rem; padding: .5em .8em; cursor: pointer; }
+.chk input { accent-color: var(--graphite); margin: 0; }
+.wk h3 { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+.wk .ws { font-family: var(--mono); font-size: .62rem; letter-spacing: .05em; text-transform: uppercase; color: var(--grey-2); }
+table.pl td { vertical-align: top; white-space: normal; text-align: left; }
+table.pl th { text-align: left; }
+table.pl td.r, table.pl th.r { text-align: right; white-space: nowrap; }
+table.pl td:first-child { min-width: 3.2rem; color: var(--grey); white-space: nowrap; }
+table.pl td.pz { min-width: 15rem; color: var(--graphite); }
+table.pl td.as { min-width: 12rem; }
+table.pl td.fl { min-width: 11rem; font-size: .8rem; }
+table.pl tr.lamp td { color: var(--grey-2); }
+.as a { display: inline-flex; align-items: center; gap: .5em; color: var(--accent-ink); text-decoration: none; font-size: .78rem; word-break: break-all; }
+.as img { width: 34px; height: 42px; object-fit: cover; border-radius: .3rem; flex: 0 0 auto; background: var(--card-2); }
+.as .vd { display: inline-flex; width: 34px; height: 42px; border-radius: .3rem; background: var(--night); color: #fff; align-items: center; justify-content: center; font-size: .7rem; flex: 0 0 auto; }
+.cn { font-family: var(--mono); font-size: .62rem; letter-spacing: .04em; text-transform: uppercase; color: var(--graphite); display: block; }
+.fm { font-size: .74rem; color: var(--grey); display: block; margin-top: .15rem; }
+@media print {
+  .wk { break-inside: auto; }
+  table.pl tr { break-inside: avoid; }
+  .as img { width: 24px; height: 30px; }
+  #entradas .stack:first-child { display: none; }
+  #entradas { grid-template-columns: 1fr !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="tm">
+  <nav class="tm-row" aria-label="Herramientas">
+    <a class="home" href="index.html">Tablero</a>
+    <a href="calculadora.html">Calculadora</a>
+    <a href="validacion-precio.html">Validación de precio</a>
+    <a href="puntaje-producto.html">Puntaje</a>
+    <a href="stock-reposicion.html">Stock</a>
+    <a href="plan-contenido.html" aria-current="page">Contenido</a>
+    <a href="simulador-campana.html">Campaña</a>
+    <a href="costo-creativo.html">Costo creativo</a>
+    <span class="sep"></span>
+    <a href="#entradas">Armado</a>
+    <a href="#grilla">Grilla</a>
+    <a href="#cuenta">De dónde sale</a>
+    <a href="#supuestos">Validación</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="own-bar noprint"><span class="chip e-p" style="cursor:default" data-own-n></span><span class="src">La cadencia o los créditos ya no son los del plan.</span><button class="btn" type="button" data-restore>Volver a valores con fuente</button></div>
+  <div class="kp" aria-live="polite">
+    <div><span>Piezas</span><b id="k1">—</b></div>
+    <div><span>Reusan un archivo</span><b id="k2">—</b></div>
+    <div><span>Créditos</span><b id="k3">—</b></div>
+    <div><span>Costo de créditos</span><b id="k4">—</b></div>
+  </div>
+</header>
+
+<main>
+<section class="ph">
+  <div class="meta"><span class="pill accent">Herramienta 05</span><span class="pill">INU en la cuenta de ikon</span><span class="pill warn">Propuesta de calendario</span></div>
+  <h1>Plan de contenido</h1>
+  <p class="sub">Elegí semanas, canales y campaña. Devuelve una grilla semana por semana con cada pieza: canal, formato, objetivo, qué archivo que ya existe se reusa, qué falta generar o filmar y cuántos créditos cuesta. Respeta la mezcla de la cuenta de ikon: lámparas y perros en el feed según la rampa del plan.</p>
+  <p class="aviso"><b>Las imágenes y videos que se reusan son todos generados con IA</b> y llevan el rótulo de contenido hecho con IA en Meta y TikTok. Las fotos de la tienda y de Mercado Libre, el test de tracción, el "cómo se cruza" y todo lo que hable de adopción se filman con muestras y perros reales: esas piezas figuran como "filmar" y no gastan créditos.</p>
+  <noscript><p class="aviso" style="grid-column:1/-1">Esta página arma la grilla en el navegador. Sin JavaScript se leen las reglas y las fuentes de abajo.</p></noscript>
+</section>
+
+<section class="sec split" id="entradas">
+  <div class="stack">
+    <div class="c">
+      <h3>Campaña</h3>
+      <div class="seg acc" data-seg="camp" style="margin-bottom:.6rem"></div>
+      <p class="src" id="campNota"></p>
+    </div>
+    <div class="c">
+      <h3>Semanas y mezcla del feed</h3>
+      <div class="f" style="grid-template-columns:minmax(0,1fr) auto"><label for="i_ini">Primera semana empieza el</label><input class="num wide" type="date" id="i_ini"><div class="nt">El plan CEO arranca la rampa el lunes 30 de noviembre de 2026.</div></div>
+      <div class="f" style="grid-template-columns:minmax(0,1fr)"><span class="lb">Mezcla lámparas / perros en el feed de ikon <span id="chipMix"></span></span><div class="seg" data-seg="mix"><button type="button" data-v="rampa">Rampa del plan CEO</button><button type="button" data-v="lanz">Lanzamiento GTM · 1 de 3</button><button type="button" data-v="fuera">Fuera de campaña · 1 de 4</button></div><div class="nt" id="mixNota"></div></div>
+      <div id="gCad"></div>
+    </div>
+    <div class="c">
+      <h3>Canales</h3>
+      <div class="chk" id="canales"></div>
+      <p class="src" style="margin-top:.7rem">Mercado Libre entra en agosto según el plan; acá se puede prender para armar el set de fotos de la publicación.</p>
+    </div>
+    <div class="c">
+      <h3>Créditos de Higgsfield</h3>
+      <div id="gCred"></div>
+      <div class="f" style="grid-template-columns:minmax(0,1fr)"><span class="lb">Modelo de video <span id="chipMod"></span></span><div class="seg" data-seg="mod"><button type="button" data-v="magi">MAGI-2</button><button type="button" data-v="seed">Seedance 2.5</button></div></div>
+      <div class="f" style="grid-template-columns:minmax(0,1fr)"><span class="lb">Música generada en reels y TikTok</span><div class="seg" data-seg="mus"><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div></div>
+    </div>
+  </div>
+
+  <div class="stack" id="resultado">
+    <div class="grid g3">
+      <div class="c fig hl"><div class="l">Piezas en el período</div><div class="v" id="o_n">—</div><div class="s" id="o_nS">—</div><button class="chip e-n noprint" type="button" data-why="n" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Perros en el feed de ikon</div><div class="v" id="o_mix">—</div><div class="s" id="o_mixS">—</div><button class="chip e-n noprint" type="button" data-why="mix" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Créditos a gastar</div><div class="v" id="o_cr">—</div><div class="s" id="o_crS">—</div><button class="chip e-n noprint" type="button" data-why="cr" style="margin-top:.6rem">¿De dónde sale?</button></div>
+    </div>
+    <div class="c">
+      <h3>Qué falta producir <small>en todo el período</small></h3>
+      <div class="tw"><table class="t" id="tFalta"></table></div>
+      <div class="btns noprint" style="margin-top:1rem">
+        <button class="btn solid" type="button" id="bCsv">Exportar CSV</button>
+        <button class="btn" type="button" id="bPrint">Vista de impresión</button>
+        <button class="btn" type="button" id="bLink">Copiar link</button>
+        <a class="btn" href="costo-creativo.html#plan">Costear en "Costo creativo"</a>
+        <span class="src" id="msg" role="status" style="align-self:center"></span>
+      </div>
+    </div>
+    <div class="c">
+      <h3>Avisos</h3>
+      <ul class="d" id="warn"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="grilla">
+  <div class="sh"><h2>Grilla semana por semana</h2><p>Cada fila es una pieza. "Reusar" lleva al archivo que ya está en el proyecto; "Generar" trae el pedido de la lista de campañas; "Filmar" es contenido real con muestras o clientes.</p></div>
+  <div class="stack" id="semanas"></div>
+</section>
+
+<section class="sec" id="cuenta">
+  <div class="sh"><h2>¿De dónde sale este número?</h2><p>Con los valores cargados ahora.</p></div>
+  <div class="c" id="whyBox"></div>
+</section>
+
+<section class="sec" id="supuestos">
+  <div class="sh"><h2>Supuestos y validación</h2><p>Cadencias, mezcla del feed y costos de créditos, con su estado y quién los confirma.</p></div>
+  <div class="c" id="supBox"></div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="sh"><h2>Preguntas que te pueden hacer</h2></div>
+  <div class="c faq" id="faqBox"></div>
+</section>
+
+<section class="sec" id="reglas">
+  <div class="sh"><h2>Reglas que aplica el generador</h2></div>
+  <div class="c">
+    <ul class="d">
+      <li><b>Feed de ikon.</b> Rampa del plan CEO: semana 1 sin perros (solo encuestas en historias), después 1 de 4, 1 de 3, 1 de 2, 1 de 2 y 2 de 3 si se cumplen las reglas de la semana 6. Lanzamiento del GTM: una de cada tres; fuera de campaña, una de cada cuatro. Nunca dos piezas de INU seguidas: si pasa, la grilla lo avisa.</li>
+      <li><b>Reels de ikon.</b> 2 por semana en lanzamiento (martes "Cómo va", jueves perro real o colaboración). En la rampa, los del plan CEO: 0, 1, 1, 2, 1, 1.</li>
+      <li><b>Historias.</b> 3 días por semana, en un bloque que se puede saltear. En la rampa, los días del plan CEO.</li>
+      <li><b>TikTok de INU.</b> 4 a 5 videos por semana, sin restricción de mezcla. Primero reusa el reel de la semana; después, videos de la campaña y de las otras campañas antes de generar uno nuevo. En la rampa, la semana 1 no publica (se reserva el usuario).</li>
+      <li><b>Email.</b> 1 por semana en lanzamiento; 2 por mes en los demás casos.</li>
+      <li><b>Mercado Libre.</b> Un set de 6 fotos reales con muestras en la primera semana.</li>
+      <li><b>Qué se filma sí o sí.</b> Fotos de tienda, test de tracción, cómo se cruza, engancha y lava, apertura de la caja, reseñas y todo lo de adopción.</li>
+      <li><b>Créditos.</b> Imagen: candidatas × créditos por imagen. Clip: créditos del modelo por duración × tomas. Reel o TikTok con clip nuevo: más una pista de música.</li>
+    </ul>
+    <p class="src" style="margin-top:.8rem">Fuentes: plan INU v001 ("Cómo se presenta una línea de perros a seguidores de lámparas", "Pilares de contenido y cadencia semanal"), plan CEO v001 ("De lámparas a perros sin quemar la cuenta", "Sesenta y seis piezas por mes con mil créditos"), narrativas v001 y campañas v001 ("Lo que falta generar").</p>
+  </div>
+</section>
+</main>
+<footer class="ft">Import → Brand → Sell · herramientas · 30-11-2026 · propuesta de calendario</footer>
+
+<script src="modelo.js"></script>
+<script src="evidencia.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = M.fmt, $ = function (id) { return document.getElementById(id); }, GTM = E.GTM, B = '../brands/inu-by-ikon/';
+  E.EST.f = 'A confirmar'; E.EST.q = 'A cotizar';
+  var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], DIAS = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
+
+  E.SRC['gtm-cad'] = { c: 'Plan INU', t: 'Plan INU v001 · Pilares de contenido y cadencia semanal', h: GTM + '#gtm', f: '30-11-2026',
+    x: 'Una semana tipo en lanzamiento: feed de ikon, 1 pieza de INU cada 3 publicaciones; Reels de ikon, 2 por semana (martes how-to "Cómo va", jueves perro real o colaboración); historias de ikon, 3 días por semana agrupadas en un bloque; TikTok de INU, 4–5 videos por semana; email, 1 por semana en lanzamiento y 2 por mes después; WhatsApp solo en drops. Durante el lanzamiento, como máximo una de cada tres publicaciones del feed es de INU; fuera de campaña, una de cada cuatro. Nunca dos seguidas.' };
+  E.SRC['ceo-rampa'] = { c: 'Plan CEO', t: 'Plan CEO v001 · De lámparas a perros sin quemar la cuenta', h: '../company/plan-ceo-v001.html', f: '30-11-2026',
+    x: 'El tope pasa a ser una rampa de seis semanas. Perros en el feed: S1 (30 nov) 0 de 3, solo encuestas en historias; S2 1 de 4 (1 Reel, 3 días de historias); S3 1 de 3 (Reel fijado, carrusel con voto); S4 1 de 2 (2 Reels reales, 1 posteo, historias diarias); S5 1 de 2 (1 Reel, 5 días de historias, 1 posteo); S6 2 de 3 si se cumplen las reglas. Una pieza de lámparas cada tres hasta marzo. No tenemos el usuario ni la cantidad de seguidores: los umbrales son proporciones contra la línea de base de la cuenta.' };
+  E.SRC['ceo-66'] = { c: 'Plan CEO', t: 'Plan CEO v001 · Sesenta y seis piezas por mes con mil créditos', h: '../company/plan-ceo-v001.html', f: '30-11-2026',
+    x: 'Un plan de 1.000 créditos por mes alcanza: 4 videos (800), 20 imágenes (100) y 100 de margen. Imágenes con IA: 5 candidatas por imagen, 1 crédito cada una. Videos UGC con IA: 2–3 clips de 12,5–70 créditos, dos tomas por clip, ~200 créditos. Plan Plus de Higgsfield a US$ 49 por 1.000 créditos, tomado del blog de Higgsfield (octubre de 2026); otras fuentes publican cifras distintas. Se filma con muestras y perros reales: fotos de la tienda, test de tracción, cómo se cruza/engancha/lava, apertura de la caja, reseñas.' };
+  E.SRC['hf'] = { c: 'Higgsfield', t: 'Costos de Higgsfield informados para este proyecto', f: '30-11-2026',
+    x: 'Imagen: ~1 crédito por imagen en calidad media. MAGI-2: clip de 5 s 12,5 créditos, de 10 s 25. Seedance 2.5: clip de 10 s 70 créditos. Música: ~9 créditos por 32 s. Plan: 1.000 créditos. El precio por crédito no está confirmado.' };
+  E.SRC['camp'] = { c: 'Campañas v001', t: 'Campañas v001 · Lo que falta generar', h: B + 'campanas-v001.html#faltan', f: '30-11-2026',
+    x: 'Imágenes y clips que cada campaña todavía necesita, como prompts listos para usar. Del techo a la vereda: 3 imágenes 4:5 y 1 video 9:16 de 6 s. Primer paseo: 2 imágenes y 1 animatic de 6 s (el film final usa perros adoptados reales). Votá tu barrio: 2 imágenes y 1 video de 6 s. ¿Y con las manos qué hacés?: 3 imágenes y 1 video de 8 s. La vuelta larga: 2 imágenes y 1 video de 8 s. Aprobada a mordiscos: 2 imágenes y 1 video de 8 s. Para todo lo que hable de adopción no se generan perros: se fotografía y se filma a los del refugio.' };
+  E.SRC['narr'] = { c: 'Narrativas v001', t: 'Narrativas v001 y referencias de campañas v001', h: B + 'narrativas-v001.html', f: '30-11-2026',
+    x: 'Seis campañas: Del techo a la vereda (La casa sale a pasear, dic–ene), Primer paseo (adopción con refugio aliado), Votá tu barrio (A 40 centímetros), ¿Y con las manos qué hacés? (Manos libres, la campaña de marzo), La vuelta larga (Club de Paseo) y Aprobada a mordiscos (prueba). Cada una trae film, cinco piezas y la primera semana en el Instagram de ikon.' };
+
+  /* ---------- datos: campañas, conceptos y archivos existentes ---------- */
+  /* conceptos: [texto, objetivo, pilar, tipo]  tipo: a = puede ir con archivo IA · g = pide el clip nuevo de la campaña · r = se filma real · c = se arma en código */
+  var CAMP = {
+    casa: { n: 'Del techo a la vereda', narr: 'La casa sale a pasear', cuando: 'Diciembre y enero: presentación a la cuenta de ikon.', h: 'c-casa',
+      reel: [['Film «La casa sale a pasear», 20–25 s, fijado arriba del perfil', 'Descubrimiento', 'Diseñada por ikon', 'g'], ['«Qué miramos»: una decisión de diseño en 15 s, con las manos de quien la tomó', 'Consideración', 'Diseñada por ikon', 'r'], ['Teaser de 10 s con link a la lista de espera', 'Lista de espera', 'Diseñada por ikon', 'a']],
+      feed: [['Post fijado en primera persona: «En casa hay alguien que nunca tuvo un objeto nuestro»', 'Descubrimiento', 'Diseñada por ikon', 'a'], ['Carrusel «Mismo gancho»: lámpara y correa del mismo color, lado a lado', 'Consideración', 'Diseñada por ikon', 'a'], ['La caja del Kit fotografiada igual que una lámpara', 'Consideración', 'Diseñada por ikon', 'r'], ['Clientes de ikon con su perro debajo de su lámpara', 'Comunidad', 'Perros reales', 'r']],
+      hist: [['Caja de preguntas: «¿Qué hace tu perro debajo de tu lámpara?»', 'Comunidad', 'Diseñada por ikon', 'a'], ['«¿Debajo de qué lámpara duerme tu perro?»: se repostean las fotos', 'Comunidad', 'Perros reales', 'r'], ['Respuesta guardada: «Las lámparas siguen acá»', 'Retención', 'Diseñada por ikon', 'a']],
+      mail: [['Anuncio a la base de ikon: la línea nueva y la lista de espera', 'Lista de espera', 'Diseñada por ikon', 'a']],
+      tt: [['Detrás de escena: cómo se coló el perro en las reuniones de producto', 'Descubrimiento', 'Diseñada por ikon', 'r']],
+      img: ['images/04-leashes-lamp.png', 'images/05-whippet-lamp.png', 'pinterest/31-del-techo-a-la-vereda.png', 'images/42-product-coil-butter.png', 'images/43-product-set-grid.png', 'images/44-product-collar-macro.png', 'pinterest/08-packaging.png', 'images/70-puppy-rope-nest-butter.png', 'images/92-product-gama-completa.png', 'pinterest/37-tapa-revista.png', 'pinterest/38-navidad.png', 'images/75-labrador-spiral-tangerine.png'],
+      vid: ['videos/anim-13-puppy-rope-nest.mp4', 'videos/anim-25-caja-pov.mp4', 'videos/anim-22-cucha.mp4', 'videos/anim-21-cielo-nudo.mp4'],
+      gen: [['img', 'Living de noche, lámpara colgante encendida y un perro mestizo debajo con la correa cobalto en la boca', 4], ['clip', 'Desde el living con la lámpara, alguien se cruza la correa y abre la puerta; el perro sale a la vereda', 6], ['img', 'Recibidor con ganchos: el cable de una lámpara y la correa salvia, el collar y el portabolsitas', 4], ['img', 'Flat lay sobre amarillo manteca: manta refrescante salvia, collar trenzado y lick mat', 4]] },
+    paseo: { n: 'Primer paseo', narr: 'Adopción con un refugio aliado', cuando: 'Con el refugio confirmado; cada kit deja una correa de mano.', h: 'c-paseo',
+      reel: [['«Primer paseo de [nombre]»: material real de una adopción, 20–30 s', 'Descubrimiento', 'Perros reales', 'r'], ['Unboxing del kit con un cachorro', 'Consideración', 'Diseñada por ikon', 'a']],
+      feed: [['Carrusel «Busca primer paseo»: la ficha de un perro del refugio', 'Comunidad', 'Perros reales', 'r'], ['Aviso 4:5: «Cada kit deja una correa en [refugio] para un primer paseo»', 'Conversión', 'Diseñada por ikon', 'a']],
+      hist: [['Contador del mes: kits vendidos, correas entregadas y comprobante del refugio', 'Confianza', 'Prueba', 'a'], ['El perro que estrenó la correa donada esta semana', 'Comunidad', 'Perros reales', 'r']],
+      mail: [['Posventa: el primer paseo que acompañó tu compra', 'Retención', 'Perros reales', 'r']],
+      tt: [['La correa de mano que se dona: cómo es y por qué es simple', 'Consideración', 'Prueba', 'r']],
+      img: ['images/41-product-leashes-white.png', 'images/47-product-hand-knot.png', 'images/50-product-gift-box.png', 'pinterest/01-chapita-logo.png', 'pinterest/02-caja-pov.png', 'pinterest/08-packaging.png', 'pinterest/36-bolsa-tela.png', 'pinterest/21-estrellitas-buen-perro.png'],
+      vid: ['videos/03-unboxing-puppy.mp4'],
+      gen: [['img', 'Correa de mano trenzada color crema con mosquetón sobre fondo celeste, etiqueta kraft en blanco', 4], ['img', 'Caja de regalo abierta con la correa salvia enrollada, portabolsitas y etiqueta kraft', 4], ['clip', 'Animatic: dos manos enganchan el mosquetón en un collar de soga, en una puerta (el film final es real)', 6]] },
+    vota: { n: 'Votá tu barrio', narr: 'A 40 centímetros', cuando: 'Voto de color de la lista de espera (cierra el 3 de enero) y cada drop.', h: 'c-vota',
+      reel: [['Loop de 6–8 s por barrio: el vecino, su fondo de color y un gesto', 'Descubrimiento', 'Barrios y colores', 'a'], ['Resultado del voto: el barrio ganador', 'Comunidad', 'Barrios y colores', 'a']],
+      feed: [['Carrusel «Figuritas de vecinos»: una ficha por perro con su barrio', 'Comunidad', 'Barrios y colores', 'a'], ['Carrusel de colores: un barrio por tarjeta, tirada numerada', 'Consideración', 'Barrios y colores', 'a'], ['Post del resultado: mapa de la ciudad con el barrio ganador pintado', 'Comunidad', 'Barrios y colores', 'c']],
+      hist: [['Encuesta de dos barrios y cuenta regresiva de la tirada', 'Comunidad', 'Barrios y colores', 'a']],
+      mail: [['Votá tu barrio: link al voto y fecha de cierre', 'Lista de espera', 'Barrios y colores', 'a']],
+      tt: [['¿Tu perro es más Palermo o más Saavedra? Elegile barrio', 'Descubrimiento', 'Barrios y colores', 'a']],
+      img: ['pinterest/33-vota-tu-barrio.png', 'images/49-product-collar-grid.png', 'images/92-product-gama-completa.png', 'images/03-pov-pink-leash.png', 'images/18-dane-chihuahua-plum.png', 'images/55-car-window-sage.png', 'images/68-six-dogs-behind-red.png', 'images/69-basset-ears-sky.png', 'images/76-chihuahua-throne-pink.png', 'images/82-xolo-red.png', 'images/88-nena-gran-danes-lilac.png', 'pinterest/09-afiche-guau.png', 'pinterest/16-expresiones-grid.png', 'pinterest/18-bandana-logo.png', 'pinterest/34-cartel-avenida.png'],
+      vid: ['videos/anim-12-basset-ears.mp4', 'videos/anim-07-pug-tilt.mp4', 'videos/anim-09-shiba-wave.mp4', 'videos/anim-10-corgi-wiggle.mp4', 'videos/anim-19-chihuahua-trono.mp4', 'videos/anim-26-a-40-cm.mp4', 'videos/reel-01-perros-con-musica.mp4', 'videos/anim-04-three-dachshunds.mp4', 'videos/anim-08-dalmatian-jump.mp4'],
+      gen: [['img', 'Retrato de estudio sobre salvia: mestizo con collar y correa salvia y rosa', 4], ['img', 'Retrato sobre rojo profundo: salchicha mestizo bostezando, collar canela y bordó', 4], ['clip', 'Estudio cobalto: galgo mestizo con correa cobalto gira la cabeza y vuelve a mirar a cámara', 6]] },
+    manos: { n: '¿Y con las manos qué hacés?', narr: 'Manos libres', cuando: 'La campaña de venta de marzo (lanzamiento 8 de marzo).', h: 'c-manos',
+      reel: [['Film «¿Y ahora qué hacés con las manos?», 20 s, el clic del mosquetón en el primer segundo', 'Descubrimiento', 'Manos libres', 'g'], ['Cómo va: cruzarla, engancharla, pasarla a la mano', 'Consideración', 'Prueba', 'r'], ['Aviso de 6–10 s: un gesto por pieza (mate, cochecito, paraguas)', 'Conversión', 'Manos libres', 'a'], ['Respuestas: «¿Aguanta si tira?» con el test de tracción en cuadro', 'Consideración', 'Prueba', 'r']],
+      feed: [['Post: «Hace años diseñamos cosas que no hay que sostener»', 'Descubrimiento', 'Diseñada por ikon', 'a'], ['Carrusel «Tres formas de llevarla»: en la mano, cruzada y a la cintura', 'Consideración', 'Prueba', 'r'], ['Pedido a la comunidad: «Mostranos tus manos»', 'Comunidad', 'Manos libres', 'a']],
+      hist: [['Encuesta: «¿Qué soltás primero, el mate o el celular?»', 'Comunidad', 'Manos libres', 'a'], ['Cómo va en historias: cruzarla en un segundo', 'Consideración', 'Prueba', 'r']],
+      mail: [['Lanzamiento: el kit, las 3 cuotas y el envío en el día en CABA', 'Conversión', 'Manos libres', 'a']],
+      tt: [['Reel numerado «Cosas que se hacen con dos manos»', 'Descubrimiento', 'Manos libres', 'a']],
+      img: ['pinterest/32-con-las-manos.png', 'images/57-manos-ocupadas-cafe-cobalt.png', 'images/58-manos-ocupadas-mate-sage.png', 'images/08-crossbody-blue.png', 'images/46-product-crossbody-hook.png', 'images/52-bike-cobalt.png', 'images/53-park-mate-friends.png', 'images/59-lluvia-paraguas-cobalt.png', 'images/60-costanera-running-lime.png', 'images/78-mujer-weimaraner-sky.png', 'images/81-embarazada-galgo-lilac.png', 'pinterest/10-afiche-hora-de-pasear.png', 'pinterest/12-tres-stories.png', 'pinterest/04-flash-noche.png'],
+      vid: ['videos/02-mate-termo-perro.mp4', 'videos/01-runner-hands-free.mp4', 'videos/voice-02-mate-termo-perro-seedance.mp4', 'videos/anim-15-mujer-weimaraner.mp4', 'videos/anim-16-mujer-pomerania.mp4', 'videos/anim-17-mujer-bernes.mp4', 'videos/anim-18-mujer-terranova.mp4'],
+      gen: [['clip', 'Cortes rápidos de manos porteñas con el perro al lado: mate, SUBE, medialuna, dos cafés, manos al bolsillo', 8], ['img', 'Mujer con cochecito en Palermo, correa salvia cruzada y perro tranquilo al lado', 4], ['img', 'Estudio cobalto: dos manos con dos cafés, correa roja cruzada con portabolsitas y porta rastreador', 4], ['img', 'Macro sobre amarillo manteca: correa con portabolsitas y porta rastreador enganchados', 4]] },
+    vuelta: { n: 'La vuelta larga', narr: 'Club de Paseo', cuando: 'Un domingo por mes desde junio; la primera salida grande el 2 de junio.', h: 'c-vuelta',
+      reel: [['Resumen del domingo: recorrido y barrio en la placa', 'Comunidad', 'Perros reales', 'r'], ['Invitación: «El domingo caminamos Chacarita»', 'Comunidad', 'Barrios y colores', 'a']],
+      feed: [['Carrusel de retratos: cada perro que vino, fondo del color del barrio', 'Comunidad', 'Perros reales', 'r'], ['Aviso local: «El domingo caminamos Chacarita»', 'Descubrimiento', 'Barrios y colores', 'a']],
+      hist: [['Cuenta regresiva: mapa del recorrido, hora y café del final', 'Comunidad', 'Perros reales', 'a']],
+      mail: [['Invitación al Club de Paseo del mes', 'Retención', 'Perros reales', 'a']],
+      tt: [['Primer domingo del mes: la vuelta en 20 s', 'Descubrimiento', 'Perros reales', 'a']],
+      img: ['pinterest/20-marco-la-vuelta-larga.png', 'images/39-palermo-amigas.png', 'images/51-cafe-red.png', 'images/56-beach-sunset-butter.png', 'images/61-dog-tower-sage.png', 'images/64-dog-circle-butter.png', 'images/91-paseador-ocho-perros.png', 'pinterest/03-flash-pasto.png', 'pinterest/11-parada-colectivo.png', 'pinterest/15-cama-naranja.png', 'pinterest/24-a-40-cm.png', 'pinterest/43-story-vuelta-larga.png'],
+      vid: ['videos/reel-02-mujeres-y-perros.mp4', 'videos/anim-20-salchicha-corre.mp4', 'videos/anim-23-flash-pasto.mp4', 'videos/anim-01-dog-tower.mp4', 'videos/anim-06-sheepdog-stack.mp4', 'videos/reel-03-flash-y-escenas.mp4'],
+      gen: [['img', 'Plaza un domingo: mesa plegable con correas de soga enrolladas en cinco colores y un bebedero', 4], ['clip', 'Grupo de personas y perros sale de una plaza, visto desde atrás a la altura del perro', 8], ['img', 'Quince personas de espaldas paseando perros por una calle arbolada, cada una con su correa cruzada', 4]] },
+    mordiscos: { n: 'Aprobada a mordiscos', narr: 'Prueba', cuando: 'Cuando hay test de tracción filmado; remarketing.', h: 'c-mordiscos',
+      reel: [['Film «Aprobada a mordiscos», 20 s, el hocico en el primer segundo', 'Descubrimiento', 'Prueba', 'g'], ['Test completo de tracción, 30–45 s, una toma con el dinamómetro en cuadro', 'Consideración', 'Prueba', 'r']],
+      feed: [['Carrusel de macros: costura, mosquetón y nudo con su medida', 'Consideración', 'Prueba', 'r'], ['Aviso de remarketing: reseña real, macro del herraje y cuotas', 'Conversión', 'Prueba', 'r']],
+      hist: [['Historias «Legajo»: el perro del taller y sus observaciones sobre cada color', 'Comunidad', 'Prueba', 'a']],
+      mail: [['Cómo la probamos: el video del test', 'Consideración', 'Prueba', 'r']],
+      tt: [['El perro del taller muerde la muestra', 'Descubrimiento', 'Prueba', 'a']],
+      img: ['images/40-product-heart-knot.png', 'images/44-product-collar-macro.png', 'images/47-product-hand-knot.png', 'images/48-product-harness-basenji.png', 'images/62-tug-of-war-tangerine.png', 'images/67-vizsla-catch-lilac.png', 'images/35-samoyed-tangled-sky.png', 'images/86-golden-bandana-cobalt.png', 'pinterest/05-cielo-nudo.png', 'pinterest/13-resena-estrellas.png', 'pinterest/19-macro-grabado.png', 'pinterest/22-triptico-zooms.png'],
+      vid: ['videos/anim-02-tug-of-war.mp4', 'videos/anim-03-samoyed-tangled.mp4', 'videos/anim-14-boxer-sniff.mp4', 'videos/anim-11-saint-bernard-hat.mp4', 'videos/anim-05-collie-upside-down.mp4'],
+      gen: [['img', 'Banco de taller bajo una lámpara: correa cobalto enrollada, regla y tijera', 4], ['img', 'Macro del mosquetón y la punta rematada de la correa cobalto sobre gris claro', 4], ['clip', 'Correa tensa entre un gancho y una balanza colgante; un hocico entra y huele el mosquetón', 8]] }
+  };
+  var ML = [['Portada: correa sobre fondo blanco', 'images/41-product-leashes-white.png'], ['El kit completo con la caja', 'images/50-product-gift-box.png'], ['Cruzada al cuerpo, en uso', 'images/46-product-crossbody-hook.png'], ['Detalle del mosquetón y la costura', 'images/44-product-collar-macro.png'], ['Medidas con regla en cuadro', 'images/47-product-hand-knot.png'], ['Los cuatro colores', 'images/43-product-set-grid.png']];
+  var CAN = [['feed', 'Feed de ikon', 'Post o carrusel 4:5'], ['hist', 'Historias de ikon', 'Historia 9:16'], ['reel', 'Reels de ikon', 'Reel 9:16'], ['tt', 'TikTok de INU', 'Video 9:16'], ['ml', 'Mercado Libre', 'Foto 1:1 de publicación'], ['mail', 'Email', 'Mail con imagen 4:5']];
+  var RAMPA = { feedI: [0, 1, 1, 1, 1, 2], feedT: [3, 4, 3, 2, 2, 3], reel: [0, 1, 1, 2, 1, 1], hist: [3, 3, 3, 7, 5, 3] };
+
+  /* campos: [clave, etiqueta, unidad, min, max, paso, default, nota, estado, fuente, quién, cómo] */
+  var CAD = [
+    ['sem', 'Semanas', 'sem.', 1, 12, 1, 6, 'La rampa del plan CEO dura 6 semanas; después sigue en 2 de 3.', 'e', 'ceo-rampa', 'Fundador', 'Revisar la grilla cada lunes con los números de la semana.'],
+    ['feedT', 'Publicaciones por semana en el feed de ikon', 'post', 1, 10, 1, 3, 'Total, lámparas y perros. Fuera de la rampa.', 's', 'ceo-rampa', 'ikon', 'Exportar 90 días de la cuenta y contar publicaciones por semana (tarea del 1 de diciembre).'],
+    ['reel', 'Reels de INU por semana', 'reel', 0, 7, 1, 2, 'En la rampa manda el plan CEO.', 'e', 'gtm-cad', 'Fundador', 'Medir alcance mediano de un Reel contra la línea de base.'],
+    ['hist', 'Días de historias de INU por semana', 'días', 0, 7, 1, 3, 'En la rampa manda el plan CEO.', 'e', 'gtm-cad', 'Fundador', 'Bajas de seguidores los días con historias de INU contra los días sin.'],
+    ['tt', 'Videos de TikTok por semana', 'video', 0, 10, 1, 4, 'El plan dice 4–5.', 'e', 'gtm-cad', 'Fundador', 'Confirmar el usuario de TikTok de INU (a confirmar en el plan).']
+  ];
+  var CRED = [
+    ['cImg', 'Créditos por imagen', 'cr.', 0.5, 6, 0.5, 1, 'Calidad media.', 'e', 'hf', 'Fundador', 'Mirar el consumo real en la cuenta de Higgsfield después de una tanda.'],
+    ['cand', 'Candidatas por imagen', 'u', 1, 10, 1, 5, 'Se generan 5 y se elige 1 contra la barra de calidad.', 'e', 'ceo-66', 'Silla 1 (marca)', 'Contar cuántas candidatas hicieron falta en las últimas tandas.'],
+    ['tomas', 'Tomas por clip', 'u', 1, 5, 1, 2, '', 'e', 'ceo-66', 'Silla 1 (marca)', 'Contar tomas descartadas por clip.'],
+    ['cMus', 'Créditos por pista de música (32 s)', 'cr.', 0, 30, 1, 9, '', 'e', 'hf', 'Fundador', 'Consumo real en la cuenta.'],
+    ['precio', 'Precio por crédito', 'USD', 0, 0.2, 0.001, 0.049, 'US$ 49 por 1.000 según un blog de Higgsfield citado en el plan CEO.', 'f', 'ceo-66', 'Fundador', 'Leer la página de precios de Higgsfield antes de renovar el plan.']
+  ];
+  var DEF = { camp: 'casa', mix: 'rampa', mod: 'magi', mus: '1', ini: '2026-11-30', can: 'feed,hist,reel,tt,mail' };
+  CAD.concat(CRED).forEach(function (f) { DEF[f[0]] = f[6]; });
+  var S = {}; for (var k0 in DEF) S[k0] = DEF[k0];
+
+  function fieldHtml(f) {
+    var k = f[0];
+    E.X['f:' + k] = function () { return E.esc('Valor con fuente: ' + String(f[6]).replace('.', ',') + ' ' + f[2] + (+S[k] !== +f[6] ? '\nValor cargado ahora: ' + String(S[k]).replace('.', ',') + ' (valor propio)' : '') + '\n\nQuién lo valida: ' + f[10] + '. ' + f[11]); };
+    return '<div class="f"><label for="i_' + k + '">' + f[1] + ' <span data-own-for="i_' + k + '">' + E.chip(f[8], f[9], 'f:' + k) + '</span></label><span class="nw"><input class="num" type="number" inputmode="decimal" step="any" min="0" id="i_' + k + '" data-k="' + k + '" data-def="' + f[6] + '" value="' + f[6] + '"><i>' + f[2] + '</i></span>' +
+      '<input type="range" data-r="' + k + '" min="' + f[3] + '" max="' + f[4] + '" step="' + f[5] + '" value="' + f[6] + '" aria-label="' + E.esc(f[1]) + '">' + (f[7] ? '<div class="nt">' + f[7] + '</div>' : '') + '</div>';
+  }
+  function build() {
+    $('gCad').innerHTML = CAD.map(fieldHtml).join('');
+    $('gCred').innerHTML = CRED.map(fieldHtml).join('');
+    document.querySelector('[data-seg="camp"]').innerHTML = Object.keys(CAMP).map(function (k) { return '<button type="button" data-v="' + k + '">' + CAMP[k].n + '</button>'; }).join('');
+    $('canales').innerHTML = CAN.map(function (c) { return '<label><input type="checkbox" data-can="' + c[0] + '">' + c[1] + '</label>'; }).join('');
+    $('chipMix').innerHTML = E.chip('e', 'ceo-rampa');
+    $('chipMod').innerHTML = E.chip('e', 'hf');
+  }
+
+  /* ---------- fechas ---------- */
+  function pd(s) { var p = String(s).split('-'); var d = new Date(Date.UTC(+p[0], (+p[1] || 1) - 1, +p[2] || 1)); return isNaN(d) ? pd(DEF.ini) : d; }
+  function add(d, n) { return new Date(d.getTime() + n * 864e5); }
+  function fd(d) { return d.getUTCDate() + ' ' + MES[d.getUTCMonth()]; }
+
+  /* ---------- créditos ---------- */
+  function clipCr(seg) { if (S.mod === 'seed') return seg <= 5 ? 35 : 70; return seg <= 5 ? 12.5 : 25; }
+  function crImg() { return S.cand * S.cImg; }
+  function crClip(seg, conMusica) { return clipCr(seg) * S.tomas + (conMusica && S.mus === '1' ? S.cMus : 0); }
+
+  /* ---------- generador ---------- */
+  function thumb(p) { return p.replace(/^(images|pinterest)\/(.*)\.png$/, '$1/_thumbs/$2.jpg'); }
+  function nombre(p) { return p.split('/').pop(); }
+  function generar() {
+    var C = CAMP[S.camp], d0 = pd(S.ini), N = Math.round(S.sem), can = S.can.split(',').filter(Boolean), P = [], usados = {}, gi = 0, ci = { reel: 0, feed: 0, hist: 0, mail: 0, tt: 0 }, prevI = false, seguidas = [];
+    var imgs = C.img.slice(), vids = C.vid.slice(), gens = C.gen.slice(), oImg = [], oVid = [];
+    Object.keys(CAMP).forEach(function (k) { if (k !== S.camp) { oImg = oImg.concat(CAMP[k].img); oVid = oVid.concat(CAMP[k].vid); } });
+    function concepto(tipo) { var L = C[tipo]; var x = L[ci[tipo] % L.length]; ci[tipo]++; return x; }
+    function tomarGen(tipo) { for (var i = 0; i < gens.length; i++) if (gens[i][0] === tipo) return gens.splice(i, 1)[0]; return null; }
+    function visual(esVideo, cpt, canal) {
+      if (cpt[3] === 'r') return { k: 'real', falta: esVideo ? 'Filmar con muestra real (celular)' : 'Foto real con muestra o de clientes, con permiso', cr: 0 };
+      if (cpt[3] === 'c') return { k: 'codigo', falta: 'Se arma en código con los colores y el logo reales', cr: 0 };
+      if (cpt[3] === 'g') { var gg = tomarGen(esVideo ? 'clip' : 'img'); if (gg) return { k: 'generar', g: gg, falta: (esVideo ? 'Clip ' + gg[2] + ' s: ' : 'Imagen 4:5: ') + gg[1] + (esVideo ? ' (base del film; se edita con los clips reusados)' : ''), cr: esVideo ? crClip(gg[2], canal === 'reel' || canal === 'tt') : crImg() }; }
+      var pool = esVideo ? vids : imgs;
+      while (pool.length && usados[pool[0]]) pool.shift();
+      if (pool.length) { var a = pool.shift(); usados[a] = 1; return { k: 'reusar', a: a, falta: (a.indexOf('pinterest/') === 0 ? 'Reemplazar el logo dibujado por el modelo por el archivo real. ' : '') + 'Rótulo de IA.', cr: 0 }; }
+      var otro = esVideo ? oVid : oImg;
+      while (otro.length && usados[otro[0]]) otro.shift();
+      if (otro.length && (canal === 'tt' || canal === 'hist')) { var o = otro.shift(); usados[o] = 1; return { k: 'reusar', a: o, falta: 'De otra campaña: chequear que el gancho calce. ' + (o.indexOf('pinterest/') === 0 ? 'Reemplazar el logo dibujado por el modelo. ' : '') + 'Rótulo de IA.', cr: 0 }; }
+      var g = tomarGen(esVideo ? 'clip' : 'img');
+      if (g) return { k: 'generar', g: g, falta: (esVideo ? 'Clip ' + g[2] + ' s: ' : 'Imagen 4:5: ') + g[1], cr: esVideo ? crClip(g[2], canal === 'reel' || canal === 'tt') : crImg() };
+      gi++;
+      return { k: 'generar', falta: esVideo ? 'Clip nuevo de 10 s con el gancho de la pieza (sin prompt en la lista: escribir brief)' : 'Imagen nueva 4:5 (sin prompt en la lista: escribir brief)', cr: esVideo ? crClip(10, canal === 'reel' || canal === 'tt') : crImg() };
+    }
+    for (var w = 0; w < N; w++) {
+      var dw = add(d0, w * 7), rw = S.mix === 'rampa' ? Math.min(w, 5) : -1, reelSem = null;
+      var feedT = rw >= 0 ? RAMPA.feedT[rw] : Math.round(S.feedT), feedI = rw >= 0 ? RAMPA.feedI[rw] : Math.floor(Math.round(S.feedT) / (S.mix === 'lanz' ? 3 : 4)) || (Math.round(S.feedT) >= 2 ? 1 : 0);
+      if (S.mix === 'rampa' && w >= 6) { feedT = 3; feedI = 2; }
+      var nReel = rw >= 0 ? Math.min(RAMPA.reel[rw], Math.round(S.reel)) : Math.round(S.reel);
+      if (S.mix === 'rampa' && w >= 6) nReel = Math.round(S.reel);
+      var nHist = rw >= 0 ? RAMPA.hist[rw] : Math.round(S.hist);
+      if (S.mix === 'rampa' && w >= 6) nHist = Math.round(S.hist);
+      if (S.mix === 'rampa' && w === 0) nHist = 3;
+      /* feed: reparte INU entre lámparas, sin dos seguidas si alcanza */
+      if (can.indexOf('feed') >= 0) {
+        var slots = [], pos = [];
+        for (var i = 0; i < feedT; i++) slots.push(false);
+        for (i = 0; i < feedI; i++) pos.push(Math.min(feedT - 1, Math.floor((i + 0.5) * feedT / feedI)));
+        if (prevI && pos[0] === 0) pos = pos.map(function (x) { return Math.min(feedT - 1, x + 1); });
+        pos.forEach(function (x) { slots[x] = true; });
+        var faltan = feedI - slots.filter(Boolean).length;
+        for (i = feedT - 1; i >= 0 && faltan > 0; i--) if (!slots[i]) { slots[i] = true; faltan--; }
+        slots.forEach(function (isI, j) {
+          var day = Math.floor(j * 7 / feedT);
+          if (isI && prevI) seguidas.push(w);
+          prevI = isI;
+          if (!isI) { P.push({ w: w, d: day, can: 'feed', fmt: 'Post de ikon', lamp: true, txt: 'Pieza de lámparas (la arma ikon)', obj: 'Cuidar la base de ikon', pil: '—', v: { k: 'lamp', falta: '', cr: 0 } }); return; }
+          var cp = concepto('feed');
+          P.push({ w: w, d: day, can: 'feed', fmt: /carrusel/i.test(cp[0]) ? 'Carrusel 4:5' : 'Post 4:5', txt: cp[0], obj: cp[1], pil: cp[2], v: visual(false, cp, 'feed') });
+        });
+      }
+      if (can.indexOf('reel') >= 0) for (i = 0; i < nReel; i++) { var cr = concepto('reel'), vr = visual(true, cr, 'reel'); if (!reelSem && vr.k !== 'real') reelSem = vr; P.push({ w: w, d: [1, 3, 5][i % 3], can: 'reel', fmt: 'Reel 9:16', txt: cr[0], obj: cr[1], pil: cr[2], v: vr }); }
+      if (can.indexOf('hist') >= 0) for (i = 0; i < nHist; i++) {
+        if (S.mix === 'rampa' && w === 0) { P.push({ w: w, d: [1, 3, 5][i], can: 'hist', fmt: 'Historia 9:16', txt: ['Encuesta «¿Con quién vivís?» Perro · Gato · Los dos · Ninguno', 'Quiz «¿Qué lleva puesto tu perro cuando sale?»', 'Caja de preguntas «¿Qué es lo más incómodo de sacarlo a pasear?»'][i], obj: 'Línea de base de la audiencia', pil: '—', v: { k: 'codigo', falta: 'Sticker de encuesta sobre fondo liso: sin imagen', cr: 0 } }); continue; }
+        var ch = concepto('hist'); P.push({ w: w, d: nHist >= 7 ? i : [0, 2, 4, 1, 3, 5, 6][i], can: 'hist', fmt: 'Historia 9:16 (bloque)', txt: ch[0], obj: ch[1], pil: ch[2], v: visual(false, ch, 'hist') });
+      }
+      var s1 = S.mix === 'rampa' && w === 0;
+      if (can.indexOf('tt') >= 0 && !s1) for (i = 0; i < Math.round(S.tt); i++) {
+        if (i === 0 && reelSem) { P.push({ w: w, d: 2, can: 'tt', fmt: 'Video 9:16', txt: 'El reel de la semana, sin texto de ikon', obj: 'Descubrimiento', pil: 'Manos libres', v: { k: 'reusar', a: reelSem.a, falta: reelSem.a ? 'Mismo archivo que el reel. Rótulo de IA.' : 'El mismo clip que se genera para el reel', cr: 0 } }); continue; }
+        var ct = i % 2 ? concepto('tt') : concepto('reel'); P.push({ w: w, d: [2, 4, 5, 6, 0, 1, 3][i % 7], can: 'tt', fmt: 'Video 9:16', txt: ct[0], obj: ct[1], pil: ct[2], v: visual(true, ct, 'tt') });
+      }
+      if (can.indexOf('mail') >= 0 && !s1 && (S.mix === 'lanz' || w % 2 === (S.mix === 'rampa' ? 1 : 0))) { var cm = concepto('mail'); P.push({ w: w, d: 2, can: 'mail', fmt: 'Mail con imagen 4:5', txt: cm[0], obj: cm[1], pil: cm[2], v: visual(false, cm, 'mail') }); }
+      if (can.indexOf('ml') >= 0 && w === 0) ML.forEach(function (m) { P.push({ w: w, d: 0, can: 'ml', fmt: 'Foto 1:1, 1200 px', txt: 'Publicación: ' + m[0], obj: 'Conversión', pil: 'Prueba', v: { k: 'real', ref: m[1], falta: 'Foto real con muestra (regla: las fotos de tienda son reales). El archivo es solo referencia de encuadre.', cr: 0 } }); });
+    }
+    P.forEach(function (p) { p.fecha = add(d0, p.w * 7 + p.d); });
+    P.sort(function (a, b) { return a.w - b.w || a.d - b.d || CAN.findIndex(function (c) { return c[0] === a.can; }) - CAN.findIndex(function (c) { return c[0] === b.can; }); });
+    return { P: P, d0: d0, N: N, seguidas: seguidas, gi: gi, restantes: gens };
+  }
+
+  /* ---------- render ---------- */
+  var G;
+  function tagFor(v) { return { reusar: '<span class="tg">Reusar</span>', generar: '<span class="tg w">Generar</span>', real: '<span class="tg a">Filmar</span>', codigo: '<span class="tg">En código</span>', lamp: '<span class="tg">Lámparas</span>' }[v.k]; }
+  function asset(v) {
+    var a = v.a || v.ref; if (!a) return '—';
+    if (/\.mp4$/.test(a)) return '<a href="' + B + a + '" target="_blank" rel="noopener"><span class="vd">▶</span>' + nombre(a) + '</a>';
+    return '<a href="' + B + a + '" target="_blank" rel="noopener"><img src="' + B + thumb(a) + '" alt="" loading="lazy" width="34" height="42">' + nombre(a) + '</a>';
+  }
+  function canN(k) { var c = CAN.filter(function (x) { return x[0] === k; })[0]; return c ? c[1] : k; }
+  function render() {
+    G = generar();
+    var P = G.P, INU = P.filter(function (p) { return !p.lamp; }), cr = 0, reu = 0, gen = 0, fil = 0, nImg = 0, nClip = 0, nMus = 0;
+    INU.forEach(function (p) { cr += p.v.cr; if (p.v.k === 'reusar') reu++; if (p.v.k === 'generar') { gen++; if (/^Clip/.test(p.v.falta)) nClip++; else nImg++; if (/^Clip/.test(p.v.falta) && (p.can === 'reel' || p.can === 'tt') && S.mus === '1') nMus++; } if (p.v.k === 'real') fil++; });
+    var feed = P.filter(function (p) { return p.can === 'feed'; }), feedI = feed.filter(function (p) { return !p.lamp; }).length;
+    $('k1').textContent = F.n0(INU.length);
+    $('k2').textContent = F.n0(reu);
+    $('k3').textContent = F.n0(cr);
+    $('k4').textContent = F.usd(cr * S.precio);
+    $('o_n').textContent = F.n0(INU.length);
+    $('o_nS').textContent = reu + ' reusan un archivo · ' + gen + ' se generan · ' + fil + ' se filman · ' + (INU.length - reu - gen - fil) + ' en código';
+    $('o_mix').textContent = feed.length ? feedI + ' de ' + feed.length : '—';
+    $('o_mixS').textContent = feed.length ? F.pct(feedI / feed.length) + ' del feed es de INU' + (G.seguidas.length ? ' · dos seguidas en la semana ' + G.seguidas.map(function (w) { return w + 1; }).join(', ') : ' · nunca dos seguidas') : 'El feed de ikon no está elegido';
+    $('o_cr').textContent = F.n0(cr);
+    $('o_crS').textContent = F.usd(cr * S.precio) + ' a US$ ' + String(S.precio).replace('.', ',') + ' por crédito (a confirmar) · ' + F.pct(cr / (1000 * G.N / 4.33)) + ' de un plan de 1.000 por mes';
+    var C = CAMP[S.camp];
+    $('campNota').innerHTML = '<b>' + C.narr + '.</b> ' + C.cuando + ' ' + E.chip('e', 'narr') + ' <a href="' + B + 'campanas-v001.html#' + C.h + '">Ver la campaña</a>';
+    $('mixNota').textContent = { rampa: 'Perros en el feed: semana 1 cero (encuestas), 1 de 4, 1 de 3, 1 de 2, 1 de 2 y 2 de 3. Reels e historias también siguen la rampa.', lanz: 'Una de cada tres publicaciones del feed es de INU; email semanal.', fuera: 'Una de cada cuatro; email cada dos semanas.' }[S.mix];
+
+    /* falta producir */
+    var h = '<thead><tr><th>Qué</th><th>Cantidad</th><th>Créditos c/u</th><th>Créditos</th><th>USD</th></tr></thead><tbody>';
+    var cI = crImg(), cC = crClip(G.P.some(function (p) { return /Clip 6/.test(p.v.falta); }) ? 6 : 8, false);
+    var filasF = [['Imágenes a generar (' + S.cand + ' candidatas × ' + String(S.cImg).replace('.', ',') + ' cr.)', nImg, cI], ['Clips a generar (10 s ' + (S.mod === 'magi' ? 'MAGI-2' : 'Seedance 2.5') + ' × ' + S.tomas + ' tomas)', nClip, clipCr(10) * S.tomas], ['Pistas de música', nMus, S.mus === '1' ? S.cMus : 0], ['Piezas a filmar o fotografiar con muestras reales', fil, 0], ['Archivos existentes que se reusan', reu, 0]];
+    filasF.forEach(function (f) { h += '<tr><td>' + f[0] + '</td><td>' + F.n0(f[1]) + '</td><td>' + String(f[2]).replace('.', ',') + '</td><td>' + F.n0(f[1] * f[2]) + '</td><td>' + F.usd(f[1] * f[2] * S.precio) + '</td></tr>'; });
+    h += '<tr class="tot"><td>Total</td><td>' + F.n0(INU.length) + '</td><td></td><td>' + F.n0(cr) + '</td><td>' + F.usd(cr * S.precio) + '</td></tr>';
+    $('tFalta').innerHTML = h + '</tbody>';
+
+    var W = [];
+    if (G.seguidas.length) W.push('<li>Dos piezas de INU seguidas en el feed en la semana ' + G.seguidas.map(function (w) { return w + 1; }).join(', ') + '. El GTM dice "nunca dos seguidas"; la rampa del plan CEO lo acepta en la semana 6 solo si se cumplieron las reglas.</li>');
+    if (G.gi) W.push('<li>' + G.gi + (G.gi === 1 ? ' pieza pide' : ' piezas piden') + ' un visual nuevo que no está en la lista de "Lo que falta generar": hay que escribir el brief antes de gastar créditos.</li>');
+    if (cr > 1000 * G.N / 4.33) W.push('<li>Los créditos superan el plan de 1.000 por mes para ' + G.N + ' semanas.</li>');
+    if (S.can.indexOf('ml') >= 0) W.push('<li>Mercado Libre: el plan lo abre en agosto, con costo de importación formal o 8–10% más de precio.</li>');
+    if (S.camp === 'paseo') W.push('<li>Primer paseo: no se generan perros para adopción. Todo lo que muestre a un perro del refugio se filma con el refugio y con su aprobación.</li>');
+    W.push('<li>Todo archivo reusado es generado con IA: lleva el rótulo en Meta y TikTok, y no sostiene promesas de resistencia ni de material.</li>');
+    $('warn').innerHTML = W.join('');
+
+    /* grilla */
+    var sh = '';
+    for (var w = 0; w < G.N; w++) {
+      var Pw = P.filter(function (p) { return p.w === w; }), crw = Pw.reduce(function (a, p) { return a + p.v.cr; }, 0), fw = Pw.filter(function (p) { return p.can === 'feed'; });
+      sh += '<div class="c wk"><h3>Semana ' + (w + 1) + ' <span class="ws">' + fd(add(G.d0, w * 7)) + ' – ' + fd(add(G.d0, w * 7 + 6)) + ' · ' + Pw.filter(function (p) { return !p.lamp; }).length + ' piezas de INU' + (fw.length ? ' · feed ' + fw.filter(function (p) { return !p.lamp; }).length + ' de ' + fw.length : '') + ' · ' + F.n0(crw) + ' créditos</span></h3>';
+      sh += '<div class="tw"><table class="t pl"><thead><tr><th>Día</th><th>Canal y formato</th><th>Pieza</th><th>Objetivo · pilar</th><th>Archivo</th><th>Qué falta</th><th class="r">Créditos</th></tr></thead><tbody>';
+      Pw.forEach(function (p) {
+        sh += '<tr' + (p.lamp ? ' class="lamp"' : '') + '><td>' + DIAS[p.d] + ' ' + p.fecha.getUTCDate() + '</td><td><span class="cn">' + canN(p.can) + '</span><span class="fm">' + p.fmt + '</span></td><td class="pz">' + p.txt + '</td><td>' + p.obj + '<span class="fm">' + p.pil + '</span></td><td class="as">' + asset(p.v) + '</td><td class="fl">' + tagFor(p.v) + ' ' + p.v.falta + '</td><td class="r">' + (p.v.cr ? F.n0(p.v.cr) : '—') + '</td></tr>';
+      });
+      sh += '</tbody></table></div></div>';
+    }
+    $('semanas').innerHTML = sh;
+    renderWhy(nImg, nClip, nMus, cr); renderSup(); persist(nImg, nClip, nMus, cr);
+  }
+
+  function c(t) { return '<code>' + t + '</code>'; }
+  function renderWhy(nImg, nClip, nMus, cr) {
+    var P = G.P, INU = P.filter(function (p) { return !p.lamp; });
+    var por = {}; INU.forEach(function (p) { por[p.can] = (por[p.can] || 0) + 1; });
+    var feed = P.filter(function (p) { return p.can === 'feed'; });
+    E.why($('whyBox'), [
+      ['Piezas en el período', F.n0(INU.length), [
+        'Por canal: ' + c(Object.keys(por).map(function (k) { return canN(k) + ' ' + por[k]; }).join(' · ')),
+        S.mix === 'rampa' ? 'Semanas 1 a 6 con la rampa del plan CEO: reels ' + c(RAMPA.reel.slice(0, G.N).join(', ')) + ', días de historias ' + c(RAMPA.hist.slice(0, G.N).join(', ')) + ' (semana 1: las tres encuestas de línea de base)' : 'Reels ' + c(S.reel + ' por semana') + ' · historias ' + c(S.hist + ' días') + ' · TikTok ' + c(S.tt + ' por semana'),
+        'TikTok: ' + c(S.tt + ' por semana') + '; el primero reusa el reel de la semana. Email: ' + (S.mix === 'lanz' ? 'uno por semana' : 'uno cada dos semanas') + '.',
+        'No se cuentan las piezas de lámparas del feed: las arma ikon.'
+      ], 'n'],
+      ['Perros en el feed de ikon', feed.length ? feed.filter(function (p) { return !p.lamp; }).length + ' de ' + feed.length : '—', [
+        S.mix === 'rampa' ? 'Rampa: piezas de INU por semana ' + c(RAMPA.feedI.join(', ')) + ' sobre ' + c(RAMPA.feedT.join(', ')) + ' publicaciones; desde la semana 7, 2 de 3.' : 'Piezas de INU por semana = ' + c('publicaciones ÷ ' + (S.mix === 'lanz' ? '3' : '4')) + ' redondeado hacia abajo = ' + c(Math.round(S.feedT) + ' ÷ ' + (S.mix === 'lanz' ? 3 : 4) + ' → ' + (Math.floor(Math.round(S.feedT) / (S.mix === 'lanz' ? 3 : 4)) || (Math.round(S.feedT) >= 2 ? 1 : 0))),
+        'Se reparten entre las de lámparas para no poner dos seguidas, mirando también la última de la semana anterior.'
+      ], 'mix'],
+      ['Créditos a gastar', F.n0(cr), [
+        'Imágenes = ' + c(nImg + ' × ' + S.cand + ' candidatas × ' + String(S.cImg).replace('.', ',') + ' = ' + F.n0(nImg * crImg())),
+        'Clips = ' + c(nClip + ' × ' + String(clipCr(10)).replace('.', ',') + ' (' + (S.mod === 'magi' ? 'MAGI-2' : 'Seedance 2.5') + ', 10 s) × ' + S.tomas + ' tomas = ' + F.n0(nClip * clipCr(10) * S.tomas)) + '. Los pedidos de 6 y 8 s se generan como clip de 10 s.',
+        'Música = ' + c(nMus + ' × ' + S.cMus + ' = ' + F.n0(nMus * (S.mus === '1' ? S.cMus : 0))) + ' (solo reels y TikTok con clip nuevo)',
+        'Costo = ' + c(F.n0(cr) + ' × US$ ' + String(S.precio).replace('.', ',') + ' = ' + F.usd(cr * S.precio)) + '. El precio por crédito está a confirmar.'
+      ], 'cr']
+    ]);
+  }
+
+  function renderSup() {
+    var rows = [['Campaña y conceptos de cada pieza', CAMP[S.camp].n, 'n', 'Silla 1 (marca)', 'Las campañas son propuestas; se eligen con ikon.', 'narr'],
+      ['Mezcla del feed', { rampa: 'Rampa plan CEO', lanz: '1 de 3', fuera: '1 de 4' }[S.mix], 'e', 'ikon', 'Bajas de seguidores en días con INU contra días sin, durante 2 semanas.', S.mix === 'rampa' ? 'ceo-rampa' : 'gtm-cad']];
+    CAD.concat(CRED).forEach(function (f) { rows.push([f[1], String(S[f[0]]).replace('.', ',') + ' ' + f[2], +S[f[0]] !== +f[6] ? 'p' : f[8], f[10], f[11], f[9], 'f:' + f[0]]); });
+    rows.push(['Clip de 5 s / 10 s', S.mod === 'magi' ? '12,5 / 25 créditos' : '35 (est.) / 70 créditos', S.mod === 'magi' ? 'e' : 's', 'Fundador', S.mod === 'magi' ? 'Consumo real en la cuenta.' : 'El clip de 5 s de Seedance no tiene costo informado: es la mitad del de 10 s.', 'hf']);
+    rows.push(['Archivos para reusar', 'imágenes y videos del proyecto', 'v', 'Fundador', 'Están en brands/inu-by-ikon/images, pinterest y videos; todos son generados con IA.', 'camp']);
+    rows.push(['Lo que falta generar', 'lista de campañas v001', 'e', 'Silla 1 (marca)', 'Cada pedido pasa por la barra de calidad antes de publicarse.', 'camp']);
+    E.tabla($('supBox'), rows);
+  }
+
+  function faq() {
+    E.faq($('faqBox'), [
+      ['¿Por qué la primera semana no hay perros en el feed?', 'Porque el plan CEO arranca midiendo: encuesta «¿Con quién vivís?», quiz y caja de preguntas en historias, y 90 días de estadísticas exportadas. Sin esa línea de base no se puede saber si los perros hacen perder seguidores.', 'ceo-rampa'],
+      ['¿No es mucho contenido de perros para una cuenta de lámparas?', 'El GTM pone un tope de una de cada tres en lanzamiento y una de cada cuatro fuera de campaña, nunca dos seguidas. El plan CEO lo cambió por una rampa con control semanal. El volumen fuerte va a Reels, historias y TikTok, que llegan a gente que no sigue la cuenta.', 'gtm-cad'],
+      ['¿Cuánto cuesta en créditos un mes así?', 'Con «Del techo a la vereda», las seis semanas de rampa salen unos 80 créditos (el film base, imágenes nuevas y música): casi todo se cubre con archivos que ya existen o se filma. Las otras campañas van de 130 a 200. El plan CEO calcula 900 créditos para un mes de producción completa (4 videos y 20 imágenes).', 'ceo-66'],
+      ['¿Se puede publicar todo lo que ya está generado?', 'Con rótulo de IA, sí, salvo lo que contradiga las reglas: ninguna imagen generada sostiene una promesa de resistencia, y lo de adopción se filma con perros del refugio. Las piezas de pinterest tienen un logo dibujado por el modelo que se reemplaza por el archivo real.', 'camp'],
+      ['¿Qué tiene que estar filmado sí o sí?', 'Las fotos de la tienda y de Mercado Libre, el test de tracción, cómo se cruza, engancha y lava, la apertura de la caja, el color al lado del hex impreso y las reseñas, con permiso escrito.', 'ceo-66'],
+      ['¿Cuántos seguidores tiene ikon?', 'El plan no lo tiene confirmado; competencia leyó 49 mil en la descripción pública de @ikonlamps. Las reglas de la rampa son proporciones contra la línea de base de la cuenta, no cantidades.', 'ceo-rampa', 's']
+    ]);
+  }
+
+  /* ---------- estado ---------- */
+  function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function dec(h) { try { var b = h.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
+  function diff() { var d = {}; for (var k in DEF) if (S[k] !== DEF[k]) d[k] = S[k]; return d; }
+  function apply(d) { if (!d || typeof d !== 'object') return false; for (var k in d) if (k in DEF && typeof d[k] === typeof DEF[k]) S[k] = d[k]; if (!CAMP[S.camp]) S.camp = DEF.camp; return true; }
+  var KEY = 'ibm.contenido.v1', pt;
+  function persist(nImg, nClip, nMus, cr) {
+    clearTimeout(pt);
+    pt = setTimeout(function () {
+      var d = diff();
+      try { history.replaceState(null, '', Object.keys(d).length ? '#s=' + enc(d) : location.pathname + location.search); } catch (e) {}
+      M.ls.set(KEY, d);
+      M.ls.set('ibm.contenido.resumen.v1', { semanas: G.N, img: nImg, clip10: nClip, music: nMus, creditos: cr, campana: CAMP[S.camp].n, modelo: S.mod, fecha: new Date().toISOString().slice(0, 10) });
+    }, 150);
+  }
+  function load() { var m = /[#&]s=([^&]*)/.exec(location.hash); if (m && apply(dec(m[1]))) return; apply(M.ls.get(KEY)); }
+  function sync() {
+    document.querySelectorAll('[data-k]').forEach(function (el) { if (document.activeElement !== el) el.value = S[el.dataset.k]; });
+    document.querySelectorAll('[data-r]').forEach(function (el) { el.value = S[el.dataset.r]; });
+    document.querySelectorAll('[data-seg]').forEach(function (g) { g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === String(S[g.dataset.seg]) ? 'true' : 'false'); }); });
+    document.querySelectorAll('[data-can]').forEach(function (el) { el.checked = S.can.split(',').indexOf(el.dataset.can) >= 0; });
+    $('i_ini').value = S.ini;
+    E.watch();
+  }
+  function say(t) { $('msg').textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { $('msg').textContent = ''; }, 3500); }
+  function csv() {
+    var L = [['Semana', 'Fecha', 'Canal', 'Formato', 'Pieza', 'Objetivo', 'Pilar', 'Acción', 'Archivo', 'Qué falta', 'Créditos']];
+    G.P.forEach(function (p) { L.push([p.w + 1, p.fecha.toISOString().slice(0, 10), canN(p.can), p.fmt, p.txt, p.obj, p.pil, { reusar: 'Reusar', generar: 'Generar', real: 'Filmar', codigo: 'En código', lamp: 'Lámparas' }[p.v.k], p.v.a || p.v.ref ? 'brands/inu-by-ikon/' + (p.v.a || p.v.ref) : '', p.v.falta, String(p.v.cr).replace('.', ',')]); });
+    L.push(['Campaña', CAMP[S.camp].n, 'Mezcla', S.mix, 'Precio por crédito (a confirmar)', String(S.precio).replace('.', ',')]);
+    L.push(['Link', location.href]);
+    var txt = '﻿' + L.map(function (l) { return l.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'plan-contenido-inu.csv'; document.body.appendChild(a); a.click(); a.remove();
+    return txt;
+  }
+
+  build(); load(); sync(); render(); faq();
+  document.addEventListener('input', function (e) {
+    var el = e.target, k = el.dataset.k || el.dataset.r;
+    if (el.id === 'i_ini') { if (el.value) { S.ini = el.value; render(); } return; }
+    if (!k) return;
+    var v = parseFloat(el.value); if (!isFinite(v) || v < 0) return;
+    S[k] = v;
+    if (el.dataset.r) { var n = $('i_' + k); if (n) n.value = v; E.watch(); } else { var r = document.querySelector('[data-r="' + k + '"]'); if (r) r.value = v; }
+    render();
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.dataset && e.target.dataset.can) { S.can = [].map.call(document.querySelectorAll('[data-can]:checked'), function (x) { return x.dataset.can; }).join(','); render(); }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.why) { var d = $('why-' + b.dataset.why); if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); } return; }
+    if (b.hasAttribute('data-restore')) { setTimeout(function () { for (var k in DEF) S[k] = DEF[k]; sync(); render(); }, 0); return; }
+    var g = b.closest('[data-seg]'); if (g) { S[g.dataset.seg] = b.dataset.v; sync(); render(); return; }
+    if (b.id === 'bCsv') { csv(); say('CSV descargado.'); return; }
+    if (b.id === 'bPrint') { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); window.print(); return; }
+    if (b.id === 'bLink') { var u = location.href; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { say('Link copiado.'); }, function () { say('Copialo de la barra de direcciones.'); }); else say('Copialo de la barra de direcciones.'); }
+  });
+  window.addEventListener('hashchange', function () { var m = /[#&]s=([^&]*)/.exec(location.hash); if (m) { var d = dec(m[1]); if (d) { for (var k in DEF) S[k] = DEF[k]; apply(d); sync(); render(); } } });
+  window.__plan = { S: S, get G() { return G; }, csv: csv, render: render, sync: sync };
+})();
+</script>
+<script src="../hub/nav.js" data-pos="bottom" defer></script>
+</body>
+</html>

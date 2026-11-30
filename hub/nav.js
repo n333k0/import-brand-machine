@@ -10,7 +10,7 @@
    hub/nav.css and hub/site.js (the site map written by hub/build_hub_data.py) by itself.
 
    What it adds: a small floating glass pill with
-     ← Brand Machine      back to the hub
+     ← Brand Machine      back to the hub (also a fixed button top-left when the page has no top bar)
      Marca · Contenido · Negocio · Tienda · Otras marcas · Importación   the group menus
      ‹ 3/8 ›              previous / next stop on the presentation route
    Pages that do not exist yet are listed as "en construcción" and are not links.
@@ -19,7 +19,8 @@
    fixed bar at the top, so it never sits on a page's own menu. Force a side with
    data-pos="top" or data-pos="bottom" on the script tag.
    Keyboard: Tab to reach it, Enter/Space opens a group, arrow keys move inside it, Esc closes.
-   It is hidden in print, and does not render inside an iframe (the hub's live previews). */
+   It is hidden in print, and does not render inside an iframe (the hub's live previews).
+   On pages that overlay the INU lockup on photos it also loads hub/logo-toggle.js. */
 (function () {
   'use strict';
   if (window.__bmNav) return;
@@ -185,6 +186,23 @@
     var bottom = forced ? forced === 'bottom' : hasTopBar();
     nav.classList.add(bottom ? 'bm-bottom' : 'bm-top');
     document.body.appendChild(nav);
+
+    // the way back, unmissable: a fixed "← Brand Machine" at the top-left when the page has no
+    // bar of its own up there; otherwise the pill's own button gets bigger.
+    if (bottom) nav.classList.add('bm-big');
+    else {
+      var back = el('a', 'bm-back');
+      back.href = ROOT + 'index.html';
+      back.appendChild(el('span', 'bm-arrow', '←'));
+      back.appendChild(el('span', null, 'Brand Machine'));
+      back.setAttribute('aria-label', 'Volver al hub Brand Machine');
+      document.body.appendChild(back);
+      var seen = function () { back.classList.toggle('bm-hide', window.scrollY < 160); };
+      window.addEventListener('scroll', seen, { passive: true }); seen();
+    }
+
+    // "Logo: sí / no" on pages that put the lockup over photos
+    if (document.querySelector('[data-logo-overlay], .tile .lock, figure > .lock, .bs-photo .lock, .tile.ph .lk, .ph .lk')) load('script', { src: ROOT + 'hub/logo-toggle.js' });
 
     // keyboard and outside clicks
     nav.addEventListener('keydown', function (e) {
