@@ -2,7 +2,7 @@
    Reglas: fondo gris único, tarjetas planas sin borde ni sombra, solo los controles llevan trazo de 1px,
    un acento (#7B93FF), etiquetas mono, números tabulares. */
 
-body { font-variant-numeric: tabular-nums; }
+table.t, .num, .fig .v, .kp b, .lg b { font-variant-numeric: tabular-nums; }
 main { padding-bottom: 4rem; }
 
 /* menú de texto fijo */
@@ -134,6 +134,52 @@ pre.copy { font-family: var(--body); font-size: .9rem; line-height: 1.5; white-s
 .ft { margin-top: 4rem; padding: 1.2rem var(--g) 2rem; font-family: var(--mono); font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; color: var(--grey-2); }
 svg text { font-family: var(--mono); }
 
+/* evidencia: chips de fuente (son botones: llevan trazo), panel "Ver fuente", paneles de cuenta */
+.chip { display: inline-flex; align-items: center; gap: .4em; font-family: var(--mono); font-size: .56rem; letter-spacing: .05em; text-transform: uppercase; line-height: 1.3; color: var(--grey); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .22em .65em; cursor: pointer; white-space: nowrap; vertical-align: middle; max-width: 100%; }
+.chip::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: var(--grey-2); flex: 0 0 auto; }
+.chip:hover { border-color: var(--graphite); color: var(--graphite); }
+.chip.e-v::before { background: #2E9C63; }
+.chip.e-e::before { background: var(--grey-2); }
+.chip.e-d::before, .chip.e-c::before, .chip.e-s::before { background: #E0A100; }
+.chip.e-p { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.chip.e-p::before { background: var(--accent); }
+.chip.e-n::before { background: transparent; border: 1px solid var(--grey-2); }
+.chip:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.num.own { border-color: var(--accent); background: var(--accent-soft); }
+.evp { position: fixed; right: var(--g); bottom: 1rem; z-index: 60; width: min(30rem, calc(100vw - 2 * var(--g))); max-height: min(70vh, 34rem); overflow-y: auto; background: var(--night); color: #CFCFCF; border-radius: var(--r); padding: 1.3rem 1.4rem 1.4rem; font-size: .86rem; line-height: 1.5; }
+.evp h4 { font-family: var(--display); font-weight: 400; font-size: 1.15rem; line-height: 1.2; color: #F3F3F3; margin: .7rem 2rem .6rem 0; }
+.evp .k { font-family: var(--mono); font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; color: #8A8A8A; margin-top: .9rem; }
+.evp p { margin-top: .25rem; }
+.evp b { color: #F3F3F3; }
+.evp .ar { font-family: var(--mono); font-size: .76rem; color: #F3F3F3; white-space: pre-wrap; }
+.evp a { color: var(--accent); text-underline-offset: .18em; word-break: break-word; }
+.evp .x { position: absolute; top: .9rem; right: .9rem; font-family: var(--mono); font-size: .62rem; letter-spacing: .05em; text-transform: uppercase; color: #F3F3F3; background: transparent; border: 1px solid var(--night-line); border-radius: 999px; padding: .35em .8em; cursor: pointer; }
+.evp .st { display: inline-block; font-family: var(--mono); font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; background: #2A2A2A; color: #F3F3F3; border-radius: 999px; padding: .3em .8em; }
+details.why { border-top: 1px solid var(--paper); }
+details.why:first-of-type { border-top: 0; }
+details.why summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0; font-size: .92rem; color: var(--graphite); }
+details.why summary::-webkit-details-marker { display: none; }
+details.why summary::after { content: "+"; font-family: var(--mono); color: var(--accent-ink); }
+details.why[open] summary::after { content: "–"; }
+details.why summary b { font-weight: 400; font-family: var(--mono); font-size: .8rem; white-space: nowrap; margin-left: auto; }
+details.why ol { list-style: none; counter-reset: s; padding: 0 0 .9rem; }
+details.why ol li { counter-increment: s; position: relative; padding-left: 1.7rem; font-size: .88rem; line-height: 1.5; margin-top: .3rem; }
+details.why ol li::before { content: counter(s); position: absolute; left: 0; top: .15em; font-family: var(--mono); font-size: .66rem; color: var(--accent-ink); }
+details.why ol li code { font-family: var(--mono); font-size: .78rem; color: var(--graphite); background: var(--paper); border-radius: .3rem; padding: .1em .4em; white-space: normal; }
+.cnt { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: 1rem; }
+.cnt .n { font-family: var(--display); font-weight: 300; font-size: clamp(1.5rem, 2.2vw, 2.4rem); letter-spacing: -.03em; color: var(--graphite); line-height: 1; }
+.cnt .pb { flex: 1 1 8rem; height: 1px; background: var(--line); position: relative; min-width: 6rem; }
+.cnt .pb i { position: absolute; left: 0; top: -1px; height: 3px; background: #2E9C63; }
+.faq details { border-top: 1px solid var(--paper); }
+.faq details:first-child { border-top: 0; }
+.faq summary { cursor: pointer; list-style: none; padding: .8rem 0; font-family: var(--display); font-size: 1.08rem; letter-spacing: -.01em; color: var(--graphite); display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--mono); font-size: .9rem; color: var(--accent-ink); }
+.faq details[open] summary::after { content: "–"; }
+.faq p { font-size: .93rem; line-height: 1.5; max-width: 80ch; padding-bottom: .9rem; }
+.own-bar { display: none; align-items: center; gap: .6rem; margin-top: .5rem; flex-wrap: wrap; }
+.own-bar.on { display: flex; }
+
 @media (max-width: 1100px) {
   .split { grid-template-columns: minmax(0, 1fr); }
   .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -152,7 +198,8 @@ svg text { font-family: var(--mono); }
 }
 @media print {
   .tm { position: static; }
-  .tm-row, .noprint, input[type=range] { display: none !important; }
+  .tm-row, .noprint, .evp, input[type=range] { display: none !important; }
+  details.why > *, .faq details > * { display: block !important; }
   html { font-size: 11px; }
   body, html { background: #fff; }
   .c { break-inside: avoid; background: #fff; padding: .6rem 0; }

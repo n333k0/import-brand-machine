@@ -21,8 +21,11 @@
     <a href="#resultado">Resultado</a>
     <a href="#sensibilidad">Sensibilidad</a>
     <a href="#escenarios">Escenarios</a>
-    <a href="#formulas">Fórmulas</a>
+    <a href="#cuenta">De dónde sale</a>
+    <a href="#supuestos">Supuestos</a>
+    <a href="#preguntas">Preguntas</a>
   </nav>
+  <div class="own-bar noprint" id="ownBar"><span class="chip e-p" style="cursor:default" id="ownN"></span><span class="src">Los números de pantalla ya no son los del plan.</span><button class="btn" type="button" data-reset>Volver a valores con fuente</button></div>
   <div class="kp" aria-live="polite">
     <div><span>Costo puesto</span><b id="k1">—</b></div>
     <div><span>Antes de pauta</span><b id="k2">—</b></div>
@@ -42,6 +45,7 @@
     <div class="seg acc" id="presets"></div>
   </div>
   <p class="src" id="presetNota" style="grid-column:1/-1"></p>
+  <p class="src" style="grid-column:1/-1">Cada valor lleva un botón con su estado y su fuente: tocalo para leer el extracto, la cuenta y el link. Si cambiás un valor queda marcado en azul como <b>valor propio</b>, para que no se confunda con uno que tiene fuente.</p>
 </section>
 
 <section class="sec split" id="entradas">
@@ -49,15 +53,15 @@
 
   <div class="stack" id="resultado">
     <div class="grid g3">
-      <div class="c fig hl"><div class="l">Costo puesto por unidad</div><div class="v" id="o_landed">—</div><div class="s" id="o_landedA">—</div></div>
-      <div class="c fig"><div class="l">Contribución antes de pauta</div><div class="v" id="o_contrib">—</div><div class="s" id="o_contribS">—</div></div>
-      <div class="c fig"><div class="l">Contribución después de pauta</div><div class="v" id="o_neta">—</div><div class="s" id="o_netaS">—</div></div>
-      <div class="c fig"><div class="l">Margen sobre ingreso neto</div><div class="v" id="o_margen">—</div><div class="s" id="o_margenS">—</div></div>
-      <div class="c fig"><div class="l">Precio ÷ costo puesto</div><div class="v" id="o_mult">—</div><div class="s" id="o_multS">—</div></div>
-      <div class="c fig"><div class="l">CAC de equilibrio por orden</div><div class="v" id="o_becac">—</div><div class="s" id="o_becacS">—</div></div>
-      <div class="c fig"><div class="l">ROAS necesario</div><div class="v" id="o_roas">—</div><div class="s" id="o_roasS">—</div></div>
-      <div class="c fig"><div class="l">Caja para traer el pedido</div><div class="v" id="o_caja">—</div><div class="s" id="o_cajaS">—</div></div>
-      <div class="c fig"><div class="l">Órdenes para cubrir los fijos</div><div class="v" id="o_be">—</div><div class="s" id="o_beS">—</div></div>
+      <div class="c fig hl"><div class="l">Costo puesto por unidad</div><div class="v" id="o_landed">—</div><div class="s" id="o_landedA">—</div><button class="chip e-n noprint" type="button" data-why="landed" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Contribución antes de pauta</div><div class="v" id="o_contrib">—</div><div class="s" id="o_contribS">—</div><button class="chip e-n noprint" type="button" data-why="contrib" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Contribución después de pauta</div><div class="v" id="o_neta">—</div><div class="s" id="o_netaS">—</div><button class="chip e-n noprint" type="button" data-why="neta" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Margen sobre ingreso neto</div><div class="v" id="o_margen">—</div><div class="s" id="o_margenS">—</div><button class="chip e-n noprint" type="button" data-why="margen" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Precio ÷ costo puesto</div><div class="v" id="o_mult">—</div><div class="s" id="o_multS">—</div><button class="chip e-n noprint" type="button" data-why="mult" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">CAC de equilibrio por orden</div><div class="v" id="o_becac">—</div><div class="s" id="o_becacS">—</div><button class="chip e-n noprint" type="button" data-why="becac" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">ROAS necesario</div><div class="v" id="o_roas">—</div><div class="s" id="o_roasS">—</div><button class="chip e-n noprint" type="button" data-why="roas" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Caja para traer el pedido</div><div class="v" id="o_caja">—</div><div class="s" id="o_cajaS">—</div><button class="chip e-n noprint" type="button" data-why="caja" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Órdenes para cubrir los fijos</div><div class="v" id="o_be">—</div><div class="s" id="o_beS">—</div><button class="chip e-n noprint" type="button" data-why="be" style="margin-top:.6rem">¿De dónde sale?</button></div>
     </div>
 
     <div class="c">
@@ -104,49 +108,49 @@
       <button class="btn" type="button" id="bLink">Copiar link</button>
       <button class="btn" type="button" id="bCsv">Exportar CSV</button>
       <button class="btn" type="button" id="bPrint">Imprimir</button>
-      <button class="btn" type="button" id="bReset">Volver al base</button>
+      <button class="btn" type="button" data-reset>Volver a valores con fuente</button>
       <span class="src" id="msg" role="status" style="align-self:center"></span>
     </div>
     <div class="tw"><table class="t" id="tEsc"></table></div>
   </div>
 </section>
 
+<section class="sec" id="cuenta">
+  <div class="sh"><h2>¿De dónde sale este número?</h2><p>Cada resultado, paso a paso y con los valores cargados ahora. Está escrito para leerlo en voz alta.</p></div>
+  <div class="c" id="whyBox"></div>
+</section>
+
+<section class="sec" id="supuestos">
+  <div class="sh"><h2>Supuestos y validación</h2><p>Todo lo que la calculadora da por cierto, en qué estado está, quién lo puede confirmar y cómo. Tocá el estado para ver la fuente.</p></div>
+  <div class="c" id="supBox"></div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="sh"><h2>Preguntas que te pueden hacer</h2><p>Las que haría un socio desconfiado, con la respuesta corta y el link a la evidencia. Las cifras son las del escenario base del plan, no las que tengas cargadas arriba.</p></div>
+  <div class="c faq" id="faqBox"></div>
+</section>
+
 <section class="sec" id="formulas">
-  <div class="sh"><h2>Fórmulas y fuentes</h2></div>
-  <div class="grid g2">
-    <div class="c">
-      <h3>Cómo se calcula</h3>
+  <div class="sh"><h2>Fórmulas</h2></div>
+  <div class="c">
       <ul class="d">
         <li><b>Flete</b> = kg × tarifa por kg (courier o aéreo) o m³ × tarifa por m³ (marítimo). Con peso volumétrico activo, kg = el mayor entre el peso real y m³ × 167.</li>
         <li><b>CIF</b> = FOB + flete + seguro (% de FOB + flete) + despachante y terminal repartidos por unidad, si están "dentro de la base".</li>
-        <li><b>Derechos</b> = % × CIF. <b>Tasa de estadística</b> = % × CIF.</li>
-        <li><b>Base de IVA</b> = CIF + derechos + tasa. <b>IVA</b> y <b>percepciones</b> = % × esa base.</li>
+        <li><b>Derechos</b> = % × CIF. <b>Tasa de estadística</b> = % × CIF. <b>Base de IVA</b> = CIF + derechos + tasa. <b>IVA</b> y <b>percepciones</b> = % × esa base.</li>
         <li><b>Costo puesto</b> = CIF + derechos + tasa + IVA si lo tratás como costo + percepciones si las tratás como costo (+ fijos si están fuera de la base).</li>
         <li><b>Caja del pedido</b> = unidades × (CIF + derechos + tasa + IVA + percepciones), se recuperen o no, más el packaging.</li>
         <li><b>Ingreso neto</b> = precio efectivo ÷ (1 + IVA). Comisiones del canal, cobro y cuotas = % del precio con IVA. IIBB y devoluciones = % del ingreso neto.</li>
         <li><b>Contribución antes de pauta</b> = ingreso neto − costo puesto − packaging − armado − canal − cobro − cuotas − cargo fijo − envío − IIBB − devoluciones.</li>
-        <li><b>CAC de equilibrio</b> = contribución antes de pauta por orden. <b>ROAS necesario</b> = venta con IVA por orden ÷ CAC de equilibrio.</li>
-        <li><b>Órdenes para cubrir fijos</b> = costos fijos ÷ contribución por orden.</li>
+        <li><b>CAC de equilibrio</b> = contribución antes de pauta por orden. <b>ROAS necesario</b> = venta con IVA por orden ÷ CAC de equilibrio. <b>Órdenes para cubrir fijos</b> = costos fijos ÷ contribución por orden.</li>
       </ul>
-    </div>
-    <div class="c">
-      <h3>De dónde salen los valores</h3>
-      <ul class="d">
-        <li><span class="tg k">GTM</span> Plan INU v001 (<a class="lnk" href="../brands/inu-by-ikon/gtm-v001.html">gtm-v001</a>): FOB, pesos, tarifa de courier, packaging, comisiones, IIBB, devoluciones, CAC y tipo de cambio ARS 1.630.</li>
-        <li><span class="tg w">a confirmar con despachante</span> Derechos por rubro, tasa de estadística, percepciones y si aplican por courier. Fuente: research/02, que los da como no verificados.</li>
-        <li><span class="tg">est.</span> Estimación sin cotización: tarifa aérea, m³ por unidad, pesos de los productos que no son INU.</li>
-        <li><span class="tg w">sin verificar</span> Comisiones de Mercado Libre: 11,6–17,75% según categoría y provincia, y cargo fijo por unidad debajo de ARS 33.000 (blog de terceros, no la página oficial).</li>
-        <li>Mercado Pago publica 6,29% por cobro con acreditación al instante y, encima, 10,49% por ofrecer 3 cuotas sin interés o 18,69% por 6 (<a class="lnk" href="https://www.mercadopago.com.ar/herramientas-para-vender/link-de-pago">página de Mercado Pago</a>, vista el 30-11-2026, sin fecha de vigencia, más impuestos).</li>
-        <li>Tiendanube: costo por transacción 2% en plan Esencial con otro medio de pago, 0% con Pago Nube (<a class="lnk" href="https://www.tiendanube.com/planes-y-precios">planes y precios</a>, vista el 30-11-2026).</li>
-        <li>Límite de courier: US$ 3.000 FOB y 50 kg por envío (RG 5608/2024).</li>
-      </ul>
-    </div>
+      <p class="src" style="margin-top:.8rem">Son las fórmulas del plan INU, sección "Fórmulas y supuestos". <span id="fSrc"></span></p>
   </div>
 </section>
 </main>
 <footer class="ft">Import → Brand → Sell · herramientas · 30-11-2026 · estimación para planificar</footer>
 
 <script src="modelo.js"></script>
+<script src="evidencia.js"></script>
 <script>
 (function () {
   'use strict';
