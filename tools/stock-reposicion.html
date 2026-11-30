@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock y reposición · Import → Brand → Sell</title>
+<meta name="description" content="Planificador de stock y reposición para INU: stock por producto y color, venta semanal por escenario, plazos de courier y marítimo, punto de pedido, cantidad sugerida y caja inmovilizada.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../hub/hub.css">
+<link rel="stylesheet" href="tools.css">
+<style>
+.chip.e-f::before, .chip.e-q::before { background: #E0A100; }
+.st-ok { color: #2E7A4F; } .st-go { color: #B4442C; font-weight: 700; } .st-no { color: var(--grey-2); }
+.otab td .num { width: 4.6em; }
+.otab td:first-child { min-width: 9rem; }
+.dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .45em; vertical-align: baseline; }
+.warn li { font-size: .9rem; line-height: 1.45; padding: .45rem 0; border-top: 1px solid var(--paper); }
+.warn li:first-child { border-top: 0; }
+.warn b { font-weight: 700; color: #B4442C; }
+#chart svg { display: block; width: 100%; height: auto; }
+.flag { display: inline-block; font-family: var(--mono); font-size: .56rem; letter-spacing: .05em; text-transform: uppercase; background: #FFF1C9; color: #6B5100; border-radius: 999px; padding: .15em .55em; margin-left: .3em; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="tm">
+  <nav class="tm-row" aria-label="Herramientas">
+    <a class="home" href="index.html">Tablero</a>
+    <a href="calculadora.html">Calculadora</a>
+    <a href="validacion-precio.html">Validación de precio</a>
+    <a href="puntaje-producto.html">Puntaje</a>
+    <a href="stock-reposicion.html" aria-current="page">Stock</a>
+    <a href="plan-contenido.html">Contenido</a>
+    <a href="simulador-campana.html">Campaña</a>
+    <a href="costo-creativo.html">Costo creativo</a>
+    <span class="sep"></span>
+    <a href="#entradas">Supuestos</a>
+    <a href="#resultado">Reposición</a>
+    <a href="#linea">Línea de tiempo</a>
+    <a href="#cuenta">De dónde sale</a>
+    <a href="#supuestos">Validación</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="own-bar noprint"><span class="chip e-p" style="cursor:default" data-own-n></span><span class="src">Los números de pantalla ya no son los del plan.</span><button class="btn" type="button" data-restore>Volver a valores con fuente</button></div>
+  <div class="kp" aria-live="polite">
+    <div><span>Pedir ahora</span><b id="k1">—</b></div>
+    <div><span>Caja del pedido</span><b id="k2">—</b></div>
+    <div><span>Primer quiebre</span><b id="k3">—</b></div>
+    <div><span>Stock inmovilizado</span><b id="k4">—</b></div>
+  </div>
+</header>
+
+<main>
+<section class="ph">
+  <div class="meta"><span class="pill accent">Herramienta 04</span><span class="pill">INU · lote 1 en adelante</span><span class="pill warn">Estimación para planificar</span></div>
+  <h1>Stock y reposición</h1>
+  <p class="sub">Cuánto stock hay de cada producto y color, cuántas semanas cubre, cuándo hay que pedir y cuánto. Arranca con el lote 1 del plan (70 correas por color, 240 portabolsitas y 240 porta rastreadores, menos 40 kits para creadores), la venta del escenario base y la regla del plan: se pide cuando un color cubre menos de 7 semanas, 5 de courier más 2 de margen.</p>
+  <p class="aviso"><b>La venta es un supuesto de escenario, no un pronóstico.</b> El plan dice que las cantidades de los lotes 2 y 3 salen de la venta real y no de su tabla. Usá esta herramienta para ver cuándo se acerca el punto de pedido y cuánta caja va a pedir; reemplazá la venta por la real después de las primeras cuatro semanas.</p>
+  <noscript><p class="aviso" style="grid-column:1/-1">Esta página calcula en el navegador. Sin JavaScript se leen el método, las fórmulas y las fuentes de abajo, pero no los resultados.</p></noscript>
+  <div class="meta noprint" style="align-items:center"><span class="label">Escenario</span><div class="seg acc" data-seg="esc"><button type="button" data-v="lean">Lean</button><button type="button" data-v="base">Base</button><button type="button" data-v="amb">Ambicioso</button><button type="button" data-v="fijo">Ritmo fijo</button></div></div>
+  <div class="meta noprint" style="align-items:center"><span class="label">Vía de reposición</span><div class="seg" data-seg="ruta"><button type="button" data-v="courier">Courier comercial</button><button type="button" data-v="formal">Formal marítimo</button></div><span class="label" style="margin-left:.6rem">Simulación</span><div class="seg" data-seg="auto"><button type="button" data-v="1">Con reposición sugerida</button><button type="button" data-v="0">Sin reponer</button></div></div>
+  <p class="src" id="escNota" style="grid-column:1/-1"></p>
+</section>
+
+<section class="sec split" id="entradas">
+  <div class="stack" id="grupos"></div>
+
+  <div class="stack" id="resultado">
+    <div class="grid g3">
+      <div class="c fig hl"><div class="l">SKU para pedir ahora</div><div class="v" id="o_pedir">—</div><div class="s" id="o_pedirS">—</div><button class="chip e-n noprint" type="button" data-why="rop" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Caja para el pedido sugerido</div><div class="v" id="o_caja">—</div><div class="s" id="o_cajaS">—</div><button class="chip e-n noprint" type="button" data-why="caja" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Stock inmovilizado hoy</div><div class="v" id="o_inm">—</div><div class="s" id="o_inmS">—</div><button class="chip e-n noprint" type="button" data-why="inm" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Kits que se pueden armar hoy</div><div class="v" id="o_kits">—</div><div class="s" id="o_kitsS">—</div><button class="chip e-n noprint" type="button" data-why="kit" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Primer quiebre de stock</div><div class="v" id="o_q">—</div><div class="s" id="o_qS">—</div><button class="chip e-n noprint" type="button" data-why="quiebre" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Llegada si se pide hoy</div><div class="v" id="o_lleg">—</div><div class="s" id="o_llegS">—</div><button class="chip e-n noprint" type="button" data-why="plazo" style="margin-top:.6rem">¿De dónde sale?</button></div>
+    </div>
+
+    <div class="c">
+      <h3>Reposición por producto y color <small id="tabSub"></small></h3>
+      <div class="tw"><table class="t" id="tRep"></table></div>
+      <p class="src" style="margin-top:.8rem">Punto de pedido = venta prevista durante el plazo de entrega más las semanas de margen. Sugerido = lo que falta para cubrir además el período de cobertura, redondeado al mínimo por color del proveedor. El kit no se compra: se arma con una correa, un portabolsitas y un porta rastreador, y la caja se imprime en Buenos Aires.</p>
+    </div>
+
+    <div class="c">
+      <h3>Avisos <small>lo que la simulación marca</small></h3>
+      <ul class="warn" id="warn"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="linea">
+  <div class="sh"><h2>Línea de tiempo del stock</h2><p>Stock al cierre de cada semana, por color. Los triángulos son llegadas; los puntos rojos sobre el eje son semanas con venta perdida. Elegí el producto.</p></div>
+  <div class="c">
+    <div class="seg noprint" data-seg="ver" style="margin-bottom:.9rem"><button type="button" data-v="correa">Correa</button><button type="button" data-v="collar">Collar</button><button type="button" data-v="arnes">Arnés</button><button type="button" data-v="pb">Portabolsitas</button><button type="button" data-v="pr">Porta rastreador</button></div>
+    <div id="chart" role="img" aria-label="Stock por semana"></div>
+    <div class="lg l4" id="chartLg"></div>
+    <div class="btns noprint" style="margin-top:1.1rem">
+      <button class="btn solid" type="button" id="bCsv">Exportar CSV</button>
+      <button class="btn" type="button" id="bLink">Copiar link</button>
+      <button class="btn" type="button" id="bPrint">Imprimir</button>
+      <button class="btn" type="button" data-restore>Volver a valores con fuente</button>
+      <span class="src" id="msg" role="status" style="align-self:center"></span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cuenta">
+  <div class="sh"><h2>¿De dónde sale este número?</h2><p>Paso a paso con los valores cargados ahora, tomando como ejemplo la primera fila de la tabla.</p></div>
+  <div class="c" id="whyBox"></div>
+</section>
+
+<section class="sec" id="supuestos">
+  <div class="sh"><h2>Supuestos y validación</h2><p>Todo lo que el planificador da por cierto, en qué estado está, quién lo puede confirmar y cómo. Tocá el estado para ver la fuente.</p></div>
+  <div class="c" id="supBox"></div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="sh"><h2>Preguntas que te pueden hacer</h2><p>Con las cifras del escenario base del plan, no las que tengas cargadas.</p></div>
+  <div class="c faq" id="faqBox"></div>
+</section>
+
+<section class="sec" id="formulas">
+  <div class="sh"><h2>Método</h2></div>
+  <div class="c">
+    <ul class="d">
+      <li><b>Órdenes por semana</b> = órdenes del mes del escenario × 7 ÷ días del mes × ajuste. Las 40 órdenes de pre-venta de febrero se entregan la semana en que llega el lote 1.</li>
+      <li><b>Venta por fila</b>: correa de un color = (órdenes con kit + órdenes de correa suelta) × parte del color. Portabolsitas y porta rastreador = órdenes con kit + venta suelta. Collar y arnés = órdenes × tasa de agregado × parte del color.</li>
+      <li><b>Punto de pedido</b> = suma de la venta prevista de las próximas (plazo + margen) semanas. <b>Stock objetivo</b> = suma de las próximas (plazo + margen + cobertura) semanas.</li>
+      <li><b>Sugerido</b> = stock objetivo − stock disponible − pedidos en camino, redondeado hacia arriba al múltiplo de 10 y nunca menos que el mínimo por color.</li>
+      <li><b>Año Nuevo Chino</b>: si la producción del pedido cae dentro del cierre de fábricas, la llegada se corre las semanas indicadas.</li>
+      <li><b>Caja</b> = unidades × lo que se paga al importar por unidad (FOB, flete, derechos, tasa, IVA y percepciones), con el modelo de la <a href="calculadora.html">calculadora</a>. <b>Stock inmovilizado</b> = unidades en depósito × costo puesto.</li>
+    </ul>
+    <p class="src" style="margin-top:.8rem">Fuentes: plan INU v001, secciones "Stock y punto de reposición", "Importación: courier contra formal", "Tamaño del primer pedido", "El año completo en el escenario base" y "KPIs y tablero"; research/02 para los topes de courier.</p>
+  </div>
+</section>
+</main>
+<footer class="ft">Import → Brand → Sell · herramientas · 30-11-2026 · estimación para planificar</footer>
+
+<script src="modelo.js"></script>
+<script src="evidencia.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = M.fmt, $ = function (id) { return document.getElementById(id); }, GTM = E.GTM;
+  E.EST.f = 'A confirmar'; E.EST.q = 'A cotizar';
+  var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+  /* ---------- fuentes propias de esta herramienta ---------- */
+  E.SRC['gtm-stock'] = { c: 'Plan INU', t: 'Plan INU v001 · Stock y punto de reposición', h: GTM + '#operaciones', f: '30-11-2026',
+    x: 'Lote 1: courier, 2 envíos, 280 correas, se pide 11 ene, llega ~17 feb. Lote 2: 280, se pide 15 mar, llega ~20 abr. Lote 3: 420 + 60 collares, ~1 may a ~5 jun. Formal 1: ~1.200 + collar, arnés, TINY; 1ª semana de jun a principios de sep. Regla de reposición: se pide cuando el stock de un color cubre menos de 7 semanas de venta (5 de plazo del courier más 2 de margen). Con 25 órdenes por semana repartidas en cuatro colores, son unas 42 correas por color. Las cantidades salen de la venta real, no de esta tabla.' };
+  E.SRC['gtm-imp'] = { c: 'Plan INU', t: 'Plan INU v001 · Importación: courier contra formal', h: GTM + '#operaciones', f: '30-11-2026',
+    x: 'Courier comercial (lotes 1 a 3): producción 15–25 días est.; tránsito y aduana 10–20 días puerta a puerta est.; total desde la orden 4–6 semanas. Formal con despachante (fase 3): producción 30 días est.; 45–60 días por mar más 10–15 de despacho est.; total unos 3 meses. Kit puesto base: US$ 13,99 courier, US$ 8,98 formal.' };
+  E.SRC['gtm-cny'] = { c: 'Plan INU', t: 'Plan INU v001 · Roadmap, hitos', h: GTM + '#roadmap', f: '30-11-2026',
+    x: 'Hitos: Año Nuevo Chino 6/2. El calendario supone que el lote 1 sale de China antes del Año Nuevo Chino (6 de febrero de 2027). Si no sale, todo lo que sigue se corre cuatro o cinco semanas. El scorecard de proveedor pide "fecha de despacho escrita en la orden".' };
+  E.SRC['gtm-lote1'] = { c: 'Plan INU', t: 'Plan INU v001 · Tamaño del primer pedido', h: GTM + '#operaciones', f: '30-11-2026',
+    x: 'Lote 1: 280 correas, 240 portabolsitas, 240 porta rastreadores. Cuatro colores con 70 correas cada uno. Alcanza para 240 kits y 40 correas sueltas; 40 kits se reservan para creadores, fotos y reposición de fallas, y quedan unas 240 unidades vendibles. 70 por color suele estar cerca del mínimo por color de una soga a medida (est.). Se vende en 8–10 semanas al ritmo del escenario base.' };
+  E.SRC['gtm-anual'] = { c: 'Plan INU', t: 'Plan INU v001 · El año completo en el escenario base', h: GTM + '#presupuesto', f: '30-11-2026',
+    x: 'Órdenes por mes, escenario base: dic 0, ene 0, feb 40, mar 90, abr 110, may 120, jun 150, jul 150, ago 160, sep 160, oct 220, nov 240, dic 27 300; total 1.740. Mezcla 65% kits y 35% correas sueltas. Órdenes supuestas hasta el 31 de mayo: lean 125, base 360, ambicioso 650.' };
+  E.SRC['gtm-kpi'] = { c: 'Plan INU', t: 'Plan INU v001 · KPIs y tablero', h: GTM + '#kpis', f: '30-11-2026',
+    x: 'Órdenes por semana: 20 en marzo, 25 en abril, 27 en mayo. Semanas de stock por color: 7 o más; si un color baja de 7 semanas y pasó el gate, se repone; si supera 16 semanas, se retira en el drop siguiente. Órdenes con kit: 65%, mínimo 55%.' };
+  E.SRC['gtm-esc'] = { c: 'Plan INU', t: 'Plan INU v001 · Oferta: escalera de productos y drops', h: GTM + '#oferta', f: '30-11-2026',
+    x: 'Collar trenzado ARS 22.000 est.: prueba chica de 60 unidades en el lote 3 (jun). Arnés de soga ARS 38.000 est.: importación formal (sep–oct). Salimos con cuatro colores: Costanera cobalto, Chacarita rosa chicle, Palermo salvia y Villa Crespo mandarina; los elige el voto de la lista de espera. Cada 8–10 semanas entran dos colores en tirada corta de 60–70 correas por color. Scorecard de proveedor: "Acepta 60–70 por color".' };
+  E.SRC['comp-arnes'] = { c: 'Competencia', t: 'Competencia v001 · Lo que haría mañana', h: '../brands/inu-by-ikon/competencia-v001.html', f: '30-11-2026',
+    x: 'Los avisos que más duran venden arnés: el activo más viejo es el arnés antitirón de Hund (desde el 10-07-2025). Adelantaría el arnés de la Fase 2 al lanzamiento [HECHO + SUPOSICIÓN]. Mediana de arnés de diseño ARS 59.800; collar de diseño ARS 21.000.' };
+
+  /* ---------- productos ---------- */
+  var COLS = [['Costanera', '#07399C'], ['Chacarita', '#FB2980'], ['Palermo', '#91977B'], ['Villa Crespo', '#FC6A21']];
+  var SKU = [
+    { id: 'correa', n: 'Correa manos libres', col: true, fob: 4.40, peso: 0.25, vol: 0.0015, ini: 60, src: 'gtm-sup', est: 'e' },
+    { id: 'collar', n: 'Collar trenzado', col: true, fob: 1.50, peso: 0.08, vol: 0.0004, ini: 0, src: 'propio', est: 's' },
+    { id: 'arnes', n: 'Arnés de soga', col: true, fob: 5.00, peso: 0.20, vol: 0.002, ini: 0, src: 'propio', est: 's' },
+    { id: 'pb', n: 'Portabolsitas', col: false, fob: 1.30, peso: 0.05, vol: 0.0003, ini: 200, src: 'gtm-sup', est: 'e' },
+    { id: 'pr', n: 'Porta rastreador', col: false, fob: 0.50, peso: 0.02, vol: 0.0002, ini: 200, src: 'gtm-sup', est: 'e' }
+  ];
+  var MENS = { 1: 40, 2: 90, 3: 110, 4: 120, 5: 150, 6: 150, 7: 160, 8: 160, 9: 220, 10: 240, 11: 300 }; // índice de mes 2027 (0 = ene)
+  var ESC = { lean: 125 / 360, base: 1, amb: 650 / 360 };
+
+  /* [clave, etiqueta, unidad, min, max, paso, default, nota, estado, fuente, quién valida, cómo, cuenta] */
+  var GR = [
+    { t: 'Venta', f: [
+      ['ajuste', 'Ajuste sobre el escenario', '%', 20, 300, 5, 100, 'Multiplica las órdenes del escenario. 100% = como está en el plan.', 'e', 'gtm-anual', 'Test de mercado', 'Reemplazar por las órdenes reales de las primeras 4 semanas.', 'Lean = base × 125 ÷ 360; ambicioso = base × 650 ÷ 360 (órdenes al 31 de mayo de cada tier).'],
+      ['fijo', 'Órdenes por semana (ritmo fijo)', 'órd.', 1, 150, 1, 25, 'Solo en "Ritmo fijo". 25 es el ejemplo de la regla del plan.', 'e', 'gtm-stock', 'Test de mercado', 'Órdenes reales promedio de las últimas 4 semanas.'],
+      ['kit', 'Órdenes con kit', '%', 0, 100, 1, 65, 'El resto son correas sueltas. Mínimo del plan: 55%.', 'e', 'gtm-kpi', 'Test de mercado', 'Órdenes con kit ÷ órdenes totales en la tienda.'],
+      ['rCollar', 'Collar por orden', '%', 0, 60, 1, 0, 'Agregado. El plan lo prueba con 60 unidades en el lote 3.', 'e', 'gtm-esc', 'Test de mercado', 'Medir el agregado cuando el collar esté en la tienda.'],
+      ['rArnes', 'Arnés por orden', '%', 0, 60, 1, 0, 'El plan lo trae en la importación formal; competencia propone adelantarlo.', 'e', 'comp-arnes', 'Fundador', 'Decidir si el arnés entra antes; después medir.'],
+      ['rPb', 'Portabolsitas suelto por orden', '%', 0, 60, 1, 0, 'Agregado en el checkout. El plan no lo proyecta: arranca en 0.', 'e', 'propio', 'Test de mercado', 'Unidades sueltas vendidas ÷ órdenes.'],
+      ['rPr', 'Porta rastreador suelto por orden', '%', 0, 60, 1, 0, 'Igual que el portabolsitas.', 'e', 'propio', 'Test de mercado', 'Unidades sueltas vendidas ÷ órdenes.']
+    ] },
+    { t: 'Colores', f: [
+      ['c0', 'Costanera cobalto', '%', 0, 100, 1, 25, '', 'e', 'gtm-esc', 'Lista de espera', 'Resultado del voto de color (cierra el 3 de enero).', 'Sin datos de venta, el plan pide 70 por color: reparto parejo.'],
+      ['c1', 'Chacarita rosa chicle', '%', 0, 100, 1, 25, '', 'e', 'gtm-esc', 'Lista de espera', 'Resultado del voto de color.'],
+      ['c2', 'Palermo salvia', '%', 0, 100, 1, 25, '', 'e', 'gtm-esc', 'Lista de espera', 'Resultado del voto de color.'],
+      ['c3', 'Villa Crespo mandarina', '%', 0, 100, 1, 25, 'Si no suman 100 se normalizan.', 'e', 'gtm-esc', 'Lista de espera', 'Resultado del voto de color.']
+    ] },
+    { t: 'Plazos e importación', f: [
+      ['lCour', 'Plazo courier, de la orden a la llegada', 'sem.', 2, 12, 1, 5, 'El plan da 4–6 semanas y usa 5 para la regla.', 'e', 'gtm-imp', 'Proveedor y courier', 'Fecha de despacho escrita en la orden y tracking del lote 1: medir días reales.'],
+      ['lFor', 'Plazo formal marítimo', 'sem.', 6, 26, 1, 13, '30 días de producción + 45–60 de mar + 10–15 de despacho = 12–15 semanas.', 'e', 'gtm-imp', 'Despachante y agente de cargas', 'Cotización con tiempos de tránsito Shenzhen–Buenos Aires y despacho.'],
+      ['pCour', 'Producción (courier)', 'sem.', 1, 8, 1, 3, '15–25 días. Sirve para ver si el pedido cae en el Año Nuevo Chino.', 'e', 'gtm-imp', 'Proveedor', 'Plazo de producción escrito en la orden de compra.'],
+      ['pFor', 'Producción (formal)', 'sem.', 1, 10, 1, 4, '30 días est.', 'e', 'gtm-imp', 'Proveedor', 'Plazo de producción escrito en la orden de compra.'],
+      ['cnyAntes', 'Cierre de fábricas antes del Año Nuevo Chino', 'sem.', 0, 4, 1, 1, 'Año Nuevo Chino: 6 de febrero de 2027.', 'f', 'propio', 'Proveedor', 'Preguntar a cada proveedor qué días cierra y la fecha del último despacho.'],
+      ['cnyDesp', 'Cierre de fábricas después', 'sem.', 0, 6, 1, 3, '', 'f', 'propio', 'Proveedor', 'Igual que arriba.'],
+      ['cnyAtraso', 'Atraso si la producción cae en el cierre', 'sem.', 0, 8, 1, 4, 'El plan: "todo lo que sigue se corre cuatro o cinco semanas".', 'e', 'gtm-cny', 'Proveedor', 'Fecha de despacho escrita en la orden.']
+    ] },
+    { t: 'Regla de reposición', f: [
+      ['ss', 'Semanas de margen (stock de seguridad)', 'sem.', 0, 8, 1, 2, '5 de plazo + 2 de margen = 7 semanas: la regla del plan.', 'e', 'gtm-stock', 'Fundador', 'Ajustar con la variación real de la venta semanal y de los plazos.'],
+      ['cob', 'Semanas que cubre cada pedido', 'sem.', 2, 20, 1, 8, 'El lote 1 se vende en 8–10 semanas; los drops entran cada 8–10.', 'e', 'gtm-lote1', 'Fundador', 'Equilibrar flete y caja: más semanas, menos envíos y más plata parada.'],
+      ['moqC', 'Mínimo por color (correa, collar, arnés)', 'u', 0, 300, 10, 60, 'El scorecard pide un proveedor que acepte 60–70 por color.', 'e', 'gtm-esc', 'Proveedor', 'Mínimo por color escrito en la cotización final.'],
+      ['moqA', 'Mínimo por pedido (accesorios)', 'u', 0, 500, 10, 100, 'Sin dato en el plan.', 'e', 'propio', 'Proveedor', 'Preguntar el mínimo del portabolsitas y del porta rastreador.'],
+      ['horiz', 'Semanas a simular', 'sem.', 8, 52, 1, 26, '', 'e', 'propio', 'Fundador', 'Es solo el largo del gráfico.']
+    ] },
+    { t: 'Stock inicial y costos', f: [
+      ['fx', 'Tipo de cambio', 'ARS/USD', 800, 3000, 5, 1630, 'Dólar oficial vendedor.', 'v', 'bna', 'Fundador', 'Banco Nación el día que se paga.'],
+      ['fobCollar', 'FOB del collar', 'USD', 0.3, 10, 0.05, 1.5, 'Sin cotización: es un número de partida.', 's', 'propio', 'Proveedor', 'Cotizar el collar trenzado con la misma soga.'],
+      ['fobArnes', 'FOB del arnés', 'USD', 1, 20, 0.1, 5, 'Sin cotización: es un número de partida.', 's', 'propio', 'Proveedor', 'Cotizar el arnés de soga para 280 unidades.']
+    ] }
+  ];
+  var DEF = { esc: 'base', ruta: 'courier', auto: '1', ver: 'correa', ini: '2027-02-15' };
+  GR.forEach(function (g) { g.f.forEach(function (f) { DEF[f[0]] = f[6]; }); });
+  SKU.forEach(function (k) { if (k.col) COLS.forEach(function (c, i) { DEF['o_' + k.id + i] = k.ini; }); else DEF['o_' + k.id] = k.ini; });
+  var S = {}; for (var k0 in DEF) S[k0] = DEF[k0];
+  var META = {}; GR.forEach(function (g) { g.f.forEach(function (f) { META[f[0]] = f; }); });
+
+  /* ---------- controles ---------- */
+  function chipFor(f) { return E.chip(f[8], f[9], 'f:' + f[0]); }
+  function fieldHtml(f) {
+    var k = f[0];
+    E.X['f:' + k] = function () { return E.esc('Valor con fuente: ' + String(f[6]).replace('.', ',') + ' ' + f[2] + (+S[k] !== +f[6] ? '\nValor cargado ahora: ' + String(S[k]).replace('.', ',') + ' (valor propio)' : '') + (f[12] ? '\n\n' + f[12] : '') + '\n\nQuién lo valida: ' + f[10] + '. ' + f[11]); };
+    return '<div class="f"><label for="i_' + k + '">' + f[1] + ' <span data-own-for="i_' + k + '">' + chipFor(f) + '</span></label><span class="nw"><input class="num" type="number" inputmode="decimal" step="any" min="0" id="i_' + k + '" data-k="' + k + '" data-def="' + f[6] + '" value="' + f[6] + '"><i>' + f[2] + '</i></span>' +
+      '<input type="range" data-r="' + k + '" min="' + f[3] + '" max="' + f[4] + '" step="' + f[5] + '" value="' + f[6] + '" aria-label="' + E.esc(f[1]) + '">' + (f[7] ? '<div class="nt">' + f[7] + '</div>' : '') + '</div>';
+  }
+  function build() {
+    var h = '';
+    GR.forEach(function (g) { h += '<div class="c"><h3>' + g.t + '</h3>' + g.f.map(fieldHtml).join('') + '</div>'; });
+    E.X['f:ini'] = function () { return E.esc('Lote 1: 280 correas = 70 por color; 240 portabolsitas y 240 porta rastreadores.\nMenos 40 kits para creadores, fotos y fallas: 60 correas por color, 200 portabolsitas y 200 porta rastreadores.\nLas 40 correas sueltas (10 por color) quedan dentro de las 60.'); };
+    h += '<div class="c"><h3>Stock al inicio <small>unidades vendibles</small></h3><div class="f" style="grid-template-columns:minmax(0,1fr) auto"><label for="i_ini">Semana 1 empieza el <span>' + E.chip('e', 'gtm-stock') + '</span></label><input class="num wide" type="date" id="i_ini" value="' + DEF.ini + '"><div class="nt">El lote 1 llega cerca del 17 de febrero de 2027.</div></div>' +
+      '<div class="tw"><table class="t otab"><thead><tr><th>Producto</th>' + COLS.map(function (c) { return '<th><span class="dot" style="background:' + c[1] + '"></span>' + c[0] + '</th>'; }).join('') + '</tr></thead><tbody>';
+    SKU.forEach(function (s) {
+      h += '<tr><td>' + s.n + ' ' + E.chip(s.ini ? 'e' : 'e', s.ini ? 'gtm-lote1' : 'gtm-esc', s.ini ? 'f:ini' : '') + '</td>';
+      if (s.col) COLS.forEach(function (c, i) { var k = 'o_' + s.id + i; h += '<td><input class="num" type="number" min="0" step="1" id="i_' + k + '" data-k="' + k + '" data-def="' + s.ini + '" value="' + s.ini + '" aria-label="' + s.n + ' ' + c[0] + '"></td>'; });
+      else h += '<td colspan="4" style="text-align:left"><input class="num" type="number" min="0" step="1" id="i_o_' + s.id + '" data-k="o_' + s.id + '" data-def="' + s.ini + '" value="' + s.ini + '" aria-label="' + s.n + '"> <span class="src">sin color</span></td>';
+      h += '</tr>';
+    });
+    h += '</tbody></table></div></div>';
+    $('grupos').innerHTML = h;
+  }
+
+  /* ---------- fechas ---------- */
+  function pd(s) { var p = String(s).split('-'); var d = new Date(Date.UTC(+p[0], (+p[1] || 1) - 1, +p[2] || 1)); return isNaN(d) ? pd(DEF.ini) : d; }
+  function add(d, n) { return new Date(d.getTime() + n * 864e5); }
+  function fd(d) { return d.getUTCDate() + ' ' + MES[d.getUTCMonth()] + (d.getUTCFullYear() !== 2027 ? ' ' + d.getUTCFullYear() : ''); }
+  var CNY = Date.UTC(2027, 1, 6);
+
+  /* ---------- modelo ---------- */
+  function ordenesSemana(w, d0) {
+    var d = add(d0, w * 7), f = S.ajuste / 100, extra = 0;
+    if (S.esc === 'fijo') return S.fijo * f;
+    var m = d.getUTCMonth(), y = d.getUTCFullYear(), idx = (y - 2027) * 12 + m;
+    if (w === 0 && idx <= 1 && d0 <= Date.UTC(2027, 1, 28)) extra = 40; // pre-venta: se entrega la semana de llegada
+    var mens = idx < 2 ? 0 : (idx > 11 ? 300 : MENS[idx]);
+    var dias = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return (mens * 7 / dias + extra) * ESC[S.esc] * f;
+  }
+  function filas() {
+    var tot = S.c0 + S.c1 + S.c2 + S.c3 || 1, R = [];
+    SKU.forEach(function (s) {
+      if (s.col) COLS.forEach(function (c, i) { R.push({ sku: s, c: i, cn: c[0], hex: c[1], key: 'o_' + s.id + i, share: S['c' + i] / tot }); });
+      else R.push({ sku: s, c: -1, cn: '—', hex: s.id === 'pb' ? '#2A2A2A' : '#9A9A9A', key: 'o_' + s.id, share: 1 });
+    });
+    return R;
+  }
+  function demanda(r, O) {
+    var kit = O * S.kit / 100, suelta = O - kit;
+    switch (r.sku.id) {
+      case 'correa': return O * r.share;
+      case 'collar': return O * S.rCollar / 100 * r.share;
+      case 'arnes': return O * S.rArnes / 100 * r.share;
+      case 'pb': return kit + O * S.rPb / 100;
+      case 'pr': return kit + O * S.rPr / 100;
+    }
+    return 0;
+  }
+  function costo(s) {
+    var fob = s.id === 'collar' ? S.fobCollar : s.id === 'arnes' ? S.fobArnes : s.fob;
+    var o = { fob: fob, peso: s.peso, vol: s.vol, fx: S.fx, unidades: 1000, pack: 0 };
+    if (S.ruta === 'formal') { o.modo = 'mar'; o.despachante = 500; o.terminal = 300; o.ivaTrat = 'credito'; o.percTrat = 'credito'; }
+    var r = M.calc(M.mk(o));
+    return { landed: r.landed, caja: r.cajaU, fob: fob, kg: s.peso };
+  }
+  var CNYS = [Date.UTC(2027, 1, 6), Date.UTC(2028, 0, 26)];
+  function cnyHit(dOrden, prodW) {
+    var a = dOrden.getTime(), b = a + prodW * 7 * 864e5;
+    return CNYS.some(function (cn) { return a <= cn + S.cnyDesp * 7 * 864e5 && b >= cn - S.cnyAntes * 7 * 864e5; });
+  }
+  function plazo(dOrden) {
+    var L = S.ruta === 'formal' ? S.lFor : S.lCour, P = S.ruta === 'formal' ? S.pFor : S.pCour, hit = cnyHit(dOrden, P);
+    return { L: Math.round(L + (hit ? S.cnyAtraso : 0)), base: Math.round(L), hit: hit };
+  }
+  /* si pedir unas semanas más tarde hace llegar antes (cierre de fábricas), conviene esperar */
+  function mejor(d0, w) {
+    var now = w + plazo(add(d0, w * 7)).L, best = now, bj = 0;
+    for (var j = 1; j <= 8; j++) { var a = w + j + plazo(add(d0, (w + j) * 7)).L; if (a < best) { best = a; bj = j; } }
+    return { now: now, best: best, j: bj, esperar: best < now };
+  }
+  function redondeo(need, r) { if (need <= 0) return 0; var q = Math.ceil(need / 10) * 10; var moq = r.sku.col ? S.moqC : S.moqA; return Math.max(q, moq); }
+
+  function simular() {
+    var d0 = pd(S.ini), H = Math.round(S.horiz), O = [], w;
+    for (w = 0; w < H + 40; w++) O.push(ordenesSemana(w, d0));
+    var L0 = plazo(d0), ss = Math.round(S.ss), cob = Math.round(S.cob);
+    return { d0: d0, H: H, O: O, L0: L0, rows: filas().map(function (r) {
+      var dem = O.map(function (o) { return demanda(r, o); });
+      function suma(a, n) { var t = 0; for (var i = a; i < a + n; i++) t += dem[i] || 0; return t; }
+      var cst = costo(r.sku), stock = +S[r.key] || 0, pipe = {}, serie = [], lost = [], llegadas = [], pedidos = [], primer = -1, perdido = 0;
+      /* decisión de hoy */
+      var b0 = mejor(d0, 0), rop0 = suma(0, L0.L + ss), obj0 = suma(0, L0.L + ss + cob), need0 = obj0 - stock, cruza0 = stock <= rop0 && dem.slice(0, 8).some(function (x) { return x > 0; }), q0 = cruza0 && !b0.esperar ? redondeo(need0, r) : 0, espera0 = cruza0 && b0.esperar ? b0.j : 0;
+      var q0si = redondeo(need0, r);
+      var d4 = suma(0, 4) / 4, cobS = d4 > 0 ? stock / d4 : Infinity;
+      /* cuándo cruza el punto de pedido sin reponer */
+      var cruce = -1, st2 = stock;
+      for (w = 0; w < H; w++) { var Lw = plazo(add(d0, w * 7)).L; if (st2 <= suma(w, Lw + ss) && suma(w, Lw + ss) > 0 && !mejor(d0, w).esperar) { cruce = w; break; } st2 = Math.max(0, st2 - dem[w]); }
+      for (w = 0; w < H; w++) {
+        stock += pipe[w] || 0; if (pipe[w]) llegadas.push([w, pipe[w]]);
+        if (S.auto === '1') {
+          var enCamino = 0; for (var k in pipe) if (+k > w) enCamino += pipe[k];
+          var pl = plazo(add(d0, w * 7)), rop = suma(w, pl.L + ss);
+          if (rop > 0 && stock + enCamino <= rop && !mejor(d0, w).esperar) { var q = redondeo(suma(w, pl.L + ss + cob) - stock - enCamino, r); if (q > 0) { pipe[w + pl.L] = (pipe[w + pl.L] || 0) + q; pedidos.push([w, q, w + pl.L, pl.hit]); } }
+        }
+        var vend = Math.min(stock, dem[w]), lo = dem[w] - vend; stock -= vend;
+        if (lo > 0.05) { if (primer < 0) primer = w; perdido += lo; }
+        serie.push(stock); lost.push(lo);
+      }
+      return { r: r, dem: dem, cst: cst, ini: +S[r.key] || 0, rop0: rop0, obj0: obj0, q0: q0, espera0: espera0, b0: b0, q0si: q0si, d4: d4, cobS: cobS, cruce: cruce, serie: serie, lost: lost, llegadas: llegadas, pedidos: pedidos, primer: primer, perdido: perdido };
+    }) };
+  }
+
+  /* ---------- render ---------- */
+  var R;
+  function n1(x) { return isFinite(x) ? (Math.round(x * 10) / 10).toLocaleString('es-AR') : '—'; }
+  function render() {
+    R = simular();
+    var d0 = R.d0, act = R.rows.filter(function (x) { return x.dem.slice(0, R.H).some(function (v) { return v > 0; }) || x.ini > 0; });
+    var pedir = R.rows.filter(function (x) { return x.q0 > 0; }), cajaU = 0, cajaQ = 0, kg = 0, fob = 0, inm = 0;
+    pedir.forEach(function (x) { cajaU += x.q0 * x.cst.caja; cajaQ += x.q0; kg += x.q0 * x.cst.kg; fob += x.q0 * x.cst.fob; });
+    R.rows.forEach(function (x) { inm += x.ini * x.cst.landed; });
+    var q = R.rows.filter(function (x) { return x.primer >= 0; }).sort(function (a, b) { return a.primer - b.primer; });
+    var kits = Math.min(R.rows.filter(function (x) { return x.r.sku.id === 'correa'; }).reduce(function (a, x) { return a + x.ini; }, 0), +S.o_pb, +S.o_pr);
+    var kitSem = R.O.slice(0, 4).reduce(function (a, b) { return a + b; }, 0) / 4 * S.kit / 100;
+    var envios = Math.max(Math.ceil(fob / 3000), Math.ceil(kg / 50));
+
+    $('k1').textContent = pedir.length + (pedir.length === 1 ? ' SKU' : ' SKU');
+    $('k2').textContent = F.usd0(cajaU);
+    $('k3').textContent = q.length ? fd(add(d0, q[0].primer * 7)) : 'No hay';
+    $('k3').classList.toggle('neg', q.length > 0);
+    $('k4').textContent = F.usd0(inm);
+    $('o_pedir').textContent = String(pedir.length);
+    $('o_pedirS').textContent = pedir.length ? pedir.map(function (x) { return x.r.sku.n + (x.c >= 0 ? ' ' + x.r.cn : ''); }).join(' · ') : 'Ningún producto cruzó su punto de pedido esta semana.';
+    $('o_caja').textContent = F.usd0(cajaU);
+    $('o_cajaS').textContent = pedir.length ? F.n0(cajaQ) + ' unidades · ' + F.ars(cajaU * S.fx) + (S.ruta === 'courier' ? ' · ' + envios + (envios === 1 ? ' envío' : ' envíos') + ' de courier (tope US$ 3.000 FOB y 50 kg)' : '') : 'Sin pedido sugerido hoy';
+    $('o_inm').textContent = F.usd0(inm);
+    $('o_inmS').textContent = F.ars(inm * S.fx) + ' a costo puesto (' + (S.ruta === 'courier' ? 'courier' : 'formal') + ')';
+    $('o_kits').textContent = F.n0(kits);
+    $('o_kitsS').textContent = kitSem > 0 ? 'Cubren ' + n1(kits / kitSem) + ' semanas a ' + n1(kitSem) + ' kits por semana' : 'Sin venta de kits en el escenario';
+    $('o_q').textContent = q.length ? fd(add(d0, q[0].primer * 7)) : 'No hay';
+    $('o_q').classList.toggle('neg', q.length > 0);
+    $('o_qS').textContent = q.length ? q[0].r.sku.n + (q[0].c >= 0 ? ' ' + q[0].r.cn : '') + ' · ' + F.n0(q.reduce(function (a, x) { return a + x.perdido; }, 0)) + ' unidades sin stock en ' + R.H + ' semanas' : 'En ' + R.H + ' semanas no falta nada' + (S.auto === '1' ? ' con la reposición sugerida' : '');
+    $('o_lleg').textContent = fd(add(d0, R.L0.L * 7));
+    $('o_llegS').textContent = R.L0.L + ' semanas por ' + (S.ruta === 'courier' ? 'courier' : 'marítimo') + (R.L0.hit ? ' · incluye ' + S.cnyAtraso + ' de atraso por el Año Nuevo Chino' : ' · sin cruce con el Año Nuevo Chino');
+    var nt = { lean: 'Lean: las órdenes del plan base × 125 ÷ 360.', base: 'Base: 40 órdenes de pre-venta en febrero, 90 en marzo, 110 en abril, 120 en mayo, 150 en junio y julio.', amb: 'Ambicioso: las órdenes del plan base × 650 ÷ 360.', fijo: 'Ritmo fijo: ' + S.fijo + ' órdenes por semana todas las semanas.' };
+    $('escNota').innerHTML = nt[S.esc] + ' ' + E.chip('e', S.esc === 'fijo' ? 'gtm-stock' : 'gtm-anual') + (S.ajuste !== 100 ? ' Ajuste aplicado: ' + S.ajuste + '%.' : '');
+
+    /* tabla */
+    var h = '<thead><tr><th>Producto</th><th>Hoy</th><th>Venta/sem.</th><th>Cubre</th><th>Punto de pedido</th><th>Pedir</th><th>Cruza el punto</th><th>Primer quiebre</th><th>Caja, USD</th></tr></thead><tbody>';
+    R.rows.forEach(function (x) {
+      var sin = !x.dem.slice(0, R.H).some(function (v) { return v > 0; });
+      var est = sin ? '<span class="st-no">sin venta</span>' : x.q0 > 0 ? '<span class="st-go">' + F.n0(x.q0) + ' ya</span>' : '<span class="st-ok">' + F.n0(x.q0si) + (x.cruce > 0 ? ' el ' + fd(add(d0, x.cruce * 7)) : '') + '</span>';
+      h += '<tr><td><span class="dot" style="background:' + x.r.hex + '"></span>' + x.r.sku.n + (x.c >= 0 ? ' · ' + x.r.cn : '') + '</td><td>' + F.n0(x.ini) + '</td><td>' + n1(x.d4) + '</td><td' + (x.cobS < S.ss + R.L0.L ? ' class="neg"' : '') + '>' + (isFinite(x.cobS) ? n1(x.cobS) + ' sem.' : '—') + '</td><td>' + (sin ? '—' : F.n0(Math.ceil(x.rop0))) + '</td><td>' + est + '</td><td>' + (sin ? '—' : x.cruce === 0 ? 'ya' : x.cruce > 0 ? fd(add(d0, x.cruce * 7)) : 'después') + '</td><td' + (x.primer >= 0 ? ' class="neg"' : '') + '>' + (x.primer >= 0 ? fd(add(d0, x.primer * 7)) : '—') + '</td><td>' + F.n0((x.q0 || 0) * x.cst.caja) + '</td></tr>';
+    });
+    h += '<tr class="tot"><td>Kit (se arma)</td><td>' + F.n0(kits) + '</td><td>' + n1(kitSem) + '</td><td>' + (kitSem > 0 ? n1(kits / kitSem) + ' sem.' : '—') + '</td><td colspan="5" style="text-align:left">límite: el componente con menos unidades</td></tr>';
+    $('tRep').innerHTML = h + '</tbody>';
+    $('tabSub').textContent = 'semana del ' + fd(d0) + ' · ' + (S.ruta === 'courier' ? 'courier' : 'formal') + ' · ' + (R.L0.L + Math.round(S.ss)) + ' semanas de plazo + margen';
+
+    /* avisos */
+    var W = [];
+    var b0 = mejor(d0, 0); if (R.L0.hit) W.push('<li><b>Año Nuevo Chino.</b> Un pedido hecho el ' + fd(d0) + ' produce durante el cierre de fábricas: llega el ' + fd(add(d0, R.L0.L * 7)) + ' en vez del ' + fd(add(d0, R.L0.base * 7)) + '.' + (b0.esperar ? ' Pidiendo el ' + fd(add(d0, b0.j * 7)) + ' llega antes, el ' + fd(add(d0, b0.best * 7)) + ': la simulación no pide durante el cierre si esperar hace llegar antes.' : '') + ' Pedí la fecha de despacho por escrito.</li>');
+    q.slice(0, 6).forEach(function (x) { W.push('<li><b>' + x.r.sku.n + (x.c >= 0 ? ' ' + x.r.cn : '') + '</b> se queda sin stock la semana del ' + fd(add(d0, x.primer * 7)) + ': ' + F.n0(x.perdido) + ' unidades de venta perdida en el período.</li>'); });
+    R.rows.forEach(function (x) { if (x.d4 > 0 && x.cobS > 16) W.push('<li>' + x.r.sku.n + (x.c >= 0 ? ' ' + x.r.cn : '') + ' cubre ' + n1(x.cobS) + ' semanas: más de 16, la regla del plan dice retirarlo en el drop siguiente.</li>'); });
+    var tc = S.c0 + S.c1 + S.c2 + S.c3; if (Math.abs(tc - 100) > 0.5) W.push('<li>Las partes por color suman ' + n1(tc) + '%: se normalizaron a 100%.</li>');
+    if (S.ruta === 'courier' && envios > 1) W.push('<li>El pedido sugerido de hoy pesa ' + n1(kg) + ' kg y suma ' + F.usd0(fob) + ' FOB: son ' + envios + ' envíos de courier. Confirmar con el courier que partir el pedido no trae problemas.</li>');
+    if (!W.length) W.push('<li>Sin avisos: ningún color se queda sin stock en ' + R.H + ' semanas con esta simulación.</li>');
+    $('warn').innerHTML = W.join('');
+
+    chart(); renderWhy(); renderSup(); persist();
+  }
+
+  function chart() {
+    var g = S.ver, rows = R.rows.filter(function (x) { return x.r.sku.id === g; }), H = R.H, d0 = R.d0;
+    var W = 720, Ht = 250, l = 44, rr = 12, t = 14, b = 34, max = 10;
+    rows.forEach(function (x) { x.serie.forEach(function (v) { if (v > max) max = v; }); x.llegadas.forEach(function (a) { if (a[1] > max) max = a[1]; }); if (x.ini > max) max = x.ini; });
+    max = Math.ceil(max / 20) * 20;
+    function X(w) { return l + (W - l - rr) * w / Math.max(1, H - 1); }
+    function Y(v) { return t + (Ht - t - b) * (1 - v / max); }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" xmlns="http://www.w3.org/2000/svg">';
+    for (var i = 0; i <= 4; i++) { var v = max * i / 4; s += '<line x1="' + l + '" x2="' + (W - rr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#E9E9E9"/><text x="' + (l - 6) + '" y="' + (Y(v) + 3) + '" font-size="9" text-anchor="end" fill="#9A9A9A">' + Math.round(v) + '</text>'; }
+    for (var w = 0; w < H; w += 4) s += '<text x="' + X(w) + '" y="' + (Ht - b + 16) + '" font-size="9" text-anchor="middle" fill="#9A9A9A">' + fd(add(d0, w * 7)) + '</text>';
+    rows.forEach(function (x) {
+      var p = 'M' + X(0) + ' ' + Y(x.ini) + x.serie.map(function (v, w) { return ' L' + X(w) + ' ' + Y(v).toFixed(1); }).join('');
+      s += '<path d="' + p + '" fill="none" stroke="' + x.r.hex + '" stroke-width="1.6" stroke-linejoin="round"/>';
+      x.llegadas.forEach(function (a) { var xx = X(a[0]); s += '<path d="M' + (xx - 4) + ' ' + (Ht - b + 2) + ' L' + xx + ' ' + (Ht - b - 5) + ' L' + (xx + 4) + ' ' + (Ht - b + 2) + 'Z" fill="' + x.r.hex + '"><title>Llega ' + a[1] + ' u. · ' + fd(add(d0, a[0] * 7)) + '</title></path>'; });
+      x.lost.forEach(function (lo, w) { if (lo > 0.05) s += '<circle cx="' + X(w) + '" cy="' + Y(0) + '" r="3" fill="#B4442C"><title>' + n1(lo) + ' u. sin stock · ' + fd(add(d0, w * 7)) + '</title></circle>'; });
+    });
+    s += '<line x1="' + l + '" x2="' + (W - rr) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="#9A9A9A"/></svg>';
+    $('chart').innerHTML = s;
+    $('chartLg').innerHTML = rows.map(function (x) { return '<div><i style="background:' + x.r.hex + '"></i><span>' + (x.c >= 0 ? x.r.cn : x.r.sku.n) + '</span><b>' + (x.primer >= 0 ? 'quiebre ' + fd(add(d0, x.primer * 7)) : 'sin quiebre') + '</b></div>'; }).join('');
+    document.querySelectorAll('[data-seg="ver"] button').forEach(function (bt) { bt.setAttribute('aria-pressed', bt.dataset.v === g ? 'true' : 'false'); });
+  }
+
+  function c(t) { return '<code>' + t + '</code>'; }
+  function renderWhy() {
+    var x = R.rows.filter(function (y) { return y.d4 > 0; })[0] || R.rows[0], ss = Math.round(S.ss), L = R.L0.L, cob = Math.round(S.cob), nm = x.r.sku.n + (x.c >= 0 ? ' ' + x.r.cn : '');
+    var dem8 = x.dem.slice(0, L + ss).map(n1).join(' + ');
+    var pedir = R.rows.filter(function (y) { return y.q0 > 0; });
+    var L2 = [];
+    L2.push(['Punto de pedido · ' + nm, F.n0(Math.ceil(x.rop0)) + ' u.', [
+      'Órdenes de las primeras semanas = ' + c(R.O.slice(0, 4).map(n1).join(' · ')) + (S.esc === 'fijo' ? ' (ritmo fijo × ajuste)' : ' (mes del escenario × 7 ÷ días del mes × ' + n1(ESC[S.esc]) + ' × ' + S.ajuste + '%)'),
+      x.r.sku.id === 'correa' ? 'Correas de ' + x.r.cn + ' por semana = órdenes × parte del color = ' + c('órdenes × ' + F.pct1(x.r.share)) + ': cada orden lleva una correa, con kit o suelta' : 'Unidades por semana = órdenes con kit + venta suelta',
+      'Plazo + margen = ' + c(L + ' + ' + ss + ' = ' + (L + ss) + ' semanas') + (R.L0.hit ? ' (el plazo incluye ' + S.cnyAtraso + ' semanas por el Año Nuevo Chino)' : ''),
+      'Punto de pedido = venta de esas semanas = ' + c(dem8 + ' = ' + n1(x.rop0)) + '. Hoy hay ' + c(F.n0(x.ini)) + (x.ini <= x.rop0 ? ': está por debajo, hay que pedir.' : ': está por encima, todavía no.')
+    ], 'rop']);
+    L2.push(['Cantidad sugerida · ' + nm, F.n0(x.q0si) + ' u.', [
+      'Stock objetivo = venta de las próximas ' + c(L + ' + ' + ss + ' + ' + cob + ' = ' + (L + ss + cob)) + ' semanas = ' + c(n1(x.obj0)),
+      'Falta = ' + c(n1(x.obj0) + ' − ' + F.n0(x.ini) + ' = ' + n1(x.obj0 - x.ini)),
+      'Redondeo: múltiplo de 10 hacia arriba y nunca menos que el mínimo de ' + c((x.r.sku.col ? S.moqC : S.moqA) + ' u.') + ' = ' + c(F.n0(x.q0si))
+    ], 'sug']);
+    L2.push(['Caja para el pedido sugerido', F.usd0(pedir.reduce(function (a, y) { return a + y.q0 * y.cst.caja; }, 0)), (pedir.length ? pedir.map(function (y) { return y.r.sku.n + (y.c >= 0 ? ' ' + y.r.cn : '') + ' = ' + c(F.n0(y.q0) + ' × US$ ' + F.n2(y.cst.caja) + ' = US$ ' + F.n0(y.q0 * y.cst.caja)); }) : ['Hoy ninguna fila cruzó su punto de pedido: la caja es cero.']).concat(['US$ ' + F.n2(x.cst.caja) + ' por unidad es FOB + flete + derechos + tasa + IVA + percepciones de la calculadora (' + (S.ruta === 'courier' ? 'courier US$ 10/kg, IVA como costo' : 'marítimo, despachante y puerto repartidos en 1.000 unidades, IVA y percepciones que inmovilizan caja') + '). Se paga el día del despacho aunque una parte vuelva como crédito.']), 'caja']);
+    L2.push(['Stock inmovilizado hoy', F.usd0(R.rows.reduce(function (a, y) { return a + y.ini * y.cst.landed; }, 0)), R.rows.filter(function (y) { return y.ini > 0; }).map(function (y) { return y.r.sku.n + (y.c >= 0 ? ' ' + y.r.cn : '') + ' = ' + c(F.n0(y.ini) + ' × US$ ' + F.n2(y.cst.landed)); }).concat(['Correa sola a costo puesto US$ ' + F.n2(R.rows[0].cst.landed) + '; con portabolsitas y porta rastreador suma el costo puesto del kit del plan (US$ 13,99 por courier), sin la caja impresa.']), 'inm']);
+    var kits = Math.min(R.rows.filter(function (y) { return y.r.sku.id === 'correa'; }).reduce(function (a, y) { return a + y.ini; }, 0), +S.o_pb, +S.o_pr);
+    L2.push(['Kits que se pueden armar hoy', F.n0(kits), ['Kits = el menor entre correas, portabolsitas y porta rastreadores = ' + c('mín(' + F.n0(R.rows.filter(function (y) { return y.r.sku.id === 'correa'; }).reduce(function (a, y) { return a + y.ini; }, 0)) + ', ' + F.n0(S.o_pb) + ', ' + F.n0(S.o_pr) + ') = ' + F.n0(kits)), 'Si se venden kits de un color, también se gasta la correa de ese color: por eso el kit no tiene stock propio en esta tabla.'], 'kit']);
+    var q = R.rows.filter(function (y) { return y.primer >= 0; }).sort(function (a, b) { return a.primer - b.primer; })[0];
+    L2.push(['Primer quiebre de stock', q ? fd(add(R.d0, q.primer * 7)) : 'No hay', [
+      'Cada semana: stock + llegadas − venta. Si la venta supera el stock, lo que falta se cuenta como venta perdida y el stock queda en cero.',
+      S.auto === '1' ? 'Con reposición sugerida: cada semana, si stock + pedidos en camino ≤ punto de pedido, se pide la cantidad sugerida y llega después del plazo.' : 'Sin reponer: solo el stock inicial.',
+      q ? 'La primera fila que se queda sin stock es ' + c(q.r.sku.n + (q.c >= 0 ? ' ' + q.r.cn : '')) + ' la semana del ' + c(fd(add(R.d0, q.primer * 7))) : 'Ninguna fila se queda sin stock en ' + R.H + ' semanas.'
+    ], 'quiebre']);
+    L2.push(['Llegada si se pide hoy', fd(add(R.d0, R.L0.L * 7)), [
+      'Plazo de la vía = ' + c((S.ruta === 'courier' ? S.lCour : S.lFor) + ' semanas'),
+      'Producción = ' + c((S.ruta === 'courier' ? S.pCour : S.pFor) + ' semanas') + ' desde el ' + fd(R.d0) + '. Cierre de fábricas estimado: del ' + fd(new Date(CNY - S.cnyAntes * 7 * 864e5)) + ' al ' + fd(new Date(CNY + S.cnyDesp * 7 * 864e5)) + '.',
+      R.L0.hit ? 'La producción cruza el cierre: se suman ' + c(S.cnyAtraso + ' semanas') + '.' : 'La producción no cruza el cierre.'
+    ], 'plazo']);
+    E.why($('whyBox'), L2);
+  }
+
+  function renderSup() {
+    var rows = [];
+    GR.forEach(function (g) { g.f.forEach(function (f) { if (f[0] === 'fijo' && S.esc !== 'fijo') return; rows.push([f[1], String(S[f[0]]).replace('.', ',') + ' ' + f[2], +S[f[0]] !== +f[6] ? 'p' : f[8], f[10], f[11], f[9], 'f:' + f[0]]); }); });
+    rows.splice(0, 0, ['Escenario de órdenes', { lean: 'Lean', base: 'Base', amb: 'Ambicioso', fijo: 'Ritmo fijo' }[S.esc], 'e', 'Test de mercado', 'Reemplazar por la venta real semanal después de la pre-venta.', S.esc === 'fijo' ? 'gtm-stock' : 'gtm-anual']);
+    rows.push(['Stock inicial vendible', '60 correas por color, 200 + 200 accesorios', 'e', 'Fundador', 'Contar el lote 1 al recibirlo, descontando rechazos del control de calidad.', 'gtm-lote1', 'f:ini']);
+    rows.push(['Costo por unidad (caja y costo puesto)', 'modelo de la calculadora', 'e', 'Despachante y courier', 'Las tasas y el flete están marcados a confirmar en la calculadora.', 'gtm-sup']);
+    rows.push(['Topes de courier', 'US$ 3.000 FOB y 50 kg por envío', 'v', 'Courier', 'Confirmar que partir un pedido en varios envíos no trae problemas.', 'r02-courier']);
+    E.tabla($('supBox'), rows);
+  }
+
+  /* ---------- preguntas (escenario base fijo) ---------- */
+  function faq() {
+    E.faq($('faqBox'), [
+      ['¿Cuándo hay que pedir el lote 2?', 'Con el escenario base, la correa de cada color cruza el punto de pedido a mediados de marzo: 60 correas contra unas 5 por semana, con 7 semanas de plazo más margen. El plan pide el lote 2 el 15 de marzo: la herramienta llega a la misma fecha por la regla, no copiando la tabla.', 'gtm-stock'],
+      ['¿Por qué 7 semanas y no menos?', 'Son 5 semanas de courier desde la orden más 2 de margen, la regla del plan. Si el courier tarda 6 (el techo del rango 4–6) y la venta sube, el margen de 2 semanas es lo que evita el quiebre.', 'gtm-imp'],
+      ['¿Qué pasa si el proveedor no despacha antes del Año Nuevo Chino?', 'Para el lote 1 el plan dice que todo se corre cuatro o cinco semanas y el lanzamiento queda a mediados de abril. La herramienta suma 4 semanas a cualquier pedido cuya producción caiga en el cierre de fábricas; las fechas de cierre son una estimación y hay que pedirlas por escrito.', 'gtm-cny'],
+      ['¿Por qué el kit no tiene stock propio?', 'Porque no se compra armado: se arma acá con una correa, un portabolsitas y un porta rastreador, y la caja se imprime en Buenos Aires. Lo que se repone son los componentes; los kits disponibles los limita el que tenga menos unidades.', 'gtm-oferta'],
+      ['¿Cuánta plata queda parada en stock?', 'El lote 1 vendible (240 correas y 200 juegos de accesorios) vale unos US$ 3.200 a costo puesto por courier, sin cajas. El plan calcula US$ 3.768 de costo puesto para el lote completo, que incluye los 40 kits que se regalan.', 'gtm-lote1'],
+      ['¿Y si un color se vende el doble?', 'Cambiá su parte en "Colores": el punto de pedido de ese color se adelanta y el de los otros se atrasa. El plan además retira el color que pasa de 16 semanas de cobertura.', 'gtm-kpi'],
+      ['¿Conviene pedir por mar desde el principio?', 'Baja el costo puesto del kit de US$ 13,99 a 8,98, pero tarda unos 3 meses y pide caja para unos 1.000 kits. Con plazo de 13 semanas el punto de pedido pasa de 7 a 15 semanas de venta: probalo con el selector "Formal marítimo".', 'gtm-imp'],
+      ['¿El collar y el arnés están en el plan?', 'El collar entra con 60 unidades en el lote 3 (junio) y el arnés con la importación formal. Competencia propone adelantar el arnés porque es lo que más dura en pauta. Están en 0 hasta que cargues una tasa de venta; sus FOB son números de partida sin cotizar.', 'comp-arnes']
+    ]);
+  }
+
+  /* ---------- estado ---------- */
+  function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function dec(h) { try { var b = h.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
+  function diff() { var d = {}; for (var k in DEF) if (S[k] !== DEF[k]) d[k] = S[k]; return d; }
+  function apply(d) { if (!d || typeof d !== 'object') return false; for (var k in d) if (k in DEF && typeof d[k] === typeof DEF[k]) S[k] = d[k]; return true; }
+  var KEY = 'ibm.stock.v1', pt;
+  function persist() { clearTimeout(pt); pt = setTimeout(function () { var d = diff(); try { history.replaceState(null, '', Object.keys(d).length ? '#s=' + enc(d) : location.pathname + location.search); } catch (e) {} M.ls.set(KEY, d); }, 150); }
+  function load() { var m = /[#&]s=([^&]*)/.exec(location.hash); if (m && apply(dec(m[1]))) return; apply(M.ls.get(KEY)); }
+  function sync() {
+    document.querySelectorAll('[data-k]').forEach(function (el) { if (document.activeElement !== el) el.value = S[el.dataset.k]; });
+    document.querySelectorAll('[data-r]').forEach(function (el) { el.value = S[el.dataset.r]; });
+    document.querySelectorAll('[data-seg]').forEach(function (g) { g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === String(S[g.dataset.seg]) ? 'true' : 'false'); }); });
+    $('i_ini').value = S.ini;
+    var fj = $('i_fijo'); if (fj) fj.closest('.f').hidden = S.esc !== 'fijo';
+    E.watch();
+  }
+  function say(t) { $('msg').textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { $('msg').textContent = ''; }, 3500); }
+
+  function csv() {
+    var d0 = R.d0, L = [['Producto', 'Color', 'Stock hoy', 'Venta por semana (4 sem.)', 'Semanas de cobertura', 'Punto de pedido', 'Pedir hoy', 'Sugerido si se pide', 'Cruza el punto de pedido', 'Primer quiebre', 'Venta perdida', 'Costo puesto USD/u', 'Caja USD/u'].concat(R.rows[0].serie.map(function (v, w) { return 'Stock ' + fd(add(d0, w * 7)); }))];
+    function n(x) { return isFinite(x) ? (Math.round(x * 100) / 100).toString().replace('.', ',') : ''; }
+    R.rows.forEach(function (x) { L.push([x.r.sku.n, x.c >= 0 ? x.r.cn : '', x.ini, n(x.d4), n(x.cobS), n(x.rop0), x.q0, x.q0si, x.cruce >= 0 ? fd(add(d0, x.cruce * 7)) : '', x.primer >= 0 ? fd(add(d0, x.primer * 7)) : '', n(x.perdido), n(x.cst.landed), n(x.cst.caja)].concat(x.serie.map(n))); });
+    L.push(['Escenario', S.esc, 'Vía', S.ruta, 'Reposición', S.auto === '1' ? 'sugerida' : 'sin reponer']);
+    L.push(['Nota', 'Estimación para planificar: la venta es un supuesto de escenario del plan INU v001']);
+    L.push(['Link', location.href]);
+    var txt = '﻿' + L.map(function (l) { return l.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'stock-reposicion-inu.csv'; document.body.appendChild(a); a.click(); a.remove();
+    return txt;
+  }
+
+  /* ---------- eventos ---------- */
+  build(); load(); sync(); render(); faq();
+  document.addEventListener('input', function (e) {
+    var el = e.target, k = el.dataset.k || el.dataset.r;
+    if (el.id === 'i_ini') { if (el.value) { S.ini = el.value; render(); } return; }
+    if (!k) return;
+    var v = parseFloat(el.value); if (!isFinite(v) || v < 0) return;
+    S[k] = v;
+    if (el.dataset.r) { var n = $('i_' + k); if (n) n.value = v; E.watch(); } else { var r = document.querySelector('[data-r="' + k + '"]'); if (r) r.value = v; }
+    render();
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.why) { var d = $('why-' + b.dataset.why); if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); } return; }
+    if (b.hasAttribute('data-restore')) { setTimeout(function () { for (var k in DEF) S[k] = DEF[k]; sync(); render(); }, 0); return; }
+    var g = b.closest('[data-seg]'); if (g) { S[g.dataset.seg] = b.dataset.v; sync(); render(); return; }
+    if (b.id === 'bCsv') { csv(); say('CSV descargado.'); return; }
+    if (b.id === 'bLink') { persist(); setTimeout(function () { var u = location.href; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { say('Link copiado.'); }, function () { say('Copialo de la barra de direcciones.'); }); else say('Copialo de la barra de direcciones.'); }, 200); return; }
+    if (b.id === 'bPrint') { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); window.print(); }
+  });
+  window.addEventListener('hashchange', function () { var m = /[#&]s=([^&]*)/.exec(location.hash); if (m) { var d = dec(m[1]); if (d) { for (var k in DEF) S[k] = DEF[k]; apply(d); sync(); render(); } } });
+  window.__stock = { S: S, get R() { return R; }, csv: csv, render: render, sync: sync };
+})();
+</script>
+<script src="../hub/nav.js" data-pos="bottom" defer></script>
+</body>
+</html>

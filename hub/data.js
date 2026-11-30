@@ -688,6 +688,16 @@ window.HUB = {
     "h": 1350,
     "aspect": 0.8,
     "duration": 18.0
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/reel-04-hablan-y-plastilina-9x16.mp4",
+    "label": "hablan y plastilina 9x16",
+    "kind": "Reel con música",
+    "n": "04",
+    "w": 1080,
+    "h": 1920,
+    "aspect": 0.5625,
+    "duration": 18.0
    }
   ],
   "influencer": [
@@ -1118,6 +1128,80 @@ window.HUB = {
     "duration": 5.2,
     "start": 0.42,
     "poster": "hub/posters/anim-26-a-40-cm.jpg"
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-27-habla-beagle.mp4",
+    "label": "habla beagle",
+    "kind": "Animated still",
+    "n": "27",
+    "w": 1080,
+    "h": 1920,
+    "aspect": 0.5625,
+    "duration": 5.2
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-28-habla-corgi.mp4",
+    "label": "habla corgi",
+    "kind": "Animated still",
+    "n": "28",
+    "w": 1080,
+    "h": 1920,
+    "aspect": 0.5625,
+    "duration": 5.2
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-29-habla-pug.mp4",
+    "label": "habla pug",
+    "kind": "Animated still",
+    "n": "29",
+    "w": 1080,
+    "h": 1920,
+    "aspect": 0.5625,
+    "duration": 5.2
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-30-plastilina.mp4",
+    "label": "plastilina",
+    "kind": "Animated still",
+    "n": "30",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-31-diorama.mp4",
+    "label": "diorama",
+    "kind": "Animated still",
+    "n": "31",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.7723,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1616,
+     "x": 0,
+     "y": 26
+    }
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-32-pasarela.mp4",
+    "label": "pasarela",
+    "kind": "Animated still",
+    "n": "32",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.75,
+    "duration": 5.2,
+    "start": 0.1,
+    "poster": "hub/posters/anim-32-pasarela.jpg"
    }
   ]
  },

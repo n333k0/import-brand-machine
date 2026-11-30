@@ -11,7 +11,7 @@ a{color:inherit}p{margin:0}h1,h2,h3,h4{margin:0}ul{margin:0;padding:0;list-style
 /* lockup: INU + BY + real ikon file, all three on one baseline */
 .lk{display:inline-flex;align-items:baseline;gap:.173em;line-height:1;white-space:nowrap;color:#000}
 .lk .inu{font-family:var(--f),sans-serif;font-weight:var(--w);letter-spacing:var(--ls);margin-right:calc(var(--ls)*-1)}
-.lk .by{font-family:Poppins,sans-serif;font-weight:600;font-size:.28em;letter-spacing:.12em;margin-right:.08em;position:relative;top:calc((var(--cap,.7) - .1954) / .56 * -1em)}
+.lk .by{font-family:Poppins,sans-serif;font-weight:600;font-size:.28em;letter-spacing:.12em;margin-right:-.05em;position:relative;top:calc((var(--cap,.7) - .1954) / .56 * -1em)}
 .lk .ik{height:calc(var(--cap)*.74*1.0435em);aspect-ratio:97.4/36;width:auto;max-width:none;position:relative;top:calc(var(--cap)*.74*.0319em - var(--cap)*.13em)}
 .lk.inv{color:#fff}.lk.inv .ik{filter:invert(1)}
 .ctr .lk{transform:translateY(calc(var(--dy)*1em))}
@@ -49,7 +49,7 @@ h3+.note{margin-bottom:1.2rem}
 .tall{aspect-ratio:4/5}
 .tall .lk{font-size:15cqw}
 .ph{padding:0;display:block}.ph img{width:100%;height:100%;object-fit:cover}
-.ph .lk{position:absolute;left:6%;top:5%;font-size:7.5cqw}
+.ph .lk{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--dx,0)*1em),calc(-50% + var(--dy,0)*1em));font-size:12cqw} /* owner 2026-11-30: lockup centred on the photo by its ink */
 .tile>.sym{width:64%}
 .av{display:flex;align-items:flex-end;justify-content:center;gap:9cqw}
 .av .a1{width:42cqw}.av .a2{width:19cqw}.av .a3{width:10cqw}

@@ -219,6 +219,10 @@ main { padding: 0 var(--g); }
 .bs-main { container-type: inline-size; grid-column: 1 / 8; background: #FED869; color: #111; border-radius: calc(var(--r) * 1.25); padding: clamp(1.2rem, 2.1vw, 2.6rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-width: 0; }
 .bs-main .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: .8rem; font-weight: 500; }
 .bs-main .lock { font-size: 17.5cqw; }
+/* owner 2026-11-30: the big lockup sits right under the "01 · Marca" label, flush with its left edge by ink; the text block goes to the bottom */
+.bs-main { justify-content: flex-start; gap: 0; }
+.bs-main .lock { margin-top: clamp(1rem, 1.6vw, 1.8rem); margin-left: var(--lsb, -.06em); align-self: flex-start; }
+.bs-main > div:last-child { margin-top: auto; padding-top: 2rem; }
 .bs-main h2 { font-family: var(--inu); font-weight: 700; font-size: clamp(1.5rem, 2.5vw, 3rem); line-height: 1.08; letter-spacing: -.03em; color: #111; max-width: 17em; }
 .bs-main p { font-size: 1rem; max-width: 46ch; color: #111; margin-top: .9rem; }
 .bs-photo { grid-column: 8 / -1; position: relative; border-radius: calc(var(--r) * 1.25); overflow: hidden; background: #FB2980; min-width: 0; }
@@ -426,9 +430,8 @@ main { padding: 0 var(--g); }
   .reels .intro { grid-column: 1 / -1; padding: 1.05rem 1.1rem 1.15rem; }
 
   /* phones: lockup right under the plate's label, parts closer together (gap ≈ 0.3 of the cap height) */
-  .bs-main { justify-content: flex-start; gap: 1.1rem; }
   .bs-main .lock { font-size: 20cqw; }
-  .bs-main > div:last-child { margin-top: .5rem; }
+  .bs-main > div:last-child { padding-top: 1.4rem; }
   .bs-photo img { height: auto; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
