@@ -1,10 +1,11 @@
-/* Hub behaviour. The page reads fine without this file: it only fills the galleries
-   and videos from hub/data.js and refines the header. No scroll-triggered animation. */
+/* Hub behaviour. The page reads fine without this file: it fills the galleries and videos
+   from hub/data.js, switches page cards between live and "en construcción" from hub/site.js,
+   and refines the header. No scroll-triggered animation. */
 (function () {
   'use strict';
-  var D = window.HUB || { images: {}, videos: {}, other: { groups: [] }, pages: {} };
+  var D = window.HUB || { images: {}, videos: {}, other: { groups: [] } };
+  var SITE = window.HUB_SITE || { pages: [], journey: [] };
   var COLS = 4;
-  var IKON = 'brands/inu-by-ikon/logo/logo-ikon.svg';
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, text) {
     var n = document.createElement(tag);
@@ -12,16 +13,35 @@
     if (text != null) n.textContent = text;
     return n;
   };
+  // INU + BY + ikon. The mark is the real SVG used as a mask, painted in the text colour.
   var lockup = function () {
     var l = el('div', 'lock');
     l.appendChild(el('span', 'inu', 'INU'));
     l.appendChild(el('span', 'by', 'BY'));
-    var i = el('img', 'ik'); i.src = IKON; i.alt = 'ikon';
+    var i = el('span', 'ik'); i.setAttribute('role', 'img'); i.setAttribute('aria-label', 'ikon');
     l.appendChild(i);
     return l;
   };
   // Every row is full: trim to a multiple of the column count.
   var fullRows = function (list) { return list.slice(0, Math.floor(list.length / COLS) * COLS); };
+
+  /* ---------- pages: live or "en construcción", from hub/site.js */
+  var page = {};
+  (SITE.pages || []).forEach(function (p) { page[p.id] = p; });
+  var isLive = function (id) { return !page[id] || page[id].exists; };
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-page]'), function (a) {
+    if (isLive(a.getAttribute('data-page'))) return;
+    a.classList.add('is-wait');
+    a.setAttribute('aria-disabled', 'true');
+    a.removeAttribute('href');           // nothing to open yet
+    var s = a.querySelector('.k i');
+    if (s) s.textContent = 'En construcción';
+    if (a.classList.contains('open')) a.textContent = 'En construcción';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-stop]'), function (a) {
+    var st = (SITE.journey || [])[+a.getAttribute('data-stop') - 1];
+    if (st && !st.exists) { a.classList.add('is-wait'); a.removeAttribute('href'); }
+  });
 
   /* ---------- images already placed in the page markup are never repeated in a gallery */
   var used = {};
@@ -51,48 +71,75 @@
   }
   ['shoots', 'product', 'situations'].forEach(gallery);
 
-  /* ---------- videos: two groups, each hidden when empty. Spare cells in the last row
-     become flat INU colour plates, so no video is dropped and no row has a hole. */
+  /* ---------- videos. Each clip sits in a box with its own picture aspect (measured with
+     ffprobe by build_hub_data.py). Where black bars are baked into the file, the box takes
+     the aspect of the picture inside them and the bars fall outside it: no letterbox, and
+     nothing of the picture is cut. */
+  function videoTile(it) {
+    var f = el('figure', 'tile vid');
+    var box = el('div', 'vbox');
+    if (it.aspect) box.style.setProperty('--ar', String(it.aspect));
+    if (it.crop && it.h > it.crop.h) box.style.setProperty('--oy', (100 * it.crop.y / (it.h - it.crop.h)).toFixed(2) + '%');
+    var v = el('video');
+    v.controls = true; v.playsInline = true; v.preload = 'metadata';
+    v.setAttribute('playsinline', '');
+    if (it.poster) v.poster = it.poster;
+    var s = el('source'); s.src = it.src; s.type = 'video/mp4';
+    v.appendChild(s); box.appendChild(v); f.appendChild(box);
+    var c = el('figcaption');
+    c.appendChild(el('b', null, (it.n ? it.n + ' · ' : '') + it.label));
+    var t = el('div', 'tags');
+    t.appendChild(el('span', 'tag-ai', 'AI-generated'));
+    t.appendChild(el('span', 'tag-ai soft', it.kind));
+    c.appendChild(t); f.appendChild(c);
+    return f;
+  }
+  // Spare cells in the last row become flat INU colour plates: no clip is dropped, no row has a hole.
   var FILL = [['#07399C', 1], ['#FB2980', 0], ['#FED869', 0], ['#015F3D', 1], ['#CBABDC', 0], ['#FC6A21', 0]];
   var fillAt = 0;
+  function filler(text, aspect) {
+    var col = FILL[fillAt++ % FILL.length];
+    var p = el('div', 'filler ' + (col[1] ? 'on-dark' : 'on-light'));
+    p.style.background = col[0]; p.style.color = col[1] ? '#fff' : '#111';
+    if (aspect) p.style.aspectRatio = String(aspect);
+    var lk = lockup(); lk.style.fontSize = 'clamp(1.1rem, 1.9vw, 2.2rem)'; lk.style.color = 'inherit';
+    p.appendChild(lk);
+    p.appendChild(el('p', null, text));
+    return p;
+  }
   function videos(key, fillText) {
     var wrap = $('v-' + key), box = $('vg-' + key);
     if (!wrap || !box) return 0;
-    var list = D.videos[key] || [];
+    var list = (D.videos && D.videos[key]) || [];
     if (!list.length) { wrap.hidden = true; return 0; }
     wrap.hidden = false;
-    list.forEach(function (it) {
-      var f = el('figure', 'tile vid');
-      var v = el('video');
-      v.controls = true; v.playsInline = true; v.preload = 'metadata';
-      v.setAttribute('playsinline', '');
-      if (it.poster) v.poster = it.poster;
-      var s = el('source'); s.src = it.src; s.type = 'video/mp4';
-      v.appendChild(s); f.appendChild(v);
-      var c = el('figcaption');
-      c.appendChild(el('b', null, (it.n ? it.n + ' · ' : '') + it.label));
-      var t = el('div', 'tags');
-      t.appendChild(el('span', 'tag-ai', 'AI-generated'));
-      t.appendChild(el('span', 'tag-ai soft', it.kind));
-      c.appendChild(t); f.appendChild(c); box.appendChild(f);
-    });
+    list.forEach(function (it) { box.appendChild(videoTile(it)); });
     var spare = (COLS - (list.length % COLS)) % COLS;
-    for (var i = 0; i < spare; i++) {
-      var col = FILL[fillAt++ % FILL.length];
-      var p = el('div', 'filler ' + (col[1] ? 'on-dark' : 'on-light'));
-      p.style.background = col[0]; p.style.color = col[1] ? '#fff' : '#111';
-      var lk = lockup(); lk.style.fontSize = 'clamp(1.1rem, 1.9vw, 2.2rem)'; lk.style.color = 'inherit';
-      p.appendChild(lk);
-      p.appendChild(el('p', null, i === 0 ? fillText : 'AI-generated. Labelled as such wherever it runs.'));
-      box.appendChild(p);
-    }
+    var ar = list[list.length - 1].aspect;
+    for (var i = 0; i < spare; i++) box.appendChild(filler(i === 0 ? fillText : 'AI-generated. Labelled as such wherever it runs.', ar));
     var cnt = $('vc-' + key);
     if (cnt) cnt.textContent = list.length + (list.length === 1 ? ' clip' : ' clips');
     return list.length;
   }
+  // featured row: the music reels beside their introduction
+  var nReel = (function () {
+    var wrap = $('v-reels'), box = $('vg-reels');
+    if (!wrap || !box) return 0;
+    var list = (D.videos && D.videos.reels) || [];
+    if (!list.length) { wrap.hidden = true; return 0; }
+    wrap.hidden = false;
+    var cols = Math.min(list.length + 1, 4);
+    box.style.setProperty('--cols', cols);
+    list.forEach(function (it) { box.appendChild(videoTile(it)); });
+    var spare = (cols - ((list.length + 1) % cols)) % cols;
+    for (var i = 0; i < spare; i++) box.appendChild(filler('The next reel lands here.', list[0].aspect));
+    var cnt = $('vc-reels');
+    if (cnt) cnt.textContent = list.length + (list.length === 1 ? ' reel' : ' reels');
+    return list.length;
+  })();
   var nInf = videos('influencer', 'Next up: the other five personas from the brief.');
   var nAni = videos('animated', 'More stills get animated as the shoot grows.');
-  if (!nInf && !nAni && $('v-none')) $('v-none').hidden = false;
+  if (!nInf && !nAni && !nReel && $('v-none')) $('v-none').hidden = false;
 
   /* ---------- other products gallery: one grid ordered by filename prefix, the product named
      under each image; hidden when empty. Column count is picked so the rows come out full. */
@@ -118,20 +165,25 @@
       c.appendChild(el('span', null, 'AI concept ' + (x.it.label.match(/\d+$/) || [''])[0]));
       f.appendChild(c); grid.appendChild(f);
     });
-    var filler = function (cls) {
+    var pad = function (cls) {
       var p = el('div', 'filler ' + cls); p.style.background = 'var(--card-2)';
       p.appendChild(el('span', 'label', 'Next concept'));
       p.appendChild(el('p', null, 'Drop a PNG in brands/_other-products/images/ and re-run the data script.'));
       grid.appendChild(p);
     };
-    for (var i = (cols - (n % cols)) % cols; i > 0; i--) filler('d-only');
-    if ((n % 2) === 1) filler('m-only');   // phones show two columns
+    for (var i = (cols - (n % cols)) % cols; i > 0; i--) pad('d-only');
+    if ((n % 2) === 1) pad('m-only');   // phones show two columns
     box.appendChild(grid);
   })();
 
-  /* ---------- launch-kit previews. Loading an iframe at "#anchor" makes the browser scroll this
-     page too, so the frame is loaded without the hash and scrolled from here instead. */
+  /* ---------- live previews in browser frames. Loading an iframe at "#anchor" makes the browser
+     scroll this page too, so the frame is loaded without the hash and scrolled from here.
+     A preview only loads when its page exists; until then the frame says "en construcción". */
   Array.prototype.forEach.call(document.querySelectorAll('.view[data-src]'), function (view) {
+    var holder = view.closest('[data-page]');
+    var live = !holder || isLive(holder.getAttribute('data-page'));
+    var note = view.querySelector('.wait p');
+    if (!live) { if (note) note.textContent = 'En construcción. Aparece sola cuando el archivo exista.'; return; }
     var parts = view.getAttribute('data-src').split('#'), id = parts[1];
     var f = el('iframe');
     f.loading = 'lazy'; f.title = view.getAttribute('data-title') || 'Live preview';
@@ -146,10 +198,11 @@
       } catch (e) { /* file:// or cross-origin: the preview stays at the top of the page */ }
     };
     f.addEventListener('load', function () {
+      var w = view.querySelector('.wait'); if (w) w.remove();
       place(); setTimeout(place, 600); setTimeout(place, 2500);
       try {
         f.contentDocument.fonts.ready.then(place);
-        // lazy images inside the kit change its height after load: keep the chapter in place
+        // lazy images inside the page change its height after load: keep the chapter in place
         if ('ResizeObserver' in window) new f.contentWindow.ResizeObserver(place).observe(f.contentDocument.body);
       } catch (e) {}
     });
@@ -158,24 +211,12 @@
     f.src = parts[0];
   });
 
-  /* ---------- logos-v002: live preview once the file exists */
-  (function () {
-    var v = $('v002-view');
-    if (!v || !(D.pages && D.pages['logos-v002.html'])) return;
-    v.textContent = '';
-    var f = el('iframe');
-    f.loading = 'lazy'; f.title = 'Live preview of logos-v002.html'; f.setAttribute('scrolling', 'no'); f.tabIndex = -1;
-    v.appendChild(f);
-    f.src = 'brands/inu-by-ikon/logos-v002.html';
-    var s = $('v002-state'); if (s) s.textContent = 'Live preview';
-  })();
-
   /* ---------- live counts in the cover */
   (function () {
-    var im = D.images, n = 0;
+    var im = D.images || {}, n = 0;
     ['shoots', 'product', 'situations'].forEach(function (k) { n += (im[k] || []).length; });
     var a = $('n-images'); if (a && n) a.textContent = n;
-    var b = $('n-videos'); if (b) b.textContent = nInf + nAni;
+    var b = $('n-videos'); if (b) b.textContent = nInf + nAni + nReel;
   })();
 
   /* ---------- header: bare at the top, floating glass pill after a little scroll */
@@ -183,28 +224,36 @@
   var onScroll = function () { hd.classList.toggle('is-pill', window.scrollY > 24); };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  var closeMenu = function () {
+    hd.classList.remove('open-menu');
+    if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menú'; }
+  };
   if (btn) {
     btn.addEventListener('click', function () {
       var open = hd.classList.toggle('open-menu');
       btn.setAttribute('aria-expanded', open);
-      btn.textContent = open ? 'Close' : 'Menu';
+      btn.textContent = open ? 'Cerrar' : 'Menú';
     });
-    hd.querySelector('nav').addEventListener('click', function (e) {
-      if (e.target.closest('a')) { hd.classList.remove('open-menu'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu'; }
-    });
+    hd.querySelector('nav').addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
   }
-  // mark the section in view in the menu
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    closeMenu();
+    if (document.activeElement && hd.contains(document.activeElement)) document.activeElement.blur();
+  });
+  // mark the group in view in the menu
   if ('IntersectionObserver' in window) {
     var links = {};
-    Array.prototype.forEach.call(hd.querySelectorAll('nav a'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    Array.prototype.forEach.call(hd.querySelectorAll('nav .mg > a'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
-        if (links[e.target.id]) links[e.target.id].setAttribute('aria-current', 'true');
+        var g = e.target.getAttribute('data-group');
+        if (links[g]) links[g].setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-35% 0px -60% 0px' });
-    Object.keys(links).forEach(function (k) { var s = $(k); if (s) io.observe(s); });
-    if ($('cover')) io.observe($('cover'));   // back at the top: no section is current
+    Array.prototype.forEach.call(document.querySelectorAll('[data-group]'), function (s) { io.observe(s); });
+    if ($('cover')) io.observe($('cover'));   // back at the top: no group is current
   }
 })();

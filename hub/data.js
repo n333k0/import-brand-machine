@@ -139,60 +139,6 @@ window.HUB = {
     "h": 1120
    },
    {
-    "src": "brands/inu-by-ikon/images/39-palermo-amigas.png",
-    "thumb": "brands/inu-by-ikon/images/_thumbs/39-palermo-amigas.jpg",
-    "n": "39",
-    "label": "palermo amigas",
-    "tone": "light",
-    "w": 896,
-    "h": 1120
-   },
-   {
-    "src": "brands/inu-by-ikon/images/56-beach-sunset-butter.png",
-    "thumb": "brands/inu-by-ikon/images/_thumbs/56-beach-sunset-butter.jpg",
-    "n": "56",
-    "label": "beach sunset butter",
-    "tone": "dark",
-    "w": 896,
-    "h": 1120
-   },
-   {
-    "src": "brands/inu-by-ikon/images/57-manos-ocupadas-cafe-cobalt.png",
-    "thumb": "brands/inu-by-ikon/images/_thumbs/57-manos-ocupadas-cafe-cobalt.jpg",
-    "n": "57",
-    "label": "manos ocupadas cafe cobalt",
-    "tone": "light",
-    "w": 896,
-    "h": 1120
-   },
-   {
-    "src": "brands/inu-by-ikon/images/58-manos-ocupadas-mate-sage.png",
-    "thumb": "brands/inu-by-ikon/images/_thumbs/58-manos-ocupadas-mate-sage.jpg",
-    "n": "58",
-    "label": "manos ocupadas mate sage",
-    "tone": "dark",
-    "w": 896,
-    "h": 1120
-   },
-   {
-    "src": "brands/inu-by-ikon/images/59-lluvia-paraguas-cobalt.png",
-    "thumb": "brands/inu-by-ikon/images/_thumbs/59-lluvia-paraguas-cobalt.jpg",
-    "n": "59",
-    "label": "lluvia paraguas cobalt",
-    "tone": "light",
-    "w": 896,
-    "h": 1120
-   },
-   {
-    "src": "brands/inu-by-ikon/images/60-costanera-running-lime.png",
-    "thumb": "brands/inu-by-ikon/images/_thumbs/60-costanera-running-lime.jpg",
-    "n": "60",
-    "label": "costanera running lime",
-    "tone": "dark",
-    "w": 896,
-    "h": 1120
-   },
-   {
     "src": "brands/inu-by-ikon/images/61-dog-tower-sage.png",
     "thumb": "brands/inu-by-ikon/images/_thumbs/61-dog-tower-sage.jpg",
     "n": "61",
@@ -443,24 +389,6 @@ window.HUB = {
     "tone": "dark",
     "w": 896,
     "h": 1120
-   },
-   {
-    "src": "brands/inu-by-ikon/images/90-adopcion-primer-paseo.png",
-    "thumb": "brands/inu-by-ikon/images/_thumbs/90-adopcion-primer-paseo.jpg",
-    "n": "90",
-    "label": "adopcion primer paseo",
-    "tone": "light",
-    "w": 896,
-    "h": 1120
-   },
-   {
-    "src": "brands/inu-by-ikon/images/91-paseador-ocho-perros.png",
-    "thumb": "brands/inu-by-ikon/images/_thumbs/91-paseador-ocho-perros.jpg",
-    "n": "91",
-    "label": "paseador ocho perros",
-    "tone": "light",
-    "w": 896,
-    "h": 1120
    }
   ],
   "product": [
@@ -611,6 +539,15 @@ window.HUB = {
     "h": 1120
    },
    {
+    "src": "brands/inu-by-ikon/images/39-palermo-amigas.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/39-palermo-amigas.jpg",
+    "n": "39",
+    "label": "palermo amigas",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
     "src": "brands/inu-by-ikon/images/51-cafe-red.png",
     "thumb": "brands/inu-by-ikon/images/_thumbs/51-cafe-red.jpg",
     "n": "51",
@@ -654,145 +591,427 @@ window.HUB = {
     "tone": "dark",
     "w": 896,
     "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/56-beach-sunset-butter.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/56-beach-sunset-butter.jpg",
+    "n": "56",
+    "label": "beach sunset butter",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/57-manos-ocupadas-cafe-cobalt.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/57-manos-ocupadas-cafe-cobalt.jpg",
+    "n": "57",
+    "label": "manos ocupadas cafe cobalt",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/58-manos-ocupadas-mate-sage.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/58-manos-ocupadas-mate-sage.jpg",
+    "n": "58",
+    "label": "manos ocupadas mate sage",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/59-lluvia-paraguas-cobalt.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/59-lluvia-paraguas-cobalt.jpg",
+    "n": "59",
+    "label": "lluvia paraguas cobalt",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/60-costanera-running-lime.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/60-costanera-running-lime.jpg",
+    "n": "60",
+    "label": "costanera running lime",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/90-adopcion-primer-paseo.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/90-adopcion-primer-paseo.jpg",
+    "n": "90",
+    "label": "adopcion primer paseo",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/91-paseador-ocho-perros.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/91-paseador-ocho-perros.jpg",
+    "n": "91",
+    "label": "paseador ocho perros",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
    }
   ]
  },
  "videos": {
+  "reels": [
+   {
+    "src": "brands/inu-by-ikon/videos/reel-01-perros-con-musica.mp4",
+    "label": "perros con musica",
+    "kind": "Reel con música",
+    "n": "01",
+    "w": 1080,
+    "h": 1350,
+    "aspect": 0.8,
+    "duration": 24.0
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/reel-02-mujeres-y-perros.mp4",
+    "label": "mujeres y perros",
+    "kind": "Reel con música",
+    "n": "02",
+    "w": 1080,
+    "h": 1350,
+    "aspect": 0.8,
+    "duration": 20.1
+   }
+  ],
   "influencer": [
    {
     "src": "brands/inu-by-ikon/videos/01-runner-hands-free.mp4",
     "label": "runner hands free",
     "kind": "Influencer test",
-    "n": "01"
+    "n": "01",
+    "w": 1080,
+    "h": 1920,
+    "aspect": 0.5625,
+    "duration": 10.0
    },
    {
     "src": "brands/inu-by-ikon/videos/02-mate-termo-perro.mp4",
     "label": "mate termo perro",
     "kind": "Influencer test",
-    "n": "02"
+    "n": "02",
+    "w": 1080,
+    "h": 1920,
+    "aspect": 0.5625,
+    "duration": 10.0
    },
    {
     "src": "brands/inu-by-ikon/videos/03-unboxing-puppy.mp4",
     "label": "unboxing puppy",
     "kind": "Influencer test",
-    "n": "03"
-   },
-   {
-    "src": "brands/inu-by-ikon/videos/reel-01-perros-con-musica.mp4",
-    "label": "reel 01 perros con musica",
-    "kind": "Influencer test"
-   },
-   {
-    "src": "brands/inu-by-ikon/videos/reel-02-mujeres-y-perros.mp4",
-    "label": "reel 02 mujeres y perros",
-    "kind": "Influencer test"
+    "n": "03",
+    "w": 1080,
+    "h": 1920,
+    "aspect": 0.5625,
+    "duration": 10.0
    },
    {
     "src": "brands/inu-by-ikon/videos/voice-02-mate-termo-perro-seedance.mp4",
     "label": "mate termo perro seedance",
-    "kind": "Voice retest"
+    "kind": "Voice retest",
+    "n": "02",
+    "w": 720,
+    "h": 1280,
+    "aspect": 0.5625,
+    "duration": 10.0
    }
   ],
   "animated": [
    {
     "src": "brands/inu-by-ikon/videos/anim-01-dog-tower.mp4",
     "label": "dog tower",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "01",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-02-tug-of-war.mp4",
     "label": "tug of war",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "02",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-03-samoyed-tangled.mp4",
     "label": "samoyed tangled",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "03",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.75,
+    "duration": 5.2
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-04-three-dachshunds.mp4",
     "label": "three dachshunds",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "04",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.75,
+    "duration": 5.2
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-05-collie-upside-down.mp4",
     "label": "collie upside down",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "05",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.75,
+    "duration": 5.2
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-06-sheepdog-stack.mp4",
     "label": "sheepdog stack",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "06",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.75,
+    "duration": 5.2
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-07-pug-tilt.mp4",
     "label": "pug tilt",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "07",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.7839,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1592,
+     "x": 0,
+     "y": 52
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-08-dalmatian-jump.mp4",
     "label": "dalmatian jump",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "08",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-09-shiba-wave.mp4",
     "label": "shiba wave",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "09",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-10-corgi-wiggle.mp4",
     "label": "corgi wiggle",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "10",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.75,
+    "duration": 5.2
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-11-saint-bernard-hat.mp4",
     "label": "saint bernard hat",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "11",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8031,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1554,
+     "x": 0,
+     "y": 54
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-12-basset-ears.mp4",
     "label": "basset ears",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "12",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-13-puppy-rope-nest.mp4",
     "label": "puppy rope nest",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "13",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-14-boxer-sniff.mp4",
     "label": "boxer sniff",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "14",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-15-mujer-weimaraner.mp4",
     "label": "mujer weimaraner",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "15",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-16-mujer-pomerania.mp4",
     "label": "mujer pomerania",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "16",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-17-mujer-bernes.mp4",
     "label": "mujer bernes",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "17",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-18-mujer-terranova.mp4",
     "label": "mujer terranova",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "18",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-19-chihuahua-trono.mp4",
     "label": "chihuahua trono",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "19",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8031,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1554,
+     "x": 0,
+     "y": 54
+    }
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-20-salchicha-corre.mp4",
     "label": "salchicha corre",
-    "kind": "Animated still"
+    "kind": "Animated still",
+    "n": "20",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
    }
   ]
  },
@@ -854,10 +1073,5 @@ window.HUB = {
     ]
    }
   ]
- },
- "pages": {
-  "launch-kit-v001.html": true,
-  "logos-v002.html": true,
-  "directions-v003.html": true
  }
 };

@@ -8,19 +8,19 @@
 <meta name="robots" content="noindex">
 <script>document.documentElement.className += ' js';</script>
 <link rel="preload" href="hub/fonts/FFF-AcidGrotesk-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=League+Spartan:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hub/hub.css">
 </head>
 <body>
 
 <header class="hd" id="hd">
   <div class="hd-in">
-    <a class="brand" href="#top" aria-label="RemotoLabs, back to top"><img src="hub/img/remotolabs-logo.png" alt="RemotoLabs" width="1556" height="344"></a>
-    <span class="doc">Import → Brand → Sell · hub</span>
-    <nav id="nav" aria-label="Sections">
-      <a href="#inu">INU</a><a href="#videos">Videos</a><a href="#images">Images</a><a href="#logos">Logos</a><a href="#kit">Launch kit</a><a href="#products">Products</a><a href="#import">Import</a><a href="#next">Next</a>
-    </nav>
-    <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="brand" href="#top" aria-label="RemotoLabs, volver arriba"><img src="hub/img/remotolabs-logo.png" alt="RemotoLabs" width="1556" height="344"></a>
+    <span class="doc">Brand Machine · hub</span>
+    <nav id="nav" aria-label="Secciones"><div class="mg"><a href="#marca">Marca</a><div class="sub"><div><a href="#inu">INU by ikon</a><a href="#logos">Logos</a><a href="#manual">Manual de marca</a><a href="#p-narrativas">Narrativas</a></div></div></div><div class="mg"><a href="#contenido">Contenido</a><div class="sub"><div><a href="#images">Imágenes</a><a href="#videos">Videos</a><a href="#campanas">Campañas</a><a href="#p-instagram-a">Instagram</a></div></div></div><div class="mg"><a href="#negocio">Negocio</a><div class="sub"><div><a href="#p-plan-ceo">Plan del dueño</a><a href="#p-gtm">Roadmap y go-to-market</a><a href="#c-competencia">Competencia</a><a href="#p-validacion-precio">Precio y calculadora</a><a href="#c-preguntas-socio">Preguntas del socio</a></div></div></div><div class="mg"><a href="#tienda">Tienda</a><div class="sub"><div><a href="#tienda">Prototipo</a><a href="#c-captures">Capturas</a></div></div></div><div class="mg"><a href="#otras">Otras marcas</a><div class="sub"><div><a href="#p-asado">Asado · marca #2</a><a href="#p-proximas-marcas">Próximas marcas</a><a href="#research">Research de productos</a></div></div></div><div class="mg solo"><a href="#importacion">Importación</a></div></nav>
+    <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
   </div>
 </header>
 
@@ -38,6 +38,20 @@
   </div>
 </section>
 
+<section class="block" id="recorrido" aria-labelledby="rec-h">
+  <div class="rhead"><span class="label ink-accent">Recorrido para presentar</span><h2 id="rec-h">Ocho paradas, en este orden</h2><p>La ruta para contarle el proyecto a alguien de principio a fin. Cada sub-página trae arriba una píldora con anterior y siguiente, así que alcanza con arrancar en la 01.</p></div>
+  <ol class="route">
+    <li><a href="#cover" data-stop="1"><span class="n">01</span><b>La máquina</b><span class="l">El loop de siete pasos: encontrar, validar, importar, marcar, vender.</span></a></li>
+    <li><a href="#inu" data-stop="2"><span class="n">02</span><b>La marca</b><span class="l">INU by ikon en una pantalla, y 114 logos para aprobar o descartar.</span></a></li>
+    <li><a href="brands/inu-by-ikon/narrativas-v001.html" data-stop="3"><span class="n">03</span><b>La historia</b><span class="l">De qué habla INU: las narrativas y sus creatividades.</span></a></li>
+    <li><a href="#contenido" data-stop="4"><span class="n">04</span><b>El contenido</b><span class="l">Fotos, clips animados, tests de influencer y dos reels con música. Todo IA.</span></a></li>
+    <li><a href="brands/inu-by-ikon/instagram-v002.html" data-stop="5"><span class="n">05</span><b>Instagram y campaña</b><span class="l">El perfil del día uno y la campaña Manos libres.</span></a></li>
+    <li><a href="brands/inu-by-ikon/store/index.html" data-stop="6"><span class="n">06</span><b>La tienda</b><span class="l">Prototipo navegable: inicio, producto y armá tu kit.</span></a></li>
+    <li><a href="brands/inu-by-ikon/gtm-v001.html" data-stop="7"><span class="n">07</span><b>El negocio</b><span class="l">Roadmap, salida al mercado, precio y margen.</span></a></li>
+    <li><a href="brands/asado-kit/caso-asado-v001.html" data-stop="8"><span class="n">08</span><b>Lo que sigue</b><span class="l">Marca #2 desde cero, próximas marcas y cómo se importa.</span></a></li>
+  </ol>
+</section>
+
 <section class="block g12" aria-labelledby="loop-h">
   <div class="zone-k"><span class="label ink-accent">The loop · per product</span><h3 id="loop-h">Seven steps, then the next SKU</h3><p>Each product runs the same track. The first run travels by commercial courier; the winners graduate to a formal import.</p><p>Side income from the same pipeline: make 8 videos for a brand already running influencer ads, send 3 free, sell the rest at USD 50 each. Our own brands are the portfolio.</p></div>
   <ol class="zone-v rows">
@@ -51,32 +65,30 @@
   </ol>
 </section>
 
-<nav class="toc block" aria-label="Contents">
-  <a href="#inu"><span class="label">01</span><b>INU by ikon</b></a>
-  <a href="#videos"><span class="label">02</span><b>Videos</b></a>
-  <a href="#images"><span class="label">03</span><b>Image exploration</b></a>
-  <a href="#logos"><span class="label">04</span><b>Logos</b></a>
-  <a href="#kit"><span class="label">05</span><b>Launch kit</b></a>
-  <a href="#products"><span class="label">06</span><b>Other products</b></a>
-  <a href="#import"><span class="label">07</span><b>Import rules</b></a>
-  <a href="#next"><span class="label">08</span><b>Next steps</b></a>
+<nav class="toc block" aria-label="Grupos">
+  <a href="#marca"><span class="label">Grupo</span><b>Marca</b></a>
+  <a href="#contenido"><span class="label">Grupo</span><b>Contenido</b></a>
+  <a href="#negocio"><span class="label">Grupo</span><b>Negocio</b></a>
+  <a href="#tienda"><span class="label">Grupo</span><b>Tienda</b></a>
+  <a href="#otras"><span class="label">Grupo</span><b>Otras marcas</b></a>
+  <a href="#importacion"><span class="label">Grupo</span><b>Importación</b></a>
 </nav>
 
-<!-- 01 INU by ikon -->
-<section class="sec inu-zone" id="inu">
-  <div class="brandscreen">
+<!-- MARCA -->
+<section class="sec inu-zone" id="marca" data-group="marca">
+  <div class="brandscreen" id="inu">
     <div class="bs-main">
-      <div class="top"><span>01 · Brand #1</span><span>Designer rope dog leashes · Buenos Aires</span></div>
-      <span class="lock"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="brands/inu-by-ikon/logo/logo-ikon.svg" alt="ikon"></span>
+      <div class="top"><span>01 · Marca · Brand #1</span><span>Designer rope dog leashes · Buenos Aires</span></div>
+      <span class="lock"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span>
       <div>
         <h2>The designer leash system for Buenos Aires, in ten colours named after barrios.</h2>
         <p>“Valka Kukur for Buenos Aires”: a modular, candy-coloured leash system. The ikon tie is light on purpose, a pendant lamp over the dog or the product.</p>
       </div>
     </div>
     <div class="bs-photo">
-      <img data-once="brands/inu-by-ikon/images/31-dalmatian-jump-cobalt.png" src="brands/inu-by-ikon/images/31-dalmatian-jump-cobalt.png" alt="Dalmatian jumping with an orange rope leash on a cobalt background (AI-generated image)" width="896" height="1120">
-      <span class="lock inv"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="brands/inu-by-ikon/logo/logo-ikon.svg" alt="ikon"></span>
-      <div class="tagline"><span>Costanera · #07399C</span><span class="tag-ai">AI-generated</span></div>
+      <img data-once="brands/inu-by-ikon/images/65-corgi-behind-pink.png" src="brands/inu-by-ikon/images/65-corgi-behind-pink.png" alt="Corgi seen from behind, looking back, with a blue rope leash on a hot pink background (AI-generated image)" width="896" height="1120">
+      <span class="lock inv"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span>
+      <div class="tagline"><span>Chacarita · #FB2980</span><span class="tag-ai">AI-generated</span></div>
     </div>
   </div>
   <ul class="barrios" aria-label="Ten barrio colours sampled from the photo backgrounds">
@@ -99,60 +111,24 @@
   </div>
 </section>
 
-<!-- 02 videos -->
-<section class="sec inu-zone" id="videos">
-  <div class="plate inu-plate on-dark" style="--pc:#4A1332">
-    <div class="top"><span class="idx">02 · Videos</span><span class="lock"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="brands/inu-by-ikon/logo/logo-ikon.svg" alt="ikon"></span></div>
-    <h2>Nobody in these clips exists</h2>
-    <p>Test clips made in Higgsfield from the persona table in the brief. Every one is AI-generated and gets the Meta and TikTok AI label when it runs as an ad. Sound stays off until you press play.</p>
-  </div>
-  <div id="v-influencer" hidden>
-    <div class="ghead"><h3>Influencer tests</h3><span class="tag-ai">AI-generated</span><span class="tag-ai soft" id="vc-influencer"></span><span class="more">Personas talking to camera, with speech. Voice retests land here too.</span></div>
-    <div class="grid4" id="vg-influencer"></div>
-  </div>
-  <div id="v-animated" hidden>
-    <div class="ghead"><h3>Animated stills</h3><span class="tag-ai">AI-generated</span><span class="tag-ai soft" id="vc-animated"></span><span class="more">Photos from the shoot, set in motion.</span></div>
-    <div class="grid4" id="vg-animated"></div>
-  </div>
-  <p class="note" id="v-none" hidden>No clips in <code>brands/inu-by-ikon/videos/</code> yet.</p>
-  <noscript><p class="note">The videos are listed by script. Without JavaScript, watch them in <a class="lnk" href="brands/inu-by-ikon/directions-v003.html">directions-v003.html</a>.</p></noscript>
-</section>
 
-<!-- 03 images -->
-<section class="sec inu-zone" id="images">
-  <div class="plate inu-plate on-light" style="--pc:#FC6A21">
-    <div class="top"><span class="idx">03 · Image exploration</span><span class="lock"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="brands/inu-by-ikon/logo/logo-ikon.svg" alt="ikon"></span></div>
-    <h2>One dog, one colour, one joke</h2>
-    <p>Three families: studio shoots on a single saturated background, product stills, and street situations in Buenos Aires. Images are generated without text; the lockup is added in code with the real ikon file. Click any image for the full PNG.</p>
-  </div>
-  <div class="ghead" id="gh-shoots"><h3>Photo shoots</h3><span class="tag-ai">AI-generated</span><span class="tag-ai soft" id="gc-shoots"></span><a class="lnk more" href="brands/inu-by-ikon/directions-v003.html" target="_blank" rel="noopener">Full gallery: directions-v003</a></div>
-  <div class="grid4" id="g-shoots"></div>
-  <div class="ghead" id="gh-product"><h3>Product</h3><span class="tag-ai">AI-generated</span><span class="tag-ai soft" id="gc-product"></span></div>
-  <div class="grid4" id="g-product"></div>
-  <div class="ghead" id="gh-situations"><h3>Situations</h3><span class="tag-ai">AI-generated</span><span class="tag-ai soft" id="gc-situations"></span></div>
-  <div class="grid4" id="g-situations"></div>
-  <p class="note">Rows are kept full, so a gallery may hold back an image or two. The dalmatian is on the brand screen above and is not repeated here. Everything is in the full gallery.</p>
-  <noscript><p class="note">The galleries are listed by script. Without JavaScript, see every image in <a class="lnk" href="brands/inu-by-ikon/directions-v003.html">directions-v003.html</a>.</p></noscript>
-</section>
-
-<!-- 04 logos -->
-<section class="sec inu-zone" id="logos">
+<section class="sec inu-zone" id="logos" data-group="marca">
   <div class="plate inu-plate on-light" style="--pc:#CBABDC">
-    <div class="top"><span class="idx">04 · Logos</span><span class="lock"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="brands/inu-by-ikon/logo/logo-ikon.svg" alt="ikon"></span></div>
-    <h2>Six ways to write three letters</h2>
-    <p>INU changes typeface from option to option. BY and the ikon mark never do: the mark is always the real file. v001 holds the six options and a recommendation, v002 goes wider.</p>
+    <div class="top"><span class="idx">01 · Marca · Logos</span><span class="lock"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></div>
+    <h2>114 ways to write three letters</h2>
+    <p>v002 is a wall of 114 options with approve and reject on each one. v001 holds the first six and a recommendation. BY and the ikon mark never change: the mark is always the real file.</p>
   </div>
   <div class="prev2">
-    <article class="prev">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/logos-v002.html</span></div>
-      <div class="view" id="v002-view"><div class="wait" style="background:#C10715"><span class="lock inv"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="brands/inu-by-ikon/logo/logo-ikon.svg" alt="ikon"></span><p>The wide exploration is still being built. The link below starts working as soon as the file lands.</p></div></div></div>
-      <div class="cap"><div><h4>Logos v002 · wide exploration</h4><p><span id="v002-state">In progress</span>. Many more wordmarks, in black and white first.</p></div><a class="open" href="brands/inu-by-ikon/logos-v002.html" target="_blank" rel="noopener">Open <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
-    </article>
-    <article class="prev">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/launch-kit-v001.html#logo</span></div>
-      <div class="view" data-src="brands/inu-by-ikon/launch-kit-v001.html#logo" data-title="Live preview: logo options in launch kit v001"><noscript><iframe src="brands/inu-by-ikon/launch-kit-v001.html#logo" title="Live preview: logo options in launch kit v001" loading="lazy" scrolling="no" tabindex="-1"></iframe></noscript></div></div>
-      <div class="cap"><div><h4>Logos v001 · six options</h4><p>Each on white and black, the two strongest on colour, over a photo and as an avatar.</p></div><a class="open" href="brands/inu-by-ikon/launch-kit-v001.html#logo" target="_blank" rel="noopener">Open <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
-    </article>
+<article class="prev" data-page="logos-v002" id="p-logos-v002">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/logos-v002.html</span></div>
+<div class="view" data-src="brands/inu-by-ikon/logos-v002.html" data-title="Vista previa: Logos v002 · 114 opciones"><div class="wait" style="--wc:#C10715;color:#fff"><span class="lock inv"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4>Logos v002 · 114 opciones</h4><p>Aprobar, descartar y armar la shortlist. In black and white first.</p></div><a class="open" href="brands/inu-by-ikon/logos-v002.html" data-page="logos-v002">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+<article class="prev" data-page="logos-v001" id="p-logos-v001">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/launch-kit-v001.html#logo</span></div>
+<div class="view" data-src="brands/inu-by-ikon/launch-kit-v001.html#logo" data-title="Vista previa: Logos v001 · seis opciones"><div class="wait" style="--wc:#07399C;color:#fff"><span class="lock inv"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4>Logos v001 · seis opciones</h4><p>Each on white and black, the two strongest on colour, over a photo and as an avatar.</p></div><a class="open" href="brands/inu-by-ikon/launch-kit-v001.html#logo" data-page="logos-v001">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
   </div>
   <ul class="opts" aria-label="The six v001 logo options">
 <li style="background:#07399C;color:#fff"><span class="n">Option 1</span><div><b>Hermano</b><span>Poppins 700 · tight geometric bold</span></div></li>
@@ -163,51 +139,171 @@
 <li style="background:#7BB5DA;color:#111"><span class="n">Option 6</span><div><b>Mosquetón</b><span>Space Mono 700 · monospace, technical</span></div></li>
   </ul>
   <p class="note">v001 recommends option 4, Soga: strokes as thick and round as the rope, and different enough from the ikon mark for the two to read as partners. Runner-up is option 1, Hermano, if INU should look like a product line of ikon.</p>
-</section>
-
-<!-- 05 launch kit -->
-<section class="sec inu-zone" id="kit">
-  <div class="plate inu-plate on-dark" style="--pc:#015F3D">
-    <div class="top"><span class="idx">05 · Launch kit v001</span><span class="lock"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="brands/inu-by-ikon/logo/logo-ikon.svg" alt="ikon"></span></div>
-    <h2>Everything a leash brand needs before its first sale</h2>
-    <p>Five live previews of the launch kit, each opened at its own chapter. They are the real page, not screenshots, so they update when the kit does.</p>
-  </div>
-  <div class="prev5">
-<article class="prev">
+  <div class="ghead sub-h" id="manual"><h3>Manual y narrativas</h3><span class="more">What the brand looks like, and what it talks about.</span></div>
+  <div class="prev2">
+<article class="prev" data-page="manual" id="p-manual">
 <div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/launch-kit-v001.html#manual</span></div>
-<div class="view" data-src="brands/inu-by-ikon/launch-kit-v001.html#manual" data-title="Live preview: Brand manual"><noscript><iframe src="brands/inu-by-ikon/launch-kit-v001.html#manual" title="Live preview: Brand manual" loading="lazy" scrolling="no" tabindex="-1"></iframe></noscript></div></div>
-<div class="cap"><div><h4>Brand manual</h4><p>Personality, tone of voice in vos, the ten barrio colours, type and photo rules.</p></div><a class="open" href="brands/inu-by-ikon/launch-kit-v001.html#manual" target="_blank" rel="noopener">Open <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+<div class="view" data-src="brands/inu-by-ikon/launch-kit-v001.html#manual" data-title="Vista previa: Manual de marca"><div class="wait" style="--wc:#015F3D;color:#fff"><span class="lock inv"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4>Manual de marca</h4><p>Personality, tone of voice in vos, the ten barrio colours, type and photo rules. Launch kit v001.</p></div><a class="open" href="brands/inu-by-ikon/launch-kit-v001.html#manual" data-page="manual">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
 </article>
-<article class="prev">
-<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/launch-kit-v001.html#instagram</span></div>
-<div class="view" data-src="brands/inu-by-ikon/launch-kit-v001.html#instagram" data-title="Live preview: Instagram"><noscript><iframe src="brands/inu-by-ikon/launch-kit-v001.html#instagram" title="Live preview: Instagram" loading="lazy" scrolling="no" tabindex="-1"></iframe></noscript></div></div>
-<div class="cap"><div><h4>Instagram</h4><p>The profile as it would look on day one: bio, highlights and the first grid.</p></div><a class="open" href="brands/inu-by-ikon/launch-kit-v001.html#instagram" target="_blank" rel="noopener">Open <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
-</article>
-<article class="prev">
-<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/launch-kit-v001.html#web</span></div>
-<div class="view" data-src="brands/inu-by-ikon/launch-kit-v001.html#web" data-title="Live preview: Website concepts"><noscript><iframe src="brands/inu-by-ikon/launch-kit-v001.html#web" title="Live preview: Website concepts" loading="lazy" scrolling="no" tabindex="-1"></iframe></noscript></div></div>
-<div class="cap"><div><h4>Website concepts</h4><p>Two directions for the store.</p></div><a class="open" href="brands/inu-by-ikon/launch-kit-v001.html#web" target="_blank" rel="noopener">Open <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
-</article>
-<article class="prev">
-<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/launch-kit-v001.html#campana</span></div>
-<div class="view" data-src="brands/inu-by-ikon/launch-kit-v001.html#campana" data-title="Live preview: Campaign"><noscript><iframe src="brands/inu-by-ikon/launch-kit-v001.html#campana" title="Live preview: Campaign" loading="lazy" scrolling="no" tabindex="-1"></iframe></noscript></div></div>
-<div class="cap"><div><h4>Campaign</h4><p>The launch campaign and its copy, in Rioplatense Spanish.</p></div><a class="open" href="brands/inu-by-ikon/launch-kit-v001.html#campana" target="_blank" rel="noopener">Open <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
-</article>
-<article class="prev">
-<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/launch-kit-v001.html#checklist</span></div>
-<div class="view" data-src="brands/inu-by-ikon/launch-kit-v001.html#checklist" data-title="Live preview: Checklist"><noscript><iframe src="brands/inu-by-ikon/launch-kit-v001.html#checklist" title="Live preview: Checklist" loading="lazy" scrolling="no" tabindex="-1"></iframe></noscript></div></div>
-<div class="cap"><div><h4>Checklist</h4><p>What has to be true before the first sale.</p></div><a class="open" href="brands/inu-by-ikon/launch-kit-v001.html#checklist" target="_blank" rel="noopener">Open <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+<article class="prev" data-page="narrativas" id="p-narrativas">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/narrativas-v001.html</span></div>
+<div class="view" data-src="brands/inu-by-ikon/narrativas-v001.html" data-title="Vista previa: Narrativas v001"><div class="wait" style="--wc:#FC6A21;color:#111"><span class="lock"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4>Narrativas v001</h4><p>Las historias que cuenta INU y las creatividades que salen de cada una.</p></div><a class="open" href="brands/inu-by-ikon/narrativas-v001.html" data-page="narrativas">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
 </article>
   </div>
 </section>
 
-<!-- 06 other products -->
-<section class="sec" id="products">
+
+
+<!-- CONTENIDO -->
+<section class="sec inu-zone" id="contenido" data-group="contenido">
+  <div class="plate inu-plate on-light" style="--pc:#FC6A21" id="images">
+    <div class="top"><span class="idx">02 · Contenido · Imágenes</span><span class="lock"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></div>
+    <h2>One dog, one colour, one joke</h2>
+    <p>Three families: studio shoots on a single saturated background, product stills, and street situations in Buenos Aires. Images are generated without text; the lockup is added in code with the real ikon file. Click any image for the full PNG.</p>
+  </div>
+  <div class="ghead" id="gh-shoots"><h3>Photo shoots</h3><span class="tag-ai">AI-generated</span><span class="tag-ai soft" id="gc-shoots"></span><a class="lnk more" href="brands/inu-by-ikon/directions-v003.html">Galería completa: directions-v003</a></div>
+  <div class="grid4" id="g-shoots"></div>
+  <div class="ghead" id="gh-product"><h3>Product</h3><span class="tag-ai">AI-generated</span><span class="tag-ai soft" id="gc-product"></span></div>
+  <div class="grid4" id="g-product"></div>
+  <div class="ghead" id="gh-situations"><h3>Situations</h3><span class="tag-ai">AI-generated</span><span class="tag-ai soft" id="gc-situations"></span></div>
+  <div class="grid4" id="g-situations"></div>
+  <p class="note">Rows are kept full, so a gallery may hold back an image or two. The corgi is on the brand screen above and is not repeated here. Everything is in the full gallery.</p>
+  <noscript><p class="note">The galleries are listed by script. Without JavaScript, see every image in <a class="lnk" href="brands/inu-by-ikon/directions-v003.html">directions-v003.html</a>.</p></noscript>
+</section>
+
+<section class="sec inu-zone" id="videos" data-group="contenido">
+  <div class="plate inu-plate on-dark" style="--pc:#4A1332">
+    <div class="top"><span class="idx">02 · Contenido · Videos</span><span class="lock"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></div>
+    <h2>Nobody in these clips exists</h2>
+    <p>Made in Higgsfield from the persona table and the photo shoots. Every clip is AI-generated and gets the Meta and TikTok AI label when it runs as an ad. Sound stays off until you press play.</p>
+  </div>
+  <div id="v-reels" hidden>
+    <div class="reels" id="vg-reels">
+      <div class="intro"><div><span class="tag-ai">AI-generated</span> <span class="tag-ai soft" id="vc-reels"></span></div><div><h3>Reels con música</h3><p>The animated stills cut to a track: the closest thing so far to what the feed will look like. Start here.</p></div></div>
+    </div>
+  </div>
+  <div id="v-influencer" hidden>
+    <div class="ghead"><h3>Influencer tests</h3><span class="tag-ai">AI-generated</span><span class="tag-ai soft" id="vc-influencer"></span><span class="more">Personas talking to camera, with speech. Voice retests land here too.</span></div>
+    <div class="grid4 vids" id="vg-influencer"></div>
+  </div>
+  <div id="v-animated" hidden>
+    <div class="ghead"><h3>Animated stills</h3><span class="tag-ai">AI-generated</span><span class="tag-ai soft" id="vc-animated"></span><span class="more">Photos from the shoot, set in motion.</span></div>
+    <div class="grid4 vids" id="vg-animated"></div>
+  </div>
+  <p class="note" id="v-none" hidden>No clips in <code>brands/inu-by-ikon/videos/</code> yet.</p>
+  <noscript><p class="note">The videos are listed by script. Without JavaScript, watch them in <a class="lnk" href="brands/inu-by-ikon/directions-v003.html">directions-v003.html</a>.</p></noscript>
+</section>
+
+<section class="sec inu-zone" id="campanas" data-group="contenido">
+  <div class="ghead" style="margin-top:0"><h3>Campañas e Instagram</h3><span class="more">Where the photos and clips go to work.</span></div>
+  <div class="prev2">
+<article class="prev" data-page="instagram-a" id="p-instagram-a">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/instagram-v002-a.html</span></div>
+<div class="view" data-src="brands/inu-by-ikon/instagram-v002-a.html" data-title="Vista previa: Instagram v002 · versión A"><div class="wait" style="--wc:#FB2980;color:#111"><span class="lock"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4>Instagram v002 · versión A</h4><p>El perfil de ikon con los posts de INU, tres publicaciones abiertas y la semana de lanzamiento.</p></div><a class="open" href="brands/inu-by-ikon/instagram-v002-a.html" data-page="instagram-a">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+<article class="prev" data-page="campania" id="p-campania">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/store/campania.html</span></div>
+<div class="view" data-src="brands/inu-by-ikon/store/campania.html" data-title="Vista previa: Campaña Manos libres"><div class="wait" style="--wc:#07399C;color:#fff"><span class="lock inv"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4>Campaña Manos libres</h4><p>La landing de la campaña de lanzamiento, dentro del prototipo de tienda.</p></div><a class="open" href="brands/inu-by-ikon/store/campania.html" data-page="campania">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+  </div>
+  <div class="pcards">
+<a class="pcard" href="brands/inu-by-ikon/instagram-v002.html" data-page="instagram" id="c-instagram"><span class="k">Instagram<i>Abrir</i></span><b>A y B lado a lado</b><span class="d">Entrada a las dos versiones del mockup para comparar tipografía.</span></a>
+<a class="pcard" href="brands/inu-by-ikon/instagram-v002-b-futura.html" data-page="instagram-b" id="c-instagram-b"><span class="k">Instagram<i>Abrir</i></span><b>Versión B · Futura</b><span class="d">El mismo perfil con Futura, más cerca de ikon.</span></a>
+<a class="pcard" href="brands/inu-by-ikon/store/campania-futura.html" data-page="campania-futura" id="c-campania-futura"><span class="k">Campaña<i>Abrir</i></span><b>Manos libres · versión Futura</b><span class="d">La misma campaña en la variante tipográfica B.</span></a>
+<a class="pcard" href="brands/inu-by-ikon/campanas-v001.html" data-page="campanas" id="c-campanas"><span class="k">Campañas<i>Abrir</i></span><b>Campañas v001</b><span class="d">Las campañas que siguen después del lanzamiento.</span></a>
+<a class="pcard" href="brands/inu-by-ikon/referencias-campanas-v001.html" data-page="referencias-campanas" id="c-referencias-campanas"><span class="k">Campañas<i>Abrir</i></span><b>Referencias de campañas</b><span class="d">De dónde salen las ideas: campañas ajenas que vale la pena mirar.</span></a>
+<a class="pcard" href="brands/inu-by-ikon/directions-v003.html" data-page="galeria" id="c-galeria"><span class="k">Imágenes<i>Abrir</i></span><b>Galería completa · v003</b><span class="d">Every image and test clip at full size.</span></a>
+  </div>
+</section>
+
+<!-- NEGOCIO -->
+<section class="sec" id="negocio" data-group="negocio">
   <div class="plate">
-    <div class="top"><span class="idx">06 · Other products</span><span class="label">Research 03 + 04 · 2026-11-30</span></div>
+    <div class="top"><span class="idx">03 · Negocio</span><span class="label">Plan, roadmap, precio</span></div>
+    <h2>Whether the dogs pay for themselves</h2>
+    <p>The owner’s plan, the 2027 roadmap and go-to-market, and the tools that test the price before any stock is ordered. Numbers in these pages carry their own caveats: read them there, not here.</p>
+  </div>
+  <div class="prev3">
+<article class="prev" data-page="plan-ceo" id="p-plan-ceo">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>company/plan-ceo-v001.html</span></div>
+<div class="view" data-src="company/plan-ceo-v001.html" data-title="Vista previa: Plan del dueño"><div class="wait" style="--wc:#141414;color:#F3F3F3"><span class="label" style="color:#7B93FF">Plan del dueño</span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4 style="font-family:var(--display);font-weight:400;color:var(--graphite);letter-spacing:-.015em">Plan del dueño</h4><p>Cómo vamos a operar y ganar: la tesis en media página y el estado honesto de los números.</p></div><a class="open" href="company/plan-ceo-v001.html" data-page="plan-ceo">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+<article class="prev" data-page="gtm" id="p-gtm">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/gtm-v001.html</span></div>
+<div class="view" data-src="brands/inu-by-ikon/gtm-v001.html" data-title="Vista previa: Roadmap y go-to-market"><div class="wait" style="--wc:#141414;color:#F3F3F3"><span class="label" style="color:#7B93FF">Roadmap y go-to-market</span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4 style="font-family:var(--display);font-weight:400;color:var(--graphite);letter-spacing:-.015em">Roadmap y go-to-market</h4><p>Plan de empresa y salida al mercado 2027: mercado, oferta, unit economics, roadmap, próximos 14 días.</p></div><a class="open" href="brands/inu-by-ikon/gtm-v001.html" data-page="gtm">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+<article class="prev" data-page="validacion-precio" id="p-validacion-precio">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>tools/validacion-precio.html</span></div>
+<div class="view" data-src="tools/validacion-precio.html" data-title="Vista previa: Validación de precio"><div class="wait" style="--wc:#141414;color:#F3F3F3"><span class="label" style="color:#7B93FF">Validación de precio</span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4 style="font-family:var(--display);font-weight:400;color:var(--graphite);letter-spacing:-.015em">Validación de precio</h4><p>Escalera de precios, precio contra ingreso, cuotas y un plan de validación listo para correr.</p></div><a class="open" href="tools/validacion-precio.html" data-page="validacion-precio">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+  </div>
+  <div class="pcards">
+<a class="pcard" href="tools/calculadora.html" data-page="calculadora" id="c-calculadora"><span class="k">Herramienta<i>Abrir</i></span><b>Calculadora de margen</b><span class="d">Del FOB al precio de góndola: cuánto queda por unidad.</span></a>
+<a class="pcard" href="tools/puntaje-producto.html" data-page="puntaje-producto" id="c-puntaje-producto"><span class="k">Herramienta<i>Abrir</i></span><b>Puntaje de producto</b><span class="d">La rúbrica para decidir qué producto entra a la máquina.</span></a>
+<a class="pcard" href="tools/index.html" data-page="herramientas" id="c-herramientas"><span class="k">Herramientas<i>Abrir</i></span><b>Todas las herramientas</b><span class="d">Índice de calculadoras y validaciones.</span></a>
+<a class="pcard" href="brands/inu-by-ikon/competencia-v001.html" data-page="competencia" id="c-competencia"><span class="k">Mercado<i>Abrir</i></span><b>Competencia</b><span class="d">Quién vende correas de diseño en Argentina y a qué precio.</span></a>
+<a class="pcard" href="company/preguntas-socio-v001.html" data-page="preguntas-socio" id="c-preguntas-socio"><span class="k">Socios<i>Abrir</i></span><b>Preguntas del socio</b><span class="d">Lo que un socio va a preguntar, con la respuesta que hay hoy.</span></a>
+<a class="pcard" href="brands/inu-by-ikon/launch-kit-v001.html#checklist" data-page="checklist" id="c-checklist"><span class="k">Lanzamiento<i>Abrir</i></span><b>Checklist antes de la primera venta</b><span class="d">What has to be true before the first sale. Launch kit v001.</span></a>
+  </div>
+</section>
+
+<!-- TIENDA -->
+<section class="sec inu-zone" id="tienda" data-group="tienda">
+  <div class="plate inu-plate on-dark" style="--pc:#015F3D">
+    <div class="top"><span class="idx">04 · Tienda</span><span class="lock"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></div>
+    <h2>A shop you can already click through</h2>
+    <p>Prototipo navegable de la tienda: inicio, ficha de producto y armá tu kit. Nothing is for sale yet; prices and stock are placeholders until the samples arrive.</p>
+  </div>
+  <div class="prev3">
+<article class="prev" data-page="store" id="p-store">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/store/index.html</span></div>
+<div class="view" data-src="brands/inu-by-ikon/store/index.html" data-title="Vista previa: Inicio"><div class="wait" style="--wc:#FED869;color:#111"><span class="lock"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4>Inicio</h4><p>Correas de soga para pasear con las manos libres.</p></div><a class="open" href="brands/inu-by-ikon/store/index.html" data-page="store">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+<article class="prev" data-page="store-producto" id="p-store-producto">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/store/producto.html</span></div>
+<div class="view" data-src="brands/inu-by-ikon/store/producto.html" data-title="Vista previa: Producto"><div class="wait" style="--wc:#7BB5DA;color:#111"><span class="lock"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4>Producto</h4><p>La ficha de la correa manos libres.</p></div><a class="open" href="brands/inu-by-ikon/store/producto.html" data-page="store-producto">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+<article class="prev" data-page="store-kit" id="p-store-kit">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inu-by-ikon/store/kit.html</span></div>
+<div class="view" data-src="brands/inu-by-ikon/store/kit.html" data-title="Vista previa: Armá tu kit"><div class="wait" style="--wc:#CBABDC;color:#111"><span class="lock"><span class="inu">INU</span><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4>Armá tu kit</h4><p>Correa, portabolsitas y porta rastreador, elegidos por color.</p></div><a class="open" href="brands/inu-by-ikon/store/kit.html" data-page="store-kit">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+  </div>
+  <div class="pcards c2">
+<a class="pcard" href="brands/inu-by-ikon/captures.html" data-page="captures" id="c-captures"><span class="k">Tienda<i>Abrir</i></span><b>Capturas del prototipo</b><span class="d">Home, producto, kit, campaña e Instagram en desktop y mobile, como imágenes.</span></a>
+<a class="pcard" href="brands/inu-by-ikon/launch-kit-v001.html#web" data-page="web-v001" id="c-web-v001"><span class="k">Tienda<i>Abrir</i></span><b>Conceptos web v001</b><span class="d">The two first directions for the store, from launch kit v001.</span></a>
+  </div>
+</section>
+
+<!-- OTRAS MARCAS -->
+<section class="sec" id="otras" data-group="otras">
+  <div class="plate">
+    <div class="top"><span class="idx">05 · Otras marcas</span><span class="label">Research 03 + 04 · 2026-11-30</span></div>
     <h2>What goes through the machine after leashes</h2>
     <p>Two research rounds, a top five each. Figures marked est. are estimates with no listing behind them. Mercado Libre blocked automated access, so seller counts still need a hand check.</p>
   </div>
+  <div class="prev2">
+<article class="prev" data-page="asado" id="p-asado">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>asado-kit/caso-asado-v001.html</span></div>
+<div class="view" data-src="brands/asado-kit/caso-asado-v001.html" data-title="Vista previa: Asado · marca #2 desde cero"><div class="wait" style="--wc:#141414;color:#F3F3F3"><span class="label" style="color:#7B93FF">Asado · marca #2 desde cero</span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4 style="font-family:var(--display);font-weight:400;color:var(--graphite);letter-spacing:-.015em">Asado · marca #2 desde cero</h4><p>El kit del asador: el mismo loop corrido de punta a punta para una segunda marca.</p></div><a class="open" href="brands/asado-kit/caso-asado-v001.html" data-page="asado">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+<article class="prev" data-page="proximas-marcas" id="p-proximas-marcas">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>company/proximas-marcas-v001.html</span></div>
+<div class="view" data-src="company/proximas-marcas-v001.html" data-title="Vista previa: Las próximas marcas"><div class="wait" style="--wc:#141414;color:#F3F3F3"><span class="label" style="color:#7B93FF">Las próximas marcas</span><p>Vista previa en vivo.</p></div></div></div>
+<div class="cap"><div><h4 style="font-family:var(--display);font-weight:400;color:var(--graphite);letter-spacing:-.015em">Las próximas marcas</h4><p>Una rúbrica de 0 a 100, veinticuatro candidatos y seis marcas en una página cada una.</p></div><a class="open" href="company/proximas-marcas-v001.html" data-page="proximas-marcas">Abrir <i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="#0B0B2A" stroke-width="1.8"/></svg></i></a></div>
+</article>
+  </div>
+  <div class="block g12" id="research" style="margin-bottom:0"><div class="zone-k"><span class="label ink-accent">Research de productos</span><h3 id="products">Where the shortlist came from</h3><p>The two research rounds behind those pages, a top five each. Figures marked est. are estimates.</p></div></div>
   <div class="ghead"><h3 style="font-family:var(--display);font-weight:400;color:var(--graphite);letter-spacing:-.02em">Round 1 · own-brand candidates</h3><span class="pill">FX ≈ ARS 1,465/USD, Aug 2026</span></div>
   <div class="cards5">
 <article class="card prod">
@@ -343,10 +439,11 @@
   </div>
 </section>
 
-<!-- 07 import rules -->
-<section class="sec" id="import">
+
+<!-- IMPORTACIÓN -->
+<section class="sec" id="importacion" data-group="importacion">
   <div class="plate">
-    <div class="top"><span class="idx">07 · Import rules</span><span class="label">Research 02 · as of 2026-11-30</span></div>
+    <div class="top"><span class="idx" id="import">06 · Importación</span><span class="label">Research 02 · as of 2026-11-30</span></div>
     <h2>Getting it through Argentine customs</h2>
     <p>The short version. Every duty rate and Mercado Libre fee here is a starting point: confirm each one with a despachante (customs broker) before the first order.</p>
   </div>
@@ -393,10 +490,11 @@
   </div>
 </section>
 
-<!-- 08 next steps -->
+
+<!-- NEXT -->
 <section class="sec" id="next">
   <div class="plate">
-    <div class="top"><span class="idx">08 · Next steps</span><span class="label">From the INU brief, updated 2026-11-30</span></div>
+    <div class="top"><span class="idx">07 · Next steps</span><span class="label">From the INU brief, updated 2026-11-30</span></div>
     <h2>Seven jobs between this page and a first sale</h2>
     <p>The name is decided, so the brief’s list shifts by one. Only the videos and the concept images spend Higgsfield credits.</p>
   </div>
@@ -412,12 +510,13 @@
       <li class="row"><span class="n">07</span><span class="t">Line up product two</span><span class="d">The mate bag, asado gloves, door curtain, cooling mat and AirTag holder each have a first concept image. Pick the strongest and write its brief.</span></li>
     </ol>
   </div>
-  <div class="cards3 block">
-    <a class="card grey" href="brands/inu-by-ikon/launch-kit-v001.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="label">Open</span><h3>Launch kit v001</h3><p>Logos, brand manual, Instagram, website concepts, campaign, checklist.</p></a>
-    <a class="card grey" href="brands/inu-by-ikon/logos-v002.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="label">Open</span><h3>Logos v002</h3><p>The wide logo exploration. May still be in progress.</p></a>
-    <a class="card grey" href="brands/inu-by-ikon/directions-v003.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="label">Open</span><h3>Directions v003</h3><p>Every image and test clip at full size.</p></a>
+  <div class="pcards">
+<a class="pcard" href="brands/inu-by-ikon/logos-v002.html" data-page="logos-v002" ><span class="k">Decidir<i>Abrir</i></span><b>Elegir el logo</b><span class="d">114 opciones con aprobar y descartar.</span></a>
+<a class="pcard" href="brands/inu-by-ikon/gtm-v001.html" data-page="gtm" ><span class="k">Planificar<i>Abrir</i></span><b>Próximos 14 días</b><span class="d">El final del plan de salida al mercado.</span></a>
+<a class="pcard" href="company/preguntas-socio-v001.html" data-page="preguntas-socio" ><span class="k">Conversar<i>Abrir</i></span><b>Preguntas del socio</b><span class="d">Lo que falta responder antes de poner plata.</span></a>
   </div>
 </section>
+
 
 </main>
 
@@ -428,6 +527,7 @@
 </footer>
 
 <script src="hub/data.js"></script>
+<script src="hub/site.js"></script>
 <script src="hub/hub.js"></script>
 </body>
 </html>

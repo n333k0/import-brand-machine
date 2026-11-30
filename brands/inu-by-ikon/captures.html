@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INU by ikon · Capturas del prototipo</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Fredoka:wght@600&family=Playfair+Display:wght@800&family=Poppins:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store/lockup.css">
+<style>
+*{box-sizing:border-box}
+html{font-size:clamp(15px,calc(.55vw + 7.5px),26px);scroll-padding-top:1rem}
+body{margin:0;background:#F3F3F5;color:#111;font-family:Poppins,system-ui,sans-serif;line-height:1.5;--g:clamp(16px,4vw,120px);--gap:clamp(8px,1vw,22px);--card:#E8E8EC;--r:clamp(14px,1.3vw,30px)}
+img{display:block;width:100%;height:auto}p,h1,h2,h3,figure{margin:0}a{color:inherit}
+.d{font-family:'Bagel Fat One',Poppins,sans-serif;font-weight:400;line-height:1;margin-left:-.025em}
+.top{padding:1.4rem var(--g) 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.top .lk{font-size:1.9rem}.top nav{display:flex;gap:.4rem 1.4rem;flex-wrap:wrap;font-size:.84rem;font-weight:500}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline}
+.intro{padding:clamp(2rem,5vw,6rem) var(--g) 0}
+.intro h1{font-size:clamp(2.6rem,7.4vw,9rem);max-width:10em}
+.intro p{margin-top:1.3rem;max-width:64ch;color:#333}
+section{padding:clamp(3.5rem,7vw,8rem) var(--g) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:clamp(1.2rem,2.4vw,2.6rem)}
+.sh h2{font-size:clamp(2rem,4.6vw,5.4rem)}
+.sh p{color:#55555C;font-size:.9rem;max-width:46ch}
+.btn{display:inline-flex;background:#07399C;color:#fff;border:2px solid #07399C;border-radius:99px;padding:.8em 1.5em;font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap}
+.btn.l{background:transparent;color:#111;border-color:#111}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap}
+/* frames are flat: a fill and a radius, nothing cropped inside */
+.pair{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,1fr);gap:clamp(1rem,2.4vw,3rem);align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,3rem);align-items:start}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.4vw,3rem);align-items:start}
+.bw{background:var(--card);border-radius:var(--r);padding:0 .5rem .5rem}
+.bw__bar{display:flex;align-items:center;gap:.4rem;padding:.7rem .6rem;font-size:.72rem;color:#55555C}
+.bw__bar i{width:.6rem;height:.6rem;border-radius:50%;background:#C4C4CC}
+.bw__bar span{margin-left:.6rem;background:#F3F3F5;border-radius:99px;padding:.3em 1.2em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw img{border-radius:calc(var(--r) - .35rem)}
+.ph{background:#111;border-radius:2.2rem;padding:.5rem;max-width:22rem;width:100%;margin:0 auto}
+.ph img{border-radius:1.75rem}
+.ig{max-width:22rem;width:100%;margin:0 auto}
+figcaption{font-size:.8rem;color:#55555C;margin-top:.7rem;text-align:center}
+figcaption a{font-weight:600;color:#111}
+h3{font-size:1.1rem;font-weight:600;margin:clamp(2rem,4vw,4rem) 0 1rem}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.card{background:var(--card);border-radius:var(--r);padding:clamp(1.8rem,3vw,3.4rem)}
+.card b{display:block;font-weight:600;margin-bottom:.4rem}.card p{font-size:.88rem;color:#333}
+.lkrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--gap)}
+.lkt{border-radius:var(--r);aspect-ratio:16/10;display:grid;place-items:center;container-type:inline-size;background:#fff}
+.lkt .lk{font-size:13cqw}.lkt .lk.stack{font-size:17cqw}
+footer{padding:clamp(3rem,6vw,7rem) var(--g) 2rem;font-size:.8rem;color:#55555C}
+@media (max-width:860px){.pair,.two,.notes{grid-template-columns:minmax(0,1fr)}.four,.lkrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<div class="top"><span class="lk" data-lockup aria-label="INU by ikon"><span class="inu">INU</span><span class="lk-by"><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></span>
+<nav><a href="#home">Home</a><a href="#producto">Producto</a><a href="#kit">Kit</a><a href="#campania">Campaña A / B</a><a href="#instagram">Instagram A / B</a><a href="#medidas">Medidas</a></nav></div>
+<div class="intro"><h1 class="d">Capturas del prototipo</h1>
+<p>Cada página de la tienda en escritorio (1440 px) y en teléfono (390 px), completas y sin recortar, más el mockup de Instagram. La campaña y el Instagram van en dos versiones para comparar tipografía: A con las fuentes actuales y B en Futura. Debajo de cada captura está el link a la página viva. Prototipo · precios borrador.</p></div>
+
+<section id="home"><div class="sh"><h2 class="d">Home</h2><div class="btns"><a class="btn" href="store/index.html">Abrir la home</a><a class="btn l" href="store/index.html?futura">Probarla en Futura</a></div></div>
+<figure class="bw" style="margin-bottom:clamp(1rem,2.4vw,3rem)"><div class="bw__bar"><i></i><i></i><i></i><span>inu · home · primera pantalla 1440 × 900</span></div><img src="captures/store-home-desktop-fold.png" alt="Home, primera pantalla en escritorio" loading="lazy"></figure>
+<div class="pair"><figure class="bw"><div class="bw__bar"><i></i><i></i><i></i><span>store/index.html · página completa</span></div><img src="captures/store-home-desktop.png" alt="Home completa en escritorio" loading="lazy"></figure>
+<figure><div class="ph"><img src="captures/store-home-mobile.png" alt="Home completa en teléfono" loading="lazy"></div><figcaption>390 px · <a href="store/index.html">store/index.html</a></figcaption></figure></div></section>
+
+<section id="producto"><div class="sh"><h2 class="d">Producto</h2><div class="btns"><a class="btn" href="store/producto.html">Abrir la página de producto</a></div></div>
+<div class="pair"><figure class="bw"><div class="bw__bar"><i></i><i></i><i></i><span>store/producto.html · página completa</span></div><img src="captures/store-producto-desktop.png" alt="Página de producto completa en escritorio" loading="lazy"></figure>
+<figure><div class="ph"><img src="captures/store-producto-mobile.png" alt="Página de producto completa en teléfono" loading="lazy"></div><figcaption>390 px · <a href="store/producto.html">store/producto.html</a></figcaption></figure></div></section>
+
+<section id="kit"><div class="sh"><h2 class="d">Armá tu kit</h2><div class="btns"><a class="btn" href="store/kit.html">Abrir el armador</a></div></div>
+<div class="pair"><figure class="bw"><div class="bw__bar"><i></i><i></i><i></i><span>store/kit.html · página completa</span></div><img src="captures/store-kit-desktop.png" alt="Armador de kit completo en escritorio" loading="lazy"></figure>
+<figure><div class="ph"><img src="captures/store-kit-mobile.png" alt="Armador de kit completo en teléfono" loading="lazy"></div><figcaption>390 px · <a href="store/kit.html">store/kit.html</a> · la barra del total queda fija abajo en el teléfono</figcaption></figure></div></section>
+
+<section id="campania"><div class="sh"><h2 class="d">Campaña, A y B</h2><p>Mismo contenido, dos tipografías. El texto de campaña va directo sobre el color de la foto o en una franja de color liso, sin recuadros.</p></div>
+<div class="two">
+<figure class="bw"><div class="bw__bar"><i></i><i></i><i></i><span>A · fuentes actuales · primera pantalla</span></div><img src="captures/store-campania-desktop-fold.png" alt="Campaña A, primera pantalla" loading="lazy"></figure>
+<figure class="bw"><div class="bw__bar"><i></i><i></i><i></i><span>B · Futura · primera pantalla</span></div><img src="captures/store-campania-futura-desktop-fold.png" alt="Campaña B, primera pantalla" loading="lazy"></figure>
+</div>
+<h3>Versión A · fuentes actuales</h3>
+<div class="pair"><figure class="bw"><div class="bw__bar"><i></i><i></i><i></i><span>store/campania.html · página completa</span></div><img src="captures/store-campania-desktop.png" alt="Campaña A completa en escritorio" loading="lazy"></figure>
+<figure><div class="ph"><img src="captures/store-campania-mobile.png" alt="Campaña A completa en teléfono" loading="lazy"></div><figcaption>390 px · <a href="store/campania.html">store/campania.html</a></figcaption></figure></div>
+<h3>Versión B · Futura, más ikon</h3>
+<div class="pair"><figure class="bw"><div class="bw__bar"><i></i><i></i><i></i><span>store/campania-futura.html · página completa</span></div><img src="captures/store-campania-futura-desktop.png" alt="Campaña B completa en escritorio" loading="lazy"></figure>
+<figure><div class="ph"><img src="captures/store-campania-futura-mobile.png" alt="Campaña B completa en teléfono" loading="lazy"></div><figcaption>390 px · <a href="store/campania-futura.html">store/campania-futura.html</a></figcaption></figure></div></section>
+
+<section id="instagram"><div class="sh"><h2 class="d">Instagram, A y B</h2><div class="btns"><a class="btn" href="instagram-v002-a.html">Abrir versión A</a><a class="btn l" href="instagram-v002-b-futura.html">Abrir versión B · Futura</a></div></div>
+<p style="max-width:64ch;color:#333;margin-bottom:2rem">INU se lanza dentro de la cuenta de ikon (@ikonlamps, a confirmar). El avatar muestra el logotipo de ikon hasta que esté la foto de perfil real, el lobito: guardala como <code>logo/ikon-ig-avatar.jpg</code>, el mockup la toma sola y se vuelven a sacar estas capturas.</p>
+<h3>Versión A · fuentes actuales</h3>
+<div class="four">
+<figure><img class="ig" src="captures/instagram-a-profile.png" alt="Perfil de ikon con los posts de INU, versión A" loading="lazy"><figcaption>Perfil</figcaption></figure>
+<figure><img class="ig" src="captures/instagram-a-post-carousel.png" alt="Post abierto: carrusel, versión A" loading="lazy"><figcaption>Carrusel, portada</figcaption></figure>
+<figure><img class="ig" src="captures/instagram-a-post-reel.png" alt="Post abierto: reel, versión A" loading="lazy"><figcaption>Reel, video en mudo</figcaption></figure>
+<figure><img class="ig" src="captures/instagram-a-post-product.png" alt="Post abierto: producto, versión A" loading="lazy"><figcaption>Producto</figcaption></figure>
+</div>
+<figure class="bw" style="margin-top:clamp(1rem,2.4vw,3rem)"><div class="bw__bar"><i></i><i></i><i></i><span>instagram-v002-a.html · semana de lanzamiento</span></div><img src="captures/instagram-a-launch-week.png" alt="Semana de lanzamiento, versión A" loading="lazy"></figure>
+<h3>Versión B · Futura, más ikon</h3>
+<div class="four">
+<figure><img class="ig" src="captures/instagram-b-futura-profile.png" alt="Perfil de ikon con los posts de INU, versión B" loading="lazy"><figcaption>Perfil</figcaption></figure>
+<figure><img class="ig" src="captures/instagram-b-futura-post-carousel.png" alt="Post abierto: carrusel, versión B" loading="lazy"><figcaption>Carrusel, portada</figcaption></figure>
+<figure><img class="ig" src="captures/instagram-b-futura-post-reel.png" alt="Post abierto: reel, versión B" loading="lazy"><figcaption>Reel, video en mudo</figcaption></figure>
+<figure><img class="ig" src="captures/instagram-b-futura-post-product.png" alt="Post abierto: producto, versión B" loading="lazy"><figcaption>Producto</figcaption></figure>
+</div>
+<figure class="bw" style="margin-top:clamp(1rem,2.4vw,3rem)"><div class="bw__bar"><i></i><i></i><i></i><span>instagram-v002-b-futura.html · semana de lanzamiento</span></div><img src="captures/instagram-b-futura-launch-week.png" alt="Semana de lanzamiento, versión B" loading="lazy"></figure>
+</section>
+
+<section id="medidas"><div class="sh"><h2 class="d">Logo y medidas</h2><p>El logo vive en dos archivos, store/lockup.css y store/lockup.js. Cambiarlo ahí lo cambia en todas las páginas.</p></div>
+<div class="lkrow">
+<div class="lkt"><span class="lk" data-lockup></span></div>
+<div class="lkt" style="background:#111"><span class="lk inv" data-lockup></span></div>
+<div class="lkt"><span class="lk stack" data-lockup></span></div>
+<div class="lkt" style="background:#07399C"><span class="lk stack inv" data-lockup></span></div>
+</div>
+<div class="lkrow t-futura">
+<div class="lkt"><span class="lk" data-lockup></span></div>
+<div class="lkt" style="background:#111"><span class="lk inv" data-lockup></span></div>
+<div class="lkt"><span class="lk stack" data-lockup></span></div>
+<div class="lkt" style="background:#07399C"><span class="lk stack inv" data-lockup></span></div>
+</div>
+<div class="notes">
+<div class="card"><b>Una sola línea media</b><p>Medido sobre la tinta a 400 px de cuerpo: los centros de INU, BY e ikon caen en la misma línea con 0,5 px de diferencia como máximo, en A y en B. Las dos distancias de tinta a tinta a los lados de BY son iguales: 0,62 de la altura de INU.</p></div>
+<div class="card"><b>Apilado</b><p>INU, BY e ikon sobre un mismo eje vertical: los centros de tinta difieren 0,5 px como máximo y los dos espacios verticales son iguales (0,30 de la altura de INU).</p></div>
+<div class="card"><b>Un solo negro</b><p>La marca de ikon se dibuja como máscara del archivo real y toma el color del texto. Muestra de píxeles: INU, BY e ikon dan #111111; la versión blanca solo cambia el color.</p></div>
+<div class="card"><b>Sin scroll horizontal</b><p>En las cinco páginas de la tienda y en los dos Instagram, el ancho del documento es igual al de la ventana a 390 px y a 1440 px.</p></div>
+<div class="card"><b>Cómo se sacaron</b><p>Chrome sin interfaz, manejado con Playwright. Escritorio a 1440 px (1×). Teléfono a 390 px (2×), en tramos unidos después. Los teléfonos de Instagram, por elemento a 2×.</p></div>
+<div class="card"><b>Marcadores</b><p>Precios, medidas, reseñas, usuario y bio de Instagram son borrador. Las fotos son conceptuales, hechas con IA. El formulario y el carrito no guardan nada.</p></div>
+</div>
+</section>
+<footer>INU by ikon · capturas del prototipo · 30 de noviembre de 2026 · Prototipo · precios borrador.</footer>
+<script src="store/lockup.js"></script>
+</body></html>

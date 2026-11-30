@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero de herramientas · Import → Brand → Sell</title>
+<meta name="description" content="Herramientas para evaluar un producto a importar en minutos: margen, validación de precio y puntaje.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../hub/hub.css">
+<link rel="stylesheet" href="tools.css">
+<style>
+.tool { display: flex; flex-direction: column; gap: .7rem; text-decoration: none; }
+.tool .n { font-family: var(--mono); font-size: .7rem; color: var(--accent-ink); letter-spacing: .05em; }
+.tool h3 { font-size: clamp(1.5rem, 2.1vw, 2.3rem); letter-spacing: -.025em; margin: 0; }
+.tool .big { font-family: var(--display); font-weight: 300; font-size: clamp(2rem, 3.2vw, 3.6rem); letter-spacing: -.035em; color: var(--graphite); line-height: 1; margin-top: .6rem; }
+.tool .go { margin-top: auto; padding-top: .8rem; }
+.idea h3 { margin-bottom: .5rem; }
+.idea dl { margin-top: .7rem; }
+.idea dl > div { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: .7rem; padding: .5rem 0; border-top: 1px solid var(--paper); }
+.idea dt { font-family: var(--mono); font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; color: var(--grey-2); padding-top: .2em; }
+.idea dd { font-size: .88rem; line-height: 1.45; color: var(--graphite); }
+.idea .hd3 { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; }
+.idea .no { font-family: var(--mono); font-size: .7rem; color: var(--accent-ink); }
+@media (max-width: 700px) { .idea dl > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
+</style>
+</head>
+<body>
+
+<header class="tm">
+  <nav class="tm-row" aria-label="Herramientas">
+    <a class="home" href="index.html" aria-current="page">Tablero</a>
+    <a href="calculadora.html">Calculadora</a>
+    <a href="validacion-precio.html">Validación de precio</a>
+    <a href="puntaje-producto.html">Puntaje de producto</a>
+    <span class="sep"></span>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#ideas">Más ideas</a>
+    <a href="#supuestos">Supuestos</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="../index.html">Hub del proyecto</a>
+  </nav>
+</header>
+
+<main>
+<section class="ph">
+  <div class="meta"><span class="pill accent">Import → Brand → Sell</span><span class="pill">China → Argentina</span><span class="pill">30-11-2026</span></div>
+  <h1>Tablero de herramientas</h1>
+  <p class="sub">Tres herramientas para evaluar un producto en minutos: cuánto cuesta puesto y cuánto deja, a qué precio venderlo y cómo probarlo, y en qué orden mirar las ideas. Abren en cualquier navegador, sin cuenta ni servidor.</p>
+  <p class="aviso"><b>Cómo leerlas en una reunión.</b> Cada número lleva un botón con su estado (Verificado, Estimado, A confirmar con despachante o contador, Sin verificar) que abre el extracto de la fuente y la cuenta. Cada herramienta cierra con la lista de supuestos, quién los valida y las preguntas que te pueden hacer. Si cambiás un valor queda marcado en azul como "valor propio".</p>
+</section>
+
+<section class="sec" id="herramientas">
+  <div class="sh"><h2>Herramientas</h2></div>
+  <div class="grid g3">
+    <a class="c tool" href="calculadora.html">
+      <span class="n">01 · <span id="b1"></span></span>
+      <h3>Calculadora de margen</h3>
+      <p>Costo puesto por courier, aéreo o marítimo, caja del pedido, contribución antes y después de pauta, CAC de equilibrio y sensibilidad a precio, FOB y dólar. Seis productos precargados, escenarios lado a lado, link para compartir, CSV e impresión.</p>
+      <div class="big" id="n1">—</div><p class="src" id="s1"></p>
+      <span class="go"><span class="btn solid">Abrir la calculadora</span></span>
+    </a>
+    <a class="c tool" href="validacion-precio.html">
+      <span class="n">02 · <span id="b2"></span></span>
+      <h3>Validación de precio</h3>
+      <p>Escalera de precios contra Zee.Dog, WAF, Hund y las genéricas, el precio contra el ingreso, lo que cuestan las cuotas, el plan de test listo para correr y un lector que convierte respuestas en rango de precio.</p>
+      <div class="big" id="n2">—</div><p class="src" id="s2"></p>
+      <span class="go"><span class="btn solid">Abrir la validación</span></span>
+    </a>
+    <a class="c tool" href="puntaje-producto.html">
+      <span class="n">03 · <span id="b3"></span></span>
+      <h3>Puntaje de producto</h3>
+      <p>Siete criterios con pesos editables y un número de 0 a 100 por idea. Trae cinco productos puntuados con su motivo y suma el que tengas cargado en la calculadora.</p>
+      <div class="big" id="n3">—</div><p class="src" id="s3"></p>
+      <span class="go"><span class="btn solid">Abrir el puntaje</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="sec" id="ideas">
+  <div class="sh"><h2>Más ideas para automatizar</h2><p>Diez herramientas para que la operación corra con menos manos. La primera ya está construida; las otras nueve son propuestas: no existen todavía y el esfuerzo es una estimación. Esfuerzo: S = un día, M = una semana, L = varias semanas.</p></div>
+  <div class="grid g2" id="ideasBox"></div>
+</section>
+
+<section class="sec" id="supuestos">
+  <div class="sh"><h2>Supuestos y validación</h2><p>Lo que estas propuestas dan por cierto sobre los conectores. Ninguno se probó desde este proyecto.</p></div>
+  <div class="c" id="supBox"></div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="sh"><h2>Preguntas que te pueden hacer</h2></div>
+  <div class="c faq" id="faqBox"></div>
+</section>
+</main>
+<footer class="ft">Import → Brand → Sell · herramientas · 30-11-2026</footer>
+
+<script src="modelo.js"></script>
+<script src="evidencia.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = M.fmt, $ = function (id) { return document.getElementById(id); }, k = M.calc(M.PRESETS.kit), km = M.calc(M.PRESETS.kitmar);
+  ['b1', 'b2', 'b3'].forEach(function (i) { $(i).innerHTML = '<span class="tg k">Construida</span>'; });
+  $('n1').textContent = F.usd(k.landed);
+  $('s1').innerHTML = 'Costo puesto de El Kit por courier; deja ' + F.ars(k.contribU) + ' antes de pauta. Por mar: ' + F.usd(km.landed) + '.';
+  $('n2').textContent = 'ARS 68.000';
+  $('s2').innerHTML = 'Precio propuesto para El Kit, entre WAF (64.200) y Zee.Dog manos libres (85.500). Sin datos de clientes todavía.';
+  var mult = k.multLanded, nota = Math.max(0, Math.min(10, (mult - 1.5) / 3.5 * 10));
+  $('n3').textContent = '5 ideas';
+  $('s3').innerHTML = 'El Kit saca ' + String(Math.round(nota * 10) / 10).replace('.', ',') + ' de 10 en margen (' + F.n2(mult) + '× el costo puesto) y 9 en video y en encaje.';
+
+  /* [nombre, estado, qué hace, entradas, cómo se automatiza, conectores, esfuerzo, beneficio] */
+  var I = [
+    ['Puntaje de producto', 'b', 'Ordena cualquier idea de 0 a 100 por margen, video, regulación, competencia, logística, demanda y encaje.', 'FOB, peso y precio (desde la calculadora) y seis notas con su motivo.', 'Hoy se cargan las notas a mano. Siguiente paso: un agente de Claude lee la ficha del proveedor y un listado pegado de Mercado Libre y propone las notas con su motivo.', 'Ninguno hoy; Sheets para guardar el historial.', 'S', 'Evita pedir muestras de productos que no cierran. <a class="lnk" href="puntaje-producto.html">Abrirla</a>.'],
+    ['Scorecard y comparador de cotizaciones', 'n', 'Pone lado a lado las cotizaciones de tres a cinco proveedores con los nueve criterios del plan (tracción, herrajes, costuras, precio para 280 unidades, color, mínimo, plazo, comunicación, logo).', 'Mails y PDF de cotización, fotos y resultados del test de tracción.', 'Claude lee los mails etiquetados "proveedor", extrae precio, mínimo y plazo a una hoja y calcula el puntaje; los tres criterios eliminatorios se cargan a mano después del test.', 'Gmail, Sheets.', 'M', 'Decisión de proveedor documentada y comparable; sirve para todos los lotes.'],
+    ['Costo puesto para cotizaciones', 'n', 'La misma cuenta de la calculadora como función de hoja de cálculo: una fila por cotización devuelve costo puesto, contribución y múltiplo.', 'FOB, peso, volumen, vía y precio por fila.', 'Función de Apps Script con las fórmulas de modelo.js; el comparador de cotizaciones la llama por cada fila.', 'Sheets.', 'S', 'Cada cotización que entra ya llega con su margen calculado.'],
+    ['Vigía de la biblioteca de anuncios', 'n', 'Cada lunes avisa qué anunciantes nuevos aparecieron en Argentina para una lista de palabras clave (correa, manos libres, mosquitera, asado) y cuántos avisos sostienen.', 'Lista de palabras clave y la foto de la semana anterior.', 'Tarea programada: un agente recorre la biblioteca pública de Meta con el navegador, guarda anunciante, cantidad de avisos y precio en una hoja y manda el resumen de lo que cambió.', 'Navegador, Sheets, Gmail.', 'M', 'Detecta competidores y productos que escalan antes de que sean obvios.'],
+    ['Minero de reseñas', 'n', 'Convierte reseñas pegadas de Amazon, Mercado Libre o AliExpress en ocho personas y ocho guiones, como pide el paso 3 del proyecto.', 'Texto de 50 a 200 reseñas del producto.', 'Un prompt fijo de Claude agrupa por motivo de compra, cita frases textuales y devuelve persona, problema y gancho de dos segundos en una tabla.', 'Sheets (opcional).', 'S', 'Los guiones salen de palabras de compradores reales y no de suposiciones.'],
+    ['Fábrica de piezas', 'n', 'De un brief a ocho imágenes, ocho videos y sus textos, uno por persona, con la etiqueta de contenido generado con IA.', 'Brief de marca, fotos reales del producto, las ocho personas.', 'Un agente arma los prompts desde el brief, genera en Higgsfield, revisa cada pieza contra las reglas de marca y guarda todo con su guion en una carpeta por tanda.', 'Higgsfield, Drive, Sheets.', 'L', 'Una tanda de piezas cada dos semanas sin frenar el resto. Cada tanda gasta créditos y pide aprobación antes de generar.'],
+    ['Tablero de test de piezas', 'n', 'Lee el rendimiento de cada aviso y aplica las reglas del plan: cortar si gastó ARS 15.000 sin compra, escalar con tres compras en siete días a CAC de 10.000 o menos.', 'Gasto, impresiones, retención a 3 segundos, CTR y compras por aviso.', 'Lectura diaria de Meta Ads a una hoja; Claude marca cortar, mantener o escalar y manda el parte. La decisión de tocar el presupuesto queda en manos de una persona.', 'Meta Ads, Sheets, Gmail.', 'M', 'Las reglas se aplican todos los días y no cuando alguien se acuerda.'],
+    ['Alerta de reposición', 'n', 'Avisa cuando el stock de un color cubre menos de siete semanas de venta, que es la regla del plan.', 'Stock por variante y ventas de las últimas cuatro semanas.', 'Lectura semanal del stock de la tienda; calcula semanas de cobertura por color y manda el aviso con la cantidad sugerida.', 'Tiendanube, Mercado Libre, Sheets, Gmail.', 'S', 'Evita quedarse sin el color que más se vende con cinco semanas de courier por delante.'],
+    ['Vigía de dólar y aranceles', 'n', 'Avisa cuando el dólar oficial se mueve más de 5% o cuando sale una norma que toca courier, derechos o percepciones.', 'Cotización del Banco Nación y búsquedas en el Boletín Oficial y ARCA.', 'Tarea semanal: lee la cotización, busca normas nuevas por palabra clave y recalcula el costo puesto del kit con el modelo.', 'Navegador, Sheets, Gmail.', 'S', 'El precio se revisa cuando cambia el costo, no dos meses después.'],
+    ['Resumen semanal de indicadores', 'n', 'Un mail los lunes con órdenes, venta, CAC, contribución por orden, stock y qué gate del plan está más cerca.', 'Ventas de la tienda, gasto de pauta, stock.', 'Junta tienda y pauta en una hoja, calcula los indicadores del plan con el modelo de la calculadora y redacta el resumen con lo que cambió.', 'Tiendanube, Mercado Libre, Meta Ads, Sheets, Gmail.', 'M', 'Una sola lectura semanal para decidir, sin abrir cuatro paneles.']
+  ];
+  $('ideasBox').innerHTML = I.map(function (x, i) {
+    return '<div class="c idea"><div class="hd3"><span class="no">' + String(i + 1).padStart(2, '0') + '</span>' + (x[1] === 'b' ? '<span class="tg k">Construida</span>' : '<span class="tg w">Propuesta, no construida</span>') + '</div><h3>' + x[0] + '</h3><p>' + x[2] + '</p><dl>' +
+      '<div><dt>Entradas</dt><dd>' + x[3] + '</dd></div><div><dt>Automatización</dt><dd>' + x[4] + '</dd></div><div><dt>Conectores</dt><dd>' + x[5] + '</dd></div><div><dt>Esfuerzo</dt><dd>' + x[6] + ' <span class="tg">est.</span></dd></div><div><dt>Beneficio</dt><dd>' + x[7] + '</dd></div></dl></div>';
+  }).join('');
+
+  E.tabla($('supBox'), [
+    ['Las tres herramientas reproducen el plan de INU', 'US$ 13,99 · ARS 16.455', 'e', 'Fundador', 'Abrir la calculadora con el escenario base y comparar con la tabla del plan.', 'gtm-kit'],
+    ['Sheets y Gmail se pueden leer y escribir desde Claude', 'conectores habituales', 'e', 'Fundador', 'Probar con una hoja y una etiqueta de prueba antes de armar nada.', 'propio'],
+    ['La biblioteca de anuncios de Meta se puede leer por país y palabra clave', 'a mano, sí', 's', 'Fundador', 'La investigación la leyó con el navegador; confirmar si la lectura semanal automática respeta los términos de Meta.', 'r04'],
+    ['Meta Ads entrega gasto y compras por aviso', 'requiere cuenta publicitaria', 's', 'Fundador', 'Conectar la cuenta publicitaria cuando exista; hoy no hay pauta corriendo.', 'gtm-pauta'],
+    ['Tiendanube y Mercado Libre entregan ventas y stock por API', 'requiere tienda y permisos', 's', 'Fundador', 'Crear la tienda, generar el acceso y probar una lectura de stock.', 'propio'],
+    ['Mercado Libre no se puede leer sin cuenta', 'bloquea lectura automática', 'v', 'Fundador', 'Comprobado al investigar: los listados se miran a mano o con la API de vendedor.', 'r03'],
+    ['Higgsfield genera imágenes y video desde un brief', 'gasta créditos', 's', 'Fundador', 'Cotizar una tanda de 8 + 8 antes de aprobarla; el precio del plan figura "a verificar".', 'gtm-pres'],
+    ['Esfuerzo de cada propuesta', 'S, M o L', 'e', 'Fundador', 'Es una estimación sin haber construido nada; se ajusta con la primera.', 'propio']
+  ]);
+  E.faq($('faqBox'), [
+    ['¿Estas herramientas usan datos reales o inventados?', 'Los costos y precios de partida salen del plan de INU y de la investigación del proyecto, cada uno con su estado. Los precios de competidores se leyeron en las tiendas el 30-11-2026. Lo único inventado son los datos de ejemplo del lector de resultados, y está avisado ahí.', 'gtm-kit'],
+    ['¿Cuánto de todo esto está verificado?', 'Poco, y cada herramienta lo cuenta: la calculadora arranca con 2 de 33 supuestos validados y la validación de precio con 10 de 21. El resto son estimaciones del plan o preguntas abiertas para despachante, contador y proveedores.', 'r02-formal', 'd'],
+    ['¿Los números coinciden con el plan?', 'Sí. La calculadora da US$ ' + F.n2(k.landed) + ' de costo puesto y ' + F.ars(k.contribU) + ' de contribución para El Kit por courier, y US$ ' + F.n2(km.landed) + ' por mar: los mismos del plan. La cuenta está paso a paso en "¿De dónde sale este número?".', 'gtm-kit'],
+    ['¿Encontraron algo que el plan no tenía?', 'Dos cosas. Las 3 cuotas sin interés que promete el plan cuestan 10,49% según Mercado Pago y no están en su cuenta. Y el hueco de precio de ARS 35–60 mil ya tiene marcas adentro: Hund, Puppis M-Pets y WAF.', 'mp', 'v'],
+    ['¿Hace falta instalar algo o pagar algo?', 'No. Son páginas sueltas que corren en el navegador, sin servidor, sin cuenta y sin inteligencia artificial adentro. Lo que cargues queda en tu navegador o viaja en el link que copies.', 'propio'],
+    ['¿Qué pasa si cambio un número durante la reunión?', 'Queda marcado en azul como "valor propio" y aparece un aviso arriba con cuántos cambiaste. El botón "Volver a valores con fuente" los restaura.', 'propio'],
+    ['¿Las nueve propuestas existen?', 'No. Están descritas con sus entradas, conectores y esfuerzo estimado, y ninguna se construyó ni se probó. La única construida de la lista es el puntaje de producto.', 'propio'],
+    ['¿Por cuál conviene seguir?', 'Por el costo puesto en hoja de cálculo y el comparador de cotizaciones: son chicas, y las cotizaciones de proveedores son lo próximo que entra según el plan (pedido del lote 1 el 11 de enero).', 'gtm-ops']
+  ]);
+})();
+</script>
+</body>
+</html>

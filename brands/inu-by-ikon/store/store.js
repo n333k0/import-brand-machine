@@ -38,8 +38,8 @@
       $('[data-n=correa]').textContent=c.dataset.n+' · '+COLORS[c.value];
       $('[data-n=collar]').textContent=cc.dataset.n+' · '+COLORS[cc.value];
       setTile('correa',true,c.value,c.dataset.n);
-      setTile('bolsitas',on.bolsitas,c.value,on.bolsitas?'✓':'Sin sumar');
-      setTile('rastreador',on.rastreador,c.value,on.rastreador?'✓':'Sin sumar');
+      setTile('bolsitas',on.bolsitas,c.value,on.bolsitas?'Sumado':'Sin sumar');
+      setTile('rastreador',on.rastreador,c.value,on.rastreador?'Sumado':'Sin sumar');
       setTile('arnes',on.arnes,c.value,on.arnes?c.dataset.n:'Sin sumar');
       setTile('collar',on.collar,cc.value,on.collar?cc.dataset.n+' · '+talle:'Sin sumar');
       setTile('chapita',on.chapita,'almagro',on.chapita?'Grabada':'Sin sumar');

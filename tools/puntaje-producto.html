@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puntaje de producto · Import → Brand → Sell</title>
+<meta name="description" content="Puntaje de 0 a 100 para comparar ideas de producto a importar: margen, video, regulación, competencia, logística, demanda y encaje con la marca.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../hub/hub.css">
+<link rel="stylesheet" href="tools.css">
+<style>
+.rk { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 4.2rem; gap: .2rem .8rem; align-items: center; padding: .75rem 0; border-top: 1px solid var(--paper); }
+.rk:first-child { border-top: 0; }
+.rk .p { font-family: var(--mono); font-size: .72rem; color: var(--accent-ink); }
+.rk .nm { font-family: var(--display); font-size: 1.15rem; color: var(--graphite); letter-spacing: -.01em; line-height: 1.2; }
+.rk .sc { font-family: var(--display); font-weight: 300; font-size: clamp(1.6rem, 2.3vw, 2.6rem); color: var(--graphite); text-align: right; letter-spacing: -.03em; line-height: 1; }
+.rk .bar { grid-column: 2 / -1; height: 3px; border-radius: 0; background: var(--card-2); }
+.rk .bar i { background: var(--accent); }
+.rk .w { grid-column: 2 / -1; font-size: .82rem; line-height: 1.4; }
+.cr { padding: .6rem 0; border-top: 1px solid var(--paper); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .8rem; align-items: center; }
+.cr:first-of-type { border-top: 0; }
+.cr .lb { font-size: .86rem; color: var(--graphite); line-height: 1.3; }
+.cr input[type=range], .cr .rz { grid-column: 1 / -1; }
+.cr .rz { font-size: .76rem; line-height: 1.4; color: var(--grey); }
+.cr .num { width: 4.2em; }
+</style>
+</head>
+<body>
+
+<header class="tm">
+  <nav class="tm-row" aria-label="Herramientas">
+    <a class="home" href="index.html">Tablero</a>
+    <a href="calculadora.html">Calculadora</a>
+    <a href="validacion-precio.html">Validación de precio</a>
+    <a href="puntaje-producto.html" aria-current="page">Puntaje de producto</a>
+    <span class="sep"></span>
+    <a href="#ranking">Ranking</a>
+    <a href="#pesos">Pesos</a>
+    <a href="#productos">Productos</a>
+    <a href="#cuenta">De dónde sale</a>
+    <a href="#supuestos">Supuestos</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="own-bar noprint" id="ownBar"><span class="chip e-p" style="cursor:default" id="ownN"></span><span class="src">El ranking de pantalla usa notas o pesos que cambiaste.</span><button class="btn" type="button" id="bRestore">Volver a valores con fuente</button></div>
+</header>
+
+<main>
+<section class="ph">
+  <div class="meta"><span class="pill accent">Herramienta 03</span><span class="pill">Elegir qué importar</span><span class="pill warn">Juicio ordenado, no medición</span></div>
+  <h1>Puntaje de producto</h1>
+  <p class="sub">Siete criterios, una nota de 0 a 10 en cada uno y un peso por criterio. El resultado es un número de 0 a 100 para poner ideas en fila antes de pedir muestras. La nota de margen se calcula sola con el modelo de la calculadora; las demás son un juicio escrito con su motivo y su fuente.</p>
+  <p class="aviso"><b>Sirve para ordenar la conversación, no para decidir sola.</b> Las notas salen de la investigación del proyecto, que marca como no verificados los precios de Mercado Libre, las reglas por producto y varios costos. Un puntaje alto dice "pedí muestras de esto primero"; no dice "esto se vende".</p>
+</section>
+
+<section class="sec split" id="ranking">
+  <div class="c">
+    <h3>Ranking <small>0 a 100</small></h3>
+    <div id="rank" aria-live="polite"></div>
+    <div class="btns noprint" style="margin-top:1rem">
+      <button class="btn" type="button" id="bAdd">Sumar lo cargado en la calculadora</button>
+      <button class="btn" type="button" id="bDel" hidden>Quitar el producto propio</button>
+    </div>
+    <p class="src" id="addMsg" style="margin-top:.6rem"></p>
+  </div>
+  <div class="c" id="pesos">
+    <h3>Pesos <small>suman <span id="wSum">100</span></small></h3>
+    <div id="wBox"></div>
+    <p class="src" style="margin-top:.8rem">Los pesos son una decisión de ustedes, no un dato: dicen qué les importa más. El punto de partida pone primero el margen porque el plan de INU mostró que es lo que más aprieta. Si no suman 100 el puntaje se normaliza igual.</p>
+  </div>
+</section>
+
+<section class="sec" id="productos">
+  <div class="sh"><h2>Notas por producto</h2><p>Cada nota trae su motivo. Tocá el estado para leer el extracto de la investigación en que se apoya. Si movés una nota queda marcada como valor propio.</p></div>
+  <div class="grid g3" id="prods"></div>
+</section>
+
+<section class="sec" id="cuenta">
+  <div class="sh"><h2>¿De dónde sale este número?</h2><p>La cuenta de cada puntaje con las notas y los pesos de ahora.</p></div>
+  <div class="c" id="whyBox"></div>
+</section>
+
+<section class="sec" id="supuestos">
+  <div class="sh"><h2>Supuestos y validación</h2><p>Cada peso y cada nota, quién puede confirmarlo y cómo.</p></div>
+  <div class="c" id="supBox"></div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="sh"><h2>Preguntas que te pueden hacer</h2></div>
+  <div class="c faq" id="faqBox"></div>
+</section>
+</main>
+<footer class="ft">Import → Brand → Sell · herramientas · 30-11-2026 · juicio ordenado para comparar ideas</footer>
+
+<script src="modelo.js"></script>
+<script src="evidencia.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = M.fmt, $ = function (id) { return document.getElementById(id); }, KEY = 'ibm.score.v1';
+
+  /* [clave, nombre, peso, qué mide, quién valida, cómo] */
+  var CRIT = [
+    ['margen', 'Margen', 25, 'Precio ÷ costo puesto, con el modelo de la calculadora. 1,5× o menos = 0; 5× o más = 10.', 'Proveedor y despachante', 'Cotización FOB, cotización de flete y derecho por escrito; se recalcula solo.'],
+    ['demo', 'Se demuestra en video', 15, 'Si el beneficio se entiende en dos segundos sin leer nada.', 'Test de mercado', 'Subir un video y mirar la retención a los 3 segundos después de 3.000 impresiones.'],
+    ['regul', 'Regulación', 15, '10 = no pide certificación ni registro; 0 = ANMAT, seguridad eléctrica o de juguetes.', 'Despachante', 'Preguntar por intervenciones para la posición arancelaria del producto.'],
+    ['comp', 'Competencia', 15, '10 = nadie lo vende con marca; 0 = commodity en Temu y Mercado Libre.', 'Fundador', 'Contar a mano vendedores y ventas en Mercado Libre, y buscar el producto en Temu.'],
+    ['logis', 'Logística', 10, 'Peso, volumen y fragilidad: cuánto cuesta traerlo y despacharlo.', 'Proveedor', 'Pedir peso y medidas de la unidad embalada y de la caja master.'],
+    ['demanda', 'Demanda probada', 10, 'Señales de que ya se compra acá: anunciantes activos, búsquedas, precios sostenidos.', 'Fundador', 'Biblioteca de anuncios de Meta, Google Trends Argentina y listados de Mercado Libre.'],
+    ['marca', 'Encaje y recompra', 10, 'Si admite diseño propio, regalo, colores y una segunda compra.', 'Fundador', 'Revisar contra la marca y medir recompra a 90 días cuando haya ventas.']
+  ];
+  /* notas: [nota, motivo, fuente, estado] */
+  var PROD = [
+    { id: 'kit', n: 'INU · El Kit', calc: 'kit', s: {
+      demo: [9, 'La correa se cruza al cuerpo en un segundo: es la transformación que la investigación señala como gancho.', 'r03', 'e'],
+      regul: [9, 'Sin trabas regulatorias según la investigación. El riesgo es de producto: un mosquetón que falla.', 'r03', 's'],
+      comp: [6, 'Hay vecinos con marca en el rango (Hund, WAF, Zee.Dog) y la investigación espera copias en Mercado Libre en semanas.', 'r03', 'e'],
+      logis: [8, '320 g, blando y sin partes frágiles. Entran unos 156 kits por envío de courier.', 'gtm-ops', 'e'],
+      demanda: [6, '78–80% de los hogares con mascota y soga a ARS 37–46 mil en Mercado Libre, pero falta contar vendedores y no hay anunciantes relevados.', 'r03', 's'],
+      marca: [9, 'Tres piezas en caja de regalo, colores con nombre de barrio y drops cada 8–10 semanas: admite recompra.', 'gtm-oferta', 'e'] } },
+    { id: 'correa', n: 'INU · correa sola', calc: 'correa', s: {
+      demo: [9, 'El mismo gesto que el kit.', 'r03', 'e'],
+      regul: [9, 'Sin trabas regulatorias según la investigación.', 'r03', 's'],
+      comp: [5, 'Compite de frente con Hund (43.560) y Puppis M-Pets (43.000), que venden lo mismo con marca.', 'r03', 'e'],
+      logis: [9, '250 g, el producto más simple de despachar.', 'gtm-sup', 'e'],
+      demanda: [6, 'Misma señal que el kit.', 'r03', 's'],
+      marca: [7, 'Admite colores y segundo color con descuento, pero sola no es regalo.', 'gtm-oferta', 'e'] } },
+    { id: 'guantes', n: 'Guantes de asado', calc: 'guantes', s: {
+      demo: [7, '"Dar vuelta el asado entero" se ve bien, pero necesita fuego y parrilla para filmarse.', 'r04', 'e'],
+      regul: [9, 'Sin regulación según la investigación (nota no verificada).', 'r04', 's'],
+      comp: [6, 'Competencia de Temu media; Humocriollo ya ocupa el lugar con 17 avisos.', 'r04', 'e'],
+      logis: [7, 'Par de unos 350 g (supuesto), blando.', 'propio', 'e'],
+      demanda: [8, 'Humocriollo sostiene 17 avisos a ARS 69.990; se vende todo el año y sube para el Día del Padre.', 'r04', 'e'],
+      marca: [5, 'Pide armar un kit de asado para tener marca; recompra baja.', 'r04', 'e'] } },
+    { id: 'matero', n: 'Bolso matero', calc: 'matero', s: {
+      demo: [5, 'Es regalable y muy argentino, pero no tiene un "antes y después" de dos segundos.', 'r03', 'e'],
+      regul: [8, 'El bolso no tiene trabas; si se suma termo, pide ANMAT.', 'r03', 's'],
+      comp: [4, 'Categoría llena de genéricos a ARS 11–40 mil; el diseño es la única ventaja.', 'r03', 'e'],
+      logis: [5, 'Voluminoso: unos 8 litros por unidad (supuesto), el flete por volumen pesa.', 'propio', 'e'],
+      demanda: [9, '107 millones de búsquedas de la categoría mate en Mercado Libre en 2025.', 'r03', 'e'],
+      marca: [7, 'El diseño es el diferencial y se vende como regalo en diciembre y Día del Padre.', 'r03', 'e'] } },
+    { id: 'cortina', n: 'Cortina mosquitera', calc: 'cortina', s: {
+      demo: [9, 'Pasás y se cierra sola: el gesto se entiende sin audio.', 'r04', 'e'],
+      regul: [10, 'Sin regulación según la investigación (nota no verificada).', 'r04', 's'],
+      comp: [2, 'Competencia de Temu alta y cuatro o más anunciantes argentinos: es un commodity.', 'r04', 'e'],
+      logis: [6, 'Unos 600 g (supuesto), plegada.', 'propio', 'e'],
+      demanda: [8, 'Cuatro o más anunciantes activos a ARS 35–55 mil; es de verano.', 'r04', 'e'],
+      marca: [3, 'Difícil de diferenciar con marca; se compra una vez.', 'r04', 'e'] } }
+  ];
+
+  var st = { w: {}, s: {}, extra: null };
+  function defW(k) { return CRIT.filter(function (c) { return c[0] === k; })[0][2]; }
+  function prods() { return st.extra ? PROD.concat([st.extra]) : PROD; }
+  function calcState(p) { return p.state ? M.mk(p.state) : M.mk(M.PRESETS[p.calc]); }
+  function margen(p) { var r = M.calc(calcState(p)); return { mult: r.multLanded, nota: Math.max(0, Math.min(10, (r.multLanded - 1.5) / 3.5 * 10)), r: r }; }
+  function defNota(p, k) { return k === 'margen' ? Math.round(margen(p).nota * 10) / 10 : p.s[k][0]; }
+  function nota(p, k) { var o = st.s[p.id + '.' + k]; return k !== 'margen' && typeof o === 'number' ? o : defNota(p, k); }
+  function peso(k) { return typeof st.w[k] === 'number' ? st.w[k] : defW(k); }
+  function ownS(p, k) { return k !== 'margen' && (p.own || (typeof st.s[p.id + '.' + k] === 'number' && st.s[p.id + '.' + k] !== p.s[k][0])); }
+  function ownW(k) { return typeof st.w[k] === 'number' && st.w[k] !== defW(k); }
+  function score(p) { var a = 0, b = 0; CRIT.forEach(function (c) { a += peso(c[0]) * nota(p, c[0]); b += peso(c[0]); }); return b ? a / b * 10 : 0; }
+  function n1(x) { return (Math.round(x * 10) / 10).toString().replace('.', ','); }
+
+  CRIT.forEach(function (c) { E.X['w:' + c[0]] = function () { return 'Peso de partida: ' + defW(c[0]) + ' de 100.' + (ownW(c[0]) ? '\nPeso cargado ahora: ' + peso(c[0]) + ' (valor propio).' : '') + '\n\nQué mide: ' + c[3] + '\nQuién lo valida: ' + c[4] + '. ' + c[5]; }; });
+  function xNota(p, k) {
+    E.X['n:' + p.id + '.' + k] = function () {
+      if (k === 'margen') { var m = margen(p), s = calcState(p); return 'Precio ÷ costo puesto = ' + F.n0(m.r.pEf) + ' ÷ ' + F.n0(m.r.landedA) + ' = ' + F.n2(m.mult) + '×\nNota = (' + F.n2(m.mult) + ' − 1,5) ÷ 3,5 × 10 = ' + n1(m.nota) + '\n\nFOB US$ ' + F.n2(s.fob) + ' · costo puesto US$ ' + F.n2(m.r.landed) + ' · precio ARS ' + F.n0(s.precio) + '.\n' + (p.calc ? M.PRESET_NOTAS[p.calc] : 'Escenario cargado en la calculadora.'); }
+      return 'Nota de partida: ' + p.s[k][0] + ' de 10.' + (ownS(p, k) ? '\nNota cargada ahora: ' + nota(p, k) + ' (valor propio).' : '') + '\n\nMotivo: ' + p.s[k][1];
+    };
+    return 'n:' + p.id + '.' + k;
+  }
+  function chipNota(p, k) {
+    if (k === 'margen') return E.chip('e', p.calc === 'kit' ? 'gtm-kit' : p.calc === 'correa' ? 'gtm-leash' : p.calc === 'matero' ? 'r03' : p.calc ? 'r04' : 'propio', xNota(p, k), 'calculado');
+    return E.chip(ownS(p, k) ? 'p' : p.s[k][3], p.s[k][2], xNota(p, k));
+  }
+
+  function build() {
+    $('wBox').innerHTML = CRIT.map(function (c) {
+      return '<div class="cr"><label class="lb" for="w_' + c[0] + '">' + c[1] + ' <span data-wc="' + c[0] + '"></span></label><span class="nw"><input class="num" type="number" id="w_' + c[0] + '" data-w="' + c[0] + '" min="0" max="100" step="1"></span><input type="range" data-wr="' + c[0] + '" min="0" max="50" step="1" aria-label="Peso de ' + c[1] + '"><div class="rz">' + c[3] + '</div></div>';
+    }).join('');
+    $('prods').innerHTML = prods().map(function (p) {
+      return '<div class="c"><h3>' + E.esc(p.n) + ' <small data-ps="' + p.id + '"></small></h3>' + CRIT.map(function (c) {
+        var k = c[0], id = 'n_' + p.id + '_' + k;
+        if (k === 'margen') return '<div class="cr"><span class="lb">' + c[1] + ' <span data-nc="' + p.id + '.' + k + '"></span></span><span class="nw"><input class="num" type="number" id="' + id + '" disabled aria-label="Nota de margen, calculada"></span><div class="rz" data-mz="' + p.id + '"></div></div>';
+        return '<div class="cr"><label class="lb" for="' + id + '">' + c[1] + ' <span data-nc="' + p.id + '.' + k + '"></span></label><span class="nw"><input class="num" type="number" id="' + id + '" data-n="' + p.id + '.' + k + '" min="0" max="10" step="1"></span><input type="range" data-nr="' + p.id + '.' + k + '" min="0" max="10" step="1" aria-label="' + c[1] + ' de ' + E.esc(p.n) + '"><div class="rz">' + E.esc(p.s[k][1]) + '</div></div>';
+      }).join('') + (p.calc ? '<p class="src" style="margin-top:.7rem"><a class="lnk" href="calculadora.html#s=' + M.encode(M.PRESETS[p.calc]) + '&b=' + p.calc + '">Abrir este producto en la calculadora</a></p>' : '') + '</div>';
+    }).join('');
+    $('bDel').hidden = !st.extra;
+  }
+  function byId(pid) { return prods().filter(function (p) { return p.id === pid; })[0]; }
+
+  function render() {
+    var ps = prods(), nOwn = 0, sum = 0;
+    CRIT.forEach(function (c) {
+      var k = c[0], i = $('w_' + k); sum += peso(k);
+      if (document.activeElement !== i) i.value = peso(k);
+      i.classList.toggle('own', ownW(k)); if (ownW(k)) nOwn++;
+      document.querySelector('[data-wr="' + k + '"]').value = peso(k);
+      document.querySelector('[data-wc="' + k + '"]').innerHTML = E.chip(ownW(k) ? 'p' : 'e', 'propio', 'w:' + k);
+    });
+    $('wSum').textContent = sum;
+    ps.forEach(function (p) {
+      CRIT.forEach(function (c) {
+        var k = c[0], i = $('n_' + p.id + '_' + k);
+        if (document.activeElement !== i) i.value = n1(nota(p, k)).replace(',', '.');
+        if (k !== 'margen') { i.classList.toggle('own', ownS(p, k)); if (ownS(p, k)) nOwn++; document.querySelector('[data-nr="' + p.id + '.' + k + '"]').value = nota(p, k); }
+        document.querySelector('[data-nc="' + p.id + '.' + k + '"]').innerHTML = chipNota(p, k);
+      });
+      var m = margen(p);
+      document.querySelector('[data-mz="' + p.id + '"]').textContent = 'Precio ÷ costo puesto = ' + F.n2(m.mult) + '×, con costo puesto de ' + F.usd(m.r.landed) + ' y precio de ' + F.ars(m.r.pEf) + '. Se cambia desde la calculadora.';
+      document.querySelector('[data-ps="' + p.id + '"]').textContent = Math.round(score(p)) + ' puntos';
+    });
+    $('ownBar').classList.toggle('on', nOwn > 0);
+    $('ownN').textContent = nOwn + (nOwn === 1 ? ' valor propio' : ' valores propios');
+
+    var rk = ps.map(function (p) { return { p: p, v: score(p) }; }).sort(function (a, b) { return b.v - a.v; });
+    $('rank').innerHTML = rk.map(function (x, i) {
+      var top = CRIT.map(function (c) { return [c[1], nota(x.p, c[0]) * peso(c[0])]; }).sort(function (a, b) { return b[1] - a[1]; }), low = CRIT.map(function (c) { return [c[1], nota(x.p, c[0])]; }).sort(function (a, b) { return a[1] - b[1]; })[0];
+      return '<div class="rk"><span class="p">' + String(i + 1).padStart(2, '0') + '</span><span class="nm">' + E.esc(x.p.n) + '</span><span class="sc">' + Math.round(x.v) + '</span><div class="bar"><i style="flex:0 0 ' + x.v + '%"></i></div><div class="w">Suma más por ' + top[0][0].toLowerCase() + ' y ' + top[1][0].toLowerCase() + '. Su nota más baja: ' + low[0].toLowerCase() + ' (' + n1(low[1]) + ').</div></div>';
+    }).join('');
+
+    var sw = 0; CRIT.forEach(function (c) { sw += peso(c[0]); });
+    E.why($('whyBox'), rk.map(function (x) {
+      var p = x.p, tot = 0, steps = CRIT.map(function (c) { var v = nota(p, c[0]) * peso(c[0]); tot += v; return c[1] + ': nota × peso = <code>' + n1(nota(p, c[0])) + ' × ' + peso(c[0]) + ' = ' + n1(v) + '</code>' + (c[0] === 'margen' ? ' (nota calculada: precio ÷ costo puesto de ' + F.n2(margen(p).mult) + '×)' : ''); });
+      steps.push('Suma = <code>' + n1(tot) + '</code> · suma de pesos = <code>' + sw + '</code>');
+      steps.push('Puntaje = suma ÷ pesos × 10 = <code>' + n1(tot) + ' ÷ ' + sw + ' × 10 = ' + n1(x.v) + '</code> → ' + Math.round(x.v) + ' de 100');
+      return [p.n, Math.round(x.v) + ' de 100', steps, p.id];
+    }));
+
+    var rows = CRIT.map(function (c) { return ['Peso · ' + c[1], peso(c[0]) + ' de ' + sw, ownW(c[0]) ? 'p' : 'e', 'Fundador', 'Decisión propia: revisarla cuando haya dos o tres productos lanzados y se vea qué criterio predijo mejor.', 'propio', 'w:' + c[0]]; });
+    ps.forEach(function (p) { CRIT.forEach(function (c) { var k = c[0], ch = k === 'margen'; rows.push([p.n + ' · ' + c[1], n1(nota(p, k)) + ' de 10', ch ? 'e' : ownS(p, k) ? 'p' : p.s[k][3], c[4], c[5], ch ? (p.calc === 'kit' ? 'gtm-kit' : p.calc === 'correa' ? 'gtm-leash' : p.calc === 'matero' ? 'r03' : p.calc ? 'r04' : 'propio') : p.s[k][2], xNota(p, k)]); }); });
+    E.tabla($('supBox'), rows);
+    M.ls.set(KEY, st);
+  }
+
+  function faq() {
+    var k = margen(PROD[0]), co = margen(PROD[4]);
+    E.faq($('faqBox'), [
+      ['¿Quién decidió estos pesos?', 'Son un punto de partida puesto al armar la herramienta: margen 25, video, regulación y competencia 15 cada uno, y 10 para logística, demanda y encaje. Se pueden mover acá mismo y el ranking se recalcula; no vienen de ningún dato.', 'propio'],
+      ['¿Las notas son datos o son opinión?', 'La de margen es una cuenta con el modelo de la calculadora. Las otras seis son un juicio de 0 a 10 con el motivo escrito al lado y el extracto de la investigación en que se apoya. Ninguna está medida con ventas.', 'r04'],
+      ['¿Cómo se calcula la nota de margen?', 'Precio ÷ costo puesto. 1,5× o menos vale 0 y 5× o más vale 10. El kit de INU da ' + F.n2(k.mult) + '×, o sea ' + n1(k.nota) + '; la cortina da ' + F.n2(co.mult) + '×, o sea ' + n1(co.nota) + '.', 'gtm-kit'],
+      ['La investigación dice que la cortina tiene un margen de más de 10 veces. ¿Por qué saca ' + n1(co.nota) + ' en margen?', 'Ese número es precio contra costo en China: ' + F.n0(co.r.pEf) + ' ÷ (US$ ' + F.n2(calcState(PROD[4]).fob) + ' × 1.630) = ' + F.n2(co.r.multFob) + '×. Puesta en Buenos Aires por courier, con 600 g a US$ 10 el kilo más derechos e IVA, cuesta ' + F.usd(co.r.landed) + ' y el múltiplo baja a ' + F.n2(co.mult) + '×. Por mar cambia: probalo en la calculadora.', 'r04'],
+      ['¿De dónde salen los costos de los productos que no son INU?', 'De los rangos de costo en China de la investigación (guantes US$ 2–4 estimado, bolso US$ 2,83–3,39, cortina US$ 2,10–3,80). Peso, volumen y precio propio son supuestos de esta herramienta, sin cotización.', 'r04'],
+      ['¿Está confirmado que no tienen regulación?', 'No. La investigación aclara que sus notas regulatorias no están verificadas. Por eso todas las notas de regulación figuran "sin verificar" y las valida el despachante.', 'r02-formal', 'd'],
+      ['¿Qué puntaje alcanza para avanzar?', 'No hay un umbral probado. La propuesta es usar el orden, no el número: pedir muestras de los dos primeros, y descartar cualquiera con una nota de 3 o menos en regulación o margen aunque el total sea alto.', 'propio'],
+      ['¿Cómo evalúo un producto nuevo en minutos?', 'Cargalo en la calculadora (FOB, peso, precio), volvé acá y tocá "Sumar lo cargado en la calculadora". Aparece con el margen calculado y las otras notas en 5, marcadas como valor propio, para que las muevas.', 'propio']
+    ]);
+  }
+
+  /* eventos */
+  document.addEventListener('input', function (e) {
+    var el = e.target, v = parseFloat(el.value), k;
+    if (!isFinite(v)) return;
+    if ((k = el.dataset.w || el.dataset.wr)) st.w[k] = Math.max(0, Math.min(100, v));
+    else if ((k = el.dataset.n || el.dataset.nr)) st.s[k] = Math.max(0, Math.min(10, v));
+    else return;
+    render();
+  });
+  $('bRestore').addEventListener('click', function () { st.w = {}; st.s = {}; if (st.extra) { st.extra = null; build(); } render(); });
+  $('bAdd').addEventListener('click', function () {
+    var l = M.ls.get(M.KEY);
+    if (!l || typeof l !== 'object') { $('addMsg').textContent = 'Todavía no hay un escenario de la calculadora en este navegador: abrila, cargá el producto y volvé.'; return; }
+    var s = {}; CRIT.forEach(function (c) { if (c[0] !== 'margen') s[c[0]] = [5, 'Nota neutra de partida: movela y anotá por qué.', 'propio', 'e']; });
+    st.extra = { id: 'extra', n: (l.nombre || 'Producto propio') + ' (calculadora)', state: l, own: true, s: s };
+    $('addMsg').textContent = 'Sumado con margen calculado y las demás notas en 5.'; build(); render();
+  });
+  $('bDel').addEventListener('click', function () { st.extra = null; Object.keys(st.s).forEach(function (k) { if (k.indexOf('extra.') === 0) delete st.s[k]; }); build(); render(); });
+
+  var sv = M.ls.get(KEY);
+  if (sv && typeof sv === 'object') { if (sv.w && typeof sv.w === 'object') st.w = sv.w; if (sv.s && typeof sv.s === 'object') st.s = sv.s; if (sv.extra && sv.extra.state && sv.extra.s) st.extra = sv.extra; }
+  build(); render(); faq();
+  window.__score = { score: score, prods: prods, margen: margen };
+})();
+</script>
+</body>
+</html>

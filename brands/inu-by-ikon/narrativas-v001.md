@@ -76,6 +76,10 @@ Producto fotografiado como se fotografía una lámpara: luz de estudio, un solo 
 
 Cada color se presenta como un acabado de lámpara: ficha con nombre de barrio, tono y con qué combina en tu casa. El barrio es adónde sale la casa ese día: «Hoy la casa sale por Chacarita».
 
+### Con toda la línea
+
+Cada accesorio entra como un objeto más de la casa. El collar es lo que queda puesto, el arnés y el portabolsitas son herrajes, y la manta refrescante es directamente un mueble suyo.
+
 ### Por qué podría fallar
 
 Mira mucho para adentro: puede hablar más de ikon que del perro. A quien no conoce ikon la idea le llega con menos gracia, y en TikTok puede quedar tibia. Depende por completo del permiso escrito de ikon.
@@ -149,6 +153,10 @@ Cámara baja, a la altura del hocico. Veredas, baldosas de vainilla, pies, rueda
 ### Colores y barrios
 
 Acá el color es protagonista. Cada tono es un barrio y cada barrio un personaje con carácter propio. Los drops salen por barrio, y el voto de la lista de espera decide cuál sale primero.
+
+### Con toda la línea
+
+Todo lo que un perro lleva puesto a 40 cm cabe acá: el collar, la chapita con el nombre del barrio, el arnés y la manta que va al piso del café.
 
 ### Por qué podría fallar
 
@@ -224,6 +232,10 @@ Manos en primer plano haciendo cosas de todos los días, con el perro y la soga 
 
 El color llega al final, como elección de compra: «Manos libres en Costanera cobalto». Los barrios ponen la escena: mate en Parque Centenario, café en Villa Crespo, bici por Palermo.
 
+### Con toda la línea
+
+El portabolsitas y el porta rastreador van enganchados a la correa, así que tampoco ocupan una mano, y el arnés reparte el tirón. El collar y la manta refrescante quedan afuera de esta historia.
+
 ### Por qué podría fallar
 
 El beneficio se copia: cualquier correa cruzada puede decir lo mismo, y Zee.Dog ya vende la suya. Es una campaña más que una historia, y se gasta en una temporada. Deja afuera el collar y el arnés, y no explica por qué la hace una marca de lámparas.
@@ -297,6 +309,10 @@ El perro siempre va adelante o mira a cámara pidiendo salir. Loops de estudio c
 ### Colores y barrios
 
 El color es la ropa de salir. Tiene un papel menor en la historia; los barrios entran como el destino que elige el perro: «Hoy quiere Costanera».
+
+### Con toda la línea
+
+Cada accesorio es un paso del ritual de salida: collar, arnés, bolsitas, y vamos. La manta refrescante es la vuelta a casa.
 
 ### Por qué podría fallar
 
@@ -372,6 +388,10 @@ Macro de material: trenzado, herraje, nudo. Manos que atan. Bancos de prueba fil
 
 El héroe es el material y el color queda para distinguir. Los barrios entran como lugar de prueba: «Probada en Costanera con viento».
 
+### Con toda la línea
+
+Collares trenzados, arneses y herrajes son todos nudos y cierres que tienen que aguantar. La chapita es la promesa con nombre y teléfono.
+
 ### Por qué podría fallar
 
 Promete seguridad: una sola falla en la calle la da vuelta, y no se puede comunicar antes de tener el test real. El tono es más serio y se comparte menos. El ángulo de adopción suena oportunista si no hay trabajo de verdad con refugios.
@@ -445,6 +465,10 @@ Gráfica de calendario y notificaciones mezclada con planos largos y quietos de 
 ### Colores y barrios
 
 Cada barrio es una sala de reunión: «Hoy nos juntamos en Sala Chacarita». Sirve para un chiste, no para ordenar la línea de producto.
+
+### Con toda la línea
+
+El Kit pasa a ser lo que hay que llevar a la reunión: correa, bolsitas, rastreador. Collar, arnés y manta no tienen un lugar claro.
 
 ### Por qué podría fallar
 
@@ -520,6 +544,10 @@ Duplas: un humano y un perro retratados como pareja. La soga entre dos cuerpos a
 
 Papel bajo. El color es lo que elige la dupla para verse como un equipo; los barrios casi no entran.
 
+### Con toda la línea
+
+El collar con chapita es el nombre que le pusiste, y funciona. El resto de la línea entra forzado.
+
 ### Por qué podría fallar
 
 Es el terreno emocional que ya ocupan las marcas grandes de alimento para mascotas, así que cuesta hacerlo propio. Tiende a lo solemne y choca con el tono pícaro del resto de la marca. Vende poco producto.
@@ -593,6 +621,10 @@ El banco de estudio que ya existe: retratos sobre color pleno, poses, bloopers. 
 ### Colores y barrios
 
 Papel alto. Cada color es una colección y cada barrio una temporada: «Temporada Chacarita», «Colección Costanera».
+
+### Con toda la línea
+
+Es donde mejor entra la línea completa: cada accesorio es una prenda del look y cada drop suma piezas a la colección.
 
 ### Por qué podría fallar
 

@@ -5,11 +5,19 @@ Run from anywhere:  python3 hub/build_hub_data.py
 Re-run after adding images or videos; nothing else needs editing.
 
 Reads (never writes) brands/inu-by-ikon/{images,videos} and
-brands/_other-products/images. Writes only hub/data.js.
+brands/_other-products/images. Writes only hub/data.js and hub/site.js.
 Paths in the output are relative to the project root.
+
+hub/data.js  window.HUB       images, videos (with real aspect, via ffprobe), other products
+hub/site.js  window.HUB_SITE  every page of the site, its menu group, whether the file exists
+                              yet, and the 8-stop presentation route. index.html and hub/nav.js
+                              both read it, so a page switches from "en construcción" to live
+                              the next time this script runs after its file lands.
 """
 import json
 import re
+import shutil
+import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -20,6 +28,7 @@ THUMBS = IMAGES / "_thumbs"
 VIDEOS = BRAND / "videos"
 OTHER = ROOT / "brands" / "_other-products" / "images"
 OUT = ROOT / "hub" / "data.js"
+SITE_OUT = ROOT / "hub" / "site.js"
 
 SITUATIONS = {3, 5, 8, 51, 52, 53, 54, 55}
 PRODUCT = set(range(41, 49))
@@ -39,20 +48,28 @@ def label_of(stem: str) -> str:
     return re.sub(r"^\d+-", "", stem).replace("-", " ").replace("_", " ").strip()
 
 
-def v003_tones() -> dict:
-    """Black/white lockup choice already made by hand in directions-v003.html."""
+def v003_map() -> dict:
+    """{filename: (group, tone)} as decided by hand in directions-v003.html.
+    group comes from the section the image sits in, tone is the black/white lockup."""
     f = BRAND / "directions-v003.html"
     if not f.exists():
         return {}
     html = f.read_text(encoding="utf-8", errors="ignore")
-    found = re.findall(r'<figure class="(dark|light)"><a href="images/([^"]+)"', html)
-    return {name: tone for tone, name in found}
+    out = {}
+    for sec in html.split("<section")[1:]:
+        head = re.search(r"<h2>\s*([^<]+)", sec)
+        title = (head.group(1) if head else "").strip().lower()
+        group = ("shoots" if title.startswith("photo") else "product" if title.startswith("product")
+                 else "situations" if title.startswith("situation") else None)
+        for tone, name in re.findall(r'<figure class="[^"]*?(dark|light)[^"]*"><a href="images/([^"]+)"', sec):
+            out[name] = (group, tone)
+    return out
 
 
 def tone_of(img: Path, known: dict) -> str:
     """'light' = white lockup (dark photo corner), 'dark' = black lockup."""
     if img.name in known:
-        return known[img.name]
+        return known[img.name][1]
     if Image is None:
         return "dark"
     try:
@@ -80,7 +97,7 @@ def scan_images() -> dict:
     groups = {"shoots": [], "product": [], "situations": []}
     if not IMAGES.is_dir():
         return groups
-    known = v003_tones()
+    known = v003_map()
     for f in sorted(IMAGES.iterdir()):
         if f.name.startswith(("_", ".")) or f.suffix.lower() != ".png" or not f.is_file():
             continue
@@ -88,7 +105,9 @@ def scan_images() -> dict:
         if not m:
             continue
         n = int(m.group(1))
-        if n in SITUATIONS:
+        if f.name in known and known[f.name][0]:
+            key = known[f.name][0]
+        elif n in SITUATIONS:
             key = "situations"
         elif n in PRODUCT or "product" in f.stem or "leashes" in f.stem:
             key = "product"   # 04-leashes-lamp is a product still, as in directions-v003
@@ -110,24 +129,68 @@ def scan_images() -> dict:
     return groups
 
 
+def probe_video(f: Path) -> dict:
+    """Real frame size, plus the picture area when black bars are baked into the file.
+    aspect = width / height of the picture itself, which is the box the page gives the clip."""
+    out = {}
+    if not shutil.which("ffprobe"):
+        return out
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+             "stream=width,height:format=duration", "-of", "json", str(f)],
+            capture_output=True, text=True, timeout=30)
+        j = json.loads(r.stdout or "{}")
+        st = (j.get("streams") or [{}])[0]
+        w, h = int(st.get("width") or 0), int(st.get("height") or 0)
+        if not (w and h):
+            return out
+        out.update(w=w, h=h, aspect=round(w / h, 4))
+        dur = float((j.get("format") or {}).get("duration") or 0)
+        if dur:
+            out["duration"] = round(dur, 1)
+    except Exception:
+        return out
+    if not shutil.which("ffmpeg"):
+        return out
+    try:   # letterbox baked into the file? measure the picture area on a second of frames
+        r = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-ss", "1", "-i", str(f), "-vf", "cropdetect=24:2:0",
+             "-frames:v", "30", "-f", "null", "-"],
+            capture_output=True, text=True, timeout=60)
+        crops = re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", r.stderr)
+        if crops:
+            cw, ch, cx, cy = map(int, max(set(crops), key=crops.count))
+            # ignore slivers under 1.5%: that is encoder edge noise, not a bar
+            if cw and ch and ((w - cw) / w > .015 or (h - ch) / h > .015):
+                out["crop"] = {"w": cw, "h": ch, "x": cx, "y": cy}
+                out["aspect"] = round(cw / ch, 4)
+    except Exception:
+        pass
+    return out
+
+
 def scan_videos() -> dict:
-    groups = {"influencer": [], "animated": []}
+    groups = {"reels": [], "influencer": [], "animated": []}
     if not VIDEOS.is_dir():
         return groups
     for f in sorted(VIDEOS.iterdir()):
         if f.name.startswith(("_", ".")) or f.suffix.lower() != ".mp4":
             continue
         stem = f.stem
-        if stem.startswith("anim-"):
+        if stem.startswith("reel-"):
+            key, kind, label = "reels", "Reel con música", label_of(stem[5:])
+        elif stem.startswith("anim-"):
             key, kind, label = "animated", "Animated still", label_of(stem[5:])
         elif stem.startswith("voice-"):
             key, kind, label = "influencer", "Voice retest", label_of(stem[6:])
         else:
             key, kind, label = "influencer", "Influencer test", label_of(stem)
         item = {"src": rel(f), "label": label, "kind": kind}
-        m = re.match(r"^(\d+)-", stem)
+        m = re.match(r"^(?:reel-|anim-|voice-)?(\d+)-", stem)
         if m:
             item["n"] = m.group(1)
+        item.update(probe_video(f))
         for cand in (VIDEOS / f"{stem}-frame.jpg", VIDEOS / f"{stem}.jpg"):
             if cand.exists():
                 item["poster"] = rel(cand)
@@ -160,28 +223,117 @@ def scan_other() -> dict:
     return out
 
 
+# ------------------------------------------------------------------ the site map
+# One list for the hub menu, the sub-page pill (hub/nav.js) and the link checker.
+# (id, path from the project root, menu label, group, stop on the presentation route)
+B = "brands/inu-by-ikon/"
+GROUPS = [
+    ("marca", "Marca"), ("contenido", "Contenido"), ("negocio", "Negocio"),
+    ("tienda", "Tienda"), ("otras", "Otras marcas"), ("importacion", "Importación"),
+]
+PAGES = [
+    # Marca
+    ("inu", "index.html#inu", "INU by ikon", "marca", 2),
+    ("logos-v002", B + "logos-v002.html", "Logos · 114 opciones", "marca", 2),
+    ("logos-v001", B + "launch-kit-v001.html#logo", "Logos v001 · seis opciones", "marca", 2),
+    ("manual", B + "launch-kit-v001.html#manual", "Manual de marca", "marca", 2),
+    ("narrativas", B + "narrativas-v001.html", "Narrativas", "marca", 3),
+    # Contenido
+    ("imagenes", "index.html#images", "Imágenes", "contenido", 4),
+    ("galeria", B + "directions-v003.html", "Galería completa", "contenido", 4),
+    ("videos", "index.html#videos", "Videos", "contenido", 4),
+    ("campanas", B + "campanas-v001.html", "Campañas", "contenido", 5),
+    ("referencias-campanas", B + "referencias-campanas-v001.html", "Referencias de campañas", "contenido", 5),
+    ("campania", B + "store/campania.html", "Campaña Manos libres", "contenido", 5),
+    ("campania-futura", B + "store/campania-futura.html", "Campaña · versión Futura", "contenido", 5),
+    ("instagram", B + "instagram-v002.html", "Instagram", "contenido", 5),
+    ("instagram-a", B + "instagram-v002-a.html", "Instagram · versión A", "contenido", 5),
+    ("instagram-b", B + "instagram-v002-b-futura.html", "Instagram · versión B Futura", "contenido", 5),
+    # Negocio
+    ("plan-ceo", "company/plan-ceo-v001.html", "Plan del dueño", "negocio", 7),
+    ("gtm", B + "gtm-v001.html", "Roadmap y go-to-market", "negocio", 7),
+    ("competencia", B + "competencia-v001.html", "Competencia", "negocio", 7),
+    ("herramientas", "tools/index.html", "Herramientas", "negocio", 7),
+    ("validacion-precio", "tools/validacion-precio.html", "Validación de precio", "negocio", 7),
+    ("calculadora", "tools/calculadora.html", "Calculadora de margen", "negocio", 7),
+    ("puntaje-producto", "tools/puntaje-producto.html", "Puntaje de producto", "negocio", 7),
+    ("preguntas-socio", "company/preguntas-socio-v001.html", "Preguntas del socio", "negocio", 7),
+    ("checklist", B + "launch-kit-v001.html#checklist", "Checklist de lanzamiento", "negocio", 7),
+    # Tienda
+    ("store", B + "store/index.html", "Tienda · inicio", "tienda", 6),
+    ("store-producto", B + "store/producto.html", "Tienda · producto", "tienda", 6),
+    ("store-kit", B + "store/kit.html", "Tienda · armá tu kit", "tienda", 6),
+    ("captures", B + "captures.html", "Capturas", "tienda", 6),
+    ("web-v001", B + "launch-kit-v001.html#web", "Conceptos web v001", "tienda", 6),
+    # Otras marcas
+    ("asado", "brands/asado-kit/caso-asado-v001.html", "Asado · marca #2", "otras", 8),
+    ("proximas-marcas", "company/proximas-marcas-v001.html", "Próximas marcas", "otras", 8),
+    ("research", "index.html#products", "Research de productos", "otras", 8),
+    # Importación
+    ("importacion", "index.html#import", "Reglas de importación", "importacion", 8),
+]
+# The route to walk someone through the project: 8 stops, one line each.
+JOURNEY = [
+    ("La máquina", "index.html#cover", "El loop de siete pasos: encontrar, validar, importar, marcar, vender."),
+    ("La marca", "index.html#inu", "INU by ikon en una pantalla, y 114 logos para aprobar o descartar."),
+    ("La historia", B + "narrativas-v001.html", "De qué habla INU: las narrativas y sus creatividades."),
+    ("El contenido", "index.html#contenido", "Fotos, clips animados, tests de influencer y dos reels con música. Todo IA."),
+    ("Instagram y campaña", B + "instagram-v002.html", "El perfil del día uno y la campaña Manos libres."),
+    ("La tienda", B + "store/index.html", "Prototipo navegable: inicio, producto y armá tu kit."),
+    ("El negocio", B + "gtm-v001.html", "Roadmap, salida al mercado, precio y margen."),
+    ("Lo que sigue", "brands/asado-kit/caso-asado-v001.html", "Marca #2 desde cero, próximas marcas y cómo se importa."),
+]
+
+
+def exists(path: str) -> bool:
+    return (ROOT / path.split("#")[0]).is_file()
+
+
+def site_map() -> dict:
+    return {
+        "generated": date.today().isoformat(),
+        "groups": [{"id": g, "label": label} for g, label in GROUPS],
+        "pages": [
+            {"id": i, "href": href, "label": label, "group": group, "stop": stop, "exists": exists(href)}
+            for i, href, label, group, stop in PAGES
+        ],
+        "journey": [
+            {"n": n + 1, "title": t, "href": href, "line": line, "exists": exists(href)}
+            for n, (t, href, line) in enumerate(JOURNEY)
+        ],
+    }
+
+
 def main():
     data = {
         "generated": date.today().isoformat(),
         "images": scan_images(),
         "videos": scan_videos(),
         "other": scan_other(),
-        "pages": {
-            name: (BRAND / name).exists()
-            for name in ("launch-kit-v001.html", "logos-v002.html", "directions-v003.html")
-        },
     }
     OUT.write_text(
         "/* Generated by hub/build_hub_data.py. Do not edit by hand; re-run the script. */\n"
         "window.HUB = " + json.dumps(data, indent=1, ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )
+    site = site_map()
+    SITE_OUT.write_text(
+        "/* Generated by hub/build_hub_data.py. Do not edit by hand; edit PAGES / JOURNEY there and re-run. */\n"
+        "window.HUB_SITE = " + json.dumps(site, indent=1, ensure_ascii=False) + ";\n",
+        encoding="utf-8",
+    )
     im, vi = data["images"], data["videos"]
-    print(f"wrote {rel(OUT)}")
+    print(f"wrote {rel(OUT)} and {rel(SITE_OUT)}")
     print("images  shoots %d · product %d · situations %d" % (len(im["shoots"]), len(im["product"]), len(im["situations"])))
-    print("videos  influencer %d · animated %d" % (len(vi["influencer"]), len(vi["animated"])))
+    print("videos  reels %d · influencer %d · animated %d" % (len(vi["reels"]), len(vi["influencer"]), len(vi["animated"])))
+    barred = [v["src"].split("/")[-1] for g in vi.values() for v in g if "crop" in v]
+    print("        baked-in bars found in %d clips (cropped by the page, files untouched)" % len(barred))
     print("other   " + (", ".join(f"{g['key']} {len(g['items'])}" for g in data["other"]["groups"]) or "none yet"))
-    print("pages   " + ", ".join(f"{k}: {'yes' if v else 'missing'}" for k, v in data["pages"].items()))
+    live = [p["id"] for p in site["pages"] if p["exists"]]
+    wait = [p["href"] for p in site["pages"] if not p["exists"]]
+    print("pages   %d live · %d en construcción" % (len(live), len(wait)))
+    for w in wait:
+        print("        waiting for " + w)
 
 
 if __name__ == "__main__":

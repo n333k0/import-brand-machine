@@ -106,6 +106,24 @@
     el.innerHTML = items.map(function (w) { return '<details class="why" id="why-' + w[3] + '"' + (op['why-' + w[3]] ? ' open' : '') + '><summary><span>' + w[0] + '</span><b>' + w[1] + '</b></summary><ol>' + w[2].map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol></details>'; }).join('');
   }
 
-  var E = { SRC: SRC, EST: EST, X: X, chip: chip, add: add, open: open, tabla: tabla, faq: faq, why: why, esc: esc, GTM: GTM };
+  /* inputs con data-def (valor con fuente): si cambian, quedan marcados como "valor propio" */
+  function watch() {
+    var n = 0;
+    [].forEach.call(document.querySelectorAll('input[data-def]'), function (i) {
+      var o = String(parseFloat(i.value)) !== String(parseFloat(i.dataset.def)); if (o) n++;
+      i.classList.toggle('own', o);
+      var c = document.querySelector('[data-own-for="' + i.id + '"]');
+      if (c) { if (!c.dataset.html) c.dataset.html = c.innerHTML; c.innerHTML = o ? c.dataset.html.replace(/chip e-\w/, 'chip e-p').replace(/data-est="\w"/, 'data-est="p"').replace(/>[^<·]+( ·|<)/, '>Valor propio$1') : c.dataset.html; }
+    });
+    [].forEach.call(document.querySelectorAll('.own-bar'), function (b) { b.classList.toggle('on', n > 0); var x = b.querySelector('[data-own-n]'); if (x) x.textContent = n + (n === 1 ? ' valor propio' : ' valores propios'); });
+    return n;
+  }
+  function restore() { [].forEach.call(document.querySelectorAll('input[data-def]'), function (i) { if (i.value !== i.dataset.def) { i.value = i.dataset.def; i.dispatchEvent(new Event('input', { bubbles: true })); } }); watch(); }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('input[data-def]')) watch(); });
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-restore]')) restore(); });
+  }
+
+  var E = { watch: watch, restore: restore, SRC: SRC, EST: EST, X: X, chip: chip, add: add, open: open, tabla: tabla, faq: faq, why: why, esc: esc, GTM: GTM };
   if (typeof module !== 'undefined' && module.exports) module.exports = E; else root.E = E;
 })(typeof window !== 'undefined' ? window : this);

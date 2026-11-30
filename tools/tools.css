@@ -2,7 +2,7 @@
    Reglas: fondo gris único, tarjetas planas sin borde ni sombra, solo los controles llevan trazo de 1px,
    un acento (#7B93FF), etiquetas mono, números tabulares. */
 
-table.t, .num, .fig .v, .kp b, .lg b { font-variant-numeric: tabular-nums; }
+table.t, .num, .lg b { font-variant-numeric: tabular-nums; }
 main { padding-bottom: 4rem; }
 
 /* menú de texto fijo */
@@ -120,6 +120,8 @@ table.t.wrap td.r, table.t.wrap th.r { text-align: right; white-space: nowrap; }
 .bar { display: flex; height: 2.1rem; border-radius: .5rem; overflow: hidden; background: var(--card-2); }
 .bar i { display: block; height: 100%; min-width: 0; }
 .lg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem 1.2rem; margin-top: .9rem; }
+.lg.l3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lg.l4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .lg div { display: flex; align-items: baseline; gap: .5rem; font-size: .82rem; min-width: 0; }
 .lg i { flex: 0 0 .6rem; height: .6rem; border-radius: 2px; align-self: center; }
 .lg span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -192,7 +194,7 @@ details.why ol li code { font-family: var(--mono); font-size: .78rem; color: var
   .kp { gap: .5rem; }
   .kp b { font-size: .92rem; }
   .kp span { font-size: .52rem; }
-  .lg { grid-template-columns: minmax(0, 1fr); }
+  .lg, .lg.l3, .lg.l4 { grid-template-columns: minmax(0, 1fr); }
   .rule { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
   .fig .v { font-size: 1.75rem; }
 }
