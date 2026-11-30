@@ -100,10 +100,10 @@ Plan de cuatro semanas:
 
 ### Storyboard
 
-- `graficas/narrativas-campana/c2-1.png` · 1080×1920 · foto `pinterest/24-a-40-cm.png` · «a 40 cm, el barrio es otro.»
+- `graficas/narrativas-campana/c2-1.png` · 1080×1920 · foto `images/32-three-dachshunds-lilac.png` · «a 40&nbsp;cm, el barrio es otro.»
 - `graficas/narrativas-campana/c2-2.png` · 1080×1350 · foto `images/74-dachshund-speed-sky.png` · «él sabe dónde vive el gato.»
 - `graficas/narrativas-campana/c2-3.png` · 1080×1920 · foto `pinterest/71-colectivo.png` · «una soga con nombre de barrio.»
-- `graficas/narrativas-campana/c2-4.png` · 1080×1350 · foto `images/69-basset-ears-sky.png` · «la ciudad a 40 cm.»
+- `graficas/narrativas-campana/c2-4.png` · 1080×1350 · foto `images/69-basset-ears-sky.png` · «la ciudad a 40&nbsp;cm.»
 
 ### Campaña: «Vecinos de 40 cm»
 
@@ -161,7 +161,7 @@ Plan de cuatro semanas:
 
 ### Storyboard
 
-- `graficas/narrativas-campana/c3-1.png` · 1080×1920 · foto `images/72-boxer-closeup-plum.png` · «nos tocó un cliente nuevo.»
+- `graficas/narrativas-campana/c3-1.png` · 1080×1920 · foto `images/15-greyhound-lilac.png` · «nos tocó un cliente nuevo.»
 - `graficas/narrativas-campana/c3-2.png` · 1080×1350 · foto `images/62-tug-of-war-tangerine.png` · «brief: que aguante.»
 - `graficas/narrativas-campana/c3-3.png` · 1080×1920 · foto `images/70-puppy-rope-nest-butter.png` · «versión 12. aprobada.»
 - `graficas/narrativas-campana/c3-4.png` · 1080×1350 · foto `pinterest/19-macro-grabado.png` · «lo aprobó con los dientes.»
@@ -224,7 +224,7 @@ Plan de cuatro semanas:
 
 - `graficas/narrativas-campana/c4-1.png` · 1080×1920 · foto `images/91-paseador-ocho-perros.png` · «ocho correas por mano.»
 - `graficas/narrativas-campana/c4-2.png` · 1080×1350 · foto `pinterest/48-flash-ramo-correas.png` · «treinta días delante de la cámara.»
-- `graficas/narrativas-campana/c4-3.png` · 1080×1920 · foto `pinterest/47-flash-cinco-perros.png` · «el paseador tiene la última palabra.»
+- `graficas/narrativas-campana/c4-3.png` · 1080×1920 · foto `images/71-bull-terriers-mirror-emerald.png` · «el paseador tiene la última palabra.»
 - `graficas/narrativas-campana/c4-4.png` · 1080×1350 · foto `images/68-six-dogs-behind-red.png` · «lo publicamos tal cual.»
 
 ### Campaña: «Paseadores»
@@ -344,7 +344,7 @@ Plan de cuatro semanas:
 
 ### Storyboard
 
-- `graficas/narrativas-campana/c6-1.png` · 1080×1920 · foto `pinterest/50-habla-beagle-sky.png` · «desde hoy, esta cuenta la escribo yo.»
+- `graficas/narrativas-campana/c6-1.png` · 1080×1920 · foto `pinterest/50-habla-beagle-sky.png` · «esta cuenta la escribo yo.»
 - `graficas/narrativas-campana/c6-2.png` · 1080×1350 · foto `pinterest/52-habla-pug-red.png` · «yo elegí la correa. él pagó.»
 - `graficas/narrativas-campana/c6-3.png` · 1080×1920 · foto `images/66-saint-bernard-hat-cobalt.png` · «si ven una lámpara, se coló.»
 - `graficas/narrativas-campana/c6-4.png` · 1080×1350 · foto `images/33-pug-pink.png` · «firmado: el perro.»

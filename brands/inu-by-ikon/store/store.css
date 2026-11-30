@@ -122,9 +122,16 @@ button,input,select{font:inherit;color:inherit}
 
 /* kit feature */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
-.duo .blk{display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
-.duo h2{font-size:clamp(2.4rem,11.5cqw,9rem)}
-.duo .lead{font-size:clamp(1rem,2.6cqw,1.45rem);max-width:30em;margin-top:1.2rem;font-weight:500}
+.duo .blk{display:flex;flex-direction:column;justify-content:space-between;gap:min(2rem,3svh);padding:clamp(1.4rem,min(7cqw,6.5svh),5.5rem)}
+.duo h2{font-size:clamp(2.4rem,min(11.5cqw,11svh),9rem)}
+.duo .lead{font-size:clamp(1rem,min(2.6cqw,2.3svh),1.45rem);max-width:30em;margin-top:min(1.2rem,2svh);font-weight:500}
+/* split sections never grow past the screen on laptops: photo crops (cover), plate keeps its content */
+@media (min-width:861px){
+  .duo{height:min(calc(100svh - 7rem),58vw);min-height:30rem}
+  .duo>.ph{aspect-ratio:auto;height:100%}
+  .duo>.ph img{object-position:var(--op,50% 35%)}
+  .duo .incl{margin-top:min(1.3rem,2svh);gap:min(.35rem,.6svh)}
+}
 .price{font-family:var(--disp);font-size:clamp(2rem,7cqw,5rem);line-height:1}
 .price small{display:block;font-family:Poppins,sans-serif;font-size:.82rem;font-weight:500;margin-top:.5rem;line-height:1.4}
 .incl{display:grid;gap:.35rem;margin-top:1.3rem;font-weight:500;font-size:.98rem}
@@ -234,7 +241,7 @@ button,input,select{font:inherit;color:inherit}
 /* kit builder */
 .kit{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,4rem);padding:0 var(--g);align-items:start}
 .kithead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,4rem);padding:1rem var(--g) clamp(1.5rem,3vw,3.5rem);align-items:end}
-.kithead h1{font-size:clamp(3.2rem,8.4vw,12rem);line-height:.9}
+.kithead h1{font-size:clamp(3.2rem,min(8.4vw,14svh),12rem);line-height:.9}
 .kithead p{font-size:1.05rem;color:#333;max-width:40ch}
 .steps{display:grid;gap:var(--gap)}
 .step{background:var(--card);border-radius:var(--r);padding:max(1.6rem,7%);border:0;margin:0;min-width:0}

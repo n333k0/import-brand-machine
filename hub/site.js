@@ -125,6 +125,14 @@ window.HUB_SITE = {
    "exists": false
   },
   {
+   "id": "heroes-v2",
+   "href": "brands/inu-by-ikon/heroes-v002.html",
+   "label": "Heroes v2",
+   "group": "tienda",
+   "stop": 6,
+   "exists": false
+  },
+  {
    "id": "narrativas-campana",
    "href": "brands/inu-by-ikon/narrativas-campana-v001.html",
    "label": "Narrativas en modo campaña: manifiestos y guiones",
@@ -138,7 +146,7 @@ window.HUB_SITE = {
    "label": "Diseño gráfico v2: perros que hablan, cintas, reseñas",
    "group": "contenido",
    "stop": 5,
-   "exists": false
+   "exists": true
   },
   {
    "id": "heroes",

@@ -287,6 +287,7 @@ PAGES = [
     ("feeds", B + "feeds-v001.html", "Feeds de Instagram (12 perfiles)", "contenido", 5),
     ("campanas", B + "campanas-v001.html", "Campañas", "contenido", 5),
     ("tiendas-v2", B + "store-v2/index.html", "Más tiendas (con video)", "tienda", 6),
+    ("heroes-v2", B + "heroes-v002.html", "Heroes v2", "tienda", 6),
     ("narrativas-campana", B + "narrativas-campana-v001.html", "Narrativas en modo campaña: manifiestos y guiones", "marca", 3),
     ("diseno-grafico-v2", B + "diseno-grafico-v002.html", "Diseño gráfico v2: perros que hablan, cintas, reseñas", "contenido", 5),
     ("heroes", B + "heroes-v001.html", "Heroes y headers web", "tienda", 6),
