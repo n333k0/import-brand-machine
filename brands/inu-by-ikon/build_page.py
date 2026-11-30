@@ -1,10 +1,10 @@
 """Builds directions-v003.html from images/ and videos/. Run: python3 build_page.py"""
 import glob, os, re
 from PIL import Image
-LIGHT_BG = {'80','82','83','60','57','59','66','68','71','72','73','63','06','12','13','14','18','31','36','37','47','52','53','55','03','05','08','51'}  # white lockup
-sections = [('Photo shoots', 'Dogs in the studio, one solid color each', ['01','06','10','14','15','17','18','31','32','33','34','35','36','37','38','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','80','81','82','83']),
-            ('Product', 'Leashes, collars and harnesses on their own', ['04','41','42','43','44','45','40','46','47','48','49','50']),
-            ('Situations', 'Out in Buenos Aires', ['03','05','08','39','51','52','53','54','55','56','57','58','59','60'])]
+LIGHT_BG = {'85','86','80','82','83','60','57','59','66','68','71','72','73','63','06','12','13','14','18','31','36','37','47','52','53','55','03','05','08','51'}  # white lockup
+sections = [('Photo shoots', 'Dogs in the studio, one solid color each', ['01','06','10','14','15','17','18','31','32','33','34','35','36','37','38','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','80','81','82','83','84','85','86','87','88']),
+            ('Product', 'Leashes, collars and harnesses on their own', ['04','41','42','43','44','45','40','92','46','47','48','49','50']),
+            ('Situations', 'Out in Buenos Aires', ['03','05','08','39','51','52','53','54','55','56','57','58','59','60','90','91'])]
 fs = {os.path.basename(f)[:2]: f for f in sorted(glob.glob('images/*.png'))}
 def lock(): return '<div class="lock"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></div>'
 body = ''

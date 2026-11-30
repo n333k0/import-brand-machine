@@ -398,6 +398,69 @@ window.HUB = {
     "tone": "light",
     "w": 896,
     "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/84-rescatado-viejito-sage.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/84-rescatado-viejito-sage.jpg",
+    "n": "84",
+    "label": "rescatado viejito sage",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/85-tres-patas-salto-pink.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/85-tres-patas-salto-pink.jpg",
+    "n": "85",
+    "label": "tres patas salto pink",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/86-golden-bandana-cobalt.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/86-golden-bandana-cobalt.jpg",
+    "n": "86",
+    "label": "golden bandana cobalt",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/87-abuelo-caniche-sky.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/87-abuelo-caniche-sky.jpg",
+    "n": "87",
+    "label": "abuelo caniche sky",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/88-nena-gran-danes-lilac.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/88-nena-gran-danes-lilac.jpg",
+    "n": "88",
+    "label": "nena gran danes lilac",
+    "tone": "dark",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/90-adopcion-primer-paseo.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/90-adopcion-primer-paseo.jpg",
+    "n": "90",
+    "label": "adopcion primer paseo",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/91-paseador-ocho-perros.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/91-paseador-ocho-perros.jpg",
+    "n": "91",
+    "label": "paseador ocho perros",
+    "tone": "light",
+    "w": 896,
+    "h": 1120
    }
   ],
   "product": [
@@ -506,6 +569,15 @@ window.HUB = {
     "n": "50",
     "label": "product gift box",
     "tone": "light",
+    "w": 896,
+    "h": 1120
+   },
+   {
+    "src": "brands/inu-by-ikon/images/92-product-gama-completa.png",
+    "thumb": "brands/inu-by-ikon/images/_thumbs/92-product-gama-completa.jpg",
+    "n": "92",
+    "label": "product gama completa",
+    "tone": "dark",
     "w": 896,
     "h": 1120
    }
