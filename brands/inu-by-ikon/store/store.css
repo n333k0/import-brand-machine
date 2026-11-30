@@ -3,7 +3,8 @@
    informational cards. Only clickable options (swatches, buttons, inputs) get a stroke. */
 *{box-sizing:border-box}
 html{font-size:clamp(15px,calc(.55vw + 7.5px),26px);-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5;overflow-wrap:break-word;
+  --body:Poppins,system-ui,sans-serif;--camp:Poppins,system-ui,sans-serif;
   --bg:#F3F3F5;--card:#E8E8EC;--ink:#111;--mut:#55555C;--acc:#07399C;
   --g:clamp(16px,4vw,120px);--gap:clamp(8px,1vw,22px);--r:clamp(14px,1.3vw,30px);
   --disp:'Bagel Fat One',Poppins,sans-serif;--hh:4.4rem}
@@ -83,17 +84,13 @@ button,input,select{font:inherit;color:inherit}
 .blk{background:var(--c);color:var(--t);border-radius:var(--r);padding:12%;min-width:0;container-type:inline-size}
 .blk .btn--auto{background:var(--t);border-color:var(--t);color:var(--c)}
 
-/* label blocks: headline type set in code over photos; one padding for every block */
-.tape{font-family:var(--disp);line-height:1.62;color:#fff}
-.tape em{font-style:normal;background:var(--tb,#111);color:var(--tt,#fff);padding:.24em .5em .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.over{position:absolute;left:12cqw;right:8cqw;bottom:12cqw}
 .ph.cq{container-type:inline-size}
-.ph .lk.onph{position:absolute;left:12cqw;top:12cqw;font-size:8cqw}
 
 /* home hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:var(--gap);padding:0 var(--g)}
 .hero .blk{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;min-height:calc(100svh - var(--hh) - 2.6rem - var(--gap)*2)}
 .hero h1{font-size:21cqw;line-height:.93}
+.hero h1.ct{font-size:23cqw;line-height:.92;margin-left:-.05em}
 .hero__sub{font-size:clamp(1rem,2.5cqw,1.5rem);max-width:34em;margin-bottom:1.3rem;font-weight:500}
 .hero__meta{font-size:.82rem;font-weight:500;margin-top:1rem}
 .hero .ph{min-height:100%}
@@ -107,7 +104,6 @@ button,input,select{font:inherit;color:inherit}
 /* product cards */
 .pc{display:block;text-decoration:none}
 .pc .ph{margin-bottom:.8rem}
-.pc .ph .chip{position:absolute;left:8%;top:6.4%}
 .pc h3{font-size:1.02rem;font-weight:600;line-height:1.25}
 .pc__row{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-top:.15rem}
 .pc__p{font-weight:600}
@@ -137,24 +133,8 @@ button,input,select{font:inherit;color:inherit}
 .how .ph{margin-bottom:.9rem}
 .how h3{font-size:1.25rem;font-weight:600;line-height:1.2}
 .how p{color:#333;font-size:.95rem;margin-top:.3rem;max-width:36ch}
-.num{font-family:var(--disp);position:absolute;left:8%;top:6.4%;background:#fff;color:#111;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;line-height:1;padding-top:.08em}
 
-/* wide campaign teaser */
-.wide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:var(--r);overflow:hidden;position:relative;container-type:inline-size;text-decoration:none}
-.wide img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.wide::after{content:"";position:absolute;inset:0;background:rgba(17,17,17,.2)}
-.wide__t{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:5cqw}
-.wide__t h2{font-size:14.2cqw;color:#fff;line-height:.9}
-.wide__t .tape{font-size:2.5cqw}
-.wide__b{display:flex;flex-direction:column;align-items:flex-start;gap:1.6cqw}
-.wide__t .tape em{white-space:nowrap}
 @media (max-width:860px){
-  .wide{grid-template-columns:minmax(0,1fr)}
-  .wide img+img{display:none}
-  .wide__t{padding:12cqw}
-  .wide__t h2{font-size:19cqw}
-  .wide__t .tape{font-size:5.4cqw}
-  .wide__b{gap:4cqw}
 }
 
 /* reviews (placeholder) */
@@ -297,11 +277,8 @@ button,input,select{font:inherit;color:inherit}
 }
 
 /* campaign */
-.camp{padding:0 var(--g)}
-.camp .wide__t h1{font-size:14.2cqw;margin-left:-.025em;color:#fff;line-height:.9;font-family:var(--disp);font-weight:400}
 .mani{font-size:clamp(1.9rem,5vw,6.2rem);line-height:1.04;max-width:17em}
 .mani+p{margin-top:1.6rem;max-width:52ch;font-size:1.08rem;color:#333}
-.poster .tape{font-size:7cqw}
 .reel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--gap)}
 .reel .blk{display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
 .reel h2{font-size:clamp(2.2rem,10cqw,8rem)}
@@ -309,9 +286,6 @@ button,input,select{font:inherit;color:inherit}
 .reel ol{display:grid;gap:.9rem;margin-top:1.6rem;font-weight:500;max-width:34em}
 .reel ol li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.4rem;align-items:baseline}
 .reel ol li i{font-family:var(--disp);font-style:normal;font-size:1.5rem;line-height:1}
-.tease .ph b{position:absolute;left:10cqw;bottom:10cqw;right:6cqw}
-.tease .tape{font-size:9cqw}
-.tease .ph span.day{position:absolute;left:10cqw;top:10cqw;font-size:max(.62rem,5.4cqw);font-weight:600;background:#fff;color:#111;border-radius:99px;padding:.25em .7em;line-height:1.4}
 .blk.wait{padding:max(2rem,6vw)}
 .wait{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.5rem clamp(1.2rem,3vw,4rem);align-items:end}
 .wait h2{font-size:clamp(2.4rem,10cqw,8.5rem)}
@@ -323,7 +297,6 @@ button,input,select{font:inherit;color:inherit}
 .fin p{font-size:clamp(1.05rem,3cqw,1.6rem);font-weight:500;max-width:26em}
 @media (max-width:860px){
   .reel,.wait{grid-template-columns:minmax(0,1fr)}
-  .camp .wide__t h1{font-size:19cqw}
 }
 
 /* generic mobile collapses; rows stay full */
@@ -338,3 +311,34 @@ button,input,select{font:inherit;color:inherit}
   .bar span:nth-child(n+3){display:none}
   .how.c3{gap:1.8rem}
 }
+
+/* campaign type: set straight on a photo's own solid background or on a solid colour area.
+   No boxes, outlines or shadows behind words. */
+.ct{font-family:var(--camp);font-weight:800;letter-spacing:-.04em;line-height:.98}
+.onp{position:absolute;left:12cqw;right:12cqw;top:12cqw;color:var(--pc,#111);font-size:9.4cqw}
+.ph .lk.onl{position:absolute;left:12cqw;bottom:12cqw;font-size:6cqw;color:var(--pc,#111)}
+.pst{background:var(--c);color:var(--t);border-radius:var(--r);overflow:hidden;container-type:inline-size;display:flex;flex-direction:column;min-width:0}
+.pst img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pst__b{padding:12cqw;display:flex;flex-direction:column;justify-content:space-between;gap:10cqw;flex:1}
+.pst__b .ct{font-size:10cqw}
+.pst .lk{font-size:6.4cqw;color:inherit}
+.tease figcaption{margin-top:.7rem;font-size:.78rem;color:var(--mut);line-height:1.3}
+.tease figcaption b{display:block;color:var(--ink);font-size:1rem;font-weight:600}
+.how h3 i{font-family:var(--disp);font-style:normal;font-weight:400;margin-right:.45em}
+.tagl{display:block;font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:.25rem}
+.mani{font-size:clamp(1.9rem,5vw,6.2rem);line-height:1.04;max-width:17em}
+.mani+p{margin-top:1.6rem;max-width:52ch;font-size:1.08rem;color:#333}
+.capt{font-size:.86rem;color:var(--mut);margin-top:.9rem}
+
+/* version B · "más ikon": Futura, lowercase, open tracking. Add class t-futura to <html>
+   (campania-futura.html has it; any store page takes it with ?futura in the URL). */
+.t-futura body{--body:Futura,'Jost','League Spartan',sans-serif;--disp:Futura,'Jost','League Spartan',sans-serif;--camp:Futura,'Jost','League Spartan',sans-serif}
+.t-futura .d{font-weight:500;text-transform:lowercase;letter-spacing:-.012em;line-height:1.02}
+.t-futura .ct{font-weight:500;text-transform:lowercase;letter-spacing:-.012em;line-height:1}
+.t-futura .hero h1.ct{font-size:27cqw;line-height:.9;margin-left:-.04em}
+.t-futura .chip,.t-futura .lbl,.t-futura .ft h4,.t-futura .bar,.t-futura .tagl,.t-futura .tease figcaption,.t-futura .capt{text-transform:uppercase;letter-spacing:.16em}
+.t-futura .tease figcaption b{letter-spacing:.02em;text-transform:lowercase;font-weight:500;font-size:1.15rem}
+.t-futura .btn,.t-futura .hdr__nav{text-transform:lowercase;letter-spacing:.04em;font-weight:500}
+.t-futura h3{font-weight:500;text-transform:lowercase;letter-spacing:.01em}
+.t-futura .lead,.t-futura .hero__sub,.t-futura p{font-weight:500}
+.t-futura .how h3 i,.t-futura .reel ol li i{font-weight:700}

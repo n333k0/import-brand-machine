@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marca #2 desde cero: el kit del asador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Fraunces:ital,opsz,wght@1,9..144,900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F3F5; --card:#E9E9ED;
+  --carbon:#1D1B1A; --brasa:#EE4B22; --ceniza:#D6D1C9; --humo:#7A858C; --chimi:#5F6B2A;
+  --g:clamp(16px,4.5vw,120px); --gap:clamp(10px,1vw,20px); --pad:clamp(20px,2vw,40px);
+  --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:clamp(16px,.5vw + 12.5px,23px);scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--carbon);font-family:var(--body);line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.02;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(2.4rem,7.2vw,7.2rem);max-width:13ch}
+h2{font-size:clamp(1.9rem,4vw,3.8rem)}
+h3{font-size:1.25rem;line-height:1.15;letter-spacing:-.01em;font-weight:700}
+p{margin:0 0 .9em;max-width:68ch}
+p:last-child{margin-bottom:0}
+ul{margin:0;padding-left:1.1em}
+li{margin:.3em 0;max-width:64ch}
+small,.note{font-size:.82rem;color:#55504c}
+.wrap{padding-inline:var(--g)}
+header.top{padding-top:clamp(40px,7vw,120px);padding-bottom:clamp(24px,3vw,56px)}
+.eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 1.2em}
+.lead{font-size:1.2rem;line-height:1.4;max-width:56ch;margin-top:1.4em}
+nav.menu{position:sticky;top:0;z-index:5;background:var(--bg);padding:.9rem var(--g);display:flex;gap:1.6rem;overflow-x:auto;white-space:nowrap;font-weight:600;font-size:.92rem;scrollbar-width:none}
+nav.menu::-webkit-scrollbar{display:none}
+nav.menu a{text-decoration:none}
+nav.menu a:hover{text-decoration:underline}
+section{padding-top:clamp(48px,6vw,110px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;margin-bottom:clamp(20px,2.4vw,44px)}
+.num{font-family:var(--head);font-weight:800;font-size:.95rem;letter-spacing:.02em;color:var(--brasa)}
+.grid{display:grid;gap:var(--gap)}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.c3.tri{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.c3.tri{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.c3,.c2,.c5{grid-template-columns:minmax(0,1fr)}.c4.one{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);padding:var(--pad);min-width:0}
+.box > *:first-child{margin-top:0}
+.plate{padding:var(--pad);min-width:0}
+.carbon{background:var(--carbon);color:#fff}
+.brasa{background:var(--brasa);color:var(--carbon)}
+.ceniza{background:var(--ceniza);color:var(--carbon)}
+.humo{background:var(--humo);color:var(--carbon)}
+.chimi{background:var(--chimi);color:#fff}
+.carbon small,.chimi small,.carbon .note,.chimi .note{color:#d9d5d0}
+.brasa small,.humo small,.ceniza small{color:var(--carbon)}
+.big{font-family:var(--head);font-weight:800;font-size:clamp(1.9rem,3.2vw,3.4rem);line-height:1;letter-spacing:-.03em;display:block;margin-bottom:.35em}
+.kpi p{font-size:.95rem;line-height:1.35}
+.stack{display:grid;gap:var(--gap)}
+.mt{margin-top:var(--gap)}
+.scroll{overflow-x:auto;background:var(--card);padding:calc(var(--pad)*.6) var(--pad)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.88rem;line-height:1.35}
+th,td{text-align:left;vertical-align:top;padding:.7em 1.2em .7em 0}
+th{font-family:var(--head);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+tbody tr + tr td, tbody tr:first-child td{box-shadow:none}
+tbody td{border-top:1px solid #d3d3d9}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25em .6em;background:var(--carbon);color:#fff;margin:0 0 .9em}
+.brasa .tag{background:var(--carbon);color:#fff}.carbon .tag{background:var(--brasa);color:var(--carbon)}
+.tag.q{background:var(--brasa);color:var(--carbon)}
+.story .hook{font-family:var(--head);font-weight:700;font-size:1.3rem;line-height:1.12;letter-spacing:-.015em;margin:0 0 .7em}
+.story dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35em 1em;font-size:.92rem}
+.story dt{font-weight:700}
+.story dd{margin:0}
+.sw{min-height:clamp(120px,13vw,240px);display:flex;flex-direction:column;justify-content:flex-end}
+.sw b{font-family:var(--head);font-size:1.15rem}
+.wm{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;padding:var(--pad);position:relative;min-width:0}
+.wm.w{background:#fff;color:#000}.wm.k{background:#000;color:#fff}
+.wm span.mark{font-size:clamp(2.6rem,6.2vw,6.5rem);line-height:1;white-space:nowrap}
+.wm small{position:absolute;left:var(--pad);bottom:calc(var(--pad)*.6);color:inherit;opacity:.65}
+.m1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.05em}
+.m1 i{font-style:normal;font-weight:300}
+.m2{font-family:"Big Shoulders Display",sans-serif;font-weight:900;letter-spacing:.01em;text-transform:uppercase}
+.m3{font-family:"Fraunces",serif;font-style:italic;font-weight:900;letter-spacing:-.03em}
+@media(max-width:700px){.wm span.mark{font-size:clamp(3rem,17vw,5rem)}}
+.voice p.line{font-family:var(--head);font-weight:700;font-size:1.35rem;line-height:1.15;letter-spacing:-.015em;margin-bottom:.5em;max-width:24ch}
+.hero-plate{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding:clamp(28px,4vw,80px)}
+.hero-plate .mark{font-family:var(--head);font-weight:800;letter-spacing:-.05em;font-size:clamp(3.4rem,11vw,11rem);line-height:.9;color:var(--brasa)}
+.hero-plate .mark i{font-style:normal;font-weight:300}
+.hero-plate p{font-family:var(--head);font-size:clamp(1.2rem,2vw,2rem);line-height:1.15;font-weight:600;max-width:26ch}
+#medios[hidden]{display:none}
+.media{display:grid;gap:var(--gap);grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+.media figure{margin:0;min-width:0;display:flex;flex-direction:column}
+.media img,.media video{display:block;width:100%;aspect-ratio:var(--ar,4/5);object-fit:cover;background:var(--ceniza);min-height:0}
+.media video{background:var(--carbon);object-fit:contain}
+.media figure.span img,.media figure.span video{aspect-ratio:auto;flex:1 1 0;height:0;min-height:12rem}
+.media figure.solo img,.media figure.solo video{aspect-ratio:16/9;height:auto;flex:none}
+.media figcaption{display:flex;justify-content:space-between;gap:1em;font-size:.78rem;padding:.6em 0 .2em}
+.media figcaption span:last-child{font-weight:700;white-space:nowrap}
+footer{padding:clamp(48px,6vw,110px) var(--g) clamp(40px,5vw,90px)}
+footer ul{list-style:none;padding:0;columns:2 22rem;column-gap:2.5rem;font-size:.85rem}
+footer li{break-inside:avoid;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <p class="eyebrow">Caso de estudio · Importar, marcar, vender · 30 nov 2026</p>
+  <h1>Marca #2 desde cero: el kit del asador</h1>
+  <p class="lead">Guantes para parrilla importados de China, vendidos en Argentina con marca propia y video UGC hecho con IA. Corrimos el circuito completo: búsqueda, validación, sourcing, reviews, personas y marca. La investigación cambió el plan en dos puntos, y están contados acá.</p>
+</header>
+
+<nav class="menu" aria-label="Secciones">
+  <a href="#busqueda">1 Búsqueda</a>
+  <a href="#validacion">2 Validación</a>
+  <a href="#sourcing">3 Sourcing</a>
+  <a href="#reviews">4 Reviews</a>
+  <a href="#marca">5 Marca</a>
+  <a href="#riesgos">6 Riesgos</a>
+  <a href="#medios">Medios</a>
+  <a href="#fuentes">Fuentes</a>
+</nav>
+
+<main>
+
+<section class="wrap" aria-label="Resumen">
+  <div class="grid c4">
+    <div class="plate carbon kpi"><span class="big">~150</span><p>avisos activos de Humocriollo en Meta. De los 71 que leímos, ninguno vende guantes: empujan la canasta y el limpiador.</p></div>
+    <div class="plate brasa kpi"><span class="big">$43–70 mil</span><p>cuesta hoy un par de guantes de parrilla en tiendas argentinas (USD 26–43).</p></div>
+    <div class="plate ceniza kpi"><span class="big">USD 13,41</span><p>costo puesto en Argentina por par, escenario base por courier aéreo. $21.851 al oficial.</p></div>
+    <div class="plate chimi kpi"><span class="big">6% · 14%</span><p>margen de contribución base después de publicidad: el par suelto y el kit. Por barco sube a 28% y 44%.</p></div>
+  </div>
+  <div class="grid c2 mt">
+    <div class="box"><span class="tag">Cambio de plan 1</span><h3>El guante solo no paga el aviso</h3><p style="margin-top:.7em">Por courier, un par llega a 2,5 veces su costo puesto, lejos de la regla de 4×. Pesa 340 g y el flete aéreo vale más que el guante. El primer envío sirve para medir demanda casi sin ganar; el negocio aparece con el kit y con el barco.</p></div>
+    <div class="box"><span class="tag">Cambio de plan 2</span><h3>En Argentina los guantes se regalan</h3><p style="margin-top:.7em">Drix y Brenor los dan gratis con un cepillo eléctrico. Para cobrarlos hace falta una razón: dos talles, puño largo y un límite de calor probado e impreso, que hoy nadie ofrece.</p></div>
+  </div>
+</section>
+
+<section id="busqueda" class="wrap">
+  <div class="sec-head"><span class="num">01 · La búsqueda</span><h2>Quién anuncia guantes y accesorios de asado hoy</h2>
+  <p>Biblioteca de Anuncios de Meta, país Argentina, avisos activos, sin iniciar sesión. Cargó sin bloqueo. Contamos los avisos que aparecieron al hacer scroll; leímos el texto y no miramos los videos, así que el estilo UGC queda sin verificar.</p></div>
+
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Búsqueda</th><th class="n">Total</th><th class="n">Leídos</th><th>Qué apareció</th></tr></thead>
+    <tbody>
+      <tr><td>guantes parrilla</td><td class="n">~230</td><td class="n">127</td><td>Mucho ruido de apps de series. Del rubro: Drix 17, Estufas Ulstrup 5, Chapado 3, Tienda Brenor 3, Energeneration 1, Kitchenart 1, Humocriollo 1</td></tr>
+      <tr><td>guantes asado</td><td class="n">~43</td><td class="n">42</td><td>Drix 9, Estufas Ulstrup 7, Tienda Brenor 4, todoparaelasador.com 3, Energeneration 1, ConductoHogar 1</td></tr>
+      <tr><td>guantes aramida</td><td class="n">~4</td><td class="n">4</td><td>todoparaelasador.com 3, Energeneration 1</td></tr>
+      <tr><td>kit asador</td><td class="n">~74</td><td class="n">59</td><td>Estufas Ulstrup 9, IRON KING 8, Outgear Store 4, Sakura Japan 4, WW Tu quincho online 4, todoparaelasador.com 3</td></tr>
+      <tr><td>parrilla regalo</td><td class="n">~430</td><td class="n">64</td><td>Disperso: parrillas, fogoneros, restaurantes, cabañas. Del rubro: WW Tu quincho online 5, Humocriollo 1, Drix 1</td></tr>
+      <tr><td>humocriollo</td><td class="n">~150</td><td class="n">71</td><td>Los 71 son de Humocriollo. Canasta y limpiador; cero guantes</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="scroll mt">
+  <table>
+    <thead><tr><th>Anunciante</th><th>Sitio</th><th>Qué vende</th><th>Precio (ARS)</th><th class="n">Avisos vistos</th><th>Ángulo del aviso</th></tr></thead>
+    <tbody>
+      <tr><td>Humocriollo</td><td>humocriollo.com</td><td>Canasta, limpiador, tabla, kit de 12 piezas, guantes</td><td>Guantes 69.990 · canasta 109.990 · kit 139.990</td><td class="n">71 (~150)</td><td>Las verduras que se caen entre los fierros; el asador que se pierde la previa; regalo para marido o papá; 60% off, envío gratis y cuotas</td></tr>
+      <tr><td>Drix</td><td>drix.com.ar</td><td>Cepillo eléctrico para parrilla, con guantes de regalo</td><td>No leído</td><td class="n">17</td><td>Demostración de la grasa que sale sola; «¿seguís raspando a mano?»; regalo de Navidad en lugar de la corbata</td></tr>
+      <tr><td>Tienda Brenor</td><td>tiendabrenor.com</td><td>Cepillo eléctrico, con rodillo y guantes de regalo</td><td>No leído</td><td class="n">4</td><td>Regalo para el que ama el asado; media hora menos de limpieza</td></tr>
+      <tr><td>Energeneration</td><td>energeneration.com</td><td>Guantes de aramida BGG-1 y BGR-1</td><td>No figura en la home</td><td class="n">1</td><td>Ficha técnica: 800 °C hasta 7 s, 350 °C hasta 17 s, 34 cm, lavables. Corre desde abril</td></tr>
+      <tr><td>todoparaelasador.com</td><td>todoparaelasador.com</td><td>Kit estaca más guantes de aramida; guantes sueltos</td><td>Guantes 62.900 (44.030 por transferencia) · kit 199.000</td><td class="n">3</td><td>Todo en un solo kit; envío gratis</td></tr>
+      <tr><td>Kitchenart</td><td>Tienda oficial en Mercado Libre</td><td>Guantes de Fuego reforzados, venta a comercios</td><td>No visible</td><td class="n">1</td><td>«¿Tenés un comercio?» Mayorista por WhatsApp</td></tr>
+      <tr><td>Chapado · Fogonegros.cba</td><td>WhatsApp</td><td>Fogoneros que incluyen guantes de alta temperatura</td><td>No leído</td><td class="n">3 · 1</td><td>Combo completo; 25% de descuento de contado</td></tr>
+      <tr><td>Sakura Japan · Bazar Argentino · Fuego &amp; Deco</td><td>bazarargentino.com · fuegoydeco.com</td><td>Kits de cuchillo, tenedor y pinza; atizador, pala e iniciador</td><td>No leído</td><td class="n">4 · 1 · 1</td><td>El kit que cambia el asado del domingo; prender el fuego sin drama</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="grid c3 tri mt">
+    <div class="plate carbon"><span class="tag">Hallazgo</span><h3>Nadie sostiene una campaña de guantes</h3><p style="margin-top:.7em">El único aviso dedicado es una ficha técnica de Energeneration con un solo creativo. El lugar del guante contado por gente real está libre.</p></div>
+    <div class="plate ceniza"><span class="tag">Hallazgo</span><h3>El producto caliente es el cepillo eléctrico</h3><p style="margin-top:.7em">Drix, Brenor y Casa Lista pautan lo mismo. Y usan el guante como yapa, lo que le pone precio cero en la cabeza del comprador.</p></div>
+    <div class="plate humo"><span class="tag">Referencia global</span><h3>Dalstrong: 47 avisos en Estados Unidos</h3><p style="margin-top:.7em">Su línea: para el que maneja el fuego. Hey Grill Hey vende guantes en talles S a XXL. En Amazon, Grill Heat Aid y Grill Armor rondan las 8.000 reseñas cada una (dato de espejos, sin verificar).</p></div>
+  </div>
+</section>
+
+<section id="validacion" class="wrap">
+  <div class="sec-head"><span class="num">02 · Validación Argentina</span><h2>Precio, temporada y competencia barata</h2></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Tienda</th><th>Producto</th><th class="n">Precio (ARS)</th><th class="n">USD</th><th>Estado del dato</th></tr></thead>
+    <tbody>
+      <tr><td>easy.com.ar</td><td>Guante Tromen 30 × 18 cm, 300 g, puntos de silicona</td><td class="n">42.990</td><td class="n">26</td><td>Fragmento de buscador</td></tr>
+      <tr><td>todoparaelasador.com</td><td>Aramida antideslizante</td><td class="n">62.900 · 44.030 transf.</td><td class="n">39 · 27</td><td>Leído en la tienda</td></tr>
+      <tr><td>fravega.com (marketplace)</td><td>Redriver, aramida y silicona, tres capas</td><td class="n">69.043</td><td class="n">42</td><td>Fragmento; figura «sin impuestos»</td></tr>
+      <tr><td>humocriollo.com</td><td>«Resistentes al calor», sin grados ni material</td><td class="n">69.990</td><td class="n">43</td><td>Leído en la tienda</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grid c4 mt">
+    <div class="box"><h3>Mercado Libre</h3><p style="margin-top:.7em">El listado redirigió a una pantalla de ingreso. No la salteamos. Cantidad de vendedores y precios de ML quedan para revisar a mano.</p></div>
+    <div class="box"><h3>Temporada</h3><p style="margin-top:.7em">El asado es de todo el año. Picos de regalo: Navidad, Día del Padre (domingo 20 de junio de 2027, que además es feriado) y Día del Amigo (20 de julio).</p></div>
+    <div class="box"><h3>Ticket de regalo</h3><p style="margin-top:.7em">CAME midió $78.986 de ticket promedio en el Día del Padre 2026, con ventas 0,3% abajo y más del 80% de los comercios en promoción. Un par a $54.990 entra en ese ticket.</p></div>
+    <div class="box"><h3>Búsquedas y Temu</h3><p style="margin-top:.7em">Google Trends devolvió error 429: sin dato de interés. No encontramos el guante en Temu Argentina por buscador; el mismo modelo genérico de «1472 °F» está en todos los marketplaces, así que asumimos exposición media a alta.</p></div>
+  </div>
+</section>
+
+<section id="sourcing" class="wrap">
+  <div class="sec-head"><span class="num">03 · Sourcing</span><h2>Cuánto cuesta en China y cuánto cuesta acá</h2>
+  <p>Leímos completa una ficha de fábrica (Yiwu Tianqiao Gloves Factory, en Yiwugo). Alibaba mostró un captcha y Made-in-China devolvió 403; no los salteamos.</p></div>
+
+  <div class="grid c4">
+    <div class="plate carbon kpi"><span class="big">USD 3,80</span><p>el par EXW en cantidades chicas (¥13,5 por unidad, dos unidades por par, ¥7,1 por dólar supuesto).</p></div>
+    <div class="plate ceniza kpi"><span class="big">USD 2,48</span><p>el par desde 50.000 unidades. El «2 a 4 dólares» de la primera ronda vale recién con volumen.</p></div>
+    <div class="plate humo kpi"><span class="big">100 pares</span><p>mínimo para logo propio. Desde 500 pares no cobran plancha ni matriz. Entrega en 5 a 7 días.</p></div>
+    <div class="plate brasa kpi"><span class="big">340 g</span><p>pesa el par embalado (caja de 50 pares, 17 kg). Ese peso define el costo por avión.</p></div>
+  </div>
+
+  <div class="grid c2 mt">
+    <div class="box">
+      <span class="tag q">Crítico para la seguridad</span>
+      <h3>Qué quiere decir «932 °F», «800 °C» y EN 407</h3>
+      <ul style="margin-top:.8em">
+        <li>EN 407 mide calor por contacto en cuatro niveles: 100, 250, 350 y 500 °C. El nivel indica a qué temperatura el interior del guante tarda al menos 15 segundos en subir 10 °C.</li>
+        <li>932 °F son 500 °C convertidos. Los 800 °C (1472 °F) describen el hilo, y la misma ficha de fábrica aclara «10 a 15 segundos». El aviso de Energeneration dice 800 °C por 7 segundos.</li>
+        <li>America's Test Kitchen recomienda no pasar de unos 10 segundos de contacto y vio que el tejido de aramida sin forro deja pasar el calor antes que el cuero.</li>
+        <li>El certificado del proveedor no prueba nuestro lote. Antes de imprimir un número: pedir el informe EN 407 con laboratorio y modelo, y hacer nuestra prueba con termocupla dentro del guante sobre una plancha a 250 y 350 °C, en seco y húmedo.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="tag q">Pregunta para el despachante</span>
+      <h3>¿El guante de parrilla hogareño es un EPP?</h3>
+      <ul style="margin-top:.8em">
+        <li>La Res. 896/99 ya no rige. La derogó la Resolución 18/2025 de la Secretaría de Industria y Comercio (Boletín Oficial, 25 de febrero de 2025).</li>
+        <li>El nuevo reglamento alcanza a los productos de su Anexo II. Fabricante e importador deben garantizar el cumplimiento y los comercios tienen que tener copia de la declaración jurada de conformidad.</li>
+        <li>El articulado no excluye el uso hogareño. El Anexo II no se pudo leer (PDF firmado sin texto), así que no sabemos si figura el guante contra riesgo térmico.</li>
+        <li>En Europa sí entra: el Reglamento 2016/425 incluye los guantes de horno de uso privado como EPI de categoría II.</li>
+        <li>También preguntar: posición NCM y arancel (6116.93, 20% o 35%), si sigue vigente el antidumping de guantes de punto de 2021, etiquetado textil y percepciones en courier.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="scroll mt">
+  <table>
+    <thead><tr><th>Costo puesto por par (USD)</th><th class="n">A · Conservador</th><th class="n">B · Base</th><th class="n">C · Escala</th></tr></thead>
+    <tbody>
+      <tr><td>Vía</td><td class="n">Courier comercial</td><td class="n">Aéreo consolidado</td><td class="n">Marítimo LCL, despachante</td></tr>
+      <tr><td>Guantes EXW</td><td class="n">3,80</td><td class="n">3,80</td><td class="n">2,78</td></tr>
+      <tr><td>Caja y ficha (estimado)</td><td class="n">0,50</td><td class="n">0,50</td><td class="n">0,40</td></tr>
+      <tr><td>Flete (0,34 kg por par)</td><td class="n">6,53</td><td class="n">4,22</td><td class="n">0,26</td></tr>
+      <tr><td>CIF con seguro 1%</td><td class="n">10,94</td><td class="n">8,60</td><td class="n">3,47</td></tr>
+      <tr><td>Derecho de importación</td><td class="n">35% · 3,83</td><td class="n">20% · 1,72</td><td class="n">20% · 0,69</td></tr>
+      <tr><td>Tasa de estadística 3%</td><td class="n">0,33</td><td class="n">0,26</td><td class="n">0,10</td></tr>
+      <tr><td>IVA 21%</td><td class="n">3,17 (costo)</td><td class="n">2,22 (costo)</td><td class="n">0,90 (crédito, no suma)</td></tr>
+      <tr><td>Gestión y despacho (estimado)</td><td class="n">0,60</td><td class="n">0,60</td><td class="n">0,45</td></tr>
+      <tr class="total"><td>Costo puesto USD</td><td class="n">18,87</td><td class="n">13,41</td><td class="n">4,72</td></tr>
+      <tr class="total"><td>Costo puesto ARS (× 1.630)</td><td class="n">30.761</td><td class="n">21.851</td><td class="n">7.687</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note mt">Fórmulas: CIF = (EXW + caja + kg × tarifa) × 1,01. Derecho = CIF × alícuota. Tasa = CIF × 3%. IVA = (CIF + derecho + tasa) × 21%. Tarifas de referencia de agosto de 2026, solo tramo principal: courier USD 19,21/kg, aéreo USD 12,40/kg, LCL USD 115/m³. Alícuotas sin verificar.</p>
+</section>
+
+<section id="reviews" class="wrap">
+  <div class="sec-head"><span class="num">04 · Reviews → insights</span><h2>Qué aman, qué falla y quién compra</h2>
+  <p>Fuentes: la prueba de laboratorio de America's Test Kitchen (leída) y resúmenes de reseñas de BestReviews, Homegrail, FindingDulcinea y tiendas (fragmentos). No leímos reseñas de Amazon directo.</p></div>
+
+  <div class="grid c2">
+    <div class="plate chimi">
+      <h3>Lo que aman</h3>
+      <ul style="margin-top:.8em">
+        <li>Agarrar la parrilla, el encendedor de carbón o la sartén de hierro con los dedos, sin trapo.</li>
+        <li>Cinco dedos: se puede usar la pinza y el pincho, cosa que una manopla no deja.</li>
+        <li>El dibujo de silicona agarra manijas engrasadas.</li>
+        <li>El puño largo cerca de una parrilla de material o un fogón.</li>
+        <li>Van al lavarropas.</li>
+      </ul>
+    </div>
+    <div class="plate brasa">
+      <h3>Lo que falla</h3>
+      <ul style="margin-top:.8em">
+        <li>Talle único: baila en manos chicas, y hay marcas con dedos largos y muñeca angosta.</li>
+        <li>Mojado quema: la aramida absorbe agua y grasa, y el calor pasa como vapor.</li>
+        <li>El calor llega a los diez segundos, y quien leyó «800 °C» esperaba sostener una brasa.</li>
+        <li>Puño corto: un guante de 28 cm termina en la muñeca de una mano grande.</li>
+        <li>Las manchas de grasa quedan después del lavado, y nuevo trae olor.</li>
+      </ul>
+      <p style="margin-top:1em"><small>ATK aconseja «limiting contact … to about 10 seconds».</small></p>
+    </div>
+  </div>
+
+  <h3 class="mt" style="margin-top:clamp(28px,3vw,56px);margin-bottom:var(--gap)">Ocho compradores, ocho problemas</h3>
+  <div class="grid c4">
+    <div class="box"><h3>1 · El asador de domingo</h3><p style="margin-top:.6em">Sube y baja la parrilla con un repasador mojado y se quema los nudillos una vez por mes.</p></div>
+    <div class="box"><h3>2 · La que regala</h3><p style="margin-top:.6em">Hija o pareja de alguien que ya tiene todo para el asado. Necesita algo útil por menos de $80 mil.</p></div>
+    <div class="box"><h3>3 · Manos chicas</h3><p style="margin-top:.6em">Todo guante de parrilla le queda enorme y pierde agarre con la pinza. Busca su talle.</p></div>
+    <div class="box"><h3>4 · El del disco</h3><p style="margin-top:.6em">Cocina en disco de arado u olla de hierro. Las manijas queman y tiene que llevarlo a la mesa.</p></div>
+    <div class="box"><h3>5 · El del horno de barro</h3><p style="margin-top:.6em">Mete el brazo para girar la fuente. Le hace falta cobertura hasta medio antebrazo.</p></div>
+    <div class="box"><h3>6 · La parrillera de balcón</h3><p style="margin-top:.6em">Chulengo o parrillita, poco lugar. Tiene que levantar la rejilla para sumar carbón y no hay dónde apoyarla.</p></div>
+    <div class="box"><h3>7 · El fogonero de camping</h3><p style="margin-top:.6em">Fuego al piso, olla colgada, parrilla sobre leña. Nada tiene manija fría.</p></div>
+    <div class="box"><h3>8 · El que ya se quemó</h3><p style="margin-top:.6em">Compró un guante de «800 grados», lo usó húmedo y se quemó. Quiere saber el límite real antes de pagar.</p></div>
+  </div>
+
+  <h3 style="margin-top:clamp(28px,3vw,56px);margin-bottom:var(--gap)">Ocho guiones de video, 15 a 20 segundos</h3>
+  <div class="grid c2">
+    <article class="box story"><span class="tag">Descubrimiento · 15 s</span><p class="hook">«¿Seguís levantando la parrilla con el repasador?»</p><dl><dt>Persona</dt><dd>El asador de domingo</dd><dt>Escena</dt><dd>Quincho, mediodía. Sube la parrilla con un trapo húmedo y sacude la mano. Corte: con guantes, la levanta con las dos manos y acomoda las brasas.</dd><dt>Dice</dt><dd>«Quince años con el repasador mojado. Me puse estos y subí la parrilla con las dos manos.»</dd></dl></article>
+    <article class="box story"><span class="tag">Descubrimiento · 18 s</span><p class="hook">«Mi viejo tiene todo para el asado. Menos esto.»</p><dl><dt>Persona</dt><dd>La que regala</dd><dt>Escena</dt><dd>Ella le da la caja en el patio. Él se los prueba y va derecho al fuego.</dd><dt>Dice</dt><dd>«Le duró cerrado lo que tardó en prender el fuego.»</dd></dl></article>
+    <article class="box story"><span class="tag">Descubrimiento · 15 s</span><p class="hook">«La manija del disco no avisa.»</p><dl><dt>Persona</dt><dd>El del disco</dd><dt>Escena</dt><dd>Disco de arado hirviendo sobre leña. Lo toma de las dos manijas y lo lleva a la mesa.</dd><dt>Dice</dt><dd>«Lo llevo del fuego a la mesa en un viaje, sin buscar trapos.»</dd></dl></article>
+    <article class="box story"><span class="tag">Descubrimiento · 16 s</span><p class="hook">«Fuego al piso, olla de hierro y ninguna manija fría.»</p><dl><dt>Persona</dt><dd>El fogonero de camping</dd><dt>Escena</dt><dd>Atardecer junto al río. Descuelga la olla del trípode y corre la parrilla sobre la leña.</dd><dt>Dice</dt><dd>«Saco la olla del fuego con la mano, como si estuviera en casa.»</dd></dl></article>
+    <article class="box story"><span class="tag">Consideración · 16 s</span><p class="hook">«Todos los guantes de parrilla me quedaban enormes.»</p><dl><dt>Persona</dt><dd>Manos chicas</dd><dt>Escena</dt><dd>Apoya la mano sobre la silueta impresa en la caja, elige talle M y agarra un pincho con precisión.</dd><dt>Dice</dt><dd>«Apoyé la mano en la caja, pedí el M y por fin agarro la pinza sin que se me salga.»</dd></dl></article>
+    <article class="box story"><span class="tag">Consideración · 17 s</span><p class="hook">«El pelo del antebrazo fue mi termómetro toda la vida.»</p><dl><dt>Persona</dt><dd>El del horno de barro</dd><dt>Escena</dt><dd>Mete el brazo en el horno y gira la fuente. Primer plano del puño a medio antebrazo.</dd><dt>Dice</dt><dd>«El puño me llega a medio antebrazo. Giro la fuente y sigo.»</dd></dl></article>
+    <article class="box story"><span class="tag">Consideración · 15 s</span><p class="hook">«En el balcón no hay dónde apoyar nada caliente.»</p><dl><dt>Persona</dt><dd>La parrillera de balcón</dd><dt>Escena</dt><dd>Balcón porteño, chulengo chico. Levanta la rejilla con una mano y suma carbón con la otra.</dd><dt>Dice</dt><dd>«Levanto la rejilla, sumo carbón y la vuelvo a poner. Diez segundos.»</dd></dl></article>
+    <article class="box story"><span class="tag">Decisión · 20 s</span><p class="hook">«Me quemé con un guante que decía 800 grados.»</p><dl><dt>Persona</dt><dd>El que ya se quemó</dd><dt>Escena</dt><dd>Lee la ficha de prueba de la caja. Cronómetro en pantalla, hecho en código. Cuelga los guantes a secar.</dd><dt>Dice</dt><dd>«Estos te dicen la verdad en la caja: cuántos grados, quince segundos y siempre secos. Con eso sé hasta dónde llego.»</dd></dl></article>
+  </div>
+  <p class="note mt">La escena de prueba con cronómetro se filma con el producto real. La IA se usa para situaciones, con la etiqueta «Generado con IA»; una demostración de calor inventada sería publicidad engañosa.</p>
+</section>
+
+<section id="marca" class="wrap">
+  <div class="sec-head"><span class="num">05 · Desarrollo de marca</span><h2>Aguante</h2>
+  <p class="lead" style="margin-top:.2em">El equipo del que se hace cargo del fuego: guantes y herramientas probados a temperatura real, con el límite impreso en la caja y talle para cada mano.</p></div>
+
+  <div class="hero-plate carbon">
+    <span class="mark"><i>a</i>guante</span>
+    <p>Para el que banca el fuego.</p>
+  </div>
+
+  <h3 style="margin-top:clamp(28px,3vw,56px);margin-bottom:var(--gap)">Seis nombres</h3>
+  <div class="grid c3">
+    <div class="plate brasa"><span class="tag">Recomendado</span><h3>Aguante</h3><p style="margin-top:.6em">Lleva «guante» adentro. En Argentina es resistir y también alentar: «¡aguante el asador!». Sirve para la pinza, el delantal y la canasta. Es palabra común: el usuario y el dominio pelados deben estar tomados.</p></div>
+    <div class="box"><h3>Rescoldo</h3><p style="margin-top:.6em">La brasa que queda bajo la ceniza. Suena cálido y más caro. Mucha gente joven no conoce la palabra.</p></div>
+    <div class="box"><h3>Tizón</h3><p style="margin-top:.6em">El leño a medio quemar. Corto y fuerte. También nombra una plaga del trigo y la mancha de hollín.</p></div>
+    <div class="box"><h3>Atizá</h3><p style="margin-top:.6em">Imperativo de atizar en vos, bien de acá. Se pega a «atizador», que está en todos los catálogos, y el acento complica dominios.</p></div>
+    <div class="box"><h3>Manija</h3><p style="margin-top:.6em">La manija caliente es el problema, y «estar manija» son las ganas de asado. Coincide con la palabra del repuesto de parrilla.</p></div>
+    <div class="box"><h3>Vuelta y Vuelta</h3><p style="margin-top:.6em">El punto de cocción hecho nombre, simpático para un kit. Largo para un logo y probable nombre de parrillas.</p></div>
+  </div>
+  <p class="note mt">Chequeo: una búsqueda web por nombre más la categoría, sin marcas de asado encontradas. INPI, usuarios de Instagram y TikTok y dominios .com.ar quedan sin revisar.</p>
+
+  <h3 style="margin-top:clamp(28px,3vw,56px);margin-bottom:var(--gap)">Tres bocetos de logotipo</h3>
+  <div class="grid c3">
+    <div class="wm w"><span class="mark m1"><i>a</i>guante</span><small>A · Bricolage Grotesque 300 + 800</small></div>
+    <div class="wm w"><span class="mark m2">Aguante</span><small>B · Big Shoulders Display 900</small></div>
+    <div class="wm w"><span class="mark m3">Aguante.</span><small>C · Fraunces 900 itálica</small></div>
+    <div class="wm k"><span class="mark m1"><i>a</i>guante</span><small>A · sobre negro</small></div>
+    <div class="wm k"><span class="mark m2">Aguante</span><small>B · sobre negro</small></div>
+    <div class="wm k"><span class="mark m3">Aguante.</span><small>C · sobre negro</small></div>
+  </div>
+  <p class="note mt">Dirección sugerida: A. La «a» liviana separa la palabra y deja leer «guante» sin explicar el chiste. B va para sello de caja y bordado del puño. C queda como alternativa de bodegón.</p>
+
+  <h3 style="margin-top:clamp(28px,3vw,56px);margin-bottom:var(--gap)">Paleta</h3>
+  <div class="grid c5">
+    <div class="plate carbon sw"><b>Carbón</b><small>#1D1B1A · base, guante, caja</small></div>
+    <div class="plate brasa sw"><b>Brasa</b><small>#EE4B22 · silicona, acento</small></div>
+    <div class="plate ceniza sw"><b>Ceniza</b><small>#D6D1C9 · fondos, papel</small></div>
+    <div class="plate humo sw"><b>Humo</b><small>#7A858C · datos, secundarios</small></div>
+    <div class="plate chimi sw"><b>Chimi</b><small>#5F6B2A · sorpresa, talle M</small></div>
+  </div>
+  <p class="note mt">Fuego sin llamas dibujadas ni degradé rojo a amarillo. El verde chimichurri saca la paleta del negro con naranja que usa toda la categoría.</p>
+
+  <div class="grid c2" style="margin-top:clamp(28px,3vw,56px)">
+    <div class="box">
+      <h3>Tipografía</h3>
+      <p style="margin-top:.8em;font-family:var(--head);font-weight:800;font-size:clamp(2rem,3.4vw,3.6rem);line-height:1;letter-spacing:-.03em">Agarrá la parrilla con las dos manos.</p>
+      <p><small>Títulos: Bricolage Grotesque 700–800 (Google Fonts)</small></p>
+      <p style="margin-top:1.2em">Dos talles, puño de 35 cm y forro de algodón. Probados por contacto y con el resultado impreso en la caja. Si se mojaron, colgalos y esperá.</p>
+      <p><small>Texto: Instrument Sans 400–700 (Google Fonts)</small></p>
+    </div>
+    <div class="box voice">
+      <h3>Tono de voz</h3>
+      <p style="margin-top:.8em">De asador a asador: directo, con el dato exacto y humor seco. Habla de vos, nombra el límite antes de que lo preguntes y nunca promete una hazaña.</p>
+      <div class="grid c2" style="margin-top:1.2em">
+        <p class="line">«Mojado quema. Colgalo y esperá.»</p>
+        <p class="line">«Medí tu mano contra la caja antes de abrirla.»</p>
+        <p class="line">«Quince segundos alcanzan para subir la parrilla.»</p>
+        <p class="line">«Un aplauso para el asador, con las manos sanas.»</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:clamp(28px,3vw,56px);margin-bottom:var(--gap)">Escalera de productos</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Producto</th><th>Qué trae</th><th class="n">Precio (ARS)</th><th class="n">USD</th><th>Cuándo</th><th>Referencia de mercado</th></tr></thead>
+    <tbody>
+      <tr><td>Guantes Aguante</td><td>Un par, talle M o L/XL, puño de 35 cm, forro de algodón</td><td class="n">54.990</td><td class="n">34</td><td>Mes 1</td><td>Tromen 42.990 · Humocriollo 69.990</td></tr>
+      <tr><td>Dúo</td><td>Dos pares, un talle de cada uno o a elección</td><td class="n">89.990</td><td class="n">55</td><td>Mes 1</td><td>Regalo de pareja, Día del Amigo</td></tr>
+      <tr><td>Kit del asador</td><td>Guantes, pinza de 40 cm y delantal</td><td class="n">119.990</td><td class="n">74</td><td>Mes 3</td><td>Kit de 12 piezas de Humocriollo 139.990</td></tr>
+      <tr><td>Pinza larga</td><td>Acero inoxidable, 40 cm, traba</td><td class="n">29.990</td><td class="n">18</td><td>Mes 3</td><td>Set pala, atizador y pinza 42.900</td></tr>
+      <tr><td>Delantal</td><td>Lona con bolsillo para pinza y gancho para guantes</td><td class="n">49.990</td><td class="n">31</td><td>Mes 3</td><td>Sin precio de referencia leído</td></tr>
+      <tr><td>Canasta</td><td>Acero inoxidable con mango removible</td><td class="n">99.990</td><td class="n">61</td><td>Mes 6</td><td>Humocriollo 109.990</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note mt">Precios desde el mes 3 son estimados; los costos de pinza, delantal y canasta no se cotizaron.</p>
+
+  <h3 style="margin-top:clamp(28px,3vw,56px);margin-bottom:var(--gap)">Números por pedido</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Par de guantes a $54.990</th><th class="n">A · Conservador</th><th class="n">B · Base</th><th class="n">C · Escala</th></tr></thead>
+    <tbody>
+      <tr><td>Cobrado (4% de descuento promedio)</td><td class="n">52.790</td><td class="n">52.790</td><td class="n">52.790</td></tr>
+      <tr><td>Ingreso neto</td><td class="n">52.790</td><td class="n">52.790</td><td class="n">43.628 (sin IVA)</td></tr>
+      <tr><td>Cobro y cuotas (5,38% + 4,5%)</td><td class="n">−5.216</td><td class="n">−5.216</td><td class="n">−5.216</td></tr>
+      <tr><td>Envío gratis al cliente</td><td class="n">−7.500</td><td class="n">−7.500</td><td class="n">−7.500</td></tr>
+      <tr><td>Embalaje de despacho</td><td class="n">−800</td><td class="n">−800</td><td class="n">−800</td></tr>
+      <tr><td>Costo puesto</td><td class="n">−30.761</td><td class="n">−21.851</td><td class="n">−7.687</td></tr>
+      <tr class="total"><td>Queda antes de publicidad</td><td class="n">8.514</td><td class="n">17.424</td><td class="n">22.426</td></tr>
+      <tr><td>Publicidad por venta (supuesto)</td><td class="n">−18.000</td><td class="n">−14.000</td><td class="n">−10.000</td></tr>
+      <tr class="total"><td>Contribución por pedido</td><td class="n">−9.486 · −18%</td><td class="n">3.424 · 6%</td><td class="n">12.426 · 28%</td></tr>
+      <tr><td>Precio ÷ costo puesto</td><td class="n">1,8×</td><td class="n">2,5×</td><td class="n">7,2×</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="scroll mt">
+  <table>
+    <thead><tr><th>Kit del asador a $119.990</th><th class="n">A · Conservador</th><th class="n">B · Base</th><th class="n">C · Escala</th></tr></thead>
+    <tbody>
+      <tr><td>Costo puesto (USD)</td><td class="n">55,95</td><td class="n">38,81</td><td class="n">12,99</td></tr>
+      <tr><td>Costo puesto (ARS)</td><td class="n">91.199</td><td class="n">63.258</td><td class="n">21.181</td></tr>
+      <tr class="total"><td>Queda antes de publicidad</td><td class="n">1.911</td><td class="n">29.852</td><td class="n">51.937</td></tr>
+      <tr class="total"><td>Contribución por pedido</td><td class="n">−16.089 · −14%</td><td class="n">15.852 · 14%</td><td class="n">41.937 · 44%</td></tr>
+      <tr><td>Precio ÷ costo puesto</td><td class="n">1,3×</td><td class="n">1,9×</td><td class="n">5,7×</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note mt">Fórmulas: cobrado = precio × 0,96. Ingreso neto = cobrado (A y B, monotributo, sin IVA de venta) o cobrado ÷ 1,21 (C, responsable inscripto). Contribución = ingreso neto − cobro y cuotas − envío − embalaje − costo puesto − publicidad. Porcentaje sobre ingreso neto. Kit: guantes más pinza (USD 2,20) y delantal (USD 4,50) estimados, 1,09 kg, envío $9.500, embalaje $1.200. Envío, publicidad y costo de cuotas son supuestos. Fuera del cálculo: Ingresos Brutos, monotributo o Ganancias, devoluciones. Pago Nube 4,45% más IVA a 7 días según la ayuda de Tiendanube.</p>
+
+  <div class="grid c3 tri" style="margin-top:clamp(28px,3vw,56px)">
+    <div class="plate ceniza"><span class="tag">Packaging</span><h3>La caja mide tu mano</h3><p style="margin-top:.7em">Caja carbón que ya es envoltorio de regalo, con lugar para escribir «de» y «para». En el dorso, la silueta de una mano a tamaño real con las marcas de talle M y L/XL: apoyás la mano y sabés si acertaste antes de abrir. Adentro, la ficha de prueba del lote con grados, segundos y la advertencia de guante seco, repetida en la etiqueta del puño.</p></div>
+    <div class="plate brasa"><span class="tag">Lanzamiento</span><h3>«Se lo pone el mismo domingo»</h3><p style="margin-top:.7em">Faltan 25 días para Navidad y un courier no llega con stock seguro, así que diciembre es para medir avisos contra lista de espera. La primera tanda se vende en enero y febrero, temporada de quincho y vacaciones. El lanzamiento grande va al Día del Padre, 20 de junio de 2027, con la carga marítima pedida en marzo. El Dúo sale para el Día del Amigo.</p></div>
+    <div class="plate carbon"><span class="tag">Regla de corte</span><h3>Seguimos si el número da</h3><p style="margin-top:.7em">El par suelto aguanta hasta $17.400 de publicidad por venta en el escenario base, y el kit hasta $29.800. Si las pruebas de diciembre proyectan más que eso, el producto de entrada pasa a ser el kit o se frena antes de comprar stock.</p></div>
+  </div>
+
+  <h3 style="margin-top:clamp(28px,3vw,56px);margin-bottom:var(--gap)">Primeros 30 días</h3>
+  <div class="grid c4">
+    <div class="box"><span class="tag">Días 1–7</span><h3>Muestras y preguntas</h3><ul style="margin-top:.7em"><li>Pedir muestras a tres fábricas, en dos talles, con informe EN 407.</li><li>Mandar las cinco preguntas al despachante.</li><li>Revisar INPI, usuarios y dominio.</li><li>Publicar una página con lista de espera.</li></ul></div>
+    <div class="box"><span class="tag">Días 8–14</span><h3>Ocho videos al aire</h3><ul style="margin-top:.7em"><li>Producir los ocho guiones con IA, etiquetados.</li><li>Pautarlos contra la lista de espera con presupuesto chico.</li><li>Medir costo por registro por persona y por gancho.</li></ul></div>
+    <div class="box"><span class="tag">Días 15–21</span><h3>Prueba real</h3><ul style="margin-top:.7em"><li>Prueba de contacto en seco y húmedo con termocupla.</li><li>Prueba de calce en seis manos.</li><li>Filmar la prueba con cronómetro.</li><li>Elegir fábrica y fijar el número que va en la caja.</li></ul></div>
+    <div class="box"><span class="tag">Días 22–30</span><h3>Compra o freno</h3><ul style="margin-top:.7em"><li>Aplicar la regla de corte.</li><li>Si da: 300 pares con logo por courier (unos USD 1.300 de mercadería, bajo el tope de 3.000).</li><li>Arte de caja y ficha de prueba.</li><li>Abrir Tiendanube y revisar Mercado Libre a mano.</li></ul></div>
+  </div>
+</section>
+
+<section id="riesgos" class="wrap">
+  <div class="sec-head"><span class="num">06 · Riesgos</span><h2>Dónde se puede quemar esto</h2></div>
+  <div class="grid c2">
+    <div class="plate brasa"><h3>Promesa de calor y responsabilidad</h3><p style="margin-top:.7em">Un guante que falla quema a una persona. El número impreso tiene que salir de nuestra prueba, con segundos y con la advertencia de guante seco. Ninguna imagen puede mostrar una mano sosteniendo una brasa: la imagen 06 y el video de la brasa de la galería quedan fuera de la pauta. Consultar seguro de responsabilidad civil por producto.</p></div>
+    <div class="box"><h3>Regulación sin respuesta</h3><p style="margin-top:.7em">Si el Anexo II de la Res. 18/2025 alcanza al guante hogareño, hace falta declaración jurada de conformidad o certificación antes de vender. No se compra stock hasta que el despachante conteste.</p></div>
+    <div class="box"><h3>Producto genérico</h3><p style="margin-top:.7em">El mismo guante está en Easy a $42.990 y sale gratis con un cepillo. Lo que se cobra son los talles, el puño, la prueba impresa y la caja de regalo. Sin eso, compite por precio y pierde.</p></div>
+    <div class="box"><h3>Copias</h3><p style="margin-top:.7em">Cualquiera puede pedir el mismo modelo con otro logo en 100 pares. Registrar la marca en INPI, pedir un dibujo de silicona propio desde el segundo pedido y avanzar rápido al kit, que es más difícil de igualar.</p></div>
+    <div class="box"><h3>Temporada y flete</h3><p style="margin-top:.7em">Navidad ya no entra. El margen depende de pasar al barco, y un pedido marítimo para el Día del Padre se decide en marzo con plata inmovilizada 60 a 75 días (estimado).</p></div>
+    <div class="box"><h3>Calidad del proveedor</h3><p style="margin-top:.7em">Entre muestra y lote pueden cambiar el hilo o el forro. Prueba de contacto por lote, inspección antes del embarque y un segundo proveedor ya probado. Revisar olor y costuras del puño, dos quejas repetidas.</p></div>
+  </div>
+</section>
+
+<section id="medios" class="wrap" hidden>
+  <div class="sec-head"><span class="num">Medios</span><h2>Primeras piezas</h2>
+  <p>Imágenes y videos de exploración. Todo lo que se ve acá está generado con IA y no muestra el producto final.</p></div>
+  <div id="vids-block" hidden><h3 style="margin-bottom:var(--gap)">Videos</h3><div class="media" id="vids" style="--ar:9/16"></div></div>
+  <div id="imgs-block" hidden><h3 style="margin:clamp(28px,3vw,56px) 0 var(--gap)">Imágenes</h3><div class="media" id="imgs"></div></div>
+</section>
+
+</main>
+
+<footer id="fuentes">
+  <h3 style="margin-bottom:1em">Fuentes y estado de los datos</h3>
+  <p class="note" style="margin-bottom:1.6em">Relevado el 30 de noviembre de 2026. Dólar oficial $1.630. Sin verificar: Mercado Libre (pide ingreso), Google Trends (error 429), Alibaba (captcha), Anexo II de la Res. 18/2025, arancel NCM, antidumping, costo de envío, costo de publicidad y de cuotas. El detalle completo está en <a href="research.md">research.md</a>.</p>
+  <ul>
+    <li><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=AR&q=guantes%20parrilla&search_type=keyword_unordered">Biblioteca de Anuncios de Meta, Argentina y Estados Unidos</a></li>
+    <li><a href="https://humocriollo.com">humocriollo.com</a></li>
+    <li><a href="https://www.todoparaelasador.com">todoparaelasador.com</a></li>
+    <li><a href="https://www.energeneration.com">energeneration.com</a></li>
+    <li><a href="https://drix.com.ar">drix.com.ar</a></li>
+    <li><a href="https://easy.com.ar/guante-de-parrillas-negro-tromen/p">easy.com.ar · guante Tromen</a></li>
+    <li><a href="https://www.fravega.com/p/guantes-para-barbacoa-redriver-bbq-gloves-22903076/">fravega.com · Redriver</a></li>
+    <li><a href="https://en.yiwugo.com/product/detail/935918132.html">yiwugo.com · ficha de fábrica LL-N010</a></li>
+    <li><a href="https://www.globalsources.com/Grill/bbq-1203547818p.htm">globalsources.com · guante de silicona</a></li>
+    <li><a href="https://www.americastestkitchen.com/equipment-reviews/2688-the-best-grill-gloves">America's Test Kitchen · prueba de guantes</a></li>
+    <li><a href="https://bestreviews.com/best-grilling-gloves">bestreviews.com</a> · <a href="https://homegrail.com/best-bbq-gloves/">homegrail.com</a></li>
+    <li><a href="https://ejendals.com/tegera-safety-gloves/safety-standards-tegera-safety-gloves/en-407-thermal-risks/">ejendals.com · EN 407</a> · <a href="https://hexarmor.com/posts/getting-to-the-bottom-of-en407-thermal-protection">hexarmor.com</a></li>
+    <li><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/321816/20250225">Boletín Oficial · Resolución 18/2025</a></li>
+    <li><a href="https://www.insst.es/documentacion/colecciones-tecnicas/fichas-de-seleccion-y-uso-de-epi-fsu-epi/guantes-frente-a-riesgos-termicos-domesticos">INSST · guantes frente a riesgos térmicos domésticos</a></li>
+    <li><a href="https://www.chilat.com/blog/2093167661790257153">chilat.com · tarifas de flete China–Argentina</a></li>
+    <li><a href="https://www.infobae.com/economia/2026/06/21/aunque-mas-del-80-de-los-comercios-hicieron-promociones-las-ventas-del-dia-del-padre-cayeron-por-cuarto-ano-consecutivo/">Infobae · CAME, Día del Padre 2026</a></li>
+    <li><a href="https://ayuda.tiendanube.com/es_AR/pago-nube/cuales-son-las-comisiones-de-pago-nube">Tiendanube · comisiones de Pago Nube</a></li>
+  </ul>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var d = window.CASE || {images:[],videos:[]};
+  var imgs = d.images || [], vids = d.videos || [];
+  if(!imgs.length && !vids.length) return;
+  function cap(label){
+    var f = document.createElement('figcaption');
+    var a = document.createElement('span'); a.textContent = label;
+    var b = document.createElement('span'); b.textContent = 'Generado con IA';
+    f.appendChild(a); f.appendChild(b); return f;
+  }
+  function build(grid, items, video){
+    items.forEach(function(it){
+      var fig = document.createElement('figure'), el;
+      if(video){
+        el = document.createElement('video');
+        el.controls = true; el.preload = 'metadata'; el.playsInline = true; el.src = it.src;
+      } else {
+        el = document.createElement('img');
+        el.loading = 'lazy'; el.decoding = 'async'; el.alt = it.label + ' (generado con IA)'; el.src = it.src;
+      }
+      fig.appendChild(el); fig.appendChild(cap(it.label)); grid.appendChild(fig);
+    });
+  }
+  // Every row full: pick a column count that divides the item count; otherwise widen the first item.
+  function layout(grid){
+    var figs = grid.children, n = figs.length, w = window.innerWidth;
+    var opts = w < 700 ? [2] : w < 1100 ? [3,2] : [4,3,2];
+    var c = null;
+    for(var i=0;i<opts.length;i++){ if(n % opts[i] === 0){ c = opts[i]; break; } }
+    var span = 1;
+    if(c === null){ c = opts[0]; span = c - (n % c) + 1; }
+    if(n < c){ c = n; span = 1; }
+    grid.style.setProperty('--cols', c);
+    for(var j=0;j<n;j++){ figs[j].style.gridColumn = ''; figs[j].className = ''; }
+    if(span > 1){ figs[0].style.gridColumn = 'span ' + span; figs[0].className = span === c ? 'span solo' : 'span'; }
+  }
+  var gi = document.getElementById('imgs'), gv = document.getElementById('vids');
+  if(vids.length){ build(gv, vids, true); document.getElementById('vids-block').hidden = false; }
+  if(imgs.length){ build(gi, imgs, false); document.getElementById('imgs-block').hidden = false; }
+  document.getElementById('medios').hidden = false;
+  function relayout(){ if(vids.length) layout(gv); if(imgs.length) layout(gi); }
+  relayout(); window.addEventListener('resize', relayout);
+})();
+</script>
+</body>
+</html>

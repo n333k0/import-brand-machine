@@ -611,6 +611,11 @@ window.HUB = {
     "kind": "Influencer test"
    },
    {
+    "src": "brands/inu-by-ikon/videos/reel-02-mujeres-y-perros.mp4",
+    "label": "reel 02 mujeres y perros",
+    "kind": "Influencer test"
+   },
+   {
     "src": "brands/inu-by-ikon/videos/voice-02-mate-termo-perro-seedance.mp4",
     "label": "mate termo perro seedance",
     "kind": "Voice retest"
@@ -685,6 +690,36 @@ window.HUB = {
    {
     "src": "brands/inu-by-ikon/videos/anim-14-boxer-sniff.mp4",
     "label": "boxer sniff",
+    "kind": "Animated still"
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-15-mujer-weimaraner.mp4",
+    "label": "mujer weimaraner",
+    "kind": "Animated still"
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-16-mujer-pomerania.mp4",
+    "label": "mujer pomerania",
+    "kind": "Animated still"
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-17-mujer-bernes.mp4",
+    "label": "mujer bernes",
+    "kind": "Animated still"
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-18-mujer-terranova.mp4",
+    "label": "mujer terranova",
+    "kind": "Animated still"
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-19-chihuahua-trono.mp4",
+    "label": "chihuahua trono",
+    "kind": "Animated still"
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-20-salchicha-corre.mp4",
+    "label": "salchicha corre",
     "kind": "Animated still"
    }
   ]
