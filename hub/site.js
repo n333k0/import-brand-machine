@@ -122,7 +122,7 @@ window.HUB_SITE = {
    "label": "Heroes y headers web",
    "group": "tienda",
    "stop": 6,
-   "exists": false
+   "exists": true
   },
   {
    "id": "campanas-graficas",

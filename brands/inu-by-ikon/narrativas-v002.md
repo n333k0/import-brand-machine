@@ -110,7 +110,7 @@
 
 ### Key visuals
 
-- `graficas/narrativas-v002/n04-1-top.png` · foto `images/84-rescatado-viejito-sage` · «la primera vuelta a la manzana.»
+- `graficas/narrativas-v002/n04-1-top.png` · foto `pinterest/05-cielo-nudo` · «la primera vuelta a la manzana.»
 - `graficas/narrativas-v002/n04-2-frame.png` · foto `images/90-adopcion-primer-paseo` · «Diez metros»
 - `graficas/narrativas-v002/n04-3-split.png` · foto `images/85-tres-patas-salto-pink` · «Sin apuro.»
 
@@ -138,7 +138,7 @@
 
 ### Key visuals
 
-- `graficas/narrativas-v002/n05-1-top.png` · foto `images/31-dalmatian-jump-cobalt` · «tu preparador físico tiene cuatro patas.»
+- `graficas/narrativas-v002/n05-1-top.png` · foto `images/62-tug-of-war-tangerine` · «tu preparador físico tiene cuatro patas.»
 - `graficas/narrativas-v002/n05-2-split.png` · foto `images/67-vizsla-catch-lilac` · «Calentamiento: buscar la correa.»
 - `graficas/narrativas-v002/n05-3-frame.png` · foto `images/74-dachshund-speed-sky` · «Pretemporada»
 
