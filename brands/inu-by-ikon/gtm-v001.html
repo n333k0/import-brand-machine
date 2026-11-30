@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INU by ikon · Plan de empresa y salida al mercado 2027 · v001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=League+Spartan:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{font-size:clamp(15px,calc(.55vw + 7.5px),26px);scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:#F3F3F5;color:#111;font-family:Poppins,system-ui,sans-serif;line-height:1.55;--g:clamp(16px,4vw,120px);--gap:clamp(8px,1vw,22px);--card:#E8E8EC;--pp:4.2rem}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}p{margin:0}h1,h2,h3,h4{margin:0;font-family:Futura,'Jost','League Spartan',sans-serif}.big{font-family:Futura,'Jost','League Spartan',sans-serif}ul,ol{margin:0;padding:0}
+/* lockup: INU + BY + archivo real de ikon, en una línea. BY y la tinta de ikon centrados en la mitad de la altura de mayúscula de INU */
+.lk{display:inline-flex;align-items:baseline;line-height:1;white-space:nowrap;color:#111;text-decoration:none;--cap:.698em}
+.lk .inu{font-weight:700;letter-spacing:-.01em;margin-right:.01em}
+.lk .by{font-size:.28em;font-weight:600;letter-spacing:.14em;position:relative;bottom:.897em;margin-left:1.478em;margin-right:1.603em}
+.lk .ik{height:.54em;width:auto;aspect-ratio:97.4/36;max-width:none;position:relative;bottom:.0775em}
+/* menú */
+.menu{position:sticky;top:0;z-index:20;background:#F3F3F5;padding:.7rem var(--g);display:flex;align-items:center;gap:1.5rem}
+.menu .lk{font-size:1.7rem;flex:none}
+.menu nav{display:flex;gap:1.2rem;overflow-x:auto;scrollbar-width:none;min-width:0;margin-left:auto}
+.menu nav::-webkit-scrollbar{display:none}
+.menu nav a{font-size:.78rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.menu nav a:hover{text-decoration:underline}
+/* cabecera */
+.top{padding:clamp(2rem,5vw,6rem) var(--g) 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--gap);align-items:end}
+.top h1{font-size:clamp(2.3rem,6.4vw,7.5rem);line-height:1;letter-spacing:-.025em;font-weight:700}
+.top .lead{margin-top:1.4rem;max-width:58ch;font-size:1.05rem;color:#333}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin-top:1.4rem;font-size:.78rem}
+.meta span{background:var(--card);border-radius:99px;padding:.35em .9em}
+.top figure{margin:0;border-radius:1rem;overflow:hidden;aspect-ratio:4/5}
+.top figure img,.op figure img{width:100%;height:100%;object-fit:cover}
+section{padding:clamp(3.5rem,7vw,8rem) var(--g) 0}
+/* placa de apertura */
+.op{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:var(--gap);margin-bottom:clamp(1.5rem,3vw,3rem)}
+.op.solo{grid-template-columns:minmax(0,1fr)}
+.pl{background:var(--c,#E8E8EC);color:var(--t,#111);border-radius:1rem;padding:var(--pp);display:flex;flex-direction:column;justify-content:space-between;gap:2.2rem;min-height:19rem}
+.op.solo .pl{min-height:0}
+.pl .n{font-size:.8rem;font-weight:600;letter-spacing:.08em}
+.pl h2{font-size:clamp(2rem,4.6vw,5rem);line-height:1.02;letter-spacing:-.02em;font-weight:700}
+.pl p{margin-top:1rem;max-width:52ch;font-size:1rem}
+.op figure{margin:0;border-radius:1rem;overflow:hidden;aspect-ratio:4/5}
+h3{font-size:1.4rem;font-weight:600;letter-spacing:0;margin:clamp(2.2rem,3.5vw,4rem) 0 .7rem}
+h4{font-size:1rem;font-weight:600;margin-bottom:.35rem}
+.tx p,.txt{max-width:70ch}
+section>p,.txt{max-width:70ch;margin-bottom:.9rem}
+.grid{display:grid;gap:var(--gap)}.grid>*{min-width:0}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border-radius:1rem;padding:1.5rem}
+.card p{font-size:.92rem;color:#222}.card p+p{margin-top:.5rem}
+.card ul,.card ol{font-size:.92rem;padding-left:1.1em}.card li{margin:.3em 0}
+.lbl{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:.5rem;display:block}
+.big{font-size:clamp(1.6rem,2.6vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;display:block;margin-bottom:.4rem}
+.call{background:var(--c,#111);color:var(--t,#fff);border-radius:1rem;padding:3rem;margin:var(--gap) 0}
+.call p{max-width:72ch}.call p+p{margin-top:.6rem}.call .lbl{color:inherit;opacity:.75}
+.fl{display:inline-block;background:#FED869;color:#111;font-size:.66rem;font-weight:600;padding:.12em .6em;border-radius:99px;white-space:nowrap;vertical-align:.1em;letter-spacing:.01em}
+.fl.v{background:#CBABDC}
+ul.l,ol.l{padding-left:1.2em;max-width:74ch}ul.l li,ol.l li{margin:.4em 0}
+/* tablas: scroll dentro de su caja */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.6rem 0 1rem;border-radius:1rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:44rem}
+caption{text-align:left;font-weight:600;font-size:.95rem;padding:1.3rem 1.3rem .5rem;caption-side:top}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem}
+th:first-child,td:first-child{padding-left:1.3rem}th:last-child,td:last-child{padding-right:1.3rem}
+thead th{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#555;vertical-align:bottom}
+tbody tr:nth-child(odd) td{background:#EFEFF2}
+tbody tr:last-child td{padding-bottom:1.1rem}
+table.num td:not(:first-child):not(.tx),table.num th:not(:first-child):not(.tx){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.num td:first-child{min-width:15rem}
+table.num td.tx{white-space:normal;min-width:16rem;color:#444}
+tr.b td{font-weight:700}tr.s td{font-weight:600}
+table.wide{min-width:58rem}
+td b,td strong{font-weight:600}
+/* mapa de posicionamiento */
+.pm{position:relative;background:var(--card);border-radius:1rem;aspect-ratio:16/8;margin:.6rem 0 1rem;overflow:hidden}
+.pm .ax{position:absolute;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#555}
+.pm .ax.y{left:1.3rem;top:1.3rem}.pm .ax.x{right:1.3rem;bottom:.5rem}
+.pm .tk{position:absolute;bottom:.5rem;font-size:.66rem;color:#777;transform:translateX(-50%)}
+.pm .tk:first-of-type{transform:none;left:1.3rem!important}
+.pm .slot{position:absolute;top:0;bottom:0;background:#DEDEE4;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#555;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2rem;text-align:center}
+.pm .pt{position:absolute;display:flex;flex-direction:column;font-size:.74rem;line-height:1.25;transform:translate(0,50%);padding-left:1.1em;max-width:15em}
+.pm .pt i{position:absolute;left:0;top:.2em;width:.7em;height:.7em;border-radius:50%;background:#111}
+.pm .pt b{font-weight:600}.pm .pt em{font-style:normal;color:#555}
+.pm .pt.l{transform:translate(-100%,50%);padding-left:0;padding-right:1.1em;text-align:right}.pm .pt.l i{left:auto;right:0}
+.pm .pt.inu i{background:#07399C;width:.95em;height:.95em;top:.08em}.pm .pt.inu b{color:#07399C}
+/* gantt */
+.gantt{display:grid;grid-template-columns:9.5rem repeat(52,minmax(1rem,1fr));gap:.3rem 0;min-width:66rem;padding:1.3rem;align-items:center}
+.gh{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#555;padding:0 .3rem .4rem}
+.gl{grid-column:1;font-size:.78rem;font-weight:600;padding-right:.8rem}
+.lane{grid-column:2/-1;display:grid;grid-template-columns:subgrid;background:#EFEFF2;border-radius:.4rem;min-height:1.7rem;align-items:center}
+.gb{grid-row:1;font-size:.68rem;font-weight:500;line-height:1.15;padding:.38rem .5rem;border-radius:.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 1px}
+.lane.mk{background:none;grid-template-rows:repeat(3,auto);row-gap:.25rem;align-items:start}
+.gm{font-size:.66rem;line-height:1.2;white-space:nowrap;padding-left:.5rem;position:relative}
+.gm::before{content:"";position:absolute;left:0;top:.25em;width:.42em;height:.42em;background:#111;border-radius:50%}
+.gm.r0{grid-row:1}.gm.r1{grid-row:2}.gm.r2{grid-row:3}
+/* checklist */
+.chk{list-style:none;padding:0;max-width:none}
+.chk li{display:grid;grid-template-columns:5.6rem 1.2rem minmax(0,1fr);gap:.8rem;align-items:baseline;padding:.75rem 1.3rem;font-size:.92rem}
+.chk li:nth-child(odd){background:#EFEFF2}
+.chk li b{font-weight:600;font-size:.8rem;white-space:nowrap}
+.chk li i{width:.95rem;height:.95rem;border-radius:.2rem;background:#fff;display:block;position:relative;top:.15rem}
+.chkw{background:var(--card);border-radius:1rem;overflow:hidden;padding:.6rem 0}
+.q{counter-reset:q;list-style:none;padding:0}
+.q li{counter-increment:q;background:var(--card);border-radius:1rem;padding:1.5rem 1.5rem 1.5rem 4.2rem;position:relative;font-size:.95rem}
+.q li::before{content:counter(q);position:absolute;left:1.5rem;top:1.2rem;font-size:1.6rem;font-weight:700;letter-spacing:-.03em}
+.q li b{font-weight:600}
+footer{padding:clamp(4rem,8vw,9rem) var(--g) 3rem;font-size:.8rem;color:#444}
+footer .lk{font-size:2.4rem;margin-bottom:1.2rem}
+footer ol{padding-left:1.2em;columns:2;column-gap:3rem;max-width:none}footer li{margin:.3em 0;break-inside:avoid;overflow-wrap:anywhere}
+footer p{max-width:80ch;margin-bottom:.8rem}
+@media(max-width:900px){
+ .top,.op{grid-template-columns:minmax(0,1fr)}
+ .top figure{aspect-ratio:1/1;order:-1}
+ .op figure{aspect-ratio:3/2}
+ .c2,.c3,.c4{grid-template-columns:minmax(0,1fr)}
+ .menu{gap:1rem}.menu .lk{font-size:1.3rem}
+ .pl{min-height:0;--pp:2.9rem}.call{padding:2.9rem}
+ .pm{aspect-ratio:auto;height:27rem}
+ .pm .pt{font-size:.66rem;max-width:9.5em}
+ footer ol{columns:1}
+ .q li{padding-left:3.4rem}.q li::before{left:1.2rem}
+ .chk li{grid-template-columns:4.6rem 1rem minmax(0,1fr);gap:.6rem;padding:.7rem 1rem}
+}
+@media(min-width:901px) and (max-width:1200px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+ html{font-size:9.5pt}
+ body{--g:0px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .menu{position:static;padding-left:0;padding-right:0}.menu nav{display:none}
+ section{padding-top:2.2rem}
+ .op{break-after:avoid;grid-template-columns:minmax(0,3fr) minmax(0,1fr)}.pl{min-height:0;--pp:2.2rem}
+ .top figure,.op figure{aspect-ratio:1/1}
+ .tw{overflow:visible}table{min-width:0;font-size:7.6pt}table.num td:first-child,table.num td.tx{min-width:0}
+ .gantt{min-width:0;grid-template-columns:7rem repeat(52,minmax(0,1fr))}.gb,.gm{font-size:5.6pt}
+ .card,.call,.q li,tr,.chk li,h3{break-inside:avoid}h3{break-after:avoid}
+ a{text-decoration:none}
+ @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="menu">
+ <a class="lk" href="#top" aria-label="INU by ikon"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></a>
+ <nav aria-label="Secciones">
+  <a href="#resumen">Resumen</a><a href="#mercado">Mercado</a><a href="#oferta">Oferta</a><a href="#numeros">Números</a><a href="#roadmap">Roadmap</a><a href="#gtm">Go-to-market</a><a href="#operaciones">Operaciones</a><a href="#legal">Legal</a><a href="#presupuesto">Presupuesto</a><a href="#kpis">KPIs</a><a href="#riesgos">Riesgos</a><a href="#14dias">14 días</a><a href="#preguntas">Preguntas</a>
+ </nav>
+</div>
+<main id="top">
+<header class="top">
+ <div>
+  <h1>Plan de empresa y salida al mercado 2027</h1>
+  <p class="lead">El documento para manejar INU durante un año: qué vendemos, a quién, con qué números, en qué orden y qué tiene que pasar antes de poner más plata. Diciembre de 2026 a diciembre de 2027.</p>
+  <div class="meta nomd"><span>v001 · 30-11-2026</span><span>TC: ARS 1.630 por USD (oficial, 30-11-2026). Actualizar antes de fijar precios</span><span><span class="fl">est.</span> estimación sin fuente</span><span><span class="fl v">verificar</span> dato a confirmar con contador, despachante o abogado</span></div>
+ </div>
+ <figure class="nomd"><img src="images/_thumbs/08-crossbody-blue.jpg" width="896" height="1120" alt="Correa de soga azul cruzada al cuerpo sobre un saco gris. Imagen conceptual generada con IA."></figure>
+</header>
+
+<section id="resumen">
+ <div class="op solo"><div class="pl"><span class="n nomd">01</span><div><h2>Resumen ejecutivo</h2><p>Una pantalla. Lo demás del documento es el detalle de estas cuatro cajas.</p></div></div></div>
+ <div class="grid c2">
+  <div class="card"><span class="lbl">Qué es INU</span><p>Una línea de paseo para perros firmada por ikon: correas de soga de escalada que se cruzan al cuerpo y dejan las manos libres, collares trenzados, arneses, portabolsitas y porta rastreadores, en colores con nombre de barrio porteño. La oferta estrella es <strong>El Kit</strong> (correa, portabolsitas y porta rastreador en caja de regalo) a ARS 68.000, en el hueco entre la correa genérica de ARS 12–14 mil y Zee.Dog a ARS 82–89 mil.</p></div>
+  <div class="card"><span class="lbl">La apuesta</span><p>Que el producto se consigue en China por poca plata y que la diferencia la hacen el diseño, la caja, los colores y la comunidad. ikon ya tiene oficio de diseño, clientes y una cuenta de Instagram con seguidores de casa y deco: INU sale desde ahí, con contenido hecho con IA para testear rápido y contenido real en cuanto lleguen las muestras.</p><p>La apuesta financiera es más ajustada de lo que decía el brief: con el primer lote por courier, un kit deja ARS 16.455 antes de pauta (escenario base, <span class="fl">est.</span>). El margen cómodo aparece recién con la importación formal.</p></div>
+  <div class="card"><span class="lbl">El objetivo a 12 meses, en palabras</span><p>Llegar a diciembre de 2027 con un producto probado en perros reales, cuatro a seis colores que rotan, la importación formal funcionando, Mercado Libre y 15–25 locales de diseño vendiendo INU, la Línea 2 en la calle y la decisión tomada sobre la marca siguiente. En el escenario base eso son unas 1.740 órdenes en el año y la plata invertida recuperada hacia diciembre. Es un supuesto de escenario, no una promesa.</p></div>
+  <div class="card"><span class="lbl">Los tres riesgos más grandes</span><ol><li><strong>El costo puesto.</strong> Si la correa sale más de US$ 5 FOB en lotes chicos, el kit a ARS 68.000 no deja margen para pauta. Se resuelve o se descarta en el Gate 0 del 8 de enero.</li><li><strong>El permiso y el encaje con ikon.</strong> Sin permiso escrito no hay "by ikon", y aun con permiso los seguidores de lámparas pueden no querer perros en su feed.</li><li><strong>Una falla en la calle.</strong> Un mosquetón que se abre con un perro al lado de una avenida termina la marca. Por eso el test de tracción va antes que cualquier pedido.</li></ol></div>
+ </div>
+ <div class="call" style="--c:#07399C"><span class="lbl">La decisión de esta semana</span><p>Navidad 2026 no es un momento de venta: las muestras llegan cerca del 20 de diciembre (fecha supuesta). Diciembre sirve para probar el producto, conseguir el permiso de ikon y abrir la lista de espera. Lo único que hay que hacer ya es lo que figura en "Próximos 14 días".</p></div>
+</section>
+
+<section id="mercado">
+ <div class="op" style="--c:#C10715;--t:#fff"><div class="pl"><span class="n nomd">02</span><div><h2>Mercado y cliente</h2><p>Cuánta gente hay, dónde está el hueco de precio y para qué contrata la correa cada tipo de cliente.</p></div></div><figure class="nomd"><img loading="lazy" src="images/_thumbs/68-six-dogs-behind-red.jpg" width="896" height="1120" alt="Seis perros de espaldas con correas de colores sobre fondo rojo. Imagen conceptual generada con IA."></figure></div>
+ <h3>Los datos del mercado</h3>
+ <div class="tw"><table><thead><tr><th>Dato</th><th>Fuente</th><th>Qué significa para INU</th></tr></thead><tbody>
+  <tr><td>78–80% de los hogares argentinos tiene mascota; hay perro en ~80% de esos hogares</td><td>GfK vía DolarHoy; Forbes AR [1][2]</td><td>El mercado es casi todo el país. El foco inicial es CABA y GBA norte por densidad y por envío en el día.</td></tr>
+  <tr><td>75% considera a su perro o gato "como un hijo"</td><td>Infobae [3]</td><td>Se compra como se compra para un hijo: con culpa si es feo y con gusto si es lindo.</td></tr>
+  <tr><td>Productos y servicios para mascotas: ~US$ 1.500 millones; ~30% se compra online; el gasto se mueve hacia lo premium</td><td>Forbes AR [4]</td><td>Hay costumbre de comprar online y disposición a pagar más por mejor.</td></tr>
+  <tr><td>6 de cada 10 usuarios argentinos de TikTok compran lo que descubren ahí; 33 millones de usuarios</td><td>El Economista [5]</td><td>El video corto es el canal de descubrimiento. La transformación de un segundo (cruzarse la correa) es el gancho.</td></tr>
+  <tr><td>Los argentinos gastaron más de US$ 700 millones en Shein y Temu en 2026</td><td>research/02 [6]</td><td>Lo genérico compite contra Temu y pierde. Marca, diseño y contenido son la defensa.</td></tr>
+  <tr><td>Correa genérica ARS 12–14 mil; soga ARS 37–46 mil; Zee.Dog ARS 82–89 mil</td><td>Listados indexados de Mercado Libre, research/03 <span class="fl v">verificar a mano</span></td><td>El hueco es "con diseño, regalable, ARS 35–60 mil". La cantidad de vendedores sigue sin contar.</td></tr>
+  <tr><td>Valka Kukur (España): crossbody €45, set €110, cuenta de Instagram chica y con poco engagement</td><td>research/01</td><td>La estética está validada afuera y nadie la distribuye bien. En Argentina no hay equivalente.</td></tr>
+ </tbody></table></div>
+ <h3>Mapa de posicionamiento: precio contra diseño</h3>
+ <div class="pm nomd"><span class="ax y">Diseño y marca →</span><span class="ax x">Precio de una correa, en miles de ARS →</span><span class="tk" style="left:0%">0</span><span class="tk" style="left:25%">25</span><span class="tk" style="left:50%">50</span><span class="tk" style="left:75%">75</span><span class="tk" style="left:100%">100</span><span class="slot" style="left:35%;width:25%">hueco ARS 35–60 mil</span><span class="pt " style="left:13%;bottom:10%"><i></i><b>Genérica de Mercado Libre y Temu</b><em>ARS 12–14 mil</em></span><span class="pt " style="left:41%;bottom:30%"><i></i><b>Soga genérica en ML</b><em>ARS 37–46 mil</em></span><span class="pt " style="left:34%;bottom:58%"><i></i><b>Marcas artesanales locales (p. ej. Mambo)</b><em>precio sin verificar</em></span><span class="pt l" style="left:85%;bottom:78%"><i></i><b>Zee.Dog</b><em>ARS 82–89 mil</em></span><span class="pt inu" style="left:45%;bottom:86%"><i></i><b>INU · correa</b><em>ARS 45 mil</em></span><span class="pt inu" style="left:68%;bottom:92%"><i></i><b>INU · El Kit (3 piezas)</b><em>ARS 68 mil</em></span></div>
+ <!--md
+| Marca | Precio de una correa (ARS) | Diseño y marca |
+|---|---|---|
+| Genérica de Mercado Libre y Temu | 12–14 mil | bajo |
+| Soga genérica en ML | 37–46 mil | bajo a medio |
+| Marcas artesanales locales (p. ej. Mambo) | sin verificar | medio |
+| Zee.Dog | 82–89 mil | alto, marca global |
+| INU · correa | 45 mil | alto |
+| INU · El Kit (3 piezas) | 68 mil | alto |
+md-->
+ <p>La posición vertical de cada marca es un juicio nuestro, no una medición. El precio de las marcas artesanales locales no está verificado.</p>
+ <h3>Cuatro clientes y el trabajo para el que contratan la correa</h3>
+ <div class="grid c4">
+  <div class="card"><span class="lbl">1 · La matera del parque</span><h4>"Me falta una mano"</h4><p>30–40, sale con mate, termo y celular. Contrata la correa para llevar al perro sin soltar nada. Es el corazón de la campaña "Manos libres".</p><p><strong>Compra ahora porque</strong> es verano, pasa más horas afuera y el gesto de cruzarse la correa se entiende en un segundo de video.</p></div>
+  <div class="card"><span class="lbl">2 · El primer perro en un depto</span><h4>"Quiero algo lindo, no lo del pet shop"</h4><p>24–35, cachorro nuevo, CABA. Contrata el kit como ajuar: que el perro salga en la foto con algo a la altura del resto de su casa.</p><p><strong>Compra ahora porque</strong> acaba de adoptar o comprar y está armando todo junto. Tres cuotas sin interés le cierran el kit.</p></div>
+  <div class="card"><span class="lbl">3 · Quien regala</span><h4>"No sé qué regalarle"</h4><p>Pareja, amiga, hermana, compañeros de trabajo. Contrata la caja: un regalo de hasta ARS 80 mil que llega envuelto y queda bien.</p><p><strong>Compra ahora porque</strong> hay una fecha: cumpleaños, Día del Animal, Día de la Madre, Navidad 2027.</p></div>
+  <div class="card"><span class="lbl">4 · La que corre o anda mucho</span><h4>"Quiero las dos manos"</h4><p>Runner, ciclista, mamá con cochecito. Contrata la correa a la cintura para moverse sin pensar en el perro.</p><p><strong>Compra ahora porque</strong> ya probó correr con la correa en la mano. Ojo: las reseñas dicen que la cintura no sirve para perros que tiran fuerte. Se lo decimos antes de que compre.</p></div>
+ </div>
+ <p style="margin-top:1rem">Dos públicos más chicos quedan para más adelante: quien tuvo un perro que se escapó (compra el porta rastreador) y la persona mayor con perro chico (línea TINY, fase 4).</p>
+</section>
+
+<section id="oferta">
+ <div class="op" style="--c:#FC6A21;--t:#111"><div class="pl"><span class="n nomd">03</span><div><h2>Oferta y precios</h2><p>Una escalera corta: una puerta de entrada, un kit que queremos vender y agregados que suben el ticket.</p></div></div><figure class="nomd"><img loading="lazy" src="images/_thumbs/43-product-set-grid.jpg" width="896" height="1120" alt="Set naranja: correa, collar, arnés, portabolsitas y porta rastreador. Imagen conceptual generada con IA."></figure></div>
+ <h3>Escalera de productos</h3>
+ <div class="tw"><table><thead><tr><th>Escalón</th><th>Producto</th><th>Precio al público (IVA incl.)</th><th>Rol</th><th>Cuándo</th></tr></thead><tbody>
+  <tr><td>Entrada</td><td>Portabolsitas</td><td>ARS 15.000</td><td>Primera compra barata y agregado en el checkout</td><td>Lote 1 (feb)</td></tr>
+  <tr><td>Entrada</td><td>Porta rastreador (para AirTag y similares)</td><td>ARS 19.000</td><td>Entra por el miedo a que se escape</td><td>Lote 1</td></tr>
+  <tr><td>Núcleo</td><td>Correa manos libres</td><td>ARS 45.000</td><td>El producto que se entiende en un video</td><td>Lote 1</td></tr>
+  <tr><td><strong>Estrella</strong></td><td><strong>El Kit</strong>: correa + portabolsitas + porta rastreador, en caja de regalo</td><td><strong>ARS 68.000</strong> (por separado, ARS 79.000)</td><td>Lo que empuja la pauta. Objetivo: 55% o más de las órdenes</td><td>Lote 1</td></tr>
+  <tr><td>Agregado</td><td>Segundo color de correa para clientes</td><td>15% menos</td><td>Recompra con cada drop</td><td>Drop 2 (may)</td></tr>
+  <tr><td>Fase 2 de producto</td><td>Collar trenzado</td><td>ARS 22.000 <span class="fl">est.</span></td><td>Prueba chica de 60 unidades en el lote 3</td><td>Jun</td></tr>
+  <tr><td>Línea 2</td><td>Arnés de soga; línea TINY (perros de menos de 6 kg)</td><td>ARS 38.000 <span class="fl">est.</span>; TINY a definir</td><td>Amplía a perros chicos y a quien ya tiene correa</td><td>Importación formal (sep–oct)</td></tr>
+  <tr><td>Línea 2</td><td>Manta refrescante; lick mat</td><td>Referencia de mercado: manta ARS 62.897 (Tricas); lick mat ARS 5–13 mil</td><td>Verano 2027–28 y agregado de bajo costo</td><td>Nov–dic</td></tr>
+ </tbody></table></div>
+ <p>Los precios de la correa, el kit y los accesorios son los del launch kit y están dentro de los rangos del brief. Todos son provisorios hasta tener el costo puesto real.</p>
+ <p>Aparte de este plan se está armando un análisis de validación de precio: <a href="../../tools/validacion-precio.html">tools/validacion-precio.html</a> (en construcción).</p>
+ <div class="grid c3">
+  <div class="card"><span class="lbl">Drops de color</span><p>La paleta tiene diez barrios. Salimos con <strong>cuatro</strong> y los elige el voto de la lista de espera; por defecto, Costanera cobalto, Chacarita rosa chicle, Palermo salvia y Villa Crespo mandarina.</p><p>Cada 8–10 semanas entran dos colores nuevos en tirada corta (60–70 correas por color) atados a una fecha del calendario. El color más lento se retira. Bombonera queda afuera por la propiedad intelectual del club.</p></div>
+  <div class="card"><span class="lbl">Packaging</span><p>Caja automontable impresa en Buenos Aires a una tinta, con el lockup desde el archivo vectorial, papel de seda, tarjeta de cuidado con QR al video "cómo se cruza" y nota de seguridad. US$ 1,50 por kit <span class="fl">est.</span></p><p>Se imprime acá para no pagar flete aéreo por aire y cartón, y para corregir sin esperar a China. El logo en los herrajes pide mínimos de 1.000–2.000 unidades: queda para la importación formal. El lote 1 lleva etiqueta tejida.</p></div>
+  <div class="card"><span class="lbl">Cuotas, combos y regalo</span><ul><li>3 cuotas sin interés en el kit; 5% menos por transferencia.</li><li>Envío gratis en CABA desde ARS 60.000 (el kit lo alcanza, la correa suelta no).</li><li><strong>Dúo:</strong> dos kits con 8% menos, para dos perros o para regalar y quedarse uno.</li><li><strong>Regalo:</strong> envío directo a quien lo recibe, tarjeta escrita a mano y tarjeta de regalo digital para quien llega tarde.</li><li>Sin descuentos generales fuera de la pre-venta: el precio sostiene la marca y el margen no los aguanta.</li></ul></div>
+ </div>
+</section>
+
+<section id="numeros">
+ <div class="op" style="--c:#FED869;--t:#111"><div class="pl"><span class="n nomd">04</span><div><h2>Unit economics</h2><p>Cuánto deja cada kit y cada correa, línea por línea, en tres escenarios y con tres costos de adquisición.</p></div></div><figure class="nomd"><img loading="lazy" src="images/_thumbs/42-product-coil-butter.jpg" width="896" height="1120" alt="Correa azul enrollada sobre fondo amarillo manteca. Imagen conceptual generada con IA."></figure></div>
+ <div class="call" style="--c:#111"><span class="lbl">Lo que dicen los números</span><p>En el escenario base, el kit llega a Buenos Aires por courier a <strong>US$ 13,99</strong> y deja <strong>ARS 16.455</strong> antes de pauta (29% del ingreso neto). Eso es más caro que los US$ 3–8 del brief, que suponían una correa genérica de US$ 0,70–2,20 y no una crossbody de soga a medida. El precio queda en 3,0 veces el costo puesto, por debajo de la regla de 4 veces del README.</p><p>Con importación formal por mar el mismo kit baja a US$ 8,98 y deja ARS 24.623: 4,6 veces. El primer lote sirve para validar, y la ganancia está en la fase 3.</p></div>
+ <div class="tw"><table class="num" id="ue-kit"><caption>El Kit (correa + portabolsitas + porta rastreador + caja)</caption><thead><tr><th rowspan="2">Por unidad vendida</th><th colspan="2">Conservador</th><th colspan="2">Base</th><th colspan="2">Optimista</th></tr><tr><th>USD</th><th>ARS</th><th>USD</th><th>ARS</th><th>USD</th><th>ARS</th></tr></thead><tbody><tr class="b"><td>Precio efectivo al público (IVA incluido)</td><td>38,04</td><td>62.000</td><td>41,72</td><td>68.000</td><td>46,01</td><td>75.000</td></tr><tr class=""><td>IVA débito (21/121 del precio)</td><td>−6,60</td><td>−10.760</td><td>−7,24</td><td>−11.802</td><td>−7,99</td><td>−13.017</td></tr><tr class="s"><td>Ingreso neto de IVA</td><td>31,44</td><td>51.240</td><td>34,48</td><td>56.198</td><td>38,03</td><td>61.983</td></tr><tr class=""><td>FOB proveedor</td><td>−9,14</td><td>−14.898</td><td>−6,20</td><td>−10.106</td><td>−3,64</td><td>−5.933</td></tr><tr class=""><td>Flete courier aéreo</td><td>−4,48</td><td>−7.302</td><td>−3,20</td><td>−5.216</td><td>−2,56</td><td>−4.173</td></tr><tr class=""><td>Derechos de importación (20% s/ CIF, sin verificar)</td><td>−2,72</td><td>−4.440</td><td>−1,88</td><td>−3.064</td><td>−1,24</td><td>−2.021</td></tr><tr class=""><td>Tasa de estadística (3% s/ CIF)</td><td>−0,41</td><td>−666</td><td>−0,28</td><td>−460</td><td>−0,19</td><td>−303</td></tr><tr class=""><td>IVA de importación no recuperado</td><td>−3,52</td><td>−5.734</td><td>−2,43</td><td>−3.958</td><td>0,00</td><td>0</td></tr><tr class="s"><td>Costo puesto en Buenos Aires (landed)</td><td>−20,27</td><td>−33.041</td><td>−13,99</td><td>−22.804</td><td>−7,63</td><td>−12.430</td></tr><tr class=""><td>Packaging</td><td>−2,00</td><td>−3.260</td><td>−1,50</td><td>−2.445</td><td>−1,00</td><td>−1.630</td></tr><tr class=""><td>Plataforma: costo por transacción Tiendanube</td><td>−0,76</td><td>−1.240</td><td>−0,83</td><td>−1.360</td><td>0,00</td><td>0</td></tr><tr class=""><td>Cobro: Mercado Pago + cuotas</td><td>−3,04</td><td>−4.960</td><td>−2,71</td><td>−4.420</td><td>−2,07</td><td>−3.375</td></tr><tr class=""><td>Subsidio de envío</td><td>−3,68</td><td>−6.000</td><td>−2,76</td><td>−4.500</td><td>−1,84</td><td>−3.000</td></tr><tr class=""><td>IIBB + débitos y créditos</td><td>−1,57</td><td>−2.562</td><td>−1,55</td><td>−2.529</td><td>−1,33</td><td>−2.169</td></tr><tr class=""><td>Devoluciones y fallas</td><td>−1,26</td><td>−2.050</td><td>−1,03</td><td>−1.686</td><td>−0,76</td><td>−1.240</td></tr><tr class="b"><td>Contribución antes de pauta</td><td>−1,15</td><td>−1.873</td><td>10,09</td><td>16.455</td><td>23,40</td><td>38.139</td></tr><tr class=""><td>Pauta por orden, CAC bajo (US$ 5)</td><td>−5,00</td><td>−8.150</td><td>−5,00</td><td>−8.150</td><td>−5,00</td><td>−8.150</td></tr><tr class="s"><td>Contribución con CAC bajo</td><td>−6,15</td><td>−10.023</td><td>5,09</td><td>8.305</td><td>18,40</td><td>29.989</td></tr><tr class=""><td>Pauta por orden, CAC medio (US$ 9)</td><td>−9,00</td><td>−14.670</td><td>−9,00</td><td>−14.670</td><td>−9,00</td><td>−14.670</td></tr><tr class="s"><td>Contribución con CAC medio</td><td>−10,15</td><td>−16.543</td><td>1,09</td><td>1.785</td><td>14,40</td><td>23.469</td></tr><tr class=""><td>Pauta por orden, CAC alto (US$ 14)</td><td>−14,00</td><td>−22.820</td><td>−14,00</td><td>−22.820</td><td>−14,00</td><td>−22.820</td></tr><tr class="s"><td>Contribución con CAC alto</td><td>−15,15</td><td>−24.693</td><td>−3,91</td><td>−6.365</td><td>9,40</td><td>15.319</td></tr><tr><td>Contribución antes de pauta sobre ingreso neto</td><td colspan="2">-4%</td><td colspan="2">29%</td><td colspan="2">62%</td></tr><tr><td>Múltiplo precio ÷ costo puesto</td><td colspan="2">1,9×</td><td colspan="2">3,0×</td><td colspan="2">6,0×</td></tr></tbody></table></div>
+ <div class="tw"><table class="num" id="ue-leash"><caption>Correa manos libres suelta</caption><thead><tr><th rowspan="2">Por unidad vendida</th><th colspan="2">Conservador</th><th colspan="2">Base</th><th colspan="2">Optimista</th></tr><tr><th>USD</th><th>ARS</th><th>USD</th><th>ARS</th><th>USD</th><th>ARS</th></tr></thead><tbody><tr class="b"><td>Precio efectivo al público (IVA incluido)</td><td>25,15</td><td>41.000</td><td>27,61</td><td>45.000</td><td>30,67</td><td>50.000</td></tr><tr class=""><td>IVA débito (21/121 del precio)</td><td>−4,37</td><td>−7.116</td><td>−4,79</td><td>−7.810</td><td>−5,32</td><td>−8.678</td></tr><tr class="s"><td>Ingreso neto de IVA</td><td>20,79</td><td>33.884</td><td>22,82</td><td>37.190</td><td>25,35</td><td>41.322</td></tr><tr class=""><td>FOB proveedor</td><td>−6,99</td><td>−11.394</td><td>−4,40</td><td>−7.172</td><td>−2,20</td><td>−3.586</td></tr><tr class=""><td>Flete courier aéreo</td><td>−3,50</td><td>−5.705</td><td>−2,50</td><td>−4.075</td><td>−2,00</td><td>−3.260</td></tr><tr class=""><td>Derechos de importación (20% s/ CIF, sin verificar)</td><td>−2,10</td><td>−3.420</td><td>−1,38</td><td>−2.249</td><td>−0,84</td><td>−1.369</td></tr><tr class=""><td>Tasa de estadística (3% s/ CIF)</td><td>−0,31</td><td>−513</td><td>−0,21</td><td>−337</td><td>−0,13</td><td>−205</td></tr><tr class=""><td>IVA de importación no recuperado</td><td>−2,71</td><td>−4.417</td><td>−1,78</td><td>−2.905</td><td>0,00</td><td>0</td></tr><tr class="s"><td>Costo puesto en Buenos Aires (landed)</td><td>−15,61</td><td>−25.448</td><td>−10,27</td><td>−16.739</td><td>−5,17</td><td>−8.421</td></tr><tr class=""><td>Packaging</td><td>−0,80</td><td>−1.304</td><td>−0,60</td><td>−978</td><td>−0,40</td><td>−652</td></tr><tr class=""><td>Plataforma: costo por transacción Tiendanube</td><td>−0,50</td><td>−820</td><td>−0,55</td><td>−900</td><td>0,00</td><td>0</td></tr><tr class=""><td>Cobro: Mercado Pago + cuotas</td><td>−2,01</td><td>−3.280</td><td>−1,79</td><td>−2.925</td><td>−1,38</td><td>−2.250</td></tr><tr class=""><td>Subsidio de envío</td><td>−1,53</td><td>−2.500</td><td>−0,92</td><td>−1.500</td><td>0,00</td><td>0</td></tr><tr class=""><td>IIBB + débitos y créditos</td><td>−1,04</td><td>−1.694</td><td>−1,03</td><td>−1.674</td><td>−0,89</td><td>−1.446</td></tr><tr class=""><td>Devoluciones y fallas</td><td>−0,83</td><td>−1.355</td><td>−0,68</td><td>−1.116</td><td>−0,51</td><td>−826</td></tr><tr class="b"><td>Contribución antes de pauta</td><td>−1,54</td><td>−2.517</td><td>6,97</td><td>11.359</td><td>17,01</td><td>27.727</td></tr><tr class=""><td>Pauta por orden, CAC bajo (US$ 5)</td><td>−5,00</td><td>−8.150</td><td>−5,00</td><td>−8.150</td><td>−5,00</td><td>−8.150</td></tr><tr class="s"><td>Contribución con CAC bajo</td><td>−6,54</td><td>−10.667</td><td>1,97</td><td>3.209</td><td>12,01</td><td>19.577</td></tr><tr class=""><td>Pauta por orden, CAC medio (US$ 9)</td><td>−9,00</td><td>−14.670</td><td>−9,00</td><td>−14.670</td><td>−9,00</td><td>−14.670</td></tr><tr class="s"><td>Contribución con CAC medio</td><td>−10,54</td><td>−17.187</td><td>−2,03</td><td>−3.311</td><td>8,01</td><td>13.057</td></tr><tr class=""><td>Pauta por orden, CAC alto (US$ 14)</td><td>−14,00</td><td>−22.820</td><td>−14,00</td><td>−22.820</td><td>−14,00</td><td>−22.820</td></tr><tr class="s"><td>Contribución con CAC alto</td><td>−15,54</td><td>−25.337</td><td>−7,03</td><td>−11.461</td><td>3,01</td><td>4.907</td></tr><tr><td>Contribución antes de pauta sobre ingreso neto</td><td colspan="2">-7%</td><td colspan="2">31%</td><td colspan="2">67%</td></tr><tr><td>Múltiplo precio ÷ costo puesto</td><td colspan="2">1,6×</td><td colspan="2">2,7×</td><td colspan="2">5,9×</td></tr></tbody></table></div>
+ <div class="tw"><table class="num"><caption>El Kit, escenario base: lote courier contra importación formal por mar</caption><thead><tr><th>Por kit</th><th>Courier (fases 1 y 2)</th><th>Formal marítimo, lote de ~1.000 (fase 3)</th></tr></thead><tbody><tr class=""><td>Costo puesto, USD</td><td>13,99</td><td>8,98</td></tr><tr class=""><td>Costo puesto, ARS</td><td>22.804</td><td>14.636</td></tr><tr class="b"><td>Contribución antes de pauta, ARS</td><td>16.455</td><td>24.623</td></tr><tr class=""><td>Contribución con CAC medio, ARS</td><td>1.785</td><td>9.953</td></tr><tr class=""><td>Múltiplo precio ÷ costo puesto</td><td>3,0×</td><td>4,6×</td></tr><tr class=""><td>Caja inmovilizada en percepciones por kit (IVA 21% + perc. IVA 20% + Ganancias 6% + IIBB ~2,5%), USD</td><td>0</td><td>4,44</td></tr></tbody></table></div>
+ <h3>Qué hacer con estos números</h3>
+ <ul class="l">
+  <li><strong>La pauta empuja el kit, no la correa suelta.</strong> Con CAC medio, el kit deja ARS 1.785 y la correa suelta pierde ARS 3.311. La correa suelta se vende por orgánico, lista de espera y recompra.</li>
+  <li><strong>Techo de CAC:</strong> ARS 16.455 por orden de kit es perder plata. El objetivo de trabajo es ARS 10.000 o menos.</li>
+  <li><strong>Objetivo de costo para el Gate 0:</strong> para cumplir la regla de 4 veces a ARS 68.000, el kit tiene que llegar a US$ 10,43 o menos. Con las cotizaciones en la mano se decide entre negociar, subir el precio o cambiar de proveedor.</li>
+  <li><strong>Precio:</strong> cada ARS 1.000 más de precio suman unos ARS 680 de contribución. A ARS 75.000 el kit base dejaría ARS 21.211 antes de pauta. Vale la pena probar 68 contra 75 mil en la pre-venta.</li>
+  <li><strong>El escenario conservador no se lanza.</strong> Con una correa de US$ 6,99 FOB el kit pierde plata antes de pauta a ARS 62.000 y necesitaría venderse a unos ARS 65.000 solo para empatar. Ese escenario es la definición de "no pedir".</li>
+  <li><strong>El IVA de importación vale ARS 3.958 por kit.</strong> El modelo base lo cuenta como costo porque por courier suele ser difícil de tomar como crédito. Si el contador confirma que se recupera, es contribución que vuelve.</li>
+ </ul>
+ <p>Para mover estos supuestos sin rehacer las tablas se está armando una calculadora de margen interactiva en <a href="../../tools/calculadora.html">tools/calculadora.html</a>, y el análisis de validación de precio en <a href="../../tools/validacion-precio.html">tools/validacion-precio.html</a>. Las dos se construyen por separado y todavía pueden no estar publicadas.</p>
+ <h3>Fórmulas y supuestos</h3>
+ <div class="grid c2">
+  <div class="card"><span class="lbl">Fórmulas</span><ul>
+   <li>Ingreso neto = precio ÷ 1,21</li>
+   <li>CIF = FOB + flete (kg × tarifa por kg)</li>
+   <li>Costo puesto = CIF × (1 + 20% derechos + 3% tasa) + IVA 21% sobre esa base cuando no se recupera</li>
+   <li>Plataforma y cobro = % sobre el precio con IVA</li>
+   <li>IIBB y débitos/créditos, devoluciones y fallas = % sobre el ingreso neto</li>
+   <li>Contribución antes de pauta = ingreso neto − costo puesto − packaging − plataforma − cobro − envío − impuestos − devoluciones</li>
+   <li>Contribución = contribución antes de pauta − CAC</li>
+   <li>CAC = pauta del período ÷ órdenes totales del período (no solo las atribuidas a un aviso)</li>
+   <li>ARS = USD × 1.630</li>
+  </ul></div>
+  <div class="card"><span class="lbl">Supuestos (conservador / base / optimista)</span><ul>
+   <li>Vendedor responsable inscripto: el precio incluye 21% de IVA <span class="fl v">verificar</span></li>
+   <li>Precio efectivo del kit: ARS 62.000 / 68.000 / 75.000; correa: 41.000 / 45.000 / 50.000</li>
+   <li>FOB correa: US$ 6,99 (soga a medida, MOQ 100) / 4,40 (crossbody OEM, precio de MOQ 1.000: hay que conseguirlo para 280) / 2,20 (manos libres genérica). Portabolsitas 1,49 / 1,30 / 1,09. Porta rastreador 0,66 / 0,50 / 0,35. Rangos de research/01 y 03</li>
+   <li>Peso: correa 250 g, portabolsitas 50 g, porta rastreador 20 g <span class="fl">est.</span></li>
+   <li>Flete courier: US$ 14 / 10 / 8 por kg <span class="fl">est.</span> Sin cotización todavía</li>
+   <li>Derechos 20% (NCM 4201, sin verificar) y tasa de estadística 3% <span class="fl v">verificar</span></li>
+   <li>IVA de importación: costo en conservador y base, crédito en optimista</li>
+   <li>Packaging kit US$ 2,00 / 1,50 / 1,00; correa 0,80 / 0,60 / 0,40 <span class="fl">est.</span></li>
+   <li>Tiendanube: 2% / 2% / 0% (plan Esencial con otro medio de pago; 0% con Pago Nube) [7]</li>
+   <li>Cobro con cuotas: 8% / 6,5% / 4,5% <span class="fl">est.</span> Referencia sin fecha: Mercado Pago 6,49% al instante y 2,99% a 30 días [9]</li>
+   <li>Subsidio de envío por kit: ARS 6.000 / 4.500 / 3.000; por correa: 2.500 / 1.500 / 0 <span class="fl">est.</span></li>
+   <li>IIBB + débitos y créditos: 5% / 4,5% / 3,5% <span class="fl v">verificar</span></li>
+   <li>Devoluciones y fallas: 4% / 3% / 2% <span class="fl">est.</span></li>
+   <li>CAC: US$ 5 / 9 / 14 (ARS 8.150 / 14.670 / 22.820) <span class="fl">est.</span> Sin datos propios todavía</li>
+   <li>Formal marítimo: US$ 1,10 por kit entre flete LCL, despachante (~US$ 500) y puerto (~US$ 300) repartidos en 1.000 kits; IVA y percepciones como crédito <span class="fl">est.</span></li>
+   <li>Los costos locales se cargan sin IVA y no se modela el crédito fiscal de pauta ni de servicios</li>
+  </ul></div>
+ </div>
+</section>
+
+<section id="roadmap">
+ <div class="op" style="--c:#07399C;--t:#fff"><div class="pl"><span class="n nomd">05</span><div><h2>Roadmap</h2><p>Trece meses en cinco fases. Cada fase termina en un gate: la condición que hay que cumplir antes de gastar más.</p></div></div><figure class="nomd"><img loading="lazy" src="images/_thumbs/31-dalmatian-jump-cobalt.jpg" width="896" height="1120" alt="Dálmata saltando con correa naranja sobre fondo azul cobalto. Imagen conceptual generada con IA."></figure></div>
+ <h3>Diciembre 2026 a diciembre 2027</h3>
+ <div class="tw nomd"><div class="gantt"><div class="gh gl"></div><div class="gh" style="grid-column:2/6">Dic 26</div><div class="gh" style="grid-column:6/10">Ene</div><div class="gh" style="grid-column:10/14">Feb</div><div class="gh" style="grid-column:14/18">Mar</div><div class="gh" style="grid-column:18/22">Abr</div><div class="gh" style="grid-column:22/26">May</div><div class="gh" style="grid-column:26/30">Jun</div><div class="gh" style="grid-column:30/34">Jul</div><div class="gh" style="grid-column:34/38">Ago</div><div class="gh" style="grid-column:38/42">Sep</div><div class="gh" style="grid-column:42/46">Oct</div><div class="gh" style="grid-column:46/50">Nov</div><div class="gh" style="grid-column:50/54">Dic 27</div><div class="gl">Fases</div><div class="lane"><div class="gb " style="grid-column:1/7;background:#07399C;color:#fff">0 · Validación</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:7/13;background:#FB2980;color:#fff">1 · Pre-venta y lote 1</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:13/25;background:#FC6A21;color:#fff">2 · Lanzamiento</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:25/41;background:#015F3D;color:#fff">3 · Escala</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:41/53;background:#4A1332;color:#fff">4 · Línea 2 y marca siguiente</div></div><div class="gl">Producto y abastecimiento</div><div class="lane"><div class="gb " style="grid-column:3/7;background:#D9D9DE;color:#111">Muestras y tests</div><div class="gb " style="grid-column:7/12;background:#D9D9DE;color:#111">Lote 1 courier</div><div class="gb " style="grid-column:15/20;background:#D9D9DE;color:#111">Lote 2</div><div class="gb " style="grid-column:21/26;background:#D9D9DE;color:#111">Lote 3</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:17/25;background:#D9D9DE;color:#111">Alta importador</div><div class="gb " style="grid-column:25/37;background:#D9D9DE;color:#111">Importación formal 1 (mar)</div><div class="gb " style="grid-column:35/47;background:#D9D9DE;color:#111">Formal 2: manta, reposición</div></div><div class="gl">Canales</div><div class="lane"><div class="gb " style="grid-column:1/9;background:#D9D9DE;color:#111">Waitlist</div><div class="gb " style="grid-column:9/12;background:#D9D9DE;color:#111">Pre-venta</div><div class="gb " style="grid-column:12/53;background:#D9D9DE;color:#111">Tiendanube abierta</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:9/53;background:#D9D9DE;color:#111">Canales ikon</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:21/29;background:#D9D9DE;color:#111">Piloto mayorista</div><div class="gb " style="grid-column:29/53;background:#D9D9DE;color:#111">Mayorista: 15–25 locales</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:33/53;background:#D9D9DE;color:#111">Mercado Libre + Full</div></div><div class="gl">Contenido y pauta</div><div class="lane"><div class="gb " style="grid-column:1/9;background:#D9D9DE;color:#111">Teaser IA</div><div class="gb " style="grid-column:9/53;background:#D9D9DE;color:#111">Contenido real + IA rotulada</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:9/25;background:#D9D9DE;color:#111">Pauta: test</div><div class="gb " style="grid-column:25/53;background:#D9D9DE;color:#111">Pauta: escala si el CAC da</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:11/17;background:#D9D9DE;color:#111">Seeding ola 1</div><div class="gb " style="grid-column:21/25;background:#D9D9DE;color:#111">Ola 2</div><div class="gb " style="grid-column:25/53;background:#D9D9DE;color:#111">Club de Paseo mensual</div></div><div class="gl">Línea y drops</div><div class="lane"><div class="gb " style="grid-column:9/19;background:#D9D9DE;color:#111">4 colores</div><div class="gb " style="grid-column:19/27;background:#D9D9DE;color:#111">Drop 2: +2 colores</div><div class="gb " style="grid-column:27/37;background:#D9D9DE;color:#111">Drop 3</div><div class="gb " style="grid-column:37/45;background:#D9D9DE;color:#111">Collar, arnés, TINY</div><div class="gb " style="grid-column:45/53;background:#D9D9DE;color:#111">Manta, lick mat</div></div><div class="gl"></div><div class="lane"><div class="gb " style="grid-column:37/47;background:#D9D9DE;color:#111">Marca 2: research</div><div class="gb " style="grid-column:47/51;background:#D9D9DE;color:#111">Decisión</div></div><div class="gl">Hitos y fechas</div><div class="lane mk"><div class="gm r0" style="grid-column:3/span 7">Muestras ~20/12</div><div class="gm r1" style="grid-column:5/span 7">Gate 0 · 8/1</div><div class="gm r2" style="grid-column:9/span 7">Año Nuevo Chino 6/2</div><div class="gm r0" style="grid-column:12/span 7">Gate 1 · 26/2</div><div class="gm r1" style="grid-column:14/span 7">Lanzamiento 8/3</div><div class="gm r2" style="grid-column:20/span 7">Día del Animal 29/4</div><div class="gm r0" style="grid-column:22/span 7">Hot Sale (mayo, s/f)</div><div class="gm r1" style="grid-column:24/span 7">Gate 2 · 31/5</div><div class="gm r2" style="grid-column:27/span 7">Día del Padre 20/6</div><div class="gm r0" style="grid-column:31/span 7">Día del Amigo 20/7</div><div class="gm r1" style="grid-column:40/span 7">Gate 3 · 30/9</div><div class="gm r2" style="grid-column:43/span 7">Día de la Madre 17/10</div><div class="gm r0" style="grid-column:45/span 7">Cyber (nov, s/f)</div><div class="gm r1" style="grid-column:50/span 7">Navidad 25/12</div></div></div></div><!--md
+| Carril | Qué | Desde | Hasta |
+|---|---|---|---|
+| Fases | 0 · Validación | Dic 26, inicio | Ene, 2ª semana |
+| Fases | 1 · Pre-venta y lote 1 | Ene, 3ª semana | Feb, fin |
+| Fases | 2 · Lanzamiento | Mar, inicio | May, fin |
+| Fases | 3 · Escala | Jun, inicio | Sep, fin |
+| Fases | 4 · Línea 2 y marca siguiente | Oct, inicio | Dic 27, fin |
+| Producto y abastecimiento | Muestras y tests | Dic 26, 3ª semana | Ene, 2ª semana |
+| Producto y abastecimiento | Lote 1 courier | Ene, 3ª semana | Feb, 3ª semana |
+| Producto y abastecimiento | Lote 2 | Mar, 3ª semana | Abr, 3ª semana |
+| Producto y abastecimiento | Lote 3 | May, inicio | Jun, inicio |
+| Producto y abastecimiento | Alta importador | Abr, inicio | May, fin |
+| Producto y abastecimiento | Importación formal 1 (mar) | Jun, inicio | Ago, fin |
+| Producto y abastecimiento | Formal 2: manta, reposición | Ago, 3ª semana | Nov, 2ª semana |
+| Canales | Waitlist | Dic 26, inicio | Ene, fin |
+| Canales | Pre-venta | Feb, inicio | Feb, 3ª semana |
+| Canales | Tiendanube abierta | Feb, fin | Dic 27, fin |
+| Canales | Canales ikon | Feb, inicio | Dic 27, fin |
+| Canales | Piloto mayorista | May, inicio | Jun, fin |
+| Canales | Mayorista: 15–25 locales | Jul, inicio | Dic 27, fin |
+| Canales | Mercado Libre + Full | Ago, inicio | Dic 27, fin |
+| Contenido y pauta | Teaser IA | Dic 26, inicio | Ene, fin |
+| Contenido y pauta | Contenido real + IA rotulada | Feb, inicio | Dic 27, fin |
+| Contenido y pauta | Pauta: test | Feb, inicio | May, fin |
+| Contenido y pauta | Pauta: escala si el CAC da | Jun, inicio | Dic 27, fin |
+| Contenido y pauta | Seeding ola 1 | Feb, 3ª semana | Mar, fin |
+| Contenido y pauta | Ola 2 | May, inicio | May, fin |
+| Contenido y pauta | Club de Paseo mensual | Jun, inicio | Dic 27, fin |
+| Línea y drops | 4 colores | Feb, inicio | Abr, 2ª semana |
+| Línea y drops | Drop 2: +2 colores | Abr, 3ª semana | Jun, 2ª semana |
+| Línea y drops | Drop 3 | Jun, 3ª semana | Ago, fin |
+| Línea y drops | Collar, arnés, TINY | Sep, inicio | Oct, fin |
+| Línea y drops | Manta, lick mat | Nov, inicio | Dic 27, fin |
+| Línea y drops | Marca 2: research | Sep, inicio | Nov, 2ª semana |
+| Línea y drops | Decisión | Nov, 3ª semana | Dic 27, 2ª semana |
+
+Hitos: Muestras ~20/12 · Gate 0 · 8/1 · Año Nuevo Chino 6/2 · Gate 1 · 26/2 · Lanzamiento 8/3 · Día del Animal 29/4 · Hot Sale (mayo, s/f) · Gate 2 · 31/5 · Día del Padre 20/6 · Día del Amigo 20/7 · Gate 3 · 30/9 · Día de la Madre 17/10 · Cyber (nov, s/f) · Navidad 25/12
+md-->
+ <p>"s/f" quiere decir sin fecha oficial todavía. El calendario supone que el lote 1 sale de China antes del Año Nuevo Chino (6 de febrero de 2027). Si no sale, todo lo que sigue se corre cuatro o cinco semanas y el lanzamiento queda a mediados de abril, antes del Día del Animal.</p>
+ <h3>Fases, responsables y gates</h3>
+ <div class="tw"><table class="wide"><thead><tr><th>Fase</th><th>Objetivos</th><th>Entregables</th><th>Responsable</th><th>Gate de salida</th></tr></thead><tbody>
+  <tr><td><strong>0 · Validación</strong><br>30 nov – 8 ene</td><td>Saber si el producto aguanta, cuánto cuesta puesto y si hay permiso de ikon</td><td>Muestras de 3 proveedores testeadas; scorecard; cotización de courier; lista de espera abierta; fotos y videos con muestras reales; permiso de ikon por escrito</td><td>Fundador (tests, marca, ikon) · proveedor (muestras) · despachante y contador (consultas)</td><td><strong>Gate 0, 8 ene:</strong> una muestra pasa todo el protocolo; kit puesto a US$ 14 o menos (o precio ajustado para dejar ARS 16.000 antes de pauta); permiso de ikon firmado; 250 o más personas en la lista</td></tr>
+  <tr><td><strong>1 · Pre-venta y primer lote</strong><br>11 ene – 26 feb</td><td>Comprar el lote 1, cobrar las primeras órdenes y entregar bien</td><td>Orden de compra de 280 correas; tienda Tiendanube; caja impresa; flujos de email y WhatsApp; pre-venta a la lista; control de calidad de recepción</td><td>Fundador · proveedor (producción) · courier · imprenta</td><td><strong>Gate 1, 26 feb:</strong> 40 o más órdenes de pre-venta; lote recibido con menos de 3% de unidades rechazadas; primeras entregas sin reclamos de calidad</td></tr>
+  <tr><td><strong>2 · Lanzamiento</strong><br>1 mar – 31 may</td><td>Probar que el kit se vende al precio planeado con un CAC que deja margen</td><td>Campaña "Manos libres"; 8 videos IA rotulados más contenido real; seeding con cuentas de perros y paseadores; lotes 2 y 3; drop 2; primer Club de Paseo</td><td>Fundador · agencia o freelance de pauta (opcional) · creadores</td><td><strong>Gate 2, 31 may:</strong> 300 o más órdenes acumuladas; CAC de ARS 12.000 o menos en las últimas 4 semanas; 55% o más de órdenes con kit; fallas por debajo de 3%; ninguna falla de herraje en la calle</td></tr>
+  <tr><td><strong>3 · Escala</strong><br>jun – sep</td><td>Bajar el costo puesto y abrir canales que no dependen de la pauta</td><td>Alta como importador y despachante elegido; importación formal 1 por mar; Mercado Libre con Full; 15–25 locales mayoristas; logo en herrajes</td><td>Fundador · despachante · contador · proveedor</td><td><strong>Gate 3, 30 sep:</strong> lote formal en depósito con costo puesto de US$ 9,50 o menos por kit; 120 o más órdenes por mes sostenidas 3 meses; caja para financiar el lote siguiente sin frenar la pauta</td></tr>
+  <tr><td><strong>4 · Línea 2 y marca siguiente</strong><br>oct – dic</td><td>Subir el ticket con productos nuevos y decidir si la máquina se repite</td><td>Collar, arnés y TINY; manta refrescante y lick mat para el verano; Navidad 2027 con stock; research de la marca 2 (bolso matero)</td><td>Fundador · proveedor · despachante</td><td><strong>Gate 4, dic:</strong> INU en equilibrio acumulado o a un mes de estarlo; Línea 2 con 20% o más de las ventas; decisión escrita sobre la marca 2 con su propio Gate 0</td></tr>
+ </tbody></table></div>
+ <h3>Las primeras semanas, una por una</h3>
+ <div class="tw"><table class="wide"><thead><tr><th>Semana</th><th>Qué se hace</th><th>Qué tiene que quedar listo el domingo</th></tr></thead><tbody>
+  <tr><td><strong>S1</strong><br>30 nov – 6 dic</td><td>Reunión con ikon por el permiso y por el uso de su Instagram. Búsqueda en INPI de "INU". Pedir tracking de las muestras a los 3 proveedores. Mandar las preguntas al despachante y al contador. Reservar dominio y usuario de TikTok.</td><td>Fecha de respuesta de ikon; lista de marcas parecidas en INPI; tracking de cada muestra</td></tr>
+  <tr><td><strong>S2</strong><br>7 – 13 dic<br>(feriado el 8)</td><td>Página de lista de espera con voto de color. Pedir tarifa por kg a dos couriers comerciales y precio de caja a dos imprentas. Comprar la balanza colgante y armar el banco de pruebas. Recorrer Mercado Libre a mano: precios y cantidad de vendedores. Reclutar los 5 perros del test.</td><td>Lista de espera online; 2 cotizaciones de flete; 5 perros confirmados</td></tr>
+  <tr><td><strong>S3</strong><br>14 – 20 dic</td><td>Presentación de INU a los seguidores de ikon (ver go-to-market). Primeras piezas de teaser con IA, rotuladas. Llegan las muestras cerca del 20 (supuesto): protocolo del día de llegada.</td><td>Primer posteo publicado; muestras fotografiadas, pesadas y medidas</td></tr>
+  <tr><td><strong>S4</strong><br>21 – 27 dic</td><td>Banco de pruebas: tracción, costuras, color, lavado (21–22). Sesión de fotos y video con las muestras reales (22–23). Empieza el uso real con 5 perros (23). Pieza de Navidad: "Este año no llegamos al arbolito".</td><td>Resultados del banco cargados en el scorecard; 30 fotos y 10 clips reales</td></tr>
+  <tr><td><strong>S5</strong><br>28 dic – 3 ene</td><td>Control de la semana 1 de uso real. Pedir cotización final a los dos mejores proveedores: precio para 280, mínimo por color, plazo y si despachan antes del cierre por Año Nuevo Chino. Cierra el voto de color.</td><td>Dos cotizaciones finales comparables; ranking de colores</td></tr>
+  <tr><td><strong>S6</strong><br>4 – 10 ene</td><td>Termina el uso real (6 ene). Segunda prueba de tracción sobre las muestras usadas. Costo puesto recalculado con datos reales. <strong>Gate 0 el viernes 8.</strong></td><td>Decisión escrita: se pide, se renegocia o se frena</td></tr>
+  <tr><td><strong>S7</strong><br>11 – 17 ene</td><td>Orden de compra y seña (lunes 11). Arte de la caja a imprenta. Armado de la tienda. Presentación de la marca en INPI. Carga de testimonios de los 5 dueños del test, con permiso.</td><td>Orden confirmada con fecha de despacho; tienda en modo "próximamente"</td></tr>
+  <tr><td><strong>S8</strong><br>18 – 24 ene</td><td>Aprobar fotos de pre-producción (color contra los hex). Business Manager, píxel y catálogo. Flujos de email y WhatsApp. Edición de los 8 videos IA y de los clips reales.</td><td>Colores aprobados; flujos probados con una compra de prueba</td></tr>
+  <tr><td><strong>S9</strong><br>25 – 31 ene</td><td>Despacho desde China antes del 29 (supuesto). Página de pre-venta lista con fecha de entrega. Aviso a la lista: "el martes 2 abrimos para ustedes".</td><td>Tracking del lote 1; pre-venta programada para el 2 de febrero</td></tr>
+ </tbody></table></div>
+ <h3>El día que llegan las muestras</h3>
+ <div class="grid c2">
+  <div class="card"><span class="lbl">Día 0 a 2 · banco de pruebas</span><ol>
+   <li><strong>Registro.</strong> Abrir cada paquete filmando. Rotular A, B y C. Pesar, medir largo y diámetro, y fotografiar cada color con luz de día al lado del hex impreso.</li>
+   <li><strong>Herrajes.</strong> Abrir y cerrar cada mosquetón 200 veces. Buscar juego en el resorte, rebabas y cierres que no vuelven solos. 48 horas en agua con sal y revisar óxido.</li>
+   <li><strong>Tracción.</strong> Correa colgada de un punto fijo con la balanza colgante en serie. Tensar con un crique de cinta hasta 150 kg y sostener 60 segundos (criterio interno, no una norma). Después, una unidad por proveedor hasta que rompa: anotar la carga y dónde falló (mosquetón, costura, casquillo, soga). Todo filmado.</li>
+   <li><strong>Costuras y terminaciones.</strong> Contar puntadas por centímetro en cada unión, tirar de los remates a mano, revisar el sellado de las puntas de la soga.</li>
+   <li><strong>Solidez del color.</strong> Frotar 20 veces con un paño blanco seco y con uno húmedo. Remojar 30 minutos en agua tibia con jabón junto a un paño blanco.</li>
+   <li><strong>Lavado.</strong> Tres lavados a 30 °C dentro de una bolsa de red, secado al aire. Medir encogimiento y comparar el color con una muestra sin lavar. Media muestra tapada al sol durante las dos semanas.</li>
+  </ol></div>
+  <div class="card"><span class="lbl">Día 3 a 17 · uso real con cinco perros</span><ol>
+   <li>Cinco perros de tamaños distintos: menos de 6 kg, 6–12 kg, 12–20 kg, 20–30 kg y uno de más de 30 kg que tire.</li>
+   <li>Cada dueño usa la correa en todos los paseos durante 14 días, cruzada y en la mano.</li>
+   <li>Formulario diario de un minuto: comodidad, enredos, facilidad del mosquetón, suciedad, cualquier desgaste.</li>
+   <li>Fotos de las uniones y los herrajes los días 0, 7 y 14.</li>
+   <li>Al final, segunda prueba de tracción a 100 kg sobre las muestras usadas y una charla de 15 minutos con cada dueño. Sus frases son el copy del lanzamiento.</li>
+   <li>Si un herraje falla una sola vez, ese proveedor queda afuera.</li>
+  </ol><p style="margin-top:.8rem">De acá sale el número que INU puede publicar: "probada a 150 kg". La palabra "irrompible" no se usa nunca.</p></div>
+ </div>
+</section>
+
+<section id="gtm">
+ <div class="op" style="--c:#015F3D;--t:#fff"><div class="pl"><span class="n nomd">06</span><div><h2>Go-to-market</h2><p>INU sale desde la cuenta de Instagram que ikon ya tiene. El plan cuida a esos seguidores y busca a los dueños de perros afuera de ella.</p></div></div><figure class="nomd"><img loading="lazy" src="images/_thumbs/53-park-mate-friends.jpg" width="896" height="1120" alt="Amigas tomando mate en el parque con dos perros y correas de soga. Imagen conceptual generada con IA."></figure></div>
+ <div class="call" style="--c:#E8E8EC;--t:#111"><span class="lbl">Cambio respecto del launch kit</span><p>El launch kit mostraba un perfil propio, @inu.byikon. La decisión ahora es que INU se lanza en la cuenta existente de ikon y el logo de ikon sigue siendo el avatar. El usuario y la cantidad de seguidores de esa cuenta no están en este documento porque no los tenemos confirmados: son la pregunta 2 de la lista final, y varias metas de esta sección dependen de ese número.</p></div>
+ <h3>Canales y el rol de cada uno</h3>
+ <div class="tw"><table class="wide"><thead><tr><th>Canal</th><th>Rol</th><th>Cómo se usa</th><th>Desde</th></tr></thead><tbody>
+  <tr><td><strong>Instagram de ikon</strong></td><td>Casa de la marca y prueba de confianza</td><td>INU entra como una línea de ikon, con frecuencia limitada en el feed (ver abajo). Los avisos salen con la identidad de ikon y apuntan a dueños de perros que no siguen la cuenta.</td><td>Dic</td></tr>
+  <tr><td><strong>TikTok propio de INU</strong> (a confirmar)</td><td>Descubrimiento entre dueños de perros</td><td>Cuenta separada solo de perros: ahí no hay seguidores de lámparas que cuidar. Recibe los videos crudos, los how-to y el contenido de creadores. El usuario hay que chequearlo.</td><td>Dic</td></tr>
+  <tr><td><strong>Tienda Tiendanube</strong></td><td>Donde se cobra y donde se junta la lista</td><td>Página del kit primero, sueltos después. Mercado Pago con cuotas, transferencia, envío en el día en CABA. Si la tienda de ikon corre sobre una plataforma que admite una categoría INU, se evalúa unificar.</td><td>Feb</td></tr>
+  <tr><td><strong>WhatsApp Business</strong></td><td>Cierre y posventa</td><td>Catálogo, respuestas rápidas y listas de difusión solo para drops (dos por mes como máximo). Respuesta en menos de 2 horas hábiles.</td><td>Ene</td></tr>
+  <tr><td><strong>Email</strong></td><td>El canal propio que no depende de un algoritmo</td><td>Lista de espera, pre-venta, posventa y drops. Herramienta nativa de Tiendanube o Perfit/Doppler.</td><td>Dic</td></tr>
+  <tr><td><strong>Canales de ikon</strong> (newsletter, web, showroom, paquetes)</td><td>Primer público y punto de retiro</td><td>Un envío de presentación a la base de ikon, banner en su web, tarjeta de INU dentro de los pedidos de lámparas y retiro en el showroom. Todo sujeto al permiso.</td><td>Feb</td></tr>
+  <tr><td><strong>Mercado Libre</strong></td><td>Defensa contra copias y alcance nacional</td><td>Publicación oficial con fotos propias y Mercado Envíos Full. Con comisión de 11,8–15% y envío gratis a cargo del vendedor (sin verificar), conviene recién con costo de importación formal o con 8–10% más de precio.</td><td>Ago</td></tr>
+  <tr><td><strong>Mayorista</strong></td><td>Venta sin pauta y presencia en el barrio</td><td>Pet shops de diseño, cafés que aceptan perros, veterinarias y peluquerías caninas. Exhibidor chico con los colores, precio mayorista de 55% del precio al público más IVA, mínimo de 6 kits. Piloto con 5 locales en mayo.</td><td>May</td></tr>
+ </tbody></table></div>
+ <h3>Cómo se presenta una línea de perros a seguidores de lámparas</h3>
+ <div class="grid c3">
+  <div class="card"><span class="lbl">La presentación</span><p>Una pieza fijada que cuenta la historia en primera persona: quién en ikon tiene perro, por qué ikon se puso a diseñar una correa y qué tiene en común con una lámpara (materiales, color, herrajes). Es el único lugar donde una lámpara y un perro comparten cuadro.</p><p>Se anuncia como una línea de ikon, con el lockup completo, y con una promesa explícita: "las lámparas siguen acá".</p></div>
+  <div class="card"><span class="lbl">La mezcla en el feed</span><p>Durante el lanzamiento, como máximo <strong>una de cada tres</strong> publicaciones del feed es de INU; fuera de campaña, una de cada cuatro. Nunca dos seguidas.</p><p>El volumen de INU va a Reels (que llegan a gente que no sigue la cuenta), a historias y a publicaciones en colaboración con cuentas de perros. Las piezas de INU en el feed de ikon son las de producto y diseño, que conversan con el resto de la grilla.</p></div>
+  <div class="card"><span class="lbl">La casa de INU dentro de ikon</span><p>Tres historias destacadas con portada propia: <strong>INU</strong> (qué es y link), <strong>Cómo va</strong> (cruzarla, engancharla, lavarla) y <strong>Clientes</strong> (perros reales por barrio). Una línea en la bio y un segundo link.</p><p>Las preguntas de INU se contestan con respuestas guardadas para no mezclar tonos: ikon habla de vos a quien decora, INU le habla al que pasea.</p></div>
+ </div>
+ <h3>Secuencia de lanzamiento</h3>
+ <div class="tw"><table class="wide"><thead><tr><th>Etapa</th><th>Fechas</th><th>Qué sale</th><th>Dónde</th><th>Qué tiene que probar</th></tr></thead><tbody>
+  <tr><td><strong>Teaser</strong></td><td>14 dic – 31 ene</td><td>Presentación de INU a los seguidores de ikon. Retratos de perros sobre un color, uno por barrio. Navidad: "Este año no llegamos al arbolito". Desde el 22 de diciembre, las muestras reales y el test.</td><td>Reels e historias de ikon; TikTok de INU</td><td>Que los seguidores de ikon no se van y que hay dueños de perros que guardan y comparten</td></tr>
+  <tr><td><strong>Lista de espera</strong></td><td>7 dic – 1 feb</td><td>"Avisame cuando salga" con voto de color. Quien se anota entra 48 horas antes y con precio de pre-venta.</td><td>Link en la bio de ikon, historias, newsletter de ikon</td><td>Demanda antes de comprar stock: 250 personas al 8 de enero, 600 al 1 de febrero (supuestos)</td></tr>
+  <tr><td><strong>Pre-venta</strong></td><td>2 – 21 feb</td><td>Abre para la lista el martes 2 y para todos el jueves 4. Kit a precio de pre-venta, con fecha de entrega escrita. El 14 de febrero: tarjeta de regalo digital.</td><td>Email, WhatsApp, historias</td><td>Que el kit se paga antes de verlo: 40 órdenes (supuesto base)</td></tr>
+  <tr><td><strong>Lanzamiento</strong></td><td>8 – 21 mar</td><td>Campaña "Manos libres". Video principal, unboxing del kit, primeros 4 videos IA como avisos. Presentación a la base de ikon.</td><td>Meta y TikTok pagos, Reels, newsletter de ikon</td><td>Que el kit se vende a precio lleno con CAC de ARS 14.670 o menos</td></tr>
+  <tr><td><strong>Prueba</strong></td><td>22 mar – 11 abr</td><td>Perros de clientes, contenido de las cuentas sembradas y de los paseadores, el video del test de tracción, reseñas. Los otros 4 videos IA.</td><td>Reposteos, colaboraciones, avisos</td><td>Que aguanta en perros reales, contado por gente que no somos nosotros</td></tr>
+  <tr><td><strong>Empuje</strong></td><td>12 – 29 abr</td><td>El presupuesto va a los dos mejores videos. Ángulo de regalo. Drop 2 y Día del Animal el 29.</td><td>Retargeting, lista de email</td><td>Qué gancho y qué persona se escalan en mayo</td></tr>
+ </tbody></table></div>
+ <h3>Pilares de contenido y cadencia semanal</h3>
+ <div class="grid c2">
+  <div class="card"><span class="lbl">Cinco pilares</span><ol>
+   <li><strong>Manos libres.</strong> Escenas porteñas con las manos ocupadas: mate, termo, medialunas, SUBE, cochecito.</li>
+   <li><strong>Barrios y colores.</strong> Cada color con su barrio, votos y drops.</li>
+   <li><strong>Prueba.</strong> El test de tracción, los materiales, el lavado, lo que falló en las muestras.</li>
+   <li><strong>Perros reales.</strong> Clientes, paseadores, el Club de Paseo.</li>
+   <li><strong>Diseñada por ikon.</strong> La caja, los herrajes, las decisiones de diseño. Es el pilar que mejor entra en el feed de ikon.</li>
+  </ol></div>
+  <div class="card"><span class="lbl">Una semana tipo en lanzamiento</span><ul>
+   <li><strong>Feed de ikon:</strong> 1 pieza de INU cada 3 publicaciones (producto o "Diseñada por ikon").</li>
+   <li><strong>Reels de ikon:</strong> 2 por semana. Martes, how-to "Cómo va". Jueves, perro real o colaboración.</li>
+   <li><strong>Historias de ikon:</strong> 3 días por semana con contenido de INU, agrupado en un bloque para que se pueda saltear.</li>
+   <li><strong>TikTok de INU:</strong> 4–5 videos por semana, sin restricción de mezcla.</li>
+   <li><strong>Email:</strong> 1 por semana en lanzamiento, 2 por mes después.</li>
+   <li><strong>WhatsApp:</strong> difusión solo en drops.</li>
+  </ul></div>
+ </div>
+ <h3>Los ocho videos IA y su lugar en el embudo</h3>
+ <div class="tw"><table class="wide"><thead><tr><th>#</th><th>Persona</th><th>Historia (15–25 s)</th><th>Etapa del embudo</th><th>Cuándo se usa</th></tr></thead><tbody>
+  <tr><td>1</td><td>Runner en los Bosques de Palermo</td><td>Se engancha la correa a la cintura en un segundo y sale a correr</td><td>Descubrimiento</td><td>Lanzamiento. Aclarar que no es para perros que tiran fuerte</td></tr>
+  <tr><td>2</td><td>La matera</td><td>Mate y termo en la mano, correa cruzada</td><td>Descubrimiento (video principal)</td><td>Lanzamiento</td></tr>
+  <tr><td>3</td><td>Mamá con cochecito</td><td>Las dos manos en el cochecito, el perro al lado</td><td>Descubrimiento de nicho</td><td>Lanzamiento, segunda tanda</td></tr>
+  <tr><td>4</td><td>Primer cachorro en un depto</td><td>Abre la caja del kit y le saca fotos al cachorro</td><td>Consideración</td><td>Retargeting y página del kit</td></tr>
+  <tr><td>5</td><td>La que combina todo</td><td>Cambia de color según la ropa</td><td>Consideración y recompra</td><td>Drops de color</td></tr>
+  <tr><td>6</td><td>Se le escapó el verano pasado</td><td>Muestra el porta rastreador y encuentra al perro en el celular</td><td>Descubrimiento por miedo</td><td>Segunda tanda. Va como escena, nunca como testimonio de una clienta</td></tr>
+  <tr><td>7</td><td>El novio que regala</td><td>Regala el kit; la perra de ella con el mismo color</td><td>Conversión en fechas</td><td>14 de febrero, Día de la Madre, Navidad</td></tr>
+  <tr><td>8</td><td>Señor mayor con perro chico</td><td>Correa liviana, mosquetón fácil, paseo por San Telmo</td><td>Descubrimiento (TINY)</td><td>Fase 4, con la línea TINY</td></tr>
+ </tbody></table></div>
+ <p>Los ocho llevan el rótulo de contenido hecho con IA en Meta y en TikTok. En cuanto haya clips reales del test y de clientes, cada tanda de avisos lleva al menos la mitad de piezas reales, y las fotos de producto de la tienda son siempre de las muestras.</p>
+ <h3>Programa de creadores: cuentas de perros y paseadores</h3>
+ <div class="grid c3">
+  <div class="card"><span class="lbl">Cuántos</span><p><strong>30 cuentas de perros</strong> de Buenos Aires con 1.000 a 30.000 seguidores, en dos olas: 20 en marzo y 10 en mayo. <strong>5 paseadores</strong> de Palermo, Villa Crespo y Colegiales. Son 35 kits, a US$ 15,49 de costo cada uno.</p></div>
+  <div class="card"><span class="lbl">Qué reciben</span><p>Un kit en el color del barrio donde vive ese perro, con una tarjeta a mano. Los paseadores reciben además un código propio con 10% para sus clientes y ARS 5.000 por cada kit vendido con ese código.</p></div>
+  <div class="card"><span class="lbl">Qué se les pide</span><p>Que filmen el primer paseo y lo publiquen etiquetando a ikon, avisando que es un regalo. Sin guion. Se les pide permiso por escrito para usar el video como aviso. A los tres mejores se les ofrece un video pago (US$ 100 cada uno <span class="fl">est.</span>).</p></div>
+ </div>
+ <h3>Pauta: tres niveles de presupuesto mensual</h3>
+ <div class="tw"><table class="wide"><thead><tr><th>Nivel</th><th>Por mes</th><th>Estructura</th><th>Para qué alcanza</th></tr></thead><tbody>
+  <tr><td><strong>Lean</strong></td><td>US$ 300 (ARS 489.000)</td><td>Una campaña de testeo en Meta: 2 conjuntos (dos personas), 2 piezas por conjunto, US$ 5 por día cada uno. Sin campaña de retargeting aparte.</td><td>Encontrar un gancho que funcione. Unas 33 órdenes por mes a CAC medio</td></tr>
+  <tr><td><strong>Base</strong></td><td>US$ 900 (ARS 1.467.000)</td><td>Testeo US$ 12 por día (3 conjuntos de US$ 4, 3 piezas cada uno) + escala US$ 13 por día con las ganadoras + retargeting US$ 5 por día (visitas de 30 días, interacción con las piezas de INU, lista de espera).</td><td>Testear las 8 personas en 6 semanas y escalar 2. Unas 100 órdenes por mes a CAC medio</td></tr>
+  <tr><td><strong>Ambicioso</strong></td><td>US$ 2.000 (ARS 3.260.000)</td><td>Testeo US$ 20 por día + escala US$ 36 por día + retargeting US$ 10 por día, más Spark Ads en TikTok sobre los videos orgánicos que mejor rinden.</td><td>Solo si el nivel base sostuvo un CAC de ARS 12.000 o menos durante 4 semanas</td></tr>
+ </tbody></table></div>
+ <div class="grid c2">
+  <div class="card"><span class="lbl">Cómo se testea una pieza</span><ul>
+   <li>Cada conjunto es una persona; cada pieza cambia una sola cosa: el gancho de los primeros dos segundos.</li>
+   <li>Siempre una pieza real contra una de IA con el mismo gancho, para saber cuál rinde.</li>
+   <li>Lectura a los 7 días o a las 3.000 impresiones, lo que pase primero.</li>
+   <li>Tanda nueva de piezas cada dos semanas.</li>
+  </ul></div>
+  <div class="card"><span class="lbl">Reglas para cortar y para escalar</span><ul>
+   <li><strong>Se corta</strong> si gastó ARS 15.000 sin una compra, si el gancho retiene menos de 25% a los 3 segundos después de 3.000 impresiones, o si el CTR queda debajo de 0,8%.</li>
+   <li><strong>Pasa a escala</strong> con 3 compras o más en 7 días a un CAC de ARS 10.000 o menos.</li>
+   <li><strong>Se sube 20% cada 3 días</strong> mientras el CAC siga en ARS 12.000 o menos.</li>
+   <li><strong>Se rota</strong> cuando la frecuencia pasa de 3 en 7 días y el CTR cae 30%.</li>
+   <li><strong>Nunca</strong> se sostiene una pieza con CAC arriba de ARS 16.000: es más que lo que deja el kit.</li>
+  </ul></div>
+ </div>
+ <h3>Flujos de email y WhatsApp</h3>
+ <div class="tw"><table><thead><tr><th>Flujo</th><th>Mensajes</th><th>Canal</th></tr></thead><tbody>
+  <tr><td>Lista de espera</td><td>1) Bienvenida y voto de color. 2) El test de tracción en video. 3) "Abrimos el martes para ustedes"</td><td>Email; WhatsApp si dejó el número</td></tr>
+  <tr><td>Pre-venta</td><td>Confirmación con fecha de entrega; aviso cuando el lote llega al país; aviso de despacho</td><td>Email y WhatsApp</td></tr>
+  <tr><td>Carrito abandonado</td><td>A la hora, recordatorio; a las 24 horas, las cuotas y el envío gratis en CABA. Sin descuento.</td><td>Email</td></tr>
+  <tr><td>Posventa</td><td>Día 2: cómo cruzarla y cómo lavarla. Día 10: pedido de reseña con foto. Día 20: código para una amiga</td><td>Email; WhatsApp para la reseña</td></tr>
+  <tr><td>Drop de color</td><td>48 horas antes para clientes, con 15% en el segundo color</td><td>Lista de difusión y email</td></tr>
+  <tr><td>Recuperación</td><td>A los 90 días sin compra: el color nuevo y el Club de Paseo del mes</td><td>Email</td></tr>
+ </tbody></table></div>
+ <h3>Calendario comercial 2027: una idea por fecha</h3>
+ <div class="tw"><table class="wide"><thead><tr><th>Fecha</th><th>Estado de la fecha</th><th>Idea</th></tr></thead><tbody>
+  <tr><td>Navidad 2026</td><td>Fija</td><td>"Este año no llegamos al arbolito": se muestran las muestras y se abre la lista de espera</td></tr>
+  <tr><td>San Valentín · dom 14 feb</td><td>Fija</td><td>En pre-venta: "regalale a su perra", con tarjeta de regalo digital porque el kit llega después</td></tr>
+  <tr><td>Día del Animal · jue 29 abr</td><td>Verificada [12]</td><td>Drop 2 y una correa donada a un refugio por cada 10 kits vendidos esa semana</td></tr>
+  <tr><td>Hot Sale · mayo</td><td>Sin fecha 2027. En 2026 fue del 11 al 13 de mayo [10]. El nombre es solo para socios de CACE</td><td>"Semana del Kit" propia: 3 cuotas y un portabolsitas extra de regalo, sin tocar el precio</td></tr>
+  <tr><td>Día Nacional del Perro · mié 2 jun</td><td>Una sola fuente <span class="fl v">verificar</span></td><td>Primera salida grande del Club de Paseo</td></tr>
+  <tr><td>Día del Padre · dom 20 jun</td><td>Calculada: tercer domingo de junio <span class="fl v">verificar</span></td><td>"Para el que lo pasea": kit en Almagro ciruela o Costanera</td></tr>
+  <tr><td>Día del Amigo · mar 20 jul</td><td>Fecha fija tradicional; no la contrasté hoy</td><td>El Dúo: dos kits para dos amigas con perro</td></tr>
+  <tr><td>Día Mundial del Perro · mié 21 jul</td><td>No la pude confirmar en la búsqueda <span class="fl v">verificar</span></td><td>"Tu perro, tu barrio": concurso de fotos de clientes, el ganador nombra un color</td></tr>
+  <tr><td>Día de la Madre · dom 17 oct</td><td>Calculada: tercer domingo de octubre <span class="fl v">verificar</span></td><td>"Mamá de perro": lanzamiento de la línea TINY y del collar</td></tr>
+  <tr><td>CyberMonday · noviembre</td><td>Sin fecha 2027. En 2026 fue del 2 al 4 de noviembre [11]</td><td>Fuerza en Mercado Libre, donde la gente ya busca ofertas; en la tienda propia, el Dúo</td></tr>
+  <tr><td>Black Friday · vie 26 nov</td><td>Calculada: cuarto viernes de noviembre</td><td>Lanzamiento de la manta refrescante con precio de salida</td></tr>
+  <tr><td>Navidad · sáb 25 dic</td><td>Fija</td><td>La primera con stock: kit de regalo, fecha límite de envío publicada y retiro en el showroom</td></tr>
+ </tbody></table></div>
+ <h3>Comunidad y prensa</h3>
+ <div class="grid c2">
+  <div class="card"><span class="lbl">Club de Paseo INU</span><p>Un domingo por mes a las 10, en una plaza distinta, empezando por el barrio del color más vendido. Una hora de caminata y un café que acepta perros al final. Quien viene con su INU tiene el café pago y sale en "Clientes".</p><p>Referidos: cada cliente tiene un código que le da ARS 5.000 de descuento a una amiga y ARS 5.000 de crédito a él para el próximo color.</p></div>
+  <div class="card"><span class="lbl">Ganchos de prensa</span><ul>
+   <li>Una marca argentina de lámparas saca una línea para perros (medios de diseño y deco).</li>
+   <li>El video del test de tracción: una correa de diseño que publica cuánto aguanta.</li>
+   <li>Diez colores con nombre de barrio y el voto de los vecinos.</li>
+   <li>Los paseadores como vidriera en movimiento.</li>
+   <li>Día del Animal: la donación al refugio, con el refugio contando la historia.</li>
+  </ul></div>
+ </div>
+</section>
+
+<section id="operaciones">
+ <div class="op" style="--c:#CBABDC;--t:#111"><div class="pl"><span class="n nomd">07</span><div><h2>Operaciones</h2><p>Elegir proveedor, decidir cuánto pedir, traerlo, guardarlo, despacharlo y contestar cuando algo sale mal.</p></div></div><figure class="nomd"><img loading="lazy" src="images/_thumbs/47-product-hand-knot.jpg" width="896" height="1120" alt="Mano sosteniendo el nudo de una correa lila sobre fondo verde. Imagen conceptual generada con IA."></figure></div>
+ <h3>Scorecard para elegir proveedor</h3>
+ <div class="tw"><table><thead><tr><th>Criterio</th><th>Peso</th><th>Cómo se mide</th></tr></thead><tbody>
+  <tr><td>Tracción y carga de rotura</td><td>25</td><td>Sostiene 150 kg 60 s; carga de rotura y punto de falla</td></tr>
+  <tr><td>Herrajes</td><td>15</td><td>200 ciclos, óxido tras 48 h en agua salada, cierre que vuelve solo</td></tr>
+  <tr><td>Costuras y terminaciones</td><td>15</td><td>Puntadas por cm, remates, puntas selladas</td></tr>
+  <tr><td>Precio FOB para 280 unidades</td><td>15</td><td>Contra el objetivo de kit puesto a US$ 14 o menos</td></tr>
+  <tr><td>Color</td><td>10</td><td>Cercanía a los hex de los barrios; solidez al frote y al lavado</td></tr>
+  <tr><td>Mínimo por color</td><td>5</td><td>Acepta 60–70 por color</td></tr>
+  <tr><td>Plazo y despacho antes del Año Nuevo Chino</td><td>5</td><td>Fecha de despacho escrita en la orden</td></tr>
+  <tr><td>Comunicación</td><td>5</td><td>Tiempo de respuesta, claridad, fotos de producción</td></tr>
+  <tr><td>Etiqueta y logo a medida</td><td>5</td><td>Etiqueta tejida ahora; logo en herraje a 1.000 unidades</td></tr>
+ </tbody></table></div>
+ <p>Los tres primeros criterios son eliminatorios: quien no los pasa queda afuera aunque sume más puntos en precio.</p>
+ <h3>Tamaño del primer pedido</h3>
+ <div class="grid c2">
+  <div class="card"><span class="lbl">Lote 1</span><span class="big">280 correas · 240 portabolsitas · 240 porta rastreadores</span><p>Cuatro colores con 70 correas cada uno. Alcanza para 240 kits y 40 correas sueltas; 40 kits se reservan para creadores, fotos y reposición de fallas, y quedan unas 240 unidades vendibles.</p><p>FOB US$ 1.664; costo puesto US$ 3.768 (ARS 6.142.452) en el escenario base <span class="fl">est.</span></p></div>
+  <div class="card"><span class="lbl">Por qué ese número</span><ul>
+   <li><strong>El límite del courier es el peso.</strong> Un envío admite 50 kg y US$ 3.000 FOB. Un kit pesa unos 320 g, así que entran cerca de 156 kits por envío. El lote pesa 86,8 kg: dos envíos de 43,4 kg y US$ 832 FOB cada uno. Hay que confirmar con el courier que partir un pedido en dos envíos no trae problemas <span class="fl v">verificar</span>.</li>
+   <li><strong>70 por color</strong> da lectura de qué color se vende y suele estar cerca del mínimo por color de una soga a medida <span class="fl">est.</span></li>
+   <li><strong>Se vende en 8–10 semanas</strong> al ritmo del escenario base (40 órdenes en febrero, 90 en marzo, 110 en abril).</li>
+   <li><strong>Lo que se arriesga</strong> es menos de US$ 4.000 en mercadería si el producto no gusta.</li>
+  </ul></div>
+ </div>
+ <h3>Control de calidad</h3>
+ <ul class="l">
+  <li><strong>Antes de producir:</strong> muestra de pre-producción aprobada por foto y video contra los hex; especificación escrita de soga, herraje y costura copiada en la orden de compra.</li>
+  <li><strong>Antes de despachar:</strong> fotos del lote terminado, 10 unidades al azar filmadas, y prueba de tracción del proveedor en video sobre 3 unidades.</li>
+  <li><strong>Al recibir:</strong> revisión visual del 100% de los mosquetones y prueba de tracción a 100 kg sobre 13 correas por lote, tomadas de todos los colores. Si falla una, se revisa el lote entero.</li>
+  <li><strong>En la calle:</strong> cada reclamo de falla se registra con foto y número de lote. Una falla de herraje frena la venta de ese lote hasta entender la causa.</li>
+ </ul>
+ <h3>Importación: courier contra formal</h3>
+ <div class="tw"><table class="wide"><thead><tr><th>Paso</th><th>Courier comercial (lotes 1 a 3)</th><th>Formal con despachante (fase 3)</th></tr></thead><tbody>
+  <tr><td>Requisitos</td><td>CUIT, datos biométricos y clave fiscal nivel 3 en ARCA. Sin la franquicia de US$ 400: pagan los derechos generales</td><td>Responsable inscripto, alta en el registro de importadores, despachante</td></tr>
+  <tr><td>Límites</td><td>US$ 3.000 FOB y 50 kg por envío; sin límite de envíos</td><td>Sin límite. SIRA y SEDI ya no existen</td></tr>
+  <tr><td>Pago al proveedor</td><td>Seña y saldo por transferencia o plataforma. Cómo se documenta: pregunta para el contador</td><td>El pago tiene que coincidir con el despacho. Pago anticipado: no estaba liberado del todo <span class="fl v">verificar</span></td></tr>
+  <tr><td>Producción</td><td>15–25 días <span class="fl">est.</span></td><td>30 días <span class="fl">est.</span></td></tr>
+  <tr><td>Tránsito y aduana</td><td>10–20 días puerta a puerta <span class="fl">est.</span></td><td>45–60 días por mar más 10–15 de despacho <span class="fl">est.</span></td></tr>
+  <tr><td>Total desde la orden</td><td>4–6 semanas</td><td>Unos 3 meses</td></tr>
+  <tr><td>Impuestos</td><td>Derechos ~20%, tasa 3%, IVA 21%. Si aplican percepciones: pregunta para el despachante</td><td>Derechos, tasa, IVA 21%, percepción de IVA 20%, de Ganancias 6% y de IIBB. Las percepciones son crédito, pero inmovilizan caja</td></tr>
+  <tr><td>Costo fijo</td><td>Incluido en la tarifa por kg</td><td>Despachante ~US$ 500 y puerto ~US$ 300 por operación</td></tr>
+  <tr><td>Kit puesto, base</td><td>US$ 13,99</td><td>US$ 8,98</td></tr>
+ </tbody></table></div>
+ <p>Para llegar al Día de la Madre con stock formal, la orden sale en la primera semana de junio y el alta como importador se tramita en abril y mayo. Ese pedido es el desembolso más grande del año: entre mercadería, impuestos y percepciones, del orden de US$ 18–22 mil <span class="fl">est.</span></p>
+ <h3>Stock y punto de reposición</h3>
+ <div class="tw"><table><thead><tr><th>Lote</th><th>Vía</th><th>Correas</th><th>Se pide</th><th>Llega</th><th>Cubre</th></tr></thead><tbody>
+  <tr><td>Lote 1</td><td>Courier, 2 envíos</td><td>280</td><td>11 ene</td><td>~17 feb</td><td>Pre-venta, lanzamiento</td></tr>
+  <tr><td>Lote 2</td><td>Courier, 2 envíos</td><td>280</td><td>15 mar</td><td>~20 abr</td><td>Drop 2, Día del Animal, mayo</td></tr>
+  <tr><td>Lote 3</td><td>Courier, 3 envíos</td><td>420 + 60 collares</td><td>~1 may</td><td>~5 jun</td><td>Día del Padre, julio, agosto</td></tr>
+  <tr><td>Formal 1</td><td>Marítimo</td><td>~1.200 + collar, arnés, TINY</td><td>1ª semana de jun</td><td>~principios de sep</td><td>Septiembre a diciembre, Mercado Libre, mayorista</td></tr>
+  <tr><td>Formal 2</td><td>Marítimo</td><td>Reposición + manta + lick mat</td><td>Ago</td><td>~nov</td><td>Verano y Navidad</td></tr>
+ </tbody></table></div>
+ <p><strong>Regla de reposición:</strong> se pide cuando el stock de un color cubre menos de 7 semanas de venta (5 de plazo del courier más 2 de margen). Con 25 órdenes por semana repartidas en cuatro colores, son unas 42 correas por color. Los lotes 2 y 3 se confirman solo si se pasó el gate anterior; las cantidades salen de la venta real, no de esta tabla.</p>
+ <h3>Despacho</h3>
+ <div class="grid c3">
+  <div class="card"><span class="lbl">Propio · fases 1 y 2</span><p>Desde casa o desde el showroom de ikon. Moto en el día en CABA, Correo Argentino o Andreani al interior con las etiquetas de Tiendanube. Sirve hasta unas 30 órdenes por día o 10 horas semanales de empaque.</p></div>
+  <div class="card"><span class="lbl">Mercado Envíos Full · fase 3</span><p>Solo para lo que se vende en Mercado Libre: el stock va al depósito de ML y ellos despachan. Mejora la posición en el buscador. Tiene costo de almacenamiento y pide rotación <span class="fl v">verificar</span>.</p></div>
+  <div class="card"><span class="lbl">Operador logístico · cuando haga falta</span><p>A partir de unas 300 órdenes por mes, o cuando empacar le saque al fundador tiempo de diseño y contenido. Pedir precio por orden y mínimos a dos operadores (por ejemplo iFlow o Andreani) <span class="fl v">verificar</span>.</p></div>
+ </div>
+ <h3>Devoluciones y atención</h3>
+ <div class="grid c2">
+  <div class="card"><span class="lbl">Política</span><ul>
+   <li><strong>Arrepentimiento:</strong> 10 días corridos desde la entrega, sin preguntas y con el botón visible en la tienda.</li>
+   <li><strong>Cambio de color:</strong> 30 días, producto sin uso, envío a cargo del cliente.</li>
+   <li><strong>Falla:</strong> se repone sin costo y sin discutir. Se pide foto y se retira la unidad fallada para analizarla.</li>
+   <li><strong>Garantía legal:</strong> plazo a confirmar con el abogado <span class="fl v">verificar</span>.</li>
+  </ul></div>
+  <div class="card"><span class="lbl">Respuestas tipo</span><ul>
+   <li><strong>"¿Aguanta a mi perro?"</strong> "La probamos a 150 kg sostenidos. ¿Cuánto pesa y cuánto tira? Si tira mucho te recomiendo usarla en la mano y no a la cintura."</li>
+   <li><strong>"¿Cuándo llega?"</strong> "En CABA, hoy si comprás antes de las 13. Al interior, 3 a 6 días hábiles. Te paso el seguimiento apenas sale."</li>
+   <li><strong>"¿De dónde es?"</strong> "La diseñamos en Buenos Aires con ikon, se fabrica en China y la probamos acá, una por una en los herrajes."</li>
+   <li><strong>"Se me rompió."</strong> "Qué mal, perdón. ¿Están bien los dos? Mandame una foto y hoy mismo te sale una nueva. Paso a buscar la otra para ver qué falló."</li>
+   <li><strong>"¿Hay descuento?"</strong> "El kit ya sale ARS 11.000 menos que las tres cosas por separado, y lo podés pagar en 3 cuotas sin interés."</li>
+  </ul></div>
+ </div>
+</section>
+
+<section id="legal">
+ <div class="op solo" style="--c:#91977B;--t:#111"><div class="pl"><span class="n nomd">08</span><div><h2>Legal y administrativo</h2><p>Una lista de temas para llevar al contador, al despachante y al abogado. Nada de esto es asesoramiento.</p></div></div></div>
+ <div class="tw"><table class="wide"><thead><tr><th>Tema</th><th>Lo que sabemos</th><th>Lo que hay que preguntar</th><th>A quién</th></tr></thead><tbody>
+  <tr><td><strong>Permiso de ikon</strong></td><td>Todo el lockup y el canal de Instagram dependen de él. Hoy no está confirmado.</td><td>Permiso escrito del titular de la marca: dónde se usa el nombre (producto, caja, tienda, avisos, Mercado Libre), por cuánto tiempo, quién aprueba las piezas, qué pasa si INU se separa y si hay contraprestación.</td><td>ikon; abogado</td></tr>
+  <tr><td><strong>Marca en INPI</strong></td><td>Clases a mirar: 18 (collares y correas para animales) y 35 (venta minorista). "Inu" es "perro" en japonés y aparece en "Shiba Inu".</td><td>Si "INU" es registrable y si hay marcas previas. Si conviene sumar las clases de la Línea 2 (manta, lick mat). Aranceles vigentes.</td><td>Agente de marcas <span class="fl v">verificar</span></td></tr>
+  <tr><td><strong>Monotributo o responsable inscripto</strong></td><td>Las fuentes consultadas dicen que importar cosas muebles para revender es causal de exclusión del monotributo [13]. El modelo de este plan supone un responsable inscripto.</td><td>Con qué CUIT importa y factura INU: el de ikon o uno nuevo. Si el IVA pagado por courier se puede tomar como crédito. Tratamiento de IIBB en CABA y de las ventas por Mercado Libre.</td><td>Contador <span class="fl v">verificar</span></td></tr>
+  <tr><td><strong>Importación</strong></td><td>Derechos de ~20% para la posición 4201, sin verificar.</td><td>NCM y derechos de cada producto. Si hay percepciones en courier comercial. Si se puede pagar por adelantado al proveedor. Si dividir un lote en dos envíos es correcto.</td><td>Despachante</td></tr>
+  <tr><td><strong>Defensa del consumidor</strong></td><td>Botón de arrepentimiento: link visible desde la página de inicio, 10 días corridos, sin exigir registro (Res. 424/2020) [14].</td><td>Vigencia actual de la resolución. Plazo de garantía legal. Textos obligatorios de la tienda. Condiciones de una pre-venta con fecha de entrega.</td><td>Abogado <span class="fl v">verificar</span></td></tr>
+  <tr><td><strong>Rotulado</strong></td><td>Sin regulación específica detectada para correas.</td><td>Qué tiene que decir el producto o la caja: país de origen, datos del importador, composición. Si la manta refrescante y el lick mat (contacto con alimentos) tienen requisitos propios.</td><td>Despachante</td></tr>
+  <tr><td><strong>Contenido hecho con IA</strong></td><td>Meta y TikTok piden rotular el contenido realista generado con IA.</td><td>Si una persona generada con IA contando una experiencia en primera persona puede leerse como publicidad engañosa. Mientras tanto, los videos IA van como escenas y las reseñas son solo de clientes reales.</td><td>Abogado</td></tr>
+  <tr><td><strong>Datos y sorteos</strong></td><td>La lista de espera guarda emails y teléfonos.</td><td>Texto de consentimiento y política de privacidad. Requisitos para concursos como "Tu perro, tu barrio". Permiso de uso de imagen para videos de clientes y creadores.</td><td>Abogado</td></tr>
+ </tbody></table></div>
+</section>
+
+<section id="presupuesto">
+ <div class="op" style="--c:#91977B;--t:#111"><div class="pl"><span class="n nomd">09</span><div><h2>Presupuesto</h2><p>Seis meses, de diciembre a mayo, en tres tamaños. La diferencia entre uno y otro es cuánto stock y cuánta pauta.</p></div></div><figure class="nomd"><img loading="lazy" src="images/_thumbs/61-dog-tower-sage.jpg" width="896" height="1120" alt="Cuatro perros apilados de mayor a menor sobre fondo verde salvia. Imagen conceptual generada con IA."></figure></div>
+ <div class="tw"><table class="num"><caption>Presupuesto diciembre 2026 a mayo 2027, en USD. Todas las líneas son estimaciones.</caption><thead><tr><th>Línea</th><th>Lean</th><th>Base</th><th>Ambicioso</th><th class="tx">Qué incluye</th></tr></thead><tbody><tr><td>Muestras y equipo de test <span class="fl">est.</span></td><td>250</td><td>400</td><td>600</td><td class="tx">3 proveedores × set completo, envío exprés, balanza colgante</td></tr><tr><td>Primer stock (FOB) <span class="fl">est.</span></td><td>832</td><td>3.328</td><td>5.824</td><td class="tx">Lean: 1 envío de 140 correas. Base: lotes 1 y 2 (560 correas). Ambicioso: lote 1 + lote 2 de 700</td></tr><tr><td>Flete e impuestos de importación <span class="fl">est.</span></td><td>1.052</td><td>4.209</td><td>7.365</td><td class="tx">Courier US$ 10/kg, derechos 20%, tasa 3%, IVA 21% tomado como costo</td></tr><tr><td>Packaging <span class="fl">est.</span></td><td>292</td><td>918</td><td>1.544</td><td class="tx">Matriz y arte + US$ 1,50 por caja de kit, US$ 0,60 por bolsa de correa suelta</td></tr><tr><td>Tienda y herramientas <span class="fl">est.</span></td><td>150</td><td>300</td><td>600</td><td class="tx">Tiendanube Esencial (ARS 26.999/mes, precio a verificar), dominio, email, edición</td></tr><tr><td>Créditos de contenido IA <span class="fl">est.</span></td><td>100</td><td>250</td><td>500</td><td class="tx">Higgsfield: 8 videos con variantes + imágenes; precio del plan a verificar</td></tr><tr><td>Producción con muestras reales <span class="fl">est.</span></td><td>0</td><td>400</td><td>1.200</td><td class="tx">Fotógrafo o media jornada de estudio, perros modelo</td></tr><tr><td>Pauta (Meta, TikTok) <span class="fl">est.</span></td><td>1.000</td><td>3.150</td><td>6.800</td><td class="tx">Febrero a mitad de ritmo, marzo a mayo al ritmo del tier</td></tr><tr><td>Creadores y paseadores <span class="fl">est.</span></td><td>50</td><td>405</td><td>1.410</td><td class="tx">Envíos y fees; los kits regalados salen del stock</td></tr><tr><td>Legal y administrativo <span class="fl">est.</span></td><td>200</td><td>600</td><td>1.000</td><td class="tx">INPI 2 clases, contador, consulta de despachante; aranceles a verificar</td></tr><tr><td>Imprevistos (10%) <span class="fl">est.</span></td><td>393</td><td>1.396</td><td>2.684</td><td class="tx">Sobre el subtotal</td></tr><tr class="b"><td>Total 6 meses, USD</td><td>4.319</td><td>15.356</td><td>29.528</td><td class="tx"></td></tr><tr class="s"><td>Total 6 meses, ARS</td><td>7.040.000</td><td>25.030.000</td><td>48.130.000</td><td class="tx">A ARS 1.630 por USD</td></tr><tr><td>Correas compradas</td><td>140</td><td>560</td><td>980</td><td class="tx">Con portabolsitas y porta rastreadores para ~85% de ellas</td></tr><tr><td>Kits para seeding, fotos y reposición</td><td>12</td><td>40</td><td>70</td><td class="tx">Fuera de la venta</td></tr><tr><td>Órdenes supuestas hasta el 31 de mayo</td><td>125</td><td>360</td><td>650</td><td class="tx">Supuesto de escenario, 65% kit y 35% correa suelta</td></tr><tr><td>Costos que no vuelven con la venta, USD</td><td>2.428</td><td>7.671</td><td>16.079</td><td class="tx">Todo menos stock vendible y su packaging; incluye pauta y kits regalados</td></tr><tr class="b"><td>Punto de equilibrio con margen courier, en órdenes</td><td>270</td><td>852</td><td>1.786</td><td class="tx">Costos que no vuelven ÷ US$ 9,00 de contribución por orden</td></tr><tr class="b"><td>Punto de equilibrio con margen de importación formal, en órdenes</td><td>179</td><td>565</td><td>1.183</td><td class="tx">Los mismos costos ÷ US$ 13,59</td></tr></tbody></table></div>
+ <div class="call" style="--c:#111"><span class="lbl">Cómo leer el punto de equilibrio</span><p>Ningún tier recupera la plata en seis meses con su propio stock. En el tier base hacen falta 852 órdenes con margen de courier y el supuesto es llegar a 360 al 31 de mayo. Los primeros seis meses son la inversión para saber si INU funciona, y el recupero llega con la importación formal.</p><p>El pedido formal de junio (US$ 18–22 mil <span class="fl">est.</span>) queda fuera de este presupuesto. Se financia solo si se pasó el Gate 2.</p></div>
+ <h3>El año completo en el escenario base</h3>
+ <div class="tw"><table class="num"><caption>Escenario base, mes a mes (supuestos de escenario, en USD)</caption><thead><tr><th>Mes</th><th>Dic 26</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic 27</th><th>Total</th></tr></thead><tbody><tr class=""><td>Órdenes</td><td>0</td><td>0</td><td>40</td><td>90</td><td>110</td><td>120</td><td>150</td><td>150</td><td>160</td><td>160</td><td>220</td><td>240</td><td>300</td><td>1.740</td></tr><tr class=""><td>Contribución antes de pauta</td><td>0</td><td>0</td><td>360</td><td>810</td><td>990</td><td>1.080</td><td>1.350</td><td>1.350</td><td>1.440</td><td>2.174</td><td>2.989</td><td>3.261</td><td>4.076</td><td>19.882</td></tr><tr class=""><td>Pauta</td><td>0</td><td>0</td><td>450</td><td>900</td><td>900</td><td>900</td><td>1.000</td><td>1.000</td><td>1.100</td><td>1.100</td><td>1.400</td><td>1.500</td><td>1.700</td><td>11.950</td></tr><tr class=""><td>Otros costos que no vuelven</td><td>1.356</td><td>1.130</td><td>678</td><td>452</td><td>452</td><td>452</td><td>404</td><td>404</td><td>404</td><td>404</td><td>404</td><td>404</td><td>404</td><td>7.348</td></tr><tr class="s"><td>Resultado del mes</td><td>−1.356</td><td>−1.130</td><td>−768</td><td>−542</td><td>−362</td><td>−272</td><td>−54</td><td>−54</td><td>−64</td><td>670</td><td>1.185</td><td>1.357</td><td>1.973</td><td>584</td></tr><tr class="b"><td>Resultado acumulado</td><td>−1.356</td><td>−2.486</td><td>−3.254</td><td>−3.796</td><td>−4.158</td><td>−4.430</td><td>−4.484</td><td>−4.538</td><td>−4.602</td><td>−3.931</td><td>−2.746</td><td>−1.389</td><td>584</td><td></td></tr></tbody></table></div>
+ <p>Órdenes por mes y pauta son supuestos de escenario. La contribución usa US$ 9,00 por orden hasta agosto (courier) y US$ 13,59 desde septiembre (formal), con 65% de kits y 35% de correas sueltas. "Otros costos" reparte los costos del tier base que no vuelven con la venta y suma unos US$ 2.800 de junio a diciembre entre herramientas, contenido, creadores, muestras de la Línea 2 y trámites de importación <span class="fl">est.</span> El punto más bajo del resultado acumulado es de US$ −4.602 en agosto; la caja real baja más, porque además hay que financiar el stock. No incluye el sueldo del fundador.</p>
+ <p>En este escenario el año cierra con 1.740 órdenes, unos ARS 104 millones de venta con IVA y un resultado acumulado de US$ 584: prácticamente empatado, con una marca, una lista de clientes y un canal de importación armados.</p>
+</section>
+
+<section id="kpis">
+ <div class="op" style="--c:#4A1332;--t:#fff"><div class="pl"><span class="n nomd">10</span><div><h2>KPIs y tablero</h2><p>Diez números, todos los lunes, en una planilla. Cada uno tiene una regla que dice qué hacer cuando se sale de rango.</p></div></div><figure class="nomd"><img loading="lazy" src="images/_thumbs/36-shiba-highfive-plum.jpg" width="896" height="1120" alt="Shiba inu levantando una pata con collar verde sobre fondo ciruela. Imagen conceptual generada con IA."></figure></div>
+ <div class="tw"><table class="wide"><thead><tr><th>#</th><th>Número</th><th>Referencia del escenario base</th><th>Regla</th></tr></thead><tbody>
+  <tr><td>1</td><td><strong>Órdenes por semana</strong></td><td>20 en marzo, 25 en abril, 27 en mayo</td><td>Si quedan debajo de 12 durante 2 semanas después del lanzamiento, entonces no se pide el lote siguiente y se revisan oferta y precio antes de sumar pauta.</td></tr>
+  <tr><td>2</td><td><strong>CAC</strong> (pauta ÷ órdenes totales)</td><td>ARS 14.670; objetivo ARS 10.000</td><td>Si supera ARS 16.000 durante 2 semanas, entonces la pauta baja a la mitad y vuelve a testeo.</td></tr>
+  <tr><td>3</td><td><strong>Contribución por orden después de pauta</strong></td><td>Positiva en kits</td><td>Si es negativa en el promedio de 4 semanas, entonces se sube el precio del kit a ARS 75.000 o se pausa la pauta hasta el lote formal.</td></tr>
+  <tr><td>4</td><td><strong>Órdenes con kit</strong></td><td>65%; mínimo 55%</td><td>Si baja de 45% durante 2 semanas, entonces se rehace la página del kit y se revisa la diferencia de precio con los sueltos.</td></tr>
+  <tr><td>5</td><td><strong>Conversión de la tienda</strong></td><td>1,2% de las sesiones</td><td>Si queda debajo de 0,8% con más de 1.500 sesiones, entonces se arregla la página (fotos reales, cuotas, envío) antes de comprar más tráfico.</td></tr>
+  <tr><td>6</td><td><strong>Retención del gancho y CTR</strong> por pieza</td><td>30% a los 3 segundos; CTR de 1%</td><td>Si ninguna pieza de la tanda llega a 25% y 0,8%, entonces la tanda siguiente cambia el gancho y no el público.</td></tr>
+  <tr><td>7</td><td><strong>Lista de espera</strong> (hasta febrero) y <strong>lista de email</strong> (después)</td><td>250 al 8 de enero; 600 al 1 de febrero</td><td>Si hay menos de 250 al 8 de enero, entonces el lote 1 baja a 2 colores y 140 correas.</td></tr>
+  <tr><td>8</td><td><strong>Seguidores de ikon:</strong> bajas netas los días con pieza de INU contra los días sin</td><td>Línea de base a medir en diciembre</td><td>Si las bajas en días de INU duplican la línea de base durante 2 semanas, entonces INU sale del feed, queda en Reels, historias y colaboraciones, y se abre la conversación de una cuenta propia.</td></tr>
+  <tr><td>9</td><td><strong>Semanas de stock por color</strong></td><td>7 o más</td><td>Si un color baja de 7 semanas y pasó el gate, entonces se repone. Si un color supera 16 semanas, se retira en el drop siguiente.</td></tr>
+  <tr><td>10</td><td><strong>Devoluciones y fallas</strong></td><td>3% o menos</td><td>Si pasan de 5% en un mes, entonces se frena la reposición con ese proveedor. Si hay una falla de herraje en la calle, se frena la venta del lote ese mismo día.</td></tr>
+ </tbody></table></div>
+ <p>Las referencias son supuestos del escenario base, no promesas. Después de las primeras cuatro semanas de venta se reemplazan por los números reales de INU.</p>
+</section>
+
+<section id="riesgos">
+ <div class="op" style="--c:#7BB5DA;--t:#111"><div class="pl"><span class="n nomd">11</span><div><h2>Riesgos y plan B</h2><p>Lo que puede salir mal, qué tan probable es y qué hacemos si pasa.</p></div></div><figure class="nomd"><img loading="lazy" src="images/_thumbs/35-samoyed-tangled-sky.jpg" width="896" height="1120" alt="Samoyedo enredado en correas de colores sobre fondo celeste. Imagen conceptual generada con IA."></figure></div>
+ <div class="tw"><table class="wide"><thead><tr><th>Riesgo</th><th>Probabilidad</th><th>Impacto</th><th>Qué hacemos antes</th><th>Plan B</th></tr></thead><tbody>
+  <tr><td><strong>Costo puesto más alto que el modelo</strong></td><td>Alta</td><td>Alto</td><td>Tres cotizaciones para 280 unidades y dos de flete antes del Gate 0</td><td>Precio de ARS 75.000, kit sin porta rastreador, o esperar al lote formal</td></tr>
+  <tr><td><strong>Tipo de cambio y cepo</strong></td><td>Media</td><td>Alto</td><td>Precios revisados todos los meses contra el TC; lotes chicos y frecuentes; caja en pesos por poco tiempo</td><td>Subir precios en el drop siguiente; frenar la pauta antes que vender bajo costo de reposición</td></tr>
+  <tr><td><strong>Cambios en aduana</strong> (fin de la franquicia de US$ 400, cambios al courier)</td><td>Media</td><td>Medio</td><td>INU no usa la franquicia personal. Seguimiento mensual con el despachante</td><td>Adelantar el alta como importador y pasar a formal antes</td></tr>
+  <tr><td><strong>Copias en Mercado Libre, Temu y Shein</strong></td><td>Alta</td><td>Medio</td><td>Marca en INPI, caja, colores con nombre, comunidad y publicación oficial en ML</td><td>Drops más rápidos; denuncia por el programa de protección de marcas de ML con el registro en la mano</td></tr>
+  <tr><td><strong>Falla del producto</strong></td><td>Baja si se testea</td><td>Muy alto</td><td>Protocolo de muestras, control en recepción, número de lote en cada unidad</td><td>Frenar la venta, avisar a quienes compraron ese lote, reponer y contarlo con transparencia</td></tr>
+  <tr><td><strong>Los seguidores de ikon no quieren perros en su feed</strong></td><td>Media</td><td>Medio</td><td>Presentación cuidada, tope de una pieza cada tres, KPI 8 medido desde diciembre</td><td>INU pasa a Reels, historias y colaboraciones; cuenta propia de INU con el TikTok como base</td></tr>
+  <tr><td><strong>La relación con ikon</strong> (no hay permiso, o se retira)</td><td>Baja a media</td><td>Muy alto</td><td>Permiso escrito con plazo y condiciones de salida antes de publicar nada</td><td>INU sale sola: lockup sin "by ikon", cuenta propia y cuatro semanas más de plazo</td></tr>
+  <tr><td><strong>Fatiga de avisos</strong></td><td>Alta</td><td>Medio</td><td>Tanda nueva cada dos semanas; mitad de piezas reales; creadores como fuente</td><td>Pausar la escala y volver a testeo con ganchos nuevos</td></tr>
+  <tr><td><strong>El contenido con IA genera rechazo</strong></td><td>Media</td><td>Medio</td><td>Rótulo siempre; nunca como testimonio; fotos de tienda reales</td><td>Pasar a 100% de contenido real de clientes y creadores</td></tr>
+  <tr><td><strong>Estacionalidad</strong></td><td>Media</td><td>Bajo a medio</td><td>La correa se usa todo el año; calendario con una fecha por mes</td><td>En invierno, peso en regalo y mayorista; la manta refrescante solo de noviembre a febrero</td></tr>
+  <tr><td><strong>Año Nuevo Chino</strong> atrasa el lote 1</td><td>Media</td><td>Medio</td><td>Fecha de despacho escrita en la orden; decisión el 8 de enero</td><td>Lanzamiento a mediados de abril; la pre-venta no abre sin tracking</td></tr>
+  <tr><td><strong>El tiempo del fundador</strong></td><td>Alta</td><td>Alto</td><td>Tablero semanal; freelance de pauta desde el tier base</td><td>Operador logístico antes de lo previsto; menos colores</td></tr>
+ </tbody></table></div>
+</section>
+
+<section id="14dias">
+ <div class="op" style="--c:#FB2980;--t:#111"><div class="pl"><span class="n nomd">12</span><div><h2>Próximos 14 días</h2><p>Del lunes 30 de noviembre al lunes 14 de diciembre. Nada de esto cuesta más de US$ 150.</p></div></div><figure class="nomd"><img loading="lazy" src="images/_thumbs/65-corgi-behind-pink.jpg" width="896" height="1120" alt="Corgi de espaldas con arnés azul sobre fondo rosa. Imagen conceptual generada con IA."></figure></div>
+ <div class="chkw"><ul class="chk">
+  <li><b>Lun 30 nov</b><i></i><span>Pedirle a ikon una reunión para esta semana: permiso de marca y uso de su Instagram.</span></li>
+  <li><b>Mar 1 dic</b><i></i><span>Escribirles a los 3 proveedores: tracking de las muestras y fecha de cierre por Año Nuevo Chino.</span></li>
+  <li><b>Mar 1 dic</b><i></i><span>Anotar el usuario y la cantidad de seguidores de la cuenta de ikon, y exportar 90 días de estadísticas como línea de base.</span></li>
+  <li><b>Mié 2 dic</b><i></i><span>Buscar "INU" en la base de marcas del INPI, clases 18 y 35. Guardar capturas.</span></li>
+  <li><b>Mié 2 dic</b><i></i><span>Chequear dominio en NIC Argentina y usuario de TikTok para INU. Reservarlos.</span></li>
+  <li><b>Jue 3 dic</b><i></i><span>Mandarle al despachante las cuatro preguntas: NCM y derechos, percepciones en courier, pago anticipado, lote en dos envíos.</span></li>
+  <li><b>Jue 3 dic</b><i></i><span>Mandarle al contador las tres preguntas: con qué CUIT se importa y factura, crédito del IVA de courier, IIBB.</span></li>
+  <li><b>Vie 4 dic</b><i></i><span>Reunión con ikon. Salir con una fecha para el permiso escrito y con un sí o un no al tope de una pieza cada tres.</span></li>
+  <li><b>Lun 7 dic</b><i></i><span>Publicar la lista de espera con voto de color y probarla desde el celular.</span></li>
+  <li><b>Mié 9 dic</b><i></i><span>Pedir tarifa por kg a dos couriers comerciales para 45 kg desde Shenzhen o Guangzhou.</span></li>
+  <li><b>Mié 9 dic</b><i></i><span>Pedir precio de 300 cajas a dos imprentas.</span></li>
+  <li><b>Jue 10 dic</b><i></i><span>Comprar la balanza colgante de 300 kg, el crique de cinta y los paños blancos. Armar el punto fijo.</span></li>
+  <li><b>Vie 11 dic</b><i></i><span>Recorrer Mercado Libre a mano: 20 publicaciones de correas de soga, con precio y cantidad de vendedores.</span></li>
+  <li><b>Sáb 12 dic</b><i></i><span>Confirmar los 5 perros del test y mandarles a los dueños el formulario diario.</span></li>
+  <li><b>Lun 14 dic</b><i></i><span>Publicar la presentación de INU en la cuenta de ikon, si hay permiso. Si no hay, no se publica nada.</span></li>
+  <li><b>Lun 14 dic</b><i></i><span>Actualizar el tipo de cambio de este documento y rehacer la tabla de unit economics con las cotizaciones reales de flete.</span></li>
+ </ul></div>
+</section>
+
+<section id="preguntas">
+ <div class="op solo"><div class="pl"><span class="n nomd">13</span><div><h2>Preguntas abiertas</h2><p>Ocho decisiones que solo puede tomar el dueño. El plan sigue funcionando con cualquiera de las respuestas, pero cambia de forma.</p></div></div></div>
+ <ol class="q grid c2">
+  <li><b>¿Está el permiso de ikon por escrito, y con qué CUIT importa y factura INU?</b> Si es el de ikon, se resuelve el tema del monotributo y hay que acordar cómo se reparten costos y resultados.</li>
+  <li><b>¿Cuál es el usuario de Instagram de ikon y cuántos seguidores tiene hoy?</b> No lo tenemos. De ese número dependen las metas de la lista de espera y cuánto hay que salir a buscar afuera. ¿Abrimos además un TikTok propio de INU?</li>
+  <li><b>¿Cuánta plata hay para los primeros seis meses?</b> Lean (US$ 4.319), base (US$ 15.356) o ambicioso (US$ 29.528). Y si hay con qué financiar el pedido formal de junio.</li>
+  <li><b>¿El kit sale a ARS 68.000 o a ARS 75.000?</b> La propuesta es probar los dos en la pre-venta. ¿Te parece bien que dos personas paguen precios distintos durante el test?</li>
+  <li><b>¿Pedimos antes del Año Nuevo Chino o esperamos a marzo?</b> Pedir el 11 de enero deja el test de uso real en dos semanas justas. Esperar da más tranquilidad y corre el lanzamiento a abril.</li>
+  <li><b>¿Cuántas horas por semana le vas a dedicar a INU y quién empaca y contesta?</b> Desde marzo son 15–20 horas semanales <span class="fl">est.</span></li>
+  <li><b>¿Hasta dónde llega el contenido con IA?</b> La propuesta: escenas rotuladas sí, testimonios inventados no, fotos de tienda siempre reales. ¿ikon está de acuerdo con que haya IA en su cuenta?</li>
+  <li><b>¿Mercado Libre desde el lanzamiento o recién en agosto?</b> Antes protege de las copias y llega al interior. Después cuida el margen del lote por courier.</li>
+ </ol>
+</section>
+</main>
+<footer>
+ <span class="lk"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span>
+ <p>INU by ikon · plan de empresa y salida al mercado · v001 · 30 de noviembre de 2026 · borrador para discutir. Las fotos son imágenes conceptuales generadas con IA del banco aprobado; ninguna muestra el producto real. Los precios, el dominio y los usuarios son provisorios. Este documento no es asesoramiento legal, impositivo ni aduanero.</p>
+ <p><strong>Fuentes.</strong> Los datos de mercado, importación y costos FOB vienen de los archivos de research del proyecto (30-11-2026), con sus propias advertencias. Las fechas y comisiones se buscaron el 30-11-2026.</p>
+ <ol>
+  <li><a href="https://dolarhoy.com/nota/argentina-lidera-el-ranking-mundial-como-el-pais-con-mas-mascotas-20253311750">GfK vía DolarHoy: hogares con mascotas</a></li>
+  <li><a href="https://www.forbesargentina.com/negocios/los-gatos-ganan-terreno-pelea-perros-quien-quedara-negocio-millonario-mascotas-n81430">Forbes AR: perros y gatos</a></li>
+  <li><a href="https://www.infobae.com/tendencias/2025/02/10/para-el-75-de-los-argentinos-su-perro-o-gato-es-como-un-hijo/">Infobae: "como un hijo"</a></li>
+  <li><a href="https://www.forbesargentina.com/negocios/la-pet-economy-alcanza-us-207000-millones-mas-gasto-mas-mascotas-mas-compras-online-n72049">Forbes AR: pet economy</a></li>
+  <li><a href="https://eleconomista.com.ar/tech/tiktok-revela-cuantos-usuarios-tiene-argentina-como-cambia-consumo-60-compra-tras-ver-video-n93409">El Economista: TikTok en Argentina</a></li>
+  <li>research/02-argentina-import-rules.md: courier, importación formal, Mercado Libre, Shein y Temu (con sus fuentes: Marval, ARCA, Cronista, La Nación, iProfesional)</li>
+  <li><a href="https://ayuda.tiendanube.com/es_AR/123484-costos-por-transaccion/que-son-los-costos-por-transaccion-de-tiendanube">Tiendanube: costos por transacción</a> y <a href="https://www.tiendanube.com/planes-y-precios">planes y precios</a> (ajuste trimestral; verificar)</li>
+  <li><a href="https://jaguarsheet.com/es/blog/comisiones-mercado-libre">Comisiones de Mercado Libre 2026, tabla de terceros</a>. No encontré la tabla oficial; los blogs se contradicen</li>
+  <li><a href="https://www.iprofesional.com/tecnologia/386153-mercado-pago-que-debes-saber-sobre-comisiones-plazos-y-montos">iProfesional: comisiones y plazos de Mercado Pago</a>. Cifras sin fecha clara; verificar en el panel de costos de la cuenta</li>
+  <li><a href="https://mercado.com.ar/agenda/cace-abrio-las-contrataciones-para-hot-sale-2026-previsto-del-11-al-13-de-mayo">Mercado: Hot Sale 2026, 11 al 13 de mayo</a>. Sin fecha 2027</li>
+  <li><a href="https://mercado.com.ar/marketing/cybermonday-2026-sera-del-2-al-4-de-noviembre-con-casi-800-empresas-2">Mercado: CyberMonday 2026, 2 al 4 de noviembre</a>. Sin fecha 2027</li>
+  <li><a href="https://www.lanacion.com.ar/sociedad/dia-del-animal-por-que-se-celebra-hoy-en-la-argentina-nid29042024">La Nación: Día del Animal, 29 de abril</a></li>
+  <li><a href="https://tributosimple.com/monotributo-e-importaciones-que-esta-permitido-y-que-no-para-los-monotributistas/">Tributo Simple: monotributo e importaciones</a>. No verifiqué el texto vigente de la ley</li>
+  <li><a href="https://www.argentina.gob.ar/normativa/nacional/norma-342869/texto">Resolución 424/2020: botón de arrepentimiento</a>. No confirmé su vigencia actual</li>
+ </ol>
+</footer>
+</body>
+</html>

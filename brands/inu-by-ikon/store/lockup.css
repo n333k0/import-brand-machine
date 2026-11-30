@@ -2,14 +2,12 @@
    Swap the logo here and in lockup.js only: every page reads these two files.
    Default: "Soga" (Bagel Fat One). ikon mark is always logo/logo-ikon.svg, never redrawn. */
 .lk{--f:'Bagel Fat One';--w:400;--ls:.01em;--cap:.73;
-  display:inline-flex;align-items:baseline;gap:.24em;line-height:1;white-space:nowrap;color:#111;text-decoration:none}
+  /* --gap1/--gap2: box gaps tuned so the INK-to-ink distance on both sides of BY is the same (target .62 of INU's cap height).
+     --by-up / --ik-up lift BY and the ikon mark so their ink is centred on the midline of INU's cap height. Measured values. */
+  --gap1:.4em;--gap2:.4475em;--by-up:.267em;--ik-up:.081em;
+  display:inline-flex;align-items:baseline;gap:0;line-height:1;white-space:nowrap;color:#111;text-decoration:none}
 .lk .inu{font-family:var(--f),Poppins,sans-serif;font-weight:var(--w);letter-spacing:var(--ls);margin-right:calc(var(--ls)*-1)}
-.lk .lk-by{display:inline-flex;align-items:baseline;gap:.24em}
-.lk .by{font-family:Poppins,sans-serif;font-weight:600;font-size:.28em;letter-spacing:.16em;margin-right:-.16em}
-.lk .ik{display:block;height:calc(var(--cap)*.74*1.0435em);aspect-ratio:97.4/36;width:auto;max-width:none;position:relative;top:calc(var(--cap)*.74*.0319em)}
+.lk .lk-by{display:inline-flex;align-items:baseline;gap:var(--gap2);margin-left:var(--gap1)}
+.lk .by{font-family:Poppins,sans-serif;font-weight:600;font-size:.28em;letter-spacing:.16em;margin-right:-.16em;position:relative;top:calc(var(--by-up)*-1/.28)}
+.lk .ik{display:block;height:calc(var(--cap)*.74*1.0435em);aspect-ratio:97.4/36;width:auto;max-width:none;position:relative;top:calc(var(--ik-up)*-1)}
 .lk.inv{color:#fff}.lk.inv .ik{filter:invert(1)}
-/* centred stack: INU on top, BY + ikon underneath, centred on the INU ink */
-.lk.stack{flex-direction:column;align-items:center;gap:.02em}
-.lk.stack .inu{line-height:.86}
-.lk.stack .lk-by{font-size:.46em}
-.lk.stack .by{font-size:.4em}

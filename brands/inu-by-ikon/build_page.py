@@ -39,8 +39,8 @@ section{{padding:2vw 3vw 1vw}}h2{{font-size:clamp(18px,1.6vw,26px);margin:0 0 1e
 .grid{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1vw}}
 @media(max-width:900px){{.grid{{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}section,header{{padding-left:16px;padding-right:16px}}}}
 figure{{margin:0;position:relative;min-width:0}}.ph,video{{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:#ddd}}video{{aspect-ratio:auto;object-fit:contain}}
-.lock{{position:absolute;left:6%;top:4.5%;display:flex;align-items:baseline;gap:.52em;font-size:clamp(14px,1.9vw,30px);pointer-events:none}}
-.inu{{font-weight:700}}.by{{font-size:.36em;font-weight:500;letter-spacing:.22em;margin-right:-.22em;position:relative;top:-.62em}}.ik{{height:.7em;position:relative;top:.02em}}
+.lock{{position:absolute;left:6%;top:4.5%;display:flex;align-items:center;gap:.52em;font-size:clamp(14px,1.9vw,30px);pointer-events:none}}
+.inu{{font-weight:700}}.by{{font-size:.36em;font-weight:500;letter-spacing:.22em;margin-right:-.22em}}.ik{{height:.7em}}
 .light .lock{{color:#fff}}.light .ik{{filter:invert(1)}}
 figcaption{{display:flex;justify-content:space-between;gap:1em;font-size:12px;padding:.7em 0 1.4em}}figcaption span{{color:#666;text-align:right}}
 </style></head><body>
