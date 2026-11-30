@@ -57,7 +57,7 @@
     list.forEach(function (it) {
       var f = el('figure', 'tile ' + (it.tone === 'light' ? 'light' : 'dark'));
       var a = el('a'); a.href = it.src; a.target = '_blank'; a.rel = 'noopener';
-      var im = el('img', 'ph'); im.loading = 'lazy'; im.decoding = 'async'; im.src = it.thumb; im.alt = it.label + ' (AI-generated image)';
+      var im = el('img', 'ph'); im.loading = 'lazy'; im.decoding = 'async'; im.src = it.thumb; im.alt = it.label;
       if (it.w) { im.width = it.w; im.height = it.h; }
       a.appendChild(im); f.appendChild(a); f.appendChild(lockup());
       var c = el('figcaption'); c.appendChild(el('b', null, it.n)); c.appendChild(el('span', null, it.label));
@@ -95,7 +95,6 @@
     var c = el('figcaption');
     c.appendChild(el('b', null, (it.n ? it.n + ' · ' : '') + it.label));
     var t = el('div', 'tags');
-    t.appendChild(el('span', 'tag-ai', 'AI-generated'));
     t.appendChild(el('span', 'tag-ai soft', it.kind));
     c.appendChild(t); f.appendChild(c);
     return f;
@@ -132,7 +131,7 @@
     var spare = (COLS - (list.length % COLS)) % COLS;
     var ar = list[list.length - 1].aspect;
     var near = list.slice(-COLS).map(function (it) { return it.label + ' ' + it.src + ' ' + (it.poster || ''); }).join(' ');
-    for (var i = 0; i < spare; i++) box.appendChild(filler(i === 0 ? fillText : 'AI-generated. Labelled as such wherever it runs.', ar, near));
+    for (var i = 0; i < spare; i++) box.appendChild(filler(i === 0 ? fillText : '', ar, near));
     var cnt = $('vc-' + key);
     if (cnt) cnt.textContent = list.length + (list.length === 1 ? ' clip' : ' clips');
     return list.length;
@@ -175,7 +174,7 @@
     items.forEach(function (x) {
       var f = el('figure', 'tile');
       var a = el('a'); a.href = x.it.src; a.target = '_blank'; a.rel = 'noopener';
-      var im = el('img', 'ph'); im.loading = 'lazy'; im.decoding = 'async'; im.src = x.it.thumb; im.alt = x.it.label + ' (AI-generated concept image)';
+      var im = el('img', 'ph'); im.loading = 'lazy'; im.decoding = 'async'; im.src = x.it.thumb; im.alt = x.it.label;
       a.appendChild(im); f.appendChild(a);
       var c = el('figcaption');
       c.appendChild(el('b', null, x.g.label.charAt(0).toUpperCase() + x.g.label.slice(1)));

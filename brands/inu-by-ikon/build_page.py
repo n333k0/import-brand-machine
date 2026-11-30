@@ -12,7 +12,7 @@ def lock(): return '<div class="lock"><span class="inu">INU</span><span class="b
 body = ''
 vids = sorted(glob.glob('videos/*.mp4'))
 if vids:
-    body += '<section><h2>Videos <span>Test clips, MAGI-2, AI-generated</span></h2><div class="grid vid">'
+    body += '<section><h2>Videos <span>Test clips</span></h2><div class="grid vid">'
     for v in vids:
         name = os.path.basename(v)[3:-4].replace('-', ' ')
         body += f'<figure><video src="{v}" controls playsinline preload="metadata"></video><figcaption><b>{name}</b></figcaption></figure>'

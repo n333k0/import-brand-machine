@@ -49,8 +49,8 @@ footer{{padding:1vw 3vw 9vw;font-size:13px;color:#666}}
 </style></head><body>
 <header><span class="lock"><b>INU</b><i>BY</i><u></u></span>
 <h1>Exploración a partir del tablero</h1>
-<p>Borrador v004. Cada imagen parte de una idea del tablero de Pinterest «INU by Ikon» y la lleva a nuestros productos y nuestro logo: chapitas, cajas, cucha, bálsamo de patitas, afiches con tipografía, stories, vía pública, flash, ángulos y zooms. Todas están generadas con IA; el logo se generó a partir del archivo real como referencia. Tocá una imagen para verla grande.</p></header>
+<p>Borrador v004. Cada imagen parte de una idea del tablero de Pinterest «INU by Ikon» y la lleva a nuestros productos y nuestro logo: chapitas, cajas, cucha, bálsamo de patitas, afiches con tipografía, stories, vía pública, flash, ángulos y zooms. Tocá una imagen para verla grande.</p></header>
 {body}
-<footer>Imágenes generadas con IA · {len(fs)} piezas · se suma a las versiones anteriores, no reemplaza nada.</footer>
+<footer>{len(fs)} piezas · se suma a las versiones anteriores, no reemplaza nada.</footer>
 <script src="../../hub/nav.js" data-pos="bottom" defer></script></body></html>'''
 open('exploracion-v004.html','w').write(html); print('built', len(fs))
