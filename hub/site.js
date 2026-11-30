@@ -130,7 +130,7 @@ window.HUB_SITE = {
    "label": "Heroes v2",
    "group": "tienda",
    "stop": 6,
-   "exists": false
+   "exists": true
   },
   {
    "id": "narrativas-campana",
