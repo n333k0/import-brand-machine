@@ -2,12 +2,12 @@
 import glob, os
 from PIL import Image
 GROUPS = [
- ('Producto con el logo', 'El logo de INU en chapitas, cajas, cucha, bálsamo, bandana y línea de cuidado.', ['01','02','06','07','08','15','17','18','19','35','36']),
- ('Afiches y tipografía', 'Titulares grandes sobre foto, marcos, estrellitas, reseñas, tapa de revista.', ['09','10','13','20','21','33','37','38','31','32']),
- ('Mockups', 'Cómo se vería en la calle, en stories y en un local.', ['11','12','34']),
- ('Fotografía', 'Flash directo, cielo, ángulos y zooms, expresiones, escenas.', ['03','04','05','14','16','22','23','24']),
+ ('Producto con el logo', 'El logo de INU en chapitas, cajas, cucha, bálsamo, bandana y línea de cuidado.', ['01','02','06','07','08','15','17','18','19','35','36','45','46']),
+ ('Afiches y tipografía', 'Titulares grandes sobre foto, marcos, estrellitas, reseñas, tapa de revista.', ['09','10','13','20','21','33','37','38','31','32','44']),
+ ('Mockups', 'Cómo se vería en la calle, en stories y en un local.', ['11','12','34','41','42','43']),
+ ('Fotografía', 'Flash directo, cielo, ángulos y zooms, expresiones, escenas.', ['03','04','05','14','16','22','23','24','47','48']),
 ]
-NOTE = {'01':'Chapita con el logo','02':'Desde adentro de la caja','03':'Flash en el pasto','04':'Flash de noche','05':'Contra el cielo','06':'La cucha INU','07':'Bálsamo de patitas','08':'Packaging','09':'Afiche GUAU','10':'Hora de pasear','11':'Parada de colectivo','12':'Tres stories','13':'Reseña con estrellas','14':'La cena','15':'Cama con logo','16':'Cuatro expresiones','17':'Línea de cuidado','18':'Bandana','19':'Grabado en el herraje','20':'Marco: la vuelta larga','21':'Estrellitas: buen perro','22':'Tres distancias','23':'Flash en la disco','24':'A 40 cm del piso','31':'Del techo a la vereda','32':'¿Y con las manos qué hacés?','33':'Votá tu barrio','34':'Cartel en la avenida','35':'Pop-up en un local','36':'Bolsa de tela','37':'Tapa de revista','38':'Navidad'}
+NOTE = {'01':'Chapita con el logo','02':'Desde adentro de la caja','03':'Flash en el pasto','04':'Flash de noche','05':'Contra el cielo','06':'La cucha INU','07':'Bálsamo de patitas','08':'Packaging','09':'Afiche GUAU','10':'Hora de pasear','11':'Parada de colectivo','12':'Tres stories','13':'Reseña con estrellas','14':'La cena','15':'Cama con logo','16':'Cuatro expresiones','17':'Línea de cuidado','18':'Bandana','19':'Grabado en el herraje','20':'Marco: la vuelta larga','21':'Estrellitas: buen perro','22':'Tres distancias','23':'Flash en la disco','24':'A 40 cm del piso','31':'Del techo a la vereda','32':'¿Y con las manos qué hacés?','33':'Votá tu barrio','34':'Cartel en la avenida','35':'Pop-up en un local','36':'Bolsa de tela','37':'Tapa de revista','38':'Navidad','41':'Story: ya salimos','42':'Story: La Boca','43':'Story: la vuelta larga','44':'Afiche de fichas','45':'Desodorante de patitas','46':'Piloto de lluvia','47':'Flash: cinco perros','48':'Flash: ramo de correas'}
 fs = {os.path.basename(f)[:2]: f for f in sorted(glob.glob('pinterest/[0-9]*.png'))}
 os.makedirs('pinterest/_thumbs', exist_ok=True)
 body = ''; used = set()
@@ -40,7 +40,7 @@ p{{max-width:62ch;margin:.9em 0 0;font-size:15px;line-height:1.5;color:#444}}
 section{{padding:2.4vw 3vw .6vw}}h2{{font-family:Futura,Jost,sans-serif;font-size:clamp(20px,1.9vw,30px);margin:0 0 1em;font-weight:700;display:flex;align-items:baseline;gap:1em;flex-wrap:wrap}}h2 span{{font-family:Poppins,sans-serif;font-size:13px;font-weight:400;color:#666}}
 .grid{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1vw}}
 @media(max-width:900px){{.grid{{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}section,header{{padding-left:16px;padding-right:16px}}}}
-figure{{margin:0;min-width:0}}figure img{{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#ddd}}
+figure{{margin:0;min-width:0}}figure img{{width:100%;display:block;aspect-ratio:4/5;object-fit:contain;border-radius:10px;background:#ddd}}
 figcaption{{display:flex;justify-content:space-between;gap:1em;font-size:12px;padding:.7em 0 1.4em}}figcaption span{{color:#666;text-align:right}}
 footer{{padding:1vw 3vw 9vw;font-size:13px;color:#666}}
 </style></head><body>

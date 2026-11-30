@@ -178,7 +178,7 @@ window.HUB_SITE = {
    "label": "Competencia",
    "group": "negocio",
    "stop": 7,
-   "exists": false
+   "exists": true
   },
   {
    "id": "herramientas",

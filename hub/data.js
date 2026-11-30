@@ -678,6 +678,16 @@ window.HUB = {
     "h": 1350,
     "aspect": 0.8,
     "duration": 20.1
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/reel-03-flash-y-escenas.mp4",
+    "label": "flash y escenas",
+    "kind": "Reel con música",
+    "n": "03",
+    "w": 1080,
+    "h": 1350,
+    "aspect": 0.8,
+    "duration": 18.0
    }
   ],
   "influencer": [
@@ -1018,6 +1028,96 @@ window.HUB = {
      "x": 0,
      "y": 56
     }
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-21-cielo-nudo.mp4",
+    "label": "cielo nudo",
+    "kind": "Animated still",
+    "n": "21",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-22-cucha.mp4",
+    "label": "cucha",
+    "kind": "Animated still",
+    "n": "22",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.801,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1558,
+     "x": 0,
+     "y": 52
+    }
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-23-flash-pasto.mp4",
+    "label": "flash pasto",
+    "kind": "Animated still",
+    "n": "23",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.7761,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1608,
+     "x": 0,
+     "y": 56
+    },
+    "start": 0.1,
+    "poster": "hub/posters/anim-23-flash-pasto.jpg"
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-24-flash-disco.mp4",
+    "label": "flash disco",
+    "kind": "Animated still",
+    "n": "24",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.75,
+    "duration": 5.2,
+    "start": 0.78,
+    "poster": "hub/posters/anim-24-flash-disco.jpg"
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-25-caja-pov.mp4",
+    "label": "caja pov",
+    "kind": "Animated still",
+    "n": "25",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8041,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1552,
+     "x": 0,
+     "y": 56
+    }
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/anim-26-a-40-cm.mp4",
+    "label": "a 40 cm",
+    "kind": "Animated still",
+    "n": "26",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.75,
+    "duration": 5.2,
+    "start": 0.42,
+    "poster": "hub/posters/anim-26-a-40-cm.jpg"
    }
   ]
  },
