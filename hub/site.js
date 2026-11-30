@@ -74,7 +74,7 @@ window.HUB_SITE = {
    "label": "Más narrativas",
    "group": "marca",
    "stop": 3,
-   "exists": false
+   "exists": true
   },
   {
    "id": "imagenes",
@@ -101,12 +101,28 @@ window.HUB_SITE = {
    "exists": true
   },
   {
+   "id": "feeds",
+   "href": "brands/inu-by-ikon/feeds-v001.html",
+   "label": "Feeds de Instagram (12 perfiles)",
+   "group": "contenido",
+   "stop": 5,
+   "exists": true
+  },
+  {
    "id": "campanas",
    "href": "brands/inu-by-ikon/campanas-v001.html",
    "label": "Campañas",
    "group": "contenido",
    "stop": 5,
    "exists": true
+  },
+  {
+   "id": "heroes",
+   "href": "brands/inu-by-ikon/heroes-v001.html",
+   "label": "Heroes y headers web",
+   "group": "tienda",
+   "stop": 6,
+   "exists": false
   },
   {
    "id": "campanas-graficas",
