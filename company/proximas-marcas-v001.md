@@ -73,11 +73,11 @@ Puntaje = suma de (puntos ÷ 5 × peso). Los puntos son un juicio nuestro sobre 
 | **Encaje con nuestro diseño** | 10 | Color, textil y caja: lo que sabemos hacer | Algo de superficie para diseñar | Commodity |
 | **Recompra** | 10 | Consumible o coleccionable | Segundo color o accesorio | Una compra en años |
 
-En [tools/puntaje-producto](../tools/puntaje-producto.html) se está armando una herramienta para puntuar productos; cuando esté publicada, este ranking se recalcula ahí y se anota cualquier diferencia.
+La herramienta [Puntaje de producto](../tools/puntaje-producto.html) usa otra rúbrica (siete criterios, con el margen calculado por el modelo de la calculadora) y ordena distinto: guantes de asado 67, cortina mosquitera 51 y bolso matero 51, con INU en 70. La diferencia está en el margen: la herramienta puntúa el bolso solo, a su precio de categoría y por courier, y le da 1,6 sobre 10; acá puntuamos el set de bolso y porta termo a ARS 69.000 y por mar. Si el set no sostiene ese precio, el asado pasa adelante. Se comprueba con una puerta falsa de precio para el set antes de pedir muestras, en junio de 2027.
 
 *Fuente*
 
-[Hub · productos](../index.html#products) Propuesta nuestra
+[Hub · productos](../index.html#otras) Propuesta nuestra
 
 *02*
 
@@ -125,7 +125,7 @@ El puntaje ordena, no decide. Tres productos con buen puntaje no tienen página 
 
 *Fuente*
 
-[Hub · productos](../index.html#products) · [Caso asado](../brands/asado-kit/caso-asado-v001.html) Propuesta nuestra Estimado R03 y R04 son research/03-product-opportunities.md y research/04-ad-library-and-more-products.md. Los precios de Mercado Libre vienen de fragmentos de buscador y la cantidad de vendedores no está contada.
+[Hub · productos](../index.html#otras) · [Caso asado](../brands/asado-kit/caso-asado-v001.html) Propuesta nuestra Estimado R03 y R04 son research/03-product-opportunities.md y research/04-ad-library-and-more-products.md. Los precios de Mercado Libre vienen de fragmentos de buscador y la cantidad de vendedores no está contada.
 
 *03*
 
@@ -413,7 +413,7 @@ La defendemos como hermana de INU, sin presupuesto propio: 100 collares de prueb
 
 *Fuente*
 
-[Hub · productos](../index.html#products) · [Caso asado · sourcing](../brands/asado-kit/caso-asado-v001.html#sourcing) · [Caso asado · marca](../brands/asado-kit/caso-asado-v001.html#marca) · [GTM · fórmulas](../brands/inu-by-ikon/gtm-v001.html#numeros) · [Calculadora](../tools/calculadora.html) Estimado A confirmar con despachante Costo puesto por courier = (FOB + kg × US$ 10) × 1,23 × 1,21; por mar = (FOB + flete y gastos repartidos) × 1,23. Derechos de 20% supuestos para todos, sin verificar. Pesos y precios propios: estimados. Ningún nombre fue chequeado en INPI.
+[Hub · productos](../index.html#otras) · [Caso asado · sourcing](../brands/asado-kit/caso-asado-v001.html#sourcing) · [Caso asado · marca](../brands/asado-kit/caso-asado-v001.html#marca) · [GTM · fórmulas](../brands/inu-by-ikon/gtm-v001.html#numeros) · [Calculadora](../tools/calculadora.html) Estimado A confirmar con despachante Costo puesto por courier = (FOB + kg × US$ 10) × 1,23 × 1,21; por mar = (FOB + flete y gastos repartidos) × 1,23. Derechos de 20% supuestos para todos, sin verificar. Pesos y precios propios: estimados. Ningún nombre fue chequeado en INPI.
 
 *04*
 
@@ -440,6 +440,8 @@ Tiene el puntaje más alto entre las marcas nuevas. La compradora es la matera d
 La demanda paga está probada y el caso ya está investigado. Va tercera por tres razones: por aéreo el par deja 6%, hay una pregunta regulatoria abierta sobre un producto de seguridad y su fecha natural es junio. Con muestras en octubre y barco en febrero llega bien al Día del Padre de 2028.
 
 Esto adelanta tres meses el calendario del GTM, que pone la investigación de la marca 2 entre septiembre y noviembre y la decisión en diciembre de 2027. Lo adelantamos solo si INU pasó el Gate 2 con CAC de ARS 12.000 o menos y si hay una tercera persona en operación. Si no, la marca 2 queda donde la puso el GTM y sale para el Día del Amigo de 2028, después del asado.
+
+El orden es discutible y lo dejamos dicho: el caso del asado lo llama «Marca #2» y la herramienta de puntaje pone a los guantes 16 puntos arriba del bolso. Nuestro argumento a favor del mate es la clienta compartida y la falta de trámites; el argumento en contra es que su margen depende de vender un set de ARS 69.000 que nadie validó.
 
 *Fuente*
 

@@ -843,7 +843,7 @@ Nada de esto es asesoramiento: son las preguntas para quien corresponde.
 
 *Fuente*
 
-[GTM · Legal y administrativo](../brands/inu-by-ikon/gtm-v001.html#legal) · [Hub · reglas de importación](../index.html#import) · [Caso asado · riesgos](../brands/asado-kit/caso-asado-v001.html#riesgos) A confirmar con despachante A confirmar con contador A confirmar con abogado
+[GTM · Legal y administrativo](../brands/inu-by-ikon/gtm-v001.html#legal) · [Hub · reglas de importación](../index.html#importacion) · [Caso asado · riesgos](../brands/asado-kit/caso-asado-v001.html#riesgos) A confirmar con despachante A confirmar con contador A confirmar con abogado
 
 *09*
 
@@ -921,7 +921,7 @@ Doce salen de anunciantes que ya vimos en la Biblioteca de Anuncios de Meta, pa�
 
 *Fuente*
 
-[Caso asado · la búsqueda](../brands/asado-kit/caso-asado-v001.html#busqueda) · [Hub · productos](../index.html#products) Verificado No lo sabemos todavía Leímos el texto de los avisos, no los videos: que usen estilo UGC queda sin verificar.
+[Caso asado · la búsqueda](../brands/asado-kit/caso-asado-v001.html#busqueda) · [Hub · productos](../index.html#otras) Verificado No lo sabemos todavía Leímos el texto de los avisos, no los videos: que usen estilo UGC queda sin verificar.
 
 *El mensaje*
 
@@ -1044,7 +1044,7 @@ Los dos cuestan poco y difieren del calendario del GTM.
 
 ### ¿Confirmamos mate como marca 2 y asado como marca 3, y que nada nuevo empieza antes del 31 de mayo?
 
-El caso del asado está titulado «Marca #2»; acá proponemos otro orden y explicamos por qué.
+El caso del asado está titulado «Marca #2» y la herramienta de puntaje pone a los guantes arriba del bolso (67 contra 51). Acá proponemos mate primero por la clienta compartida, y decimos qué lo daría vuelta.
 
 *Fuente*
 

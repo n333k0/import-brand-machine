@@ -54,7 +54,7 @@ Abrí todas las pestañas antes de empezar. En el celular las tablas se deslizan
 |---|---|---|---|
 | 0–1 | La portada del hub | Hub | «Importamos un producto, le ponemos marca y lo vendemos con contenido propio. La primera marca es una correa de diseño. Todavía no compramos nada.» |
 | 1–3 | INU: nombre, imágenes y los tres videos | Hub · INU y videos | Mostrar dos imágenes y un video. Decir antes de que pregunte: «todo esto es IA; las muestras llegan cerca del 20 de diciembre». |
-| 3–5 | El launch kit: logo, caja, tienda | Hub · launch kit | «Esto es lo que sabemos hacer mejor que un importador.» No detenerse en opciones de logo. |
+| 3–5 | El launch kit: logo, caja, tienda | Launch kit | «Esto es lo que sabemos hacer mejor que un importador.» No detenerse en opciones de logo. |
 | 5–8 | Los números por unidad | GTM · unit economics y la calculadora | Primer número: US$ 13,99. Segundo: ARS 1.785. «El costo salió el doble de lo que pensábamos y lo encontramos antes de comprar.» Mover el precio a 75.000 en la calculadora. |
 | 8–10 | Contra quién compite el precio | Validación de precio | «Hay tres marcas entre 43 y 64 mil. Ninguna vende el kit.» Y cómo lo probamos antes de pedir stock. |
 | 10–12 | Las cinco palancas y la caja | Plan · números y caja | Tercer número: US$ 29.000 en septiembre. «El presupuesto dice 15 mil; la caja que hay que tener es casi el doble.» |
@@ -435,7 +435,7 @@ US$ 3.000 FOB y 50 kg por envío · lote 1: 2 × 43,4 kg y US$ 832
 
 **Dónde está:**
 
-[Hub · reglas de importación](../index.html#import) · [GTM · Importación](../brands/inu-by-ikon/gtm-v001.html#operaciones)
+[Hub · reglas de importación](../index.html#importacion) · [GTM · Importación](../brands/inu-by-ikon/gtm-v001.html#operaciones)
 
 **Cómo y cuándo se verifica:**
 
@@ -535,7 +535,7 @@ Seña el 11 de enero: parte de US$ 1.664 de FOB
 
 **Dónde está:**
 
-[Hub · reglas de importación](../index.html#import)
+[Hub · reglas de importación](../index.html#importacion)
 
 **Cómo y cuándo se verifica:**
 
@@ -875,7 +875,7 @@ No. Todo lo que hay hoy, 36 imágenes y 3 clips, está hecho con IA. Las fotos d
 
 **Dónde está:**
 
-[Hub · imágenes](../index.html#images)
+[Hub · imágenes](../index.html#contenido)
 
 **Cómo y cuándo se verifica:**
 
