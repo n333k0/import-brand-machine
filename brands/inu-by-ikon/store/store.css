@@ -86,18 +86,25 @@ button,input,select{font:inherit;color:inherit}
 
 .ph.cq{container-type:inline-size}
 
-/* home hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:var(--gap);padding:0 var(--g)}
-.hero .blk{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;min-height:calc(100svh - var(--hh) - 2.6rem - var(--gap)*2)}
-.hero h1{font-size:21cqw;line-height:.93}
-.hero h1.ct{font-size:23cqw;line-height:.92;margin-left:-.05em}
-.hero__sub{font-size:clamp(1rem,2.5cqw,1.5rem);max-width:34em;margin-bottom:1.3rem;font-weight:500}
-.hero__meta{font-size:.82rem;font-weight:500;margin-top:1rem}
-.hero .ph{min-height:100%}
+/* home hero: the first screen always fits. Height = viewport − bar − header − 24px;
+   type is capped by both width (cqw) and height (svh); the CTA keeps ≥96px to the bottom edge
+   (the hub nav pill sits bottom-centre). The photo is absolutely placed so it never sets the height. */
+.hero{--top:calc(var(--hh) + 2.06rem);display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:var(--gap);padding:0 var(--g);
+  height:calc(100svh - var(--top) - 24px);min-height:22rem}
+.hero .blk{display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem;min-height:0;overflow:hidden;
+  padding:clamp(1.4rem,min(5.5cqw,6svh),5rem) clamp(1.4rem,6cqw,5rem) max(clamp(1.4rem,min(5.5cqw,6svh),5rem),calc(96px - 24px - 1.9rem))}
+.hero h1{font-size:min(19cqw,12.5svh);line-height:.93}
+.hero h1.ct{font-size:min(23cqw,20svh);line-height:.92;margin-left:-.05em}
+.hero__sub{font-size:clamp(.95rem,min(2.4cqw,2.3svh),1.5rem);max-width:34em;margin-bottom:min(1.3rem,2svh);font-weight:500}
+.hero__meta{font-size:.82rem;font-weight:500;margin-top:min(1rem,1.6svh)}
+.hero .ph{position:relative;min-height:0}
+.hero .ph img{position:absolute;inset:0;object-position:var(--op,50% 30%)}
 @media (max-width:860px){
-  .hero{grid-template-columns:minmax(0,1fr)}
-  .hero .blk{min-height:0;gap:1.4rem}
-  .hero .ph{aspect-ratio:4/5}
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(9rem,1fr);height:auto;min-height:calc(100svh - var(--top) - 24px)}
+  .hero .blk{gap:1rem;padding:1.5rem 1.4rem 1.4rem}
+  .hero h1{font-size:min(17cqw,8.6svh)}
+  .hero h1.ct{font-size:min(21cqw,11svh)}
+  .hero .ph{aspect-ratio:auto}
 }
 .facts .card b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(1.7rem,2.6vw,3.2rem);line-height:1;margin-bottom:.5rem}
 
@@ -336,7 +343,7 @@ button,input,select{font:inherit;color:inherit}
 .t-futura body{--body:Futura,'Jost','League Spartan',sans-serif;--disp:Futura,'Jost','League Spartan',sans-serif;--camp:Futura,'Jost','League Spartan',sans-serif}
 .t-futura .d{font-weight:500;text-transform:lowercase;letter-spacing:-.012em;line-height:1.02}
 .t-futura .ct{font-weight:500;text-transform:lowercase;letter-spacing:-.012em;line-height:1}
-.t-futura .hero h1.ct{font-size:27cqw;line-height:.9;margin-left:-.04em}
+.t-futura .hero h1.ct{font-size:min(27cqw,21svh);line-height:.9;margin-left:-.04em}
 .t-futura .chip,.t-futura .lbl,.t-futura .ft h4,.t-futura .bar,.t-futura .tagl,.t-futura .tease figcaption,.t-futura .capt{text-transform:uppercase;letter-spacing:.16em}
 .t-futura .tease figcaption b{letter-spacing:.02em;text-transform:lowercase;font-weight:500;font-size:1.15rem}
 .t-futura .btn,.t-futura .hdr__nav{text-transform:lowercase;letter-spacing:.04em;font-weight:500}

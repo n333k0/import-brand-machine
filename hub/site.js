@@ -117,6 +117,30 @@ window.HUB_SITE = {
    "exists": true
   },
   {
+   "id": "tiendas-v2",
+   "href": "brands/inu-by-ikon/store-v2/index.html",
+   "label": "Más tiendas (con video)",
+   "group": "tienda",
+   "stop": 6,
+   "exists": false
+  },
+  {
+   "id": "narrativas-campana",
+   "href": "brands/inu-by-ikon/narrativas-campana-v001.html",
+   "label": "Narrativas en modo campaña: manifiestos y guiones",
+   "group": "marca",
+   "stop": 3,
+   "exists": true
+  },
+  {
+   "id": "diseno-grafico-v2",
+   "href": "brands/inu-by-ikon/diseno-grafico-v002.html",
+   "label": "Diseño gráfico v2: perros que hablan, cintas, reseñas",
+   "group": "contenido",
+   "stop": 5,
+   "exists": false
+  },
+  {
    "id": "heroes",
    "href": "brands/inu-by-ikon/heroes-v001.html",
    "label": "Heroes y headers web",
