@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validación de precio · INU by ikon</title>
+<meta name="description" content="Análisis de validación de precio para El Kit y la correa de INU: escalera competitiva, ingreso, cuotas, plan de test y lector de resultados.">
+<link rel="stylesheet" href="../hub/hub.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+
+<header class="tm">
+  <nav class="tm-row" aria-label="Herramientas">
+    <a class="home" href="index.html">Tablero</a>
+    <a href="calculadora.html">Calculadora</a>
+    <a href="validacion-precio.html" aria-current="page">Validación de precio</a>
+    <a href="puntaje-producto.html">Puntaje de producto</a>
+    <span class="sep"></span>
+    <a href="#escalera">Escalera</a>
+    <a href="#ingreso">Ingreso</a>
+    <a href="#cuotas">Cuotas</a>
+    <a href="#plan">Plan de test</a>
+    <a href="#lector">Lector de resultados</a>
+    <a href="#reglas">Reglas</a>
+    <a href="#fuentes">Fuentes</a>
+  </nav>
+</header>
+
+<main>
+<section class="ph">
+  <div class="meta"><span class="pill accent">Herramienta 02</span><span class="pill">INU · El Kit y la correa</span><span class="pill warn">Hipótesis hasta que haya datos propios</span></div>
+  <h1>Validación de precio</h1>
+  <p class="sub">El plan propone ARS 68.000 por El Kit y ARS 45.000 por la correa. Acá está contra qué compiten esos números, cuánto pesan en el bolsillo de quien los paga, qué cuestan las cuotas y cómo probarlos con gente real antes de pedir stock.</p>
+  <p class="aviso"><b>Lo que hoy se sabe y lo que falta.</b> Los precios de competidores son de páginas públicas vistas el 30-11-2026 o de la investigación del proyecto, y cada uno dice cuál. Mercado Libre bloquea la lectura automática: sus cifras vienen de fragmentos de buscador y están marcadas. No hay todavía ninguna respuesta de clientes; la sección "Lector de resultados" trae datos de ejemplo inventados para mostrar cómo se lee.</p>
+</section>
+
+<!-- a -->
+<section class="sec" id="escalera">
+  <div class="sh"><h2>Escalera de precios</h2><p>Correas y sets comparables, de la genérica a la importada. Las de afuera están convertidas al tipo de cambio de abajo, sin flete ni impuestos: sirven de referencia de posicionamiento, nadie las paga a ese precio acá.</p></div>
+  <div class="c">
+    <div class="btns noprint" style="align-items:center;margin-bottom:1rem;gap:.8rem 1.2rem">
+      <span class="nw"><label class="label" for="fxU">ARS por USD</label><input class="num" id="fxU" type="number" value="1630" min="1" step="5"></span>
+      <span class="nw"><label class="label" for="fxE">ARS por EUR</label><input class="num" id="fxE" type="number" value="1825" min="1" step="5"></span>
+      <span class="src">Banco Nación, billete vendedor, 30-11-2026.</span>
+    </div>
+    <div id="ladder" role="img" aria-label="Escalera de precios en pesos: de la correa genérica de Mercado Libre a los sets importados, con INU marcado en azul"></div>
+    <div class="lg" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.6rem">
+      <div><i style="background:#7B93FF"></i><span>INU, precio propuesto</span></div>
+      <div><i style="background:#2A2A2A"></i><span>Verificado en la página</span></div>
+      <div><i style="background:#9A9A9A"></i><span>Sin verificar o fragmento</span></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:var(--gap)">
+    <div class="c"><h3>Qué muestra</h3><p>El hueco que describía la investigación (con diseño, ARS 35–60 mil) ya tiene vecinos: Hund a 43.560, Puppis M-Pets a 43.000 y WAF a 64.200 venden correas manos libres con marca. La correa de INU a 45.000 entra en el medio de ese grupo, no sola.</p></div>
+    <div class="c"><h3>Dónde queda El Kit</h3><p>A 68.000 queda arriba de WAF (una pieza, 64.200) y debajo de Zee.Dog manos libres (85.500 a 99.800, una pieza). Armar el equivalente en Zee.Dog, correa manos libres más portabolsitas de 20.500, cuesta desde ARS 106.000. El Kit trae tres piezas y caja por 36% menos.</p></div>
+    <div class="c"><h3>Lo que falta mirar a mano</h3><p>Cantidad de vendedores y ventas en Mercado Libre para "correa manos libres" y "correa soga", el precio de Mambo y de otras marcas artesanales, y si Zee.Dog manos libres tiene stock real: una de las dos tiendas no lo dejaba claro.</p></div>
+  </div>
+  <div class="c" style="margin-top:var(--gap)">
+    <h3>Los puntos, con su fuente</h3>
+    <div class="tw"><table class="t wrap" id="tLadder"></table></div>
+  </div>
+</section>
+
+<!-- b -->
+<section class="sec" id="ingreso">
+  <div class="sh"><h2>El precio contra el ingreso</h2><p>Una cuenta gruesa para saber si el precio es una compra impulsiva, un regalo pensado o un lujo. Los ingresos son promedios públicos, de meses distintos y sin ajustar por inflación a noviembre: sirven para el orden de magnitud y nada más.</p></div>
+  <div class="split" style="grid-template-columns:minmax(0,4fr) minmax(0,8fr)">
+    <div class="c">
+      <h3>Precio a evaluar</h3>
+      <div class="f"><label for="pInc">Precio</label><span class="nw"><input class="num wide" id="pInc" type="number" value="68000" step="500" min="0"><i>ARS</i></span><input type="range" id="pIncR" min="20000" max="120000" step="500" value="68000" aria-label="Precio a evaluar"></div>
+      <div class="seg" id="pIncSeg" style="margin-top:.6rem"><button type="button" data-v="45000">Correa 45.000</button><button type="button" data-v="68000" aria-pressed="true">Kit 68.000</button><button type="button" data-v="75000">Kit 75.000</button></div>
+      <p style="margin-top:1rem" id="incTxt"></p>
+    </div>
+    <div class="c">
+      <h3>Qué parte de un mes representa <small>estimación gruesa</small></h3>
+      <div class="tw"><table class="t" id="tInc"></table></div>
+      <p class="src" style="margin-top:.8rem">Segmento objetivo del plan: dueños de perro de CABA y GBA norte que compran diseño, que por ingreso individual caen en los deciles 9 y 10. Para ese grupo El Kit ronda entre 2% y 4% de un ingreso mensual: pesa como una cena para dos con vino, y entra en la categoría de regalo que se decide en un día. Para el salario registrado promedio pesa parecido; para el ingreso individual promedio, el doble.</p>
+    </div>
+  </div>
+</section>
+
+<!-- c -->
+<section class="sec" id="cuotas">
+  <div class="sh"><h2>Precios psicológicos y cuotas</h2><p>Cómo se ve cada precio en la vidriera y qué deja después de pagarle la financiación a Mercado Pago. La contribución sale del modelo de la calculadora.</p></div>
+  <div class="c noprint" style="margin-bottom:var(--gap)">
+    <div class="btns" style="align-items:center;gap:.8rem 1.4rem">
+      <div class="seg acc" id="prodSeg"><button type="button" data-v="kit" aria-pressed="true">El Kit</button><button type="button" data-v="correa">Correa sola</button><button type="button" data-v="calc">Lo cargado en la calculadora</button></div>
+      <span class="nw"><label class="label" for="shareC">Órdenes que pagan en cuotas</label><input class="num" id="shareC" type="number" value="50" min="0" max="100" step="5"><i>%</i></span>
+      <span class="nw"><label class="label" for="c3">Costo 3 cuotas</label><input class="num" id="c3" type="number" value="10.49" min="0" step="0.1"><i>%</i></span>
+      <span class="nw"><label class="label" for="c6">Costo 6 cuotas</label><input class="num" id="c6" type="number" value="18.69" min="0" step="0.1"><i>%</i></span>
+    </div>
+    <p class="src" style="margin-top:.7rem" id="prodNota"></p>
+  </div>
+  <div class="c">
+    <h3>Precio, cuota y lo que queda <small>ARS por unidad, antes de pauta</small></h3>
+    <div class="tw"><table class="t" id="tPsy"></table></div>
+    <p class="src" style="margin-top:.8rem">"Con cuotas" descuenta el costo de la financiación solo sobre la parte de las órdenes que la usa. La parte de órdenes en cuotas es un supuesto: no hay datos propios. Los costos de 3 y 6 cuotas son los publicados por Mercado Pago para link de pago, sin fecha de vigencia y más impuestos.</p>
+  </div>
+  <div class="grid g3" style="margin-top:var(--gap)">
+    <div class="c"><h3>Las cuotas no están en el plan</h3><p>El plan promete 3 cuotas sin interés en El Kit y carga 6,5% de cobro. Mercado Pago publica 6,29% solo por cobrar al instante; las 3 cuotas suman 10,49% más. Si todas las órdenes las usaran, El Kit a 68.000 dejaría ARS 9.322 en vez de 16.455, y con CAC medio perdería plata.</p></div>
+    <div class="c"><h3>Cómo se escribe el precio</h3><p>"3 cuotas de ARS 22.667" compite con la correa de Zee.Dog y se lee más liviano que 68.000. "ARS 64.600 por transferencia" (5% menos) le cuesta al negocio menos que las cuotas: 3.400 contra 7.133. Conviene mostrar las dos cosas y empujar la transferencia.</p></div>
+    <div class="c"><h3>Terminaciones</h3><p>En este rango las tiendas locales usan precios redondos o terminados en 900 y 500 (43.560, 64.200, 85.500, 99.800). 68.000 se lee honesto y de marca; 69.900 suma ARS 1.291 de contribución por kit y sigue debajo de 70 mil. 74.900 es la versión del test de ARS 75.000.</p></div>
+  </div>
+</section>
+
+<!-- d -->
+<section class="sec" id="plan">
+  <div class="sh"><h2>Plan de validación, listo para correr</h2><p>Tres pruebas de menor a mayor compromiso. La primera sale gratis con la audiencia de ikon; la segunda es la que decide el precio.</p></div>
+  <div class="grid g2">
+    <div class="c">
+      <h3>1 · Van Westendorp <small>4 preguntas · historias de Instagram o formulario</small></h3>
+      <p>Mostrá primero una foto del kit con sus tres piezas y la caja, y una línea: "Correa de soga que se cruza al cuerpo, portabolsitas y porta rastreador, en caja de regalo". Después las cuatro preguntas, cada una con respuesta numérica abierta.</p>
+      <pre class="copy">1. ¿A qué precio te parecería tan barato que dudarías de la calidad?
+2. ¿A qué precio te parecería una buena compra, una oportunidad?
+3. ¿A qué precio te empezaría a parecer caro, pero igual lo pensarías?
+4. ¿A qué precio te parecería tan caro que ni lo considerarías?
+
+Cierre: ¿Tenés perro? (sí / no) · ¿Lo comprarías para vos o para regalar?</pre>
+      <ul class="d" style="margin-top:.8rem">
+        <li>En historias: una historia por pregunta con el sticker de pregunta, en ese orden. En formulario: campos numéricos, sin rangos sugeridos.</li>
+        <li>Hacen falta 60 respuestas completas para ver las curvas y 100 o más para confiar en el rango. Usá solo las de quienes tienen perro.</li>
+        <li>Descartá respuestas desordenadas (si "caro" es menor que "oportunidad").</li>
+        <li>Repetilo para la correa sola con otra tanda de gente: quien vio el precio del kit ya quedó anclado.</li>
+      </ul>
+    </div>
+    <div class="c">
+      <h3>2 · Puerta falsa con tres precios <small>lista de espera con precio a la vista</small></h3>
+      <p>Tres copias de la misma página de pre-venta, idénticas salvo el precio: <b>ARS 62.000</b>, <b>ARS 68.000</b> y <b>ARS 75.000</b> (los tres precios de escenario del plan). El botón dice "Reservar mi kit a este precio"; al tocarlo se pide el mail y se avisa que la tanda sale en febrero y que nadie paga hoy.</p>
+      <ul class="d" style="margin-top:.6rem">
+        <li>Tráfico pago repartido en partes iguales, mismos avisos y misma audiencia para las tres. Cada persona ve un solo precio.</li>
+        <li>Se mide reservas ÷ visitas por celda. Lo que decide es la contribución por visita: tasa de reserva × lo que deja el kit a ese precio.</li>
+        <li>A todos los anotados se les respeta el precio más bajo cuando abra la venta, y se les dice.</li>
+        <li>Avisos con contenido hecho con IA: llevan la etiqueta de contenido generado con IA de Meta.</li>
+      </ul>
+      <h3 style="margin-top:1.2rem">Cuántas visitas necesita cada celda</h3>
+      <div class="f"><label for="ssP">Tasa de reserva esperada en la celda de referencia</label><span class="nw"><input class="num" id="ssP" type="number" value="8" min="0.1" max="90" step="0.5"><i>%</i></span><input type="range" id="ssPR" min="1" max="30" step="0.5" value="8" aria-label="Tasa de reserva esperada"></div>
+      <div class="f"><label for="ssD">Diferencia que querés poder leer (relativa)</label><span class="nw"><input class="num" id="ssD" type="number" value="35" min="5" max="90" step="5"><i>%</i></span><input type="range" id="ssDR" min="10" max="80" step="5" value="35" aria-label="Diferencia relativa a detectar"></div>
+      <div class="f"><label for="ssC">Costo por visita</label><span class="nw"><input class="num" id="ssC" type="number" value="250" min="0" step="10"><i>ARS</i></span><div class="nt">Supuesto sin datos propios. Con la lista de espera y el Instagram de ikon parte de las visitas sale gratis.</div></div>
+      <p id="ssOut" style="margin-top:.8rem"></p>
+      <p class="src" style="margin-top:.6rem">La lógica: dos tasas se distinguen cuando su diferencia es bastante más grande que el ruido de cada una. Visitas por celda ≈ 7,85 × [p₁(1−p₁) + p₂(1−p₂)] ÷ (p₁−p₂)². El 7,85 corresponde a 95% de confianza y 80% de potencia. Diferencias chicas piden muchísimas visitas: por eso conviene separar bien los precios.</p>
+    </div>
+    <div class="c">
+      <h3>3 · Gabor-Granger <small>variante corta, por mail a la lista de espera</small></h3>
+      <p>Mide intención de compra a precios concretos. Sirve cuando ya hay 150 o más anotados y poca plata para tráfico.</p>
+      <pre class="copy">"Si El Kit costara ARS 68.000, ¿lo comprarías?"
+   Sí, seguro · Probablemente · No creo · No
+
+Si responde "Sí, seguro" o "Probablemente": se repite con ARS 75.000 y después 82.000.
+Si responde "No creo" o "No": se repite con ARS 62.000 y después 56.000.</pre>
+      <ul class="d" style="margin-top:.8rem">
+        <li>Contá como compra solo "Sí, seguro", y de esos la mitad: lo declarado siempre supera a lo que se paga.</li>
+        <li>El resultado es una tabla precio → % que compraría. Cargala en el lector de abajo como "conversiones por precio".</li>
+        <li>El orden de los precios siguientes depende de la respuesta; el primero conviene sortearlo entre 62, 68 y 75 mil.</li>
+      </ul>
+    </div>
+    <div class="c g">
+      <h3>Orden y calendario sugerido</h3>
+      <ul class="d">
+        <li><b>Semana 1:</b> Van Westendorp en historias de ikon y en la cuenta de INU. Costo: cero.</li>
+        <li><b>Semanas 2 a 4:</b> puerta falsa con tres precios, con el presupuesto de pauta "lean" del plan (US$ 300 por mes).</li>
+        <li><b>Cuando lleguen las muestras:</b> Gabor-Granger por mail a la lista, ya con fotos reales.</li>
+        <li><b>Antes de pedir el lote 1 (11 de enero):</b> leer todo junto con las reglas de más abajo y fijar el precio de pre-venta.</li>
+      </ul>
+      <p style="margin-top:.8rem">Ninguna de las tres pruebas mide una compra con plata. La primera venta real, con seña en la pre-venta, es la validación que cuenta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- e -->
+<section class="sec" id="lector">
+  <div class="sh"><h2>Lector de resultados</h2><p>Pegá las respuestas y devuelve el rango de precio aceptable, el precio que más factura y el que más margen deja, usando el costo de la calculadora.</p></div>
+  <div class="c noprint" style="margin-bottom:var(--gap)">
+    <div class="btns" style="align-items:center;gap:.8rem 1.4rem">
+      <div class="seg acc" id="modoSeg"><button type="button" data-v="vw" aria-pressed="true">Van Westendorp</button><button type="button" data-v="cel">Conversiones por precio</button></div>
+      <div class="seg" id="costSeg"><button type="button" data-v="kit" aria-pressed="true">Costo: El Kit</button><button type="button" data-v="correa">Correa sola</button><button type="button" data-v="calc">Calculadora</button></div>
+      <button class="btn" type="button" id="bEj">Cargar ejemplo</button>
+      <button class="btn" type="button" id="bVaciar">Vaciar</button>
+      <span class="pill warn" id="ejPill">Ejemplo inventado: reemplazalo con tus respuestas</span>
+    </div>
+    <p class="src" style="margin-top:.7rem" id="costNota"></p>
+  </div>
+
+  <div id="pVW" class="split">
+    <div class="c">
+      <h3>Respuestas <small>un precio por línea o separados por coma</small></h3>
+      <div class="f" style="grid-template-columns:minmax(0,1fr)"><label for="vw1">1 · Tan barato que dudaría</label><textarea class="num" id="vw1" spellcheck="false"></textarea></div>
+      <div class="f" style="grid-template-columns:minmax(0,1fr)"><label for="vw2">2 · Buena compra</label><textarea class="num" id="vw2" spellcheck="false"></textarea></div>
+      <div class="f" style="grid-template-columns:minmax(0,1fr)"><label for="vw3">3 · Empieza a ser caro</label><textarea class="num" id="vw3" spellcheck="false"></textarea></div>
+      <div class="f" style="grid-template-columns:minmax(0,1fr)"><label for="vw4">4 · Tan caro que ni lo considera</label><textarea class="num" id="vw4" spellcheck="false"></textarea></div>
+      <p class="src" style="margin-top:.5rem">Acepta 45000, 45.000, $45.000 o 45k. Las cuatro listas pueden tener largos distintos.</p>
+    </div>
+    <div class="stack">
+      <div class="grid g4" id="vwFigs"></div>
+      <div class="c"><h3>Curvas <small>% acumulado de respuestas</small></h3><div id="vwChart" role="img" aria-label="Curvas de Van Westendorp"></div>
+        <div class="lg" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div><i style="background:#C4C4C4"></i><span>Demasiado barato</span></div><div><i style="background:#6E6E6E"></i><span>Buena compra</span></div><div><i style="background:#7B93FF"></i><span>Caro</span></div><div><i style="background:#3F57D8"></i><span>Demasiado caro</span></div>
+        </div>
+      </div>
+      <div class="c"><p id="vwTxt"></p></div>
+    </div>
+  </div>
+
+  <div id="pCel" class="split" hidden>
+    <div class="c">
+      <h3>Celdas <small>puerta falsa o Gabor-Granger</small></h3>
+      <div class="tw"><table class="t" id="tCelIn"><thead><tr><th>Precio, ARS</th><th>Visitas</th><th>Reservas</th></tr></thead><tbody></tbody></table></div>
+      <p class="src" style="margin-top:.6rem">Para Gabor-Granger: visitas = personas que respondieron, reservas = las que dijeron "Sí, seguro" (o la mitad, si querés ser prudente).</p>
+    </div>
+    <div class="stack">
+      <div class="grid g3" id="celFigs"></div>
+      <div class="c"><h3>Por celda</h3><div class="tw"><table class="t" id="tCelOut"></table></div></div>
+      <div class="c"><p id="celTxt"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- f -->
+<section class="sec" id="reglas">
+  <div class="sh"><h2>Reglas de decisión</h2><p>Escritas antes de ver los datos, para no acomodar la lectura al precio que uno quiere. Los umbrales de contribución salen del modelo base: ARS 12.378 a 62.000, 16.455 a 68.000 y 21.211 a 75.000 por kit, antes de pauta.</p></div>
+  <div class="c">
+    <div class="rule" style="border-top:0"><b>Si la celda de 75.000 reserva al menos 78% de lo que reserva la de 68.000</b><span>El Kit sale a ARS 74.900. A esa tasa deja la misma plata por visita y cada venta deja 29% más.</span></div>
+    <div class="rule"><b>Si la celda de 75.000 reserva menos de 78% y la de 62.000 no llega a 133% de la de 68.000</b><span>El Kit queda en ARS 68.000 (o 69.900). Es el resultado más probable y no hay que tocar el plan.</span></div>
+    <div class="rule"><b>Si la celda de 62.000 reserva más de 133% de la de 68.000</b><span>La demanda es sensible al precio. Antes de bajar, probá 68.000 con 5% menos por transferencia; bajar a 62.000 con costo de courier deja ARS 12.378 y no paga un CAC medio.</span></div>
+    <div class="rule"><b>Si el techo del rango aceptable de Van Westendorp queda debajo de 62.000</b><span>El Kit de tres piezas por courier no cierra. Se lanza la correa sola a 45.000 con el portabolsitas como agregado, y el kit espera a la importación formal (costo puesto US$ 8,98).</span></div>
+    <div class="rule"><b>Si el punto óptimo de Van Westendorp cae entre 45.000 y 55.000</b><span>La gente está poniéndole precio a una correa. Hay que rehacer la foto y la primera línea para que se vean las tres piezas y la caja, y medir de nuevo antes de tocar el precio.</span></div>
+    <div class="rule"><b>Si más de 20% dice que la correa a 45.000 es "tan barata que dudaría"</b><span>La correa sube a ARS 49.900. Con WAF a 64.200 y Zee.Dog clásica a 46.800–52.500 hay lugar.</span></div>
+    <div class="rule"><b>Si más de la mitad de las órdenes de la pre-venta eligen 3 cuotas</b><span>El precio de lista pasa a 74.900 con 3 cuotas sin interés y 10% menos por transferencia (67.410): quien paga de contado paga lo de hoy y las cuotas se financian solas.</span></div>
+    <div class="rule"><b>Si ninguna celda junta 30 reservas después de 1.000 visitas por celda</b><span>El problema no es el precio. Se cambia el gancho o la audiencia y se repite el test; no se pide stock.</span></div>
+    <div class="rule"><b>Si el proveedor cotiza la correa arriba de US$ 5 FOB</b><span>Volvé a la calculadora con ese costo antes de leer cualquier test: el piso de precio se mueve unos ARS 3.700 por cada dólar de FOB.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="fuentes">
+  <div class="sh"><h2>Fuentes</h2></div>
+  <div class="c src" id="fuentesList"></div>
+</section>
+</main>
+<footer class="ft">Import → Brand → Sell · herramientas · 30-11-2026 · hipótesis para validar, no un pronóstico</footer>
+
+<script src="modelo.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = M.fmt, $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- a · escalera ---------- */
+  /* [nombre, mín, máx, moneda, estado (v verificado · s fragmento/sin verificar · i INU), detalle, fuente, url] */
+  var L = [
+    ['Soga genérica fina · Mercado Libre', 3300, 6830, 'ARS', 's', 'Correa de soga genérica', 'Fragmento de buscador, 30-11-2026', 'https://listado.mercadolibre.com.ar/correa-perro-soga'],
+    ['Correa genérica · Mercado Libre', 12000, 14000, 'ARS', 's', 'Correa común', 'research/03, listados indexados; sin verificar', ''],
+    ['Manos libres genérica · Mercado Libre', 14000, 18301, 'ARS', 's', 'Correa manos libres sin marca', 'Fragmento de buscador, 30-11-2026', 'https://listado.mercadolibre.com.ar/correa-para-perro-manos-libre'],
+    ['Michipichis · set manos libres', 35000, 35000, 'ARS', 'v', 'Set manos libres + portabolsas, en oferta (antes 50.000)', 'Tienda propia, 30-11-2026', 'https://michipichis.mitiendanube.com/'],
+    ['Soga ancha · Mercado Libre', 37000, 46000, 'ARS', 's', 'Correa de soga gruesa', 'research/03, listados indexados; sin verificar', ''],
+    ['Puppis · M-Pets manos libres', 43000, 43000, 'ARS', 'v', 'Gentle Dog manos libres', 'Puppis, 30-11-2026', 'https://www.puppis.com.ar/correa-m-pets-manos-libres-gentle-dog-azul-celeste/p'],
+    ['Hund · CROMA manos libres', 43560, 43560, 'ARS', 'v', '3 cuotas sin interés', 'Tienda propia, 30-11-2026', 'https://www.hundstore.com.ar/perros/paseo1/correas2/manos-libres/'],
+    ['INU · correa manos libres', 45000, 45000, 'ARS', 'i', 'Precio propuesto en el plan', 'gtm-v001', ''],
+    ['Zee.Dog · correa clásica', 46800, 52500, 'ARS', 'v', 'Classic 46.800 (Pet&Co), Skull/Honey 52.500 (Pet Point)', 'Revendedores, 30-11-2026', 'https://www.petandco.com.ar/productos/correa-zee-dog-classic-collection/'],
+    ['Mimados · correa multifunción', 56000, 56000, 'ARS', 's', 'Correa multifunción', 'Fragmento; la página daba error', 'https://www.mimadosandco.com.ar/correas/'],
+    ['WAF · Goofy manos libres 3 en 1', 64200, 64200, 'ARS', 'v', '54.570 por transferencia; 2, 3 o 6 cuotas sin interés', 'Tienda propia, 30-11-2026', 'https://www.wearewaf.com.ar/productos/correa-goofy-manos-libres/'],
+    ['INU · El Kit (3 piezas + caja)', 68000, 68000, 'ARS', 'i', 'Precio propuesto en el plan', 'gtm-v001', ''],
+    ['Wild One · hands-free (EE. UU.)', 48, 48, 'USD', 's', 'US$ 48 convertido; research/01 y fragmento, la página no cargó', 'wildone.com', 'https://wildone.com/products/hands-free-rope-dog-leash'],
+    ['Valka Kukur · BODY (España)', 45, 50, 'EUR', 's', '€45 en research/01, €50 en fragmento; convertido', 'valkakukur.com', 'https://www.valkakukur.com/'],
+    ['Zee.Dog · manos libres', 85500, 99800, 'ARS', 'v', '85.500 Pet Point, 95.700 Pet&Co, Neopro 99.800', 'Revendedores, 30-11-2026', 'https://www.petpoint.com.ar/accesorios/perros6/zee-dog2/correas-handsfree-leash-manos-libres/'],
+    ['Zee.Dog · manos libres + portabolsitas', 106000, 120300, 'ARS', 'v', 'Suma de dos productos: el equivalente más cercano al kit', 'Pet Point, 30-11-2026', 'https://www.petpoint.com.ar/accesorios/perros6/zee-dog2/'],
+    ['Valka Kukur · set VIVID (España)', 110, 115, 'EUR', 'v', '€110–115, convertido', 'valkakukur.com, 30-11-2026', 'https://www.valkakukur.com/leash/vivid']
+  ];
+  var CS = { i: '#7B93FF', v: '#2A2A2A', s: '#9A9A9A' };
+  function toArs(v, m) { return m === 'USD' ? v * (+$('fxU').value || 0) : m === 'EUR' ? v * (+$('fxE').value || 0) : v; }
+  function ladder() {
+    var box = $('ladder'), W = Math.max(280, box.clientWidth), nar = W < 640, lw = nar ? 0 : Math.min(300, W * 0.32), rh = nar ? 40 : 28, top = 22;
+    var rows = L.map(function (d) { return { d: d, lo: toArs(d[1], d[3]), hi: toArs(d[2], d[3]) }; }).sort(function (a, b) { return a.lo - b.lo; });
+    var max = Math.ceil(Math.max.apply(null, rows.map(function (r) { return r.hi; })) / 50000) * 50000, pw = W - lw - 74;
+    var X = function (v) { return lw + v / max * pw; }, H = top + rows.length * rh + 6, o = '';
+    for (var t = 0; t <= max; t += 50000) o += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + top + '" y2="' + (H - 4) + '" stroke="#E9E9E9"/><text x="' + X(t) + '" y="12" font-size="10" fill="#9A9A9A" text-anchor="' + (t === 0 ? 'start' : 'middle') + '">' + (t / 1000) + ' mil</text>';
+    rows.forEach(function (r) { if (r.d[4] === 'i') o += '<line x1="' + X(r.lo) + '" x2="' + X(r.lo) + '" y1="' + top + '" y2="' + (H - 4) + '" stroke="#7B93FF" stroke-dasharray="2 3"/>'; });
+    rows.forEach(function (r, i) {
+      var y = top + i * rh, cy = y + (nar ? 28 : rh / 2), c = CS[r.d[4]], inu = r.d[4] === 'i';
+      var x1 = X(r.lo), x2 = X(r.hi), txt = r.lo === r.hi ? F.n0(r.lo) : F.n0(r.lo) + '–' + F.n0(r.hi);
+      o += '<text x="' + (nar ? 0 : lw - 12) + '" y="' + (nar ? y + 14 : cy + 4) + '" font-size="' + (nar ? 10 : 11) + '" fill="' + (inu ? '#3F57D8' : '#2A2A2A') + '" text-anchor="' + (nar ? 'start' : 'end') + '"' + (inu ? ' font-weight="700"' : '') + '>' + r.d[0] + '</text>';
+      if (x2 - x1 > 3) o += '<rect x="' + x1 + '" y="' + (cy - 3) + '" width="' + (x2 - x1) + '" height="6" rx="3" fill="' + c + '"/>';
+      else o += '<circle cx="' + x1 + '" cy="' + cy + '" r="' + (inu ? 6 : 4) + '" fill="' + c + '"/>';
+      o += '<text x="' + (x2 + (inu ? 10 : 8)) + '" y="' + (cy + 4) + '" font-size="10" fill="' + (inu ? '#3F57D8' : '#6E6E6E') + '">' + txt + '</text>';
+    });
+    box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' + o + '</svg>';
+    var h = '<thead><tr><th>Producto</th><th class="r">Precio en origen</th><th class="r">En ARS</th><th>Estado</th><th>Detalle y fuente</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var d = r.d, org = d[3] === 'ARS' ? 'ARS' : (d[3] === 'USD' ? 'US$ ' : '€ ') + (d[1] === d[2] ? d[1] : d[1] + '–' + d[2]);
+      h += '<tr><td style="color:var(--graphite)">' + d[0] + '</td><td class="r">' + org + '</td><td class="r">' + (r.lo === r.hi ? F.n0(r.lo) : F.n0(r.lo) + '–' + F.n0(r.hi)) + '</td><td>' +
+        (d[4] === 'i' ? '<span class="tg a">propuesto</span>' : d[4] === 'v' ? '<span class="tg k">verificado</span>' : '<span class="tg w">sin verificar</span>') + '</td><td>' + d[5] + '. ' +
+        (d[7] ? '<a class="lnk" href="' + d[7] + '" rel="noopener">' + d[6] + '</a>' : d[6]) + '</td></tr>';
+    });
+    $('tLadder').innerHTML = h + '</tbody>';
+  }
+
+  /* ---------- b · ingreso ---------- */
+  var INC = [
+    ['Decil 10 de ingreso individual, promedio', 3512458, 'EPH 2.º trim. 2026'],
+    ['Salario registrado promedio (RIPTE)', 2022244, 'Septiembre 2026'],
+    ['Decil 9 de ingreso individual, promedio', 1768248, 'EPH 2.º trim. 2026'],
+    ['Canasta básica total, hogar de 4, GBA', 1690000, 'INDEC, octubre 2026'],
+    ['Asalariados registrados, promedio', 1433794, 'EPH 2.º trim. 2026'],
+    ['Decil 8 de ingreso individual, promedio', 1370135, 'EPH 2.º trim. 2026'],
+    ['Ingreso individual promedio', 1094136, 'EPH 2.º trim. 2026']
+  ];
+  function ingreso() {
+    var p = +$('pInc').value || 0, h = '<thead><tr><th>Referencia</th><th>ARS por mes</th><th>El precio es</th><th>Días de ese ingreso</th><th>Dato de</th></tr></thead><tbody>';
+    INC.forEach(function (r) { h += '<tr><td>' + r[0] + '</td><td>' + F.n0(r[1]) + '</td><td><b>' + F.pct1(p / r[1]) + '</b></td><td>' + F.n2(p / (r[1] / 30)).replace(/,(\d)\d$/, ',$1') + '</td><td>' + r[2] + '</td></tr>'; });
+    $('tInc').innerHTML = h + '</tbody>';
+    $('incTxt').innerHTML = 'ARS ' + F.n0(p) + ' es <b>' + F.pct1(p / 2022244) + '</b> de un salario registrado promedio y <b>' + F.pct1(p / 3512458) + '</b> del ingreso promedio del decil más alto. En 3 cuotas son ARS ' + F.n0(p / 3) + ' por mes.';
+  }
+
+  /* ---------- costo según producto ---------- */
+  function stateFor(v) {
+    if (v === 'calc') { var l = M.ls.get(M.KEY); if (l && typeof l === 'object') { var s = M.mk({}); for (var k in l) if (k in M.DEF && typeof l[k] === typeof M.DEF[k]) s[k] = l[k]; return s; } return null; }
+    return M.mk(M.PRESETS[v]);
+  }
+  function describe(s) { var r = M.calc(s); return s.nombre + ': costo puesto ' + F.usd(r.landed) + ' (' + F.ars(r.landedA) + '), costos fijos por unidad ' + F.ars(r.cFijoU) + ', y cada peso de precio deja ' + F.n2(r.k) + ' de contribución. Contribución antes de pauta = ' + F.n2(r.k) + ' × precio − ' + F.n0(r.cFijoU) + '.'; }
+  function contrib(s, p) { return M.calc(M.mk(Object.assign({}, s, { precio: p, feeCuotas: 0 }))).contribU; }
+
+  /* ---------- c · psicológicos y cuotas ---------- */
+  var prodSel = 'kit';
+  var PSY = { kit: [59900, 62000, 64900, 68000, 69900, 74900, 79900], correa: [39900, 42900, 45000, 46900, 49900, 54900] };
+  function psy() {
+    var s = stateFor(prodSel);
+    if (!s) { $('prodNota').textContent = 'Todavía no hay un escenario guardado por la calculadora en este navegador: abrila una vez y volvé.'; s = stateFor('kit'); }
+    else $('prodNota').textContent = describe(s);
+    var base = s.precio, list = PSY[prodSel] || [0.88, 0.94, 1, 1.03, 1.1, 1.18].map(function (m) { return Math.round(base * m / 100) * 100; });
+    var sh = (+$('shareC').value || 0) / 100, c3 = (+$('c3').value || 0) / 100, c6 = (+$('c6').value || 0) / 100;
+    var h = '<thead><tr><th>Precio</th><th>3 cuotas de</th><th>6 cuotas de</th><th>Transferencia −5%</th><th>Contribución sin cuotas</th><th>Con 3 cuotas</th><th>Con 6 cuotas</th><th>Costo de 3 cuotas por orden</th></tr></thead><tbody>';
+    list.forEach(function (p) {
+      var c = contrib(s, p), a = c - sh * c3 * p, b = c - sh * c6 * p, on = p === base;
+      h += '<tr><td' + (on ? ' class="on"' : '') + ' style="color:var(--graphite)">' + F.n0(p) + (on ? ' <span class="tg a">plan</span>' : '') + '</td><td>' + F.n0(p / 3) + '</td><td>' + F.n0(p / 6) + '</td><td>' + F.n0(p * 0.95) + '</td><td>' + F.n0(c) + '</td><td class="' + (a < 0 ? 'neg' : '') + '">' + F.n0(a) + '</td><td class="' + (b < 0 ? 'neg' : '') + '">' + F.n0(b) + '</td><td>' + F.n0(c3 * p) + '</td></tr>';
+    });
+    $('tPsy').innerHTML = h + '</tbody>';
+  }
+
+  /* ---------- d · tamaño de muestra ---------- */
+  function nPorCelda(p1, rel) { var p2 = p1 * (1 - rel), d = p1 - p2; return d > 0 ? Math.ceil(7.85 * (p1 * (1 - p1) + p2 * (1 - p2)) / (d * d)) : Infinity; }
+  function muestra() {
+    var p1 = (+$('ssP').value || 0) / 100, rel = (+$('ssD').value || 0) / 100, n = nPorCelda(p1, rel), cpv = +$('ssC').value || 0;
+    $('ssOut').innerHTML = isFinite(n) ? 'Para distinguir una celda que reserva <b>' + F.pct1(p1) + '</b> de otra que reserva <b>' + F.pct1(p1 * (1 - rel)) + '</b> hacen falta <b>' + F.n0(n) + ' visitas por celda</b>: ' + F.n0(n * 3) + ' en total para tres precios, unos ' + F.ars(n * 3 * cpv) + ' (' + F.usd0(n * 3 * cpv / 1630) + ') de tráfico pago. Con menos visitas el test sigue sirviendo para descartar un precio que se hunde, no para elegir entre dos parecidos.' : 'Cargá una tasa y una diferencia mayores que cero.';
+  }
+
+  /* ---------- e · lector ---------- */
+  var costSel = 'kit', modo = 'vw';
+  var EJ = {
+    vw1: '25000, 30000, 30000, 35000, 28000, 40000, 32000, 20000, 35000, 30000, 38000, 25000, 42000, 30000, 36000, 33000, 45000, 28000, 30000, 40000, 35000, 26000, 48000, 34000',
+    vw2: '45000, 50000, 48000, 55000, 42000, 60000, 50000, 40000, 55000, 52000, 58000, 45000, 62000, 50000, 54000, 49000, 65000, 46000, 50000, 60000, 56000, 44000, 68000, 52000',
+    vw3: '65000, 70000, 68000, 75000, 60000, 85000, 72000, 58000, 78000, 70000, 80000, 64000, 88000, 70000, 76000, 69000, 90000, 66000, 72000, 82000, 77000, 62000, 95000, 74000',
+    vw4: '85000, 95000, 90000, 100000, 80000, 115000, 98000, 76000, 105000, 92000, 108000, 86000, 120000, 95000, 102000, 93000, 125000, 88000, 96000, 110000, 104000, 82000, 130000, 99000',
+    cel: [[62000, 1250, 112], [68000, 1250, 95], [75000, 1250, 78]]
+  };
+  function parse(t) {
+    return (t || '').split(/[\n,;]+/).map(function (x) {
+      x = x.trim().toLowerCase().replace(/[$\s]|ars/g, ''); if (!x) return NaN;
+      var k = /k$/.test(x) || /mil$/.test(x); x = x.replace(/k$|mil$/, '');
+      x = x.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+      var v = parseFloat(x); return k ? v * 1000 : v;
+    }).filter(function (v) { return isFinite(v) && v > 0; });
+  }
+  function cross(ps, up, down) { /* primer cruce: up (creciente) alcanza a down (decreciente) */
+    for (var i = 1; i < ps.length; i++) {
+      var a0 = up[i - 1] - down[i - 1], a1 = up[i] - down[i];
+      if (a0 < 0 && a1 >= 0) return ps[i - 1] + (ps[i] - ps[i - 1]) * (-a0) / (a1 - a0);
+      if (a0 === 0 && i === 1) return ps[0];
+    }
+    return NaN;
+  }
+  function fig(l, v, sub, hl) { return '<div class="c fig' + (hl ? ' hl' : '') + '"><div class="l">' + l + '</div><div class="v" style="font-size:clamp(1.3rem,1.9vw,2.2rem)">' + v + '</div><div class="s">' + sub + '</div></div>'; }
+  function costState() { return stateFor(costSel) || stateFor('kit'); }
+
+  function vw() {
+    var A = [1, 2, 3, 4].map(function (i) { return parse($('vw' + i).value); }), n = Math.min.apply(null, A.map(function (a) { return a.length; }));
+    var s = costState(), piso = M.calc(s).cFijoU / M.calc(s).k;
+    if (n < 5) { $('vwFigs').innerHTML = fig('Respuestas', String(n), 'Hacen falta al menos 5 por pregunta para dibujar algo, 60 para leerlo.'); $('vwChart').innerHTML = ''; $('vwTxt').textContent = 'Pegá las cuatro listas de precios.'; return null; }
+    var all = [].concat.apply([], A), lo = Math.floor(Math.min.apply(null, all) / 1000) * 1000, hi = Math.ceil(Math.max.apply(null, all) / 1000) * 1000, ps = [], st = Math.max(250, Math.round((hi - lo) / 240 / 250) * 250);
+    for (var p = lo; p <= hi; p += st) ps.push(p);
+    var sh = function (a, f) { return ps.map(function (p) { return a.filter(function (v) { return f(v, p); }).length / a.length; }); };
+    var tc = sh(A[0], function (v, p) { return v >= p; }), ch = sh(A[1], function (v, p) { return v >= p; }), ex = sh(A[2], function (v, p) { return v <= p; }), te = sh(A[3], function (v, p) { return v <= p; });
+    var pmc = cross(ps, ex, tc), pme = cross(ps, te, ch), opp = cross(ps, te, tc), ipp = cross(ps, ex, ch);
+    var best = { r: -1, pr: NaN, m: -Infinity, pm: NaN };
+    ps.forEach(function (p, i) { var acc = Math.max(0, 1 - tc[i] - te[i]), rev = p * acc, mg = contrib(s, p) * acc; if (rev > best.r) { best.r = rev; best.pr = p; } if (mg > best.m) { best.m = mg; best.pm = p; } });
+    $('vwFigs').innerHTML = fig('Rango aceptable', F.n0(pmc / 1000) + '–' + F.n0(pme / 1000) + ' mil', 'Entre "barato de más" y "caro de más"', true) +
+      fig('Punto óptimo', F.n0(opp), 'Donde se cruzan los dos rechazos') +
+      fig('Precio que más factura', F.n0(best.pr), 'Precio × gente que no lo rechaza') +
+      fig('Precio que más margen deja', F.n0(best.pm), best.m > 0 ? 'Usa la contribución del modelo' : 'A ningún precio queda margen');
+    /* gráfico */
+    var box = $('vwChart'), W = Math.max(280, box.clientWidth), H = Math.round(Math.min(340, Math.max(210, W * 0.42))), ml = 34, mr = 10, mt = 10, mb = 24;
+    var X = function (p) { return ml + (p - lo) / (hi - lo) * (W - ml - mr); }, Y = function (v) { return mt + (1 - v) * (H - mt - mb); };
+    var path = function (a) { return a.map(function (v, i) { return (i ? 'L' : 'M') + X(ps[i]).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(''); };
+    var o = '';
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (v) { o += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#E9E9E9"/><text x="' + (ml - 6) + '" y="' + (Y(v) + 3) + '" font-size="9" fill="#9A9A9A" text-anchor="end">' + v * 100 + '%</text>'; });
+    var tk = Math.ceil((hi - lo) / (W < 520 ? 4 : 8) / 5000) * 5000;
+    for (var t = Math.ceil(lo / tk) * tk; t <= hi; t += tk) o += '<text x="' + X(t) + '" y="' + (H - 6) + '" font-size="9" fill="#9A9A9A" text-anchor="middle">' + t / 1000 + ' mil</text>';
+    if (isFinite(pmc) && isFinite(pme)) o += '<rect x="' + X(pmc) + '" y="' + mt + '" width="' + Math.max(0, X(pme) - X(pmc)) + '" height="' + (H - mt - mb) + '" fill="#E3E8FF" opacity=".6"/>';
+    [[s.precio, 'plan']].forEach(function (m) { if (m[0] >= lo && m[0] <= hi) o += '<line x1="' + X(m[0]) + '" x2="' + X(m[0]) + '" y1="' + mt + '" y2="' + (H - mb) + '" stroke="#2A2A2A" stroke-dasharray="2 3"/><text x="' + (X(m[0]) + 4) + '" y="' + (mt + 9) + '" font-size="9" fill="#2A2A2A">' + m[1] + ' ' + F.n0(m[0] / 1000) + ' mil</text>'; });
+    [[tc, '#C4C4C4'], [ch, '#6E6E6E'], [ex, '#7B93FF'], [te, '#3F57D8']].forEach(function (c) { o += '<path d="' + path(c[0]) + '" fill="none" stroke="' + c[1] + '" stroke-width="1.5"/>'; });
+    box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' + o + '</svg>';
+    var plan = s.precio, pos = !isFinite(pmc) || !isFinite(pme) ? 'No se pudo calcular el rango: revisá que las cuatro listas tengan sentido.' : plan < pmc ? 'El precio del plan (ARS ' + F.n0(plan) + ') queda debajo del rango: hay lugar para subir.' : plan > pme ? 'El precio del plan (ARS ' + F.n0(plan) + ') queda arriba del rango aceptable: mirá las reglas de decisión.' : 'El precio del plan (ARS ' + F.n0(plan) + ') cae dentro del rango aceptable.';
+    $('vwTxt').innerHTML = '<b>' + n + ' respuestas por pregunta.</b> ' + pos + ' Punto de indiferencia (tantos lo ven barato como caro): ARS ' + F.n0(ipp) + '. Piso de precio para no perder antes de pauta con este costo: ARS ' + F.n0(piso) + '. ' +
+      '<br><br><span class="src">Cruces usados: rango = "demasiado barato" × "caro" hasta "buena compra" × "demasiado caro"; óptimo = "demasiado barato" × "demasiado caro". Los precios que más facturan y más margen dejan son una aproximación: toman como compradores posibles a quienes no rechazan el precio por barato ni por caro. Van Westendorp no mide intención de compra; confirmalo con la puerta falsa.</span>';
+    return { n: n, pmc: pmc, pme: pme, opp: opp, ipp: ipp, rev: best.pr, mar: best.pm };
+  }
+
+  function celRows() { return [].map.call($('tCelIn').querySelectorAll('tbody tr'), function (tr) { var i = tr.querySelectorAll('input'); return { p: +i[0].value || 0, v: +i[1].value || 0, c: +i[2].value || 0 }; }).filter(function (r) { return r.p > 0 && r.v > 0; }); }
+  function celBuild(data) {
+    var h = ''; for (var i = 0; i < 5; i++) { var d = data[i] || ['', '', '']; h += '<tr><td><input class="num wide" type="number" min="0" step="100" value="' + d[0] + '" aria-label="Precio de la celda ' + (i + 1) + '"></td><td><input class="num" type="number" min="0" value="' + d[1] + '" aria-label="Visitas de la celda ' + (i + 1) + '"></td><td><input class="num" type="number" min="0" value="' + d[2] + '" aria-label="Reservas de la celda ' + (i + 1) + '"></td></tr>'; }
+    $('tCelIn').querySelector('tbody').innerHTML = h;
+  }
+  function zTest(a, b) { var p = (a.c + b.c) / (a.v + b.v), se = Math.sqrt(p * (1 - p) * (1 / a.v + 1 / b.v)); return se > 0 ? Math.abs(a.c / a.v - b.c / b.v) / se : 0; }
+  function cel() {
+    var rs = celRows(), s = costState();
+    if (rs.length < 2) { $('celFigs').innerHTML = fig('Celdas', String(rs.length), 'Cargá al menos dos precios con sus visitas y reservas.'); $('tCelOut').innerHTML = ''; $('celTxt').textContent = ''; return null; }
+    rs.forEach(function (r) { r.cr = r.c / r.v; r.rev = r.p * r.cr; r.con = contrib(s, r.p); r.mg = r.con * r.cr; });
+    var bR = rs.reduce(function (a, b) { return b.rev > a.rev ? b : a; }), bM = rs.reduce(function (a, b) { return b.mg > a.mg ? b : a; }), bC = rs.reduce(function (a, b) { return b.cr > a.cr ? b : a; });
+    $('celFigs').innerHTML = fig('Precio que más margen deja', F.n0(bM.p), F.ars(bM.mg) + ' de contribución por visita', true) + fig('Precio que más factura', F.n0(bR.p), F.ars(bR.rev) + ' de venta por visita') + fig('Precio que más convierte', F.n0(bC.p), F.pct1(bC.cr) + ' de las visitas');
+    var h = '<thead><tr><th>Precio</th><th>Visitas</th><th>Reservas</th><th>Tasa</th><th>Venta por visita</th><th>Contribución por venta</th><th>Contribución por visita</th><th>¿Se distingue de la ganadora?</th></tr></thead><tbody>';
+    rs.forEach(function (r) {
+      var z = r === bM ? null : zTest(r, bM);
+      h += '<tr><td' + (r === bM ? ' class="on"' : '') + ' style="color:var(--graphite)">' + F.n0(r.p) + '</td><td>' + F.n0(r.v) + '</td><td>' + F.n0(r.c) + '</td><td>' + F.pct1(r.cr) + '</td><td>' + F.n0(r.rev) + '</td><td class="' + (r.con < 0 ? 'neg' : '') + '">' + F.n0(r.con) + '</td><td class="' + (r.mg < 0 ? 'neg' : '') + '">' + F.n0(r.mg) + '</td><td>' + (z === null ? 'ganadora' : z >= 1.96 ? 'Sí (z ' + F.n2(z) + ')' : 'Todavía no (z ' + F.n2(z) + ')') + '</td></tr>';
+    });
+    $('tCelOut').innerHTML = h + '</tbody>';
+    var need = nPorCelda(Math.max.apply(null, rs.map(function (r) { return r.cr; })), 0.35), minV = Math.min.apply(null, rs.map(function (r) { return r.v; }));
+    $('celTxt').innerHTML = (bM.mg <= 0 ? '<b>A ningún precio probado queda contribución con este costo.</b> ' : 'Con el costo cargado, <b>ARS ' + F.n0(bM.p) + '</b> es el precio que más plata deja por cada visita. ') +
+      'La última columna compara las tasas de reserva de cada celda con la de la ganadora (prueba de dos proporciones, 95%): "todavía no" quiere decir que la diferencia puede ser ruido. ' +
+      (minV < need ? 'Para leer diferencias de 35% a estas tasas harían falta unas ' + F.n0(need) + ' visitas por celda; la más chica tiene ' + F.n0(minV) + '.' : 'Las celdas tienen visitas suficientes para leer diferencias de 35% o más.') +
+      '<br><br><span class="src">La pauta cuesta lo mismo por visita en todas las celdas, así que no cambia cuál gana; sí define si la ganadora deja plata. Contribución por visita menos costo por visita = resultado por visita.</span>';
+    return { margen: bM.p, factura: bR.p, convierte: bC.p };
+  }
+  function lector() { $('costNota').textContent = describe(costState()); $('pVW').hidden = modo !== 'vw'; $('pCel').hidden = modo !== 'cel'; return modo === 'vw' ? vw() : cel(); }
+  function ejemplo(on) { [1, 2, 3, 4].forEach(function (i) { $('vw' + i).value = on ? EJ['vw' + i].replace(/, /g, '\n') : ''; }); celBuild(on ? EJ.cel : []); $('ejPill').hidden = !on; }
+
+  /* ---------- fuentes ---------- */
+  $('fuentesList').innerHTML = [
+    ['Precios locales de correas', 'páginas de Pet Point, Pet&Co, Puppis, WAF, Hund y Michipichis vistas el 30-11-2026; los links están en la tabla de la escalera.'],
+    ['Mercado Libre', 'fragmentos de buscador y research/03. No se leyó ninguna página de Mercado Libre: bloquea la lectura automática. Sin verificar.'],
+    ['Valka Kukur y Wild One', 'research/01 y valkakukur.com/leash/vivid (verificado el set VIVID). BODY y Wild One, solo por fragmento.'],
+    ['Tipo de cambio', '<a href="https://www.bna.com.ar/Personas" rel="noopener">Banco Nación</a>, 30-11-2026: dólar billete 1.630, euro billete 1.825.'],
+    ['Canasta básica total', '<a href="https://www.indec.gob.ar/uploads/informesdeprensa/canasta_11_26E40C7C2106.pdf" rel="noopener">INDEC</a>, octubre 2026, hogar 2 (cuatro integrantes), GBA: ARS 1.690.000.'],
+    ['RIPTE', '<a href="https://www.argentina.gob.ar/trabajo/seguridadsocial/ripte" rel="noopener">Secretaría de Trabajo</a>, septiembre 2026: ARS 2.022.244.'],
+    ['Ingresos por decil', '<a href="https://www.indec.gob.ar/uploads/informesdeprensa/ingresos2trim26B36ABAB2C6.pdf" rel="noopener">INDEC, EPH, 2.º trimestre 2026</a>: ingreso individual promedio y promedio de los deciles 8, 9 y 10. Son 31 aglomerados urbanos, no CABA sola, y no están ajustados a noviembre.'],
+    ['Costo de cuotas y cobro', '<a href="https://www.mercadopago.com.ar/herramientas-para-vender/link-de-pago" rel="noopener">Mercado Pago, link de pago</a>, visto el 30-11-2026: 6,29% al instante; 3 cuotas sin interés +10,49%, 6 cuotas +18,69%. Sin fecha de vigencia, más impuestos. Las tasas de Pago Nube para cuotas no son públicas.'],
+    ['Costos y contribución', 'modelo de <a href="calculadora.html">la calculadora</a>, que reproduce el escenario base de gtm-v001.']
+  ].map(function (f) { return '<p style="margin-top:.5rem"><b>' + f[0] + ':</b> ' + f[1] + '</p>'; }).join('');
+
+  /* ---------- eventos ---------- */
+  function seg(id, fn) { $(id).addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); fn(b.dataset.v); }); }
+  function pair(a, b, fn) { $(a).addEventListener('input', function () { $(b).value = this.value; fn(); }); $(b).addEventListener('input', function () { $(a).value = this.value; fn(); }); }
+  ['fxU', 'fxE'].forEach(function (i) { $(i).addEventListener('input', ladder); });
+  pair('pInc', 'pIncR', function () { $('pIncSeg').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === $('pInc').value ? 'true' : 'false'); }); ingreso(); });
+  seg('pIncSeg', function (v) { $('pInc').value = v; $('pIncR').value = v; ingreso(); });
+  seg('prodSeg', function (v) { prodSel = v; psy(); });
+  ['shareC', 'c3', 'c6'].forEach(function (i) { $(i).addEventListener('input', psy); });
+  pair('ssP', 'ssPR', muestra); pair('ssD', 'ssDR', muestra); $('ssC').addEventListener('input', muestra);
+  seg('modoSeg', function (v) { modo = v; lector(); });
+  seg('costSeg', function (v) { costSel = v; lector(); });
+  $('bEj').addEventListener('click', function () { ejemplo(true); lector(); });
+  $('bVaciar').addEventListener('click', function () { ejemplo(false); lector(); });
+  $('lector').addEventListener('input', function (e) { if (e.target.matches('textarea, #tCelIn input')) { $('ejPill').hidden = true; lector(); } });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { ladder(); if (modo === 'vw') vw(); }, 120); });
+
+  ejemplo(true); ladder(); ingreso(); psy(); muestra(); lector();
+  window.__val = { vw: vw, cel: cel, nPorCelda: nPorCelda, parse: parse };
+})();
+</script>
+</body>
+</html>

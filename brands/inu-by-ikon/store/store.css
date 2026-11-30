@@ -315,10 +315,10 @@ button,input,select{font:inherit;color:inherit}
 /* campaign type: set straight on a photo's own solid background or on a solid colour area.
    No boxes, outlines or shadows behind words. */
 .ct{font-family:var(--camp);font-weight:800;letter-spacing:-.04em;line-height:.98}
-.onp{position:absolute;left:12cqw;right:12cqw;top:12cqw;color:var(--pc,#111);font-size:9.4cqw}
+.onp{position:absolute;left:12cqw;right:12cqw;top:12cqw;color:var(--pc,#111);font-size:8.8cqw}
 .ph .lk.onl{position:absolute;left:12cqw;bottom:12cqw;font-size:6cqw;color:var(--pc,#111)}
 .pst{background:var(--c);color:var(--t);border-radius:var(--r);overflow:hidden;container-type:inline-size;display:flex;flex-direction:column;min-width:0}
-.pst img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pst img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;flex:none}
 .pst__b{padding:12cqw;display:flex;flex-direction:column;justify-content:space-between;gap:10cqw;flex:1}
 .pst__b .ct{font-size:10cqw}
 .pst .lk{font-size:6.4cqw;color:inherit}

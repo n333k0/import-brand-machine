@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de margen · Import → Brand → Sell</title>
+<meta name="description" content="Calculadora de costo puesto y margen para importar de China a Argentina. Estimación para planificar.">
+<link rel="stylesheet" href="../hub/hub.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+
+<header class="tm">
+  <nav class="tm-row" aria-label="Herramientas">
+    <a class="home" href="index.html">Tablero</a>
+    <a href="calculadora.html" aria-current="page">Calculadora</a>
+    <a href="validacion-precio.html">Validación de precio</a>
+    <a href="puntaje-producto.html">Puntaje de producto</a>
+    <span class="sep"></span>
+    <a href="#entradas">Supuestos</a>
+    <a href="#resultado">Resultado</a>
+    <a href="#sensibilidad">Sensibilidad</a>
+    <a href="#escenarios">Escenarios</a>
+    <a href="#formulas">Fórmulas</a>
+  </nav>
+  <div class="kp" aria-live="polite">
+    <div><span>Costo puesto</span><b id="k1">—</b></div>
+    <div><span>Antes de pauta</span><b id="k2">—</b></div>
+    <div><span>Después de pauta</span><b id="k3">—</b></div>
+    <div><span>Margen s/ neto</span><b id="k4">—</b></div>
+  </div>
+</header>
+
+<main>
+<section class="ph">
+  <div class="meta"><span class="pill accent">Herramienta 01</span><span class="pill">China → Argentina</span><span class="pill warn">Estimación para planificar</span></div>
+  <h1>Calculadora de margen</h1>
+  <p class="sub">Cargá un producto y mirá cuánto cuesta puesto en Buenos Aires, cuánta caja pide el pedido y cuánto deja cada venta antes y después de pauta. Arranca con El Kit de INU en el escenario base del plan: US$ 13,99 puesto por courier y ARS 16.455 de contribución.</p>
+  <p class="aviso"><b>Estimación para planificar; no reemplaza el asesoramiento de un despachante ni de un contador.</b> Los derechos por rubro, la tasa de estadística, las percepciones y las comisiones de los canales están marcados "a confirmar" o "sin verificar" porque así figuran en la investigación. Antes de pagar un pedido, pedí la posición arancelaria y la liquidación por escrito.</p>
+  <div class="meta noprint" style="align-items:center">
+    <span class="label">Cargar</span>
+    <div class="seg acc" id="presets"></div>
+  </div>
+  <p class="src" id="presetNota" style="grid-column:1/-1"></p>
+</section>
+
+<section class="sec split" id="entradas">
+  <div class="stack" id="grupos"></div>
+
+  <div class="stack" id="resultado">
+    <div class="grid g3">
+      <div class="c fig hl"><div class="l">Costo puesto por unidad</div><div class="v" id="o_landed">—</div><div class="s" id="o_landedA">—</div></div>
+      <div class="c fig"><div class="l">Contribución antes de pauta</div><div class="v" id="o_contrib">—</div><div class="s" id="o_contribS">—</div></div>
+      <div class="c fig"><div class="l">Contribución después de pauta</div><div class="v" id="o_neta">—</div><div class="s" id="o_netaS">—</div></div>
+      <div class="c fig"><div class="l">Margen sobre ingreso neto</div><div class="v" id="o_margen">—</div><div class="s" id="o_margenS">—</div></div>
+      <div class="c fig"><div class="l">Precio ÷ costo puesto</div><div class="v" id="o_mult">—</div><div class="s" id="o_multS">—</div></div>
+      <div class="c fig"><div class="l">CAC de equilibrio por orden</div><div class="v" id="o_becac">—</div><div class="s" id="o_becacS">—</div></div>
+      <div class="c fig"><div class="l">ROAS necesario</div><div class="v" id="o_roas">—</div><div class="s" id="o_roasS">—</div></div>
+      <div class="c fig"><div class="l">Caja para traer el pedido</div><div class="v" id="o_caja">—</div><div class="s" id="o_cajaS">—</div></div>
+      <div class="c fig"><div class="l">Órdenes para cubrir los fijos</div><div class="v" id="o_be">—</div><div class="s" id="o_beS">—</div></div>
+    </div>
+
+    <div class="c">
+      <h3>De qué está hecho el costo puesto <small>USD por unidad</small></h3>
+      <div class="bar" id="bar" role="img" aria-label="Composición del costo puesto"></div>
+      <div class="lg" id="lg"></div>
+      <p class="src" id="avisoCourier" style="margin-top:.9rem"></p>
+    </div>
+
+    <div class="c">
+      <h3>Línea por línea <small>por unidad vendida</small></h3>
+      <div class="tw"><table class="t" id="tLineas"></table></div>
+    </div>
+
+    <div class="c">
+      <h3>Caja del pedido <small id="cajaSub"></small></h3>
+      <div class="tw"><table class="t" id="tCaja"></table></div>
+      <p class="src" style="margin-top:.8rem">El IVA y las percepciones tomados como crédito vuelven contra impuestos futuros, pero la plata sale el día del despacho. Por eso se suman a la caja aunque no entren en el costo puesto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sensibilidad">
+  <div class="sh"><h2>Sensibilidad</h2><p>Qué pasa si el proveedor cotiza distinto, si movés el precio o si se mueve el dólar. La celda marcada es el escenario cargado.</p></div>
+  <div class="grid g2">
+    <div class="c">
+      <h3>Precio × FOB <small>contribución por unidad, ARS</small></h3>
+      <div class="seg noprint" id="sensModo" style="margin-bottom:.8rem"><button type="button" data-v="antes" aria-pressed="true">Antes de pauta</button><button type="button" data-v="despues" aria-pressed="false">Después de pauta</button></div>
+      <div class="tw"><table class="t" id="tSens"></table></div>
+    </div>
+    <div class="c">
+      <h3>Tipo de cambio ±20% <small>precio en pesos fijo</small></h3>
+      <div class="tw"><table class="t" id="tFx"></table></div>
+      <p class="src" style="margin-top:.8rem">Se mueven con el dólar el costo puesto, el packaging en USD y el CAC si está cargado en USD. El precio de venta y los costos en pesos quedan quietos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="escenarios">
+  <div class="sh"><h2>Comparar escenarios</h2><p>Guardá hasta tres y miralos al lado del actual. Quedan en este navegador; para pasárselo a otra persona usá el link, que lleva todos los supuestos adentro.</p></div>
+  <div class="c">
+    <div class="btns noprint" style="margin-bottom:1rem">
+      <button class="btn solid" type="button" id="bGuardar">Guardar escenario</button>
+      <button class="btn" type="button" id="bLink">Copiar link</button>
+      <button class="btn" type="button" id="bCsv">Exportar CSV</button>
+      <button class="btn" type="button" id="bPrint">Imprimir</button>
+      <button class="btn" type="button" id="bReset">Volver al base</button>
+      <span class="src" id="msg" role="status" style="align-self:center"></span>
+    </div>
+    <div class="tw"><table class="t" id="tEsc"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="formulas">
+  <div class="sh"><h2>Fórmulas y fuentes</h2></div>
+  <div class="grid g2">
+    <div class="c">
+      <h3>Cómo se calcula</h3>
+      <ul class="d">
+        <li><b>Flete</b> = kg × tarifa por kg (courier o aéreo) o m³ × tarifa por m³ (marítimo). Con peso volumétrico activo, kg = el mayor entre el peso real y m³ × 167.</li>
+        <li><b>CIF</b> = FOB + flete + seguro (% de FOB + flete) + despachante y terminal repartidos por unidad, si están "dentro de la base".</li>
+        <li><b>Derechos</b> = % × CIF. <b>Tasa de estadística</b> = % × CIF.</li>
+        <li><b>Base de IVA</b> = CIF + derechos + tasa. <b>IVA</b> y <b>percepciones</b> = % × esa base.</li>
+        <li><b>Costo puesto</b> = CIF + derechos + tasa + IVA si lo tratás como costo + percepciones si las tratás como costo (+ fijos si están fuera de la base).</li>
+        <li><b>Caja del pedido</b> = unidades × (CIF + derechos + tasa + IVA + percepciones), se recuperen o no, más el packaging.</li>
+        <li><b>Ingreso neto</b> = precio efectivo ÷ (1 + IVA). Comisiones del canal, cobro y cuotas = % del precio con IVA. IIBB y devoluciones = % del ingreso neto.</li>
+        <li><b>Contribución antes de pauta</b> = ingreso neto − costo puesto − packaging − armado − canal − cobro − cuotas − cargo fijo − envío − IIBB − devoluciones.</li>
+        <li><b>CAC de equilibrio</b> = contribución antes de pauta por orden. <b>ROAS necesario</b> = venta con IVA por orden ÷ CAC de equilibrio.</li>
+        <li><b>Órdenes para cubrir fijos</b> = costos fijos ÷ contribución por orden.</li>
+      </ul>
+    </div>
+    <div class="c">
+      <h3>De dónde salen los valores</h3>
+      <ul class="d">
+        <li><span class="tg k">GTM</span> Plan INU v001 (<a class="lnk" href="../brands/inu-by-ikon/gtm-v001.html">gtm-v001</a>): FOB, pesos, tarifa de courier, packaging, comisiones, IIBB, devoluciones, CAC y tipo de cambio ARS 1.630.</li>
+        <li><span class="tg w">a confirmar con despachante</span> Derechos por rubro, tasa de estadística, percepciones y si aplican por courier. Fuente: research/02, que los da como no verificados.</li>
+        <li><span class="tg">est.</span> Estimación sin cotización: tarifa aérea, m³ por unidad, pesos de los productos que no son INU.</li>
+        <li><span class="tg w">sin verificar</span> Comisiones de Mercado Libre: 11,6–17,75% según categoría y provincia, y cargo fijo por unidad debajo de ARS 33.000 (blog de terceros, no la página oficial).</li>
+        <li>Mercado Pago publica 6,29% por cobro con acreditación al instante y, encima, 10,49% por ofrecer 3 cuotas sin interés o 18,69% por 6 (<a class="lnk" href="https://www.mercadopago.com.ar/herramientas-para-vender/link-de-pago">página de Mercado Pago</a>, vista el 30-11-2026, sin fecha de vigencia, más impuestos).</li>
+        <li>Tiendanube: costo por transacción 2% en plan Esencial con otro medio de pago, 0% con Pago Nube (<a class="lnk" href="https://www.tiendanube.com/planes-y-precios">planes y precios</a>, vista el 30-11-2026).</li>
+        <li>Límite de courier: US$ 3.000 FOB y 50 kg por envío (RG 5608/2024).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft">Import → Brand → Sell · herramientas · 30-11-2026 · estimación para planificar</footer>
+
+<script src="modelo.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = M.fmt, $ = function (id) { return document.getElementById(id); };
+  var s = M.mk({}), sensModo = 'antes', presetActivo = 'kit';
+
+  var PRESET_BTN = [['kit', 'INU kit (base)'], ['kitmar', 'INU kit formal'], ['correa', 'INU correa sola'], ['guantes', 'Guantes de asado'], ['matero', 'Bolso matero'], ['cortina', 'Cortina mosquitera']];
+  var T = { gtm: '<span class="tg k">GTM</span>', est: '<span class="tg">est.</span>', sv: '<span class="tg w">sin verificar</span>', dsp: '<span class="tg w">a confirmar con despachante</span>' };
+
+  /* [clave, etiqueta, unidad, min, max, paso, nota, etiqueta de fuente] */
+  var GRUPOS = [
+    { t: 'Producto y pedido', f: [
+      ['nombre', 'Nombre del escenario', 'text'],
+      ['fob', 'Precio FOB por unidad', 'USD', 0.2, 30, 0.05, 'Lo que cobra el proveedor por unidad, sin flete. En el kit: correa 4,40 + portabolsitas 1,30 + porta rastreador 0,50.', T.gtm],
+      ['unidades', 'Unidades del pedido', 'u', 20, 3000, 10, 'Reparte los costos fijos y define la caja del pedido.'],
+      ['peso', 'Peso por unidad', 'kg', 0.02, 5, 0.01, 'Con embalaje. Kit 320 g, correa 250 g.', T.est],
+      ['vol', 'Volumen por unidad', 'm³', 0.0002, 0.05, 0.0001, 'Solo pesa en marítimo o con peso volumétrico. 0,002 m³ = 2 litros.', T.est]
+    ] },
+    { t: 'Flete y gastos de importación', f: [
+      ['modo', 'Vía', 'seg', [['courier', 'Courier comercial'], ['aereo', 'Aéreo consolidado'], ['mar', 'Marítimo LCL']], 'Al cambiar de vía se cargan sus fijos y el tratamiento habitual de IVA y percepciones; después podés editarlos.'],
+      ['tKgCourier', 'Tarifa courier', 'USD/kg', 4, 25, 0.5, 'GTM: 14 / 10 / 8 según escenario. Sin cotización todavía.', T.est, 'courier'],
+      ['tKgAereo', 'Tarifa aérea consolidada', 'USD/kg', 2, 20, 0.5, 'Los consolidadores cobran por kg. Sin cotización.', T.est, 'aereo'],
+      ['tM3', 'Tarifa marítima LCL', 'USD/m³', 50, 400, 5, 'research/02: US$ 80–200 por m³.', T.est, 'mar'],
+      ['volumetrico', 'Peso que cobra el flete', 'seg', [[0, 'Kg reales'], [1, 'Volumétrico (m³ × 167)']], 'El GTM usa kg reales. Para productos livianos y grandes conviene mirar el volumétrico.', '', 'kg'],
+      ['despachante', 'Despachante', 'USD/op.', 0, 1500, 50, 'research/02: ~US$ 500 por operación. En courier viene dentro de la tarifa.', T.est],
+      ['terminal', 'Puerto y terminal', 'USD/op.', 0, 1500, 50, 'research/02: US$ 300 o más.', T.est],
+      ['fijosEnBase', 'Despachante y terminal', 'seg', [[1, 'Dentro de la base (GTM)'], [0, 'Fuera de la base']], 'El GTM los suma al CIF antes de calcular derechos. En la práctica los honorarios y gastos locales no integran el valor en aduana: "fuera" baja el costo.', T.dsp],
+      ['seguro', 'Seguro', '%', 0, 3, 0.1, 'Sobre FOB + flete. El GTM no lo modela (0%); lo usual es 1%.', T.est]
+    ] },
+    { t: 'Aduana e impuestos', f: [
+      ['rubro', 'Rubro', 'sel'],
+      ['derecho', 'Derechos de importación', '%', 0, 35, 0.5, 'Sobre CIF. Sale de la posición arancelaria (NCM).', T.dsp],
+      ['tasa', 'Tasa de estadística', '%', 0, 3, 0.5, 'Sobre CIF. research/02: ~3%.', T.dsp],
+      ['ivaImp', 'IVA de importación', '%', 0, 21, 10.5, 'Sobre CIF + derechos + tasa. 21% general, 10,5% algunos bienes.'],
+      ['ivaTrat', 'El IVA de importación', 'seg', [['costo', 'Lo trato como costo'], ['credito', 'Computable como crédito']], 'Por courier suele ser difícil tomarlo como crédito: el GTM base lo cuenta como costo. Pregunta para el contador.', T.sv],
+      ['percTrat', 'Percepciones', 'seg', [['no', 'No aplican'], ['credito', 'Computables como crédito'], ['costo', 'Las trato como costo']], 'Si aplican por courier comercial es una pregunta abierta para el despachante. En importación formal son crédito, pero inmovilizan caja.', T.dsp],
+      ['pIva', 'Percepción de IVA', '%', 0, 20, 0.5, 'IVA adicional.', T.dsp, 'perc'],
+      ['pGan', 'Percepción de Ganancias', '%', 0, 11, 0.5, '', T.dsp, 'perc'],
+      ['pIibb', 'Percepción de IIBB', '%', 0, 5, 0.5, 'Depende de la jurisdicción. GTM: ~2,5%.', T.dsp, 'perc']
+    ] },
+    { t: 'Tipo de cambio y costos locales', f: [
+      ['fx', 'Tipo de cambio', 'ARS/USD', 800, 3000, 5, 'Oficial vendedor, Banco Nación, 30-11-2026: 1.630. Actualizalo antes de fijar precios.', T.gtm],
+      ['pack', 'Packaging por unidad', 'USD', 0, 6, 0.1, 'Caja impresa en Buenos Aires, papel de seda y tarjeta: US$ 1,50 por kit.', T.est],
+      ['fulfil', 'Armado y despacho por unidad', 'ARS', 0, 5000, 100, 'El GTM despacha desde casa y no lo carga. Con un operador logístico, ponelo acá.', T.est],
+      ['envio', 'Subsidio de envío por orden', 'ARS', 0, 12000, 100, 'Lo que absorbés del envío gratis. GTM: kit 4.500, correa 1.500.', T.est]
+    ] },
+    { t: 'Venta y canal', f: [
+      ['precio', 'Precio al público', 'ARS', 5000, 200000, 500, 'IVA incluido.', T.gtm],
+      ['desc', 'Descuento promedio', '%', 0, 60, 1, 'Mezcla de transferencia, pre-venta y combos. Mayorista: 40–50% sobre el público.', T.est],
+      ['canal', 'Canal', 'seg', [['tn', 'Tiendanube + Mercado Pago'], ['mlc', 'Mercado Libre Clásica'], ['mlp', 'Mercado Libre Premium'], ['may', 'Mayorista']], 'Carga comisiones típicas del canal; son editables.'],
+      ['feeCanal', 'Comisión del canal', '%', 0, 25, 0.1, 'Sobre el precio con IVA. Tiendanube Esencial 2%; Mercado Libre 11,6–17,75% según categoría y provincia.', T.sv],
+      ['feeCobro', 'Cobro (pasarela)', '%', 0, 12, 0.1, 'GTM base 6,5%. Mercado Pago publica 6,29% al instante, 4,39% a 10 días, 1,49% a 35 días.', T.gtm],
+      ['cuotasSel', 'Cuotas sin interés', 'seg', [[0, 'No ofrezco'], [10.49, '3 cuotas'], [18.69, '6 cuotas']], 'Costo publicado por Mercado Pago, sumado a la comisión de cobro. El GTM base promete 3 cuotas y no las costea.'],
+      ['feeCuotas', 'Costo financiero de cuotas', '%', 0, 35, 0.1, 'Sobre el precio con IVA, ponderado por la parte de las ventas que usa cuotas.', T.sv],
+      ['feeFijo', 'Cargo fijo por unidad', 'ARS', 0, 4000, 10, 'Mercado Libre cobra cargo fijo debajo de ARS 33.000 (1.330–3.320 según precio, fuente no oficial).', T.sv],
+      ['iibb', 'IIBB + débitos y créditos', '%', 0, 10, 0.1, 'Sobre el ingreso neto. GTM: 5 / 4,5 / 3,5.', T.sv],
+      ['devol', 'Devoluciones y fallas', '%', 0, 15, 0.5, 'Sobre el ingreso neto.', T.est],
+      ['ivaVenta', 'IVA de venta', '%', 0, 21, 10.5, 'Vendedor responsable inscripto: el precio incluye 21%.']
+    ] },
+    { t: 'Pauta, orden y fijos', f: [
+      ['cac', 'CAC por orden', 'cac', 0, 40, 0.5, 'Pauta del período ÷ órdenes totales. GTM: US$ 5 / 9 / 14. Sin datos propios todavía.', T.est],
+      ['upo', 'Unidades por orden', 'u', 1, 4, 0.05, 'Sube con el Dúo y los agregados. El envío y el CAC se pagan una vez por orden.', T.est],
+      ['fijosNeg', 'Costos fijos a recuperar', 'USD', 0, 40000, 100, 'GTM, tier base a 6 meses: US$ 7.671 que no vuelven con la venta (incluye pauta).', T.gtm]
+    ] }
+  ];
+
+  /* ---------- armado de controles ---------- */
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function buildInputs() {
+    var h = '';
+    GRUPOS.forEach(function (g) {
+      h += '<div class="c"><h3>' + g.t + '</h3>';
+      g.f.forEach(function (f) {
+        var k = f[0], tipo = f[2], cd = tipo === 'seg' ? f[6] : f[8], cond = cd ? ' data-cond="' + cd + '"' : '';
+        if (tipo === 'text') {
+          h += '<div class="f" style="grid-template-columns:minmax(0,1fr)"><label for="i_' + k + '">' + f[1] + '</label><input class="num" type="text" id="i_' + k + '" data-k="' + k + '" maxlength="60"></div>';
+        } else if (tipo === 'seg') {
+          h += '<div class="f" style="grid-template-columns:minmax(0,1fr)"' + cond + '><span class="lb">' + f[1] + ' ' + (f[5] || '') + '</span><div class="seg" data-seg="' + k + '">' +
+            f[3].map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>' + (f[4] ? '<div class="nt">' + f[4] + '</div>' : '') + '</div>';
+        } else if (tipo === 'sel') {
+          h += '<div class="f" style="grid-template-columns:minmax(0,1fr)"><label for="i_rubro">' + f[1] + ' ' + T.dsp + '</label><select class="num" id="i_rubro">' +
+            Object.keys(M.RUBROS).map(function (r) { return '<option value="' + r + '">' + M.RUBROS[r].n + ' · ' + M.RUBROS[r].d + '%</option>'; }).join('') +
+            '</select><div class="nt">Valores de research/02, que los marca como no verificados. Elegir un rubro carga su derecho.</div></div>';
+        } else {
+          var unit = tipo === 'cac' ? '<span class="seg" data-seg="cacMon" style="padding:1px"><button type="button" data-v="USD">USD</button><button type="button" data-v="ARS">ARS</button></span>' : '<i>' + tipo + '</i>';
+          h += '<div class="f"' + cond + '><label for="i_' + k + '">' + f[1] + ' ' + (f[7] || '') + '</label><span class="nw"><input class="num" type="number" inputmode="decimal" id="i_' + k + '" data-k="' + k + '" step="any" min="0">' + unit + '</span>' +
+            '<input type="range" data-r="' + k + '" min="' + f[3] + '" max="' + f[4] + '" step="' + f[5] + '" aria-label="' + esc(f[1]) + '">' + (f[6] ? '<div class="nt">' + f[6] + '</div>' : '') + '</div>';
+        }
+      });
+      h += '</div>';
+    });
+    $('grupos').innerHTML = h;
+    $('presets').innerHTML = PRESET_BTN.map(function (p) { return '<button type="button" data-p="' + p[0] + '">' + p[1] + '</button>'; }).join('');
+  }
+
+  function syncInputs() {
+    document.querySelectorAll('[data-k]').forEach(function (el) { if (document.activeElement !== el) el.value = s[el.dataset.k]; });
+    document.querySelectorAll('[data-r]').forEach(function (el) { el.value = s[el.dataset.r]; });
+    document.querySelectorAll('[data-seg]').forEach(function (g) {
+      var k = g.dataset.seg, v = k === 'cuotasSel' ? s.feeCuotas : s[k];
+      g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v) === String(v) ? 'true' : 'false'); });
+    });
+    $('i_rubro').value = s.rubro;
+    document.querySelectorAll('[data-cond]').forEach(function (el) {
+      var c = el.dataset.cond, show = c === 'perc' ? s.percTrat !== 'no' : c === 'kg' ? s.modo !== 'mar' : s.modo === c;
+      el.hidden = !show;
+    });
+    document.querySelectorAll('#presets button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === presetActivo ? 'true' : 'false'); });
+    $('presetNota').textContent = presetActivo ? M.PRESET_NOTAS[presetActivo] : 'Escenario editado a mano.';
+    var rc = document.querySelector('[data-r="cac"]');
+    if (rc) { rc.max = s.cacMon === 'USD' ? 40 : 60000; rc.step = s.cacMon === 'USD' ? 0.5 : 250; rc.value = s.cac; }
+  }
+
+  function setSeg(k, v) {
+    if (k === 'modo') { var m = M.MODOS[v]; s.modo = v; s.despachante = m.despachante; s.terminal = m.terminal; s.ivaTrat = m.ivaTrat; s.percTrat = m.percTrat; }
+    else if (k === 'canal') { var c = M.CANALES[v]; s.canal = v; for (var x in c) if (x !== 'n') s[x] = c[x]; if (v === 'may') s.cacMon = 'USD'; }
+    else if (k === 'cuotasSel') s.feeCuotas = parseFloat(v);
+    else if (k === 'cacMon') { if (s.cacMon !== v) { s.cac = v === 'ARS' ? Math.round(s.cac * s.fx) : Math.round(s.cac / s.fx * 100) / 100; s.cacMon = v; } }
+    else if (k === 'volumetrico' || k === 'fijosEnBase') s[k] = parseInt(v, 10);
+    else s[k] = v;
+  }
+
+  /* ---------- resultados ---------- */
+  var COL = ['#2A2A2A', '#6E6E6E', '#9A9A9A', '#C4C4C4', '#3F57D8', '#7B93FF', '#AEBBFF', '#D3DAFF'];
+  function row(l, usd, ars, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + l + '</td><td' + (usd === 0 ? ' class="c0"' : '') + '>' + F.n2(usd) + '</td><td' + (ars === 0 ? ' class="c0"' : '') + '>' + F.n0(ars) + '</td></tr>'; }
+
+  function render() {
+    var r = M.calc(s), fx = s.fx, u = s.unidades;
+    function neg(el, v) { el.classList.toggle('neg', v < 0); }
+    $('k1').textContent = F.usd(r.landed);
+    $('k2').textContent = F.ars(r.contribU); neg($('k2'), r.contribU);
+    $('k3').textContent = F.ars(r.netaU); neg($('k3'), r.netaU);
+    $('k4').textContent = F.pct(r.margen); neg($('k4'), r.margen);
+
+    $('o_landed').textContent = F.usd(r.landed);
+    $('o_landedA').textContent = F.ars(r.landedA) + ' · ' + F.x(r.landed / s.fob) + ' el FOB';
+    $('o_contrib').textContent = F.ars(r.contribU); neg($('o_contrib'), r.contribU);
+    $('o_contribS').textContent = F.usd(r.contribU / fx) + ' por unidad' + (s.upo > 1 ? ' · ' + F.ars(r.contribO) + ' por orden' : '');
+    $('o_neta').textContent = F.ars(r.netaU); neg($('o_neta'), r.netaU);
+    $('o_netaS').textContent = F.usd(r.netaU / fx) + ' por unidad' + (s.upo > 1 ? ' · ' + F.ars(r.netaO) + ' por orden' : '') + ' · CAC ' + F.ars(r.cacA);
+    $('o_margen').textContent = F.pct(r.margen); neg($('o_margen'), r.margen);
+    $('o_margenS').textContent = 'Después de pauta: ' + F.pct(r.margenNeto) + ' · sobre precio con IVA: ' + F.pct(r.contribU / r.pEf);
+    $('o_mult').textContent = F.x(r.multLanded);
+    $('o_multS').textContent = 'Precio ÷ FOB: ' + F.x(r.multFob) + ' · la regla del README pide 4× o más';
+    $('o_becac').textContent = r.beCac > 0 ? F.ars(r.beCac) : 'No hay'; neg($('o_becac'), r.beCac);
+    $('o_becacS').textContent = r.beCac > 0 ? F.usd(r.beCac / fx) + ' · arriba de esto cada orden pierde plata' : 'La venta pierde plata antes de pautar';
+    $('o_roas').textContent = isFinite(r.roasBe) ? F.x(r.roasBe).replace('×', '') : '—';
+    $('o_roasS').textContent = 'Venta con IVA ÷ pauta, para empatar. Con el CAC cargado: ' + (isFinite(r.roasHoy) ? F.x(r.roasHoy).replace('×', '') : 'sin pauta');
+    $('o_caja').textContent = F.usd0(r.caja.total);
+    $('o_cajaS').textContent = F.ars(r.caja.total * fx) + (r.caja.credito > 0 ? ' · ' + F.usd0(r.caja.credito) + ' inmovilizados en IVA y percepciones' : ' · sin créditos fiscales inmovilizados');
+    $('o_be').textContent = isFinite(r.beOrdenes) ? F.n0(Math.ceil(r.beOrdenes)) : 'Nunca';
+    $('o_beS').textContent = 'Fijos ÷ contribución antes de pauta. Pagando el CAC cargado aparte: ' + (isFinite(r.beOrdenesNeta) ? F.n0(Math.ceil(r.beOrdenesNeta)) : 'no se cubren');
+
+    var tot = r.landed, bh = '', lh = '';
+    r.partes.forEach(function (p, i) {
+      if (p[1] <= 0) return;
+      bh += '<i style="flex:' + p[1] + ' 0 0;background:' + COL[i] + '" title="' + p[0] + '"></i>';
+      lh += '<div><i style="background:' + COL[i] + '"></i><span>' + p[0] + '</span><b>' + F.n2(p[1]) + ' · ' + F.pct(p[1] / tot) + '</b></div>';
+    });
+    $('bar').innerHTML = bh; $('lg').innerHTML = lh;
+
+    var av = '';
+    if (s.modo === 'courier') {
+      var envios = Math.max(Math.ceil(s.fob * u / 3000), Math.ceil(r.kg * u / 50));
+      av = 'Pedido de ' + F.n0(u) + ' unidades: ' + F.usd0(s.fob * u) + ' FOB y ' + F.n0(r.kg * u) + ' kg. Con el tope de US$ 3.000 y 50 kg por envío son ' + envios + (envios === 1 ? ' envío' : ' envíos') + '. Confirmá con el courier que partir un pedido no trae problemas.';
+    } else {
+      av = 'Fijos de la operación: ' + F.usd0(s.despachante + s.terminal) + ' repartidos en ' + F.n0(u) + ' unidades = ' + F.usd(r.fijoU) + ' por unidad. ' + (s.modo === 'mar' ? 'Volumen del lote: ' + F.n2(s.vol * u) + ' m³.' : 'Peso del lote: ' + F.n0(r.kg * u) + ' kg.');
+    }
+    $('avisoCourier').textContent = av;
+
+    var t = '<thead><tr><th>Por unidad</th><th>USD</th><th>ARS</th></tr></thead><tbody>';
+    t += row('Precio efectivo al público (IVA incluido)', r.pEf / fx, r.pEf);
+    t += row('IVA débito', -r.ivaDeb / fx, -r.ivaDeb);
+    t += row('Ingreso neto de IVA', r.neto / fx, r.neto, 'tot');
+    t += row('FOB proveedor', -s.fob, -s.fob * fx);
+    t += row('Flete (' + M.MODOS[s.modo].n.toLowerCase() + ')', -r.flete, -r.flete * fx);
+    t += row('Seguro', -r.seguro, -r.seguro * fx);
+    t += row('Despachante y terminal', -r.fijoU, -r.fijoU * fx);
+    t += row('Derechos de importación (' + s.derecho + '% s/ CIF)', -r.der, -r.der * fx);
+    t += row('Tasa de estadística (' + s.tasa + '% s/ CIF)', -r.tasa, -r.tasa * fx);
+    t += row('IVA de importación no recuperado', -r.ivaCosto, -r.ivaCosto * fx);
+    t += row('Percepciones tomadas como costo', -r.percCosto, -r.percCosto * fx);
+    t += row('Costo puesto en Buenos Aires', -r.landed, -r.landedA, 'tot');
+    t += row('Packaging', -s.pack, -r.packA);
+    t += row('Armado y despacho', -r.fulfil / fx, -r.fulfil);
+    t += row('Comisión del canal (' + s.feeCanal + '%)', -r.cCanal / fx, -r.cCanal);
+    t += row('Cobro (' + s.feeCobro + '%)', -r.cCobro / fx, -r.cCobro);
+    t += row('Cuotas sin interés (' + s.feeCuotas + '%)', -r.cCuotas / fx, -r.cCuotas);
+    t += row('Cargo fijo del canal', -r.cFijo / fx, -r.cFijo);
+    t += row('Subsidio de envío', -r.envioU / fx, -r.envioU);
+    t += row('IIBB + débitos y créditos (' + s.iibb + '%)', -r.cIibb / fx, -r.cIibb);
+    t += row('Devoluciones y fallas (' + s.devol + '%)', -r.cDev / fx, -r.cDev);
+    t += row('Contribución antes de pauta', r.contribU / fx, r.contribU, 'tot');
+    t += row('Pauta (CAC ÷ ' + s.upo + ' u. por orden)', -r.cacA / s.upo / fx, -r.cacA / s.upo);
+    t += row('Contribución después de pauta', r.netaU / fx, r.netaU, 'tot');
+    $('tLineas').innerHTML = t + '</tbody>';
+
+    $('cajaSub').textContent = F.n0(u) + ' unidades';
+    var c = r.caja, tc = '<thead><tr><th>Concepto</th><th>USD</th><th>ARS</th></tr></thead><tbody>';
+    tc += row('Mercadería (FOB)', c.fob, c.fob * fx);
+    tc += row('Flete, seguro, despachante y terminal', c.logistica, c.logistica * fx);
+    tc += row('Derechos y tasa de estadística', c.tributos, c.tributos * fx);
+    tc += row('IVA de importación (' + (s.ivaTrat === 'credito' ? 'crédito' : 'costo') + ')', c.iva, c.iva * fx);
+    tc += row('Percepciones (' + (s.percTrat === 'no' ? 'no aplican' : s.percTrat === 'credito' ? 'crédito' : 'costo') + ')', c.perc, c.perc * fx);
+    tc += row('Caja para importar', c.importacion, c.importacion * fx, 'tot');
+    tc += row('Packaging del lote', c.pack, c.pack * fx);
+    tc += row('Caja total del pedido', c.total, c.total * fx, 'tot');
+    tc += row('De eso, vuelve como crédito fiscal', c.credito, c.credito * fx);
+    $('tCaja').innerHTML = tc + '</tbody>';
+
+    renderSens(); renderFx(); renderEsc(r);
+    persist();
+  }
+
+  function renderSens() {
+    var st = [-0.2, -0.1, 0, 0.1, 0.2], h = '<thead><tr><th>FOB ↓ · Precio →</th>';
+    st.forEach(function (d) { h += '<th' + (d === 0 ? ' class="on"' : '') + '>' + F.n0(s.precio * (1 + d)) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    st.forEach(function (df) {
+      h += '<tr><td>US$ ' + F.n2(s.fob * (1 + df)) + ' <span class="tg">' + (df > 0 ? '+' : '') + Math.round(df * 100) + '%</span></td>';
+      st.forEach(function (dp) {
+        var r = M.calc(M.mk(Object.assign({}, s, { fob: s.fob * (1 + df), precio: s.precio * (1 + dp) })));
+        var v = sensModo === 'antes' ? r.contribU : r.netaU;
+        h += '<td class="' + (df === 0 && dp === 0 ? 'on ' : '') + (v < 0 ? 'neg' : '') + '">' + F.n0(v) + '</td>';
+      });
+      h += '</tr>';
+    });
+    $('tSens').innerHTML = h + '</tbody>';
+  }
+  function renderFx() {
+    var st = [-0.2, -0.1, 0, 0.1, 0.2], rs = st.map(function (d) { return M.calc(M.mk(Object.assign({}, s, { fx: s.fx * (1 + d) }))); });
+    var h = '<thead><tr><th>ARS por USD</th>' + st.map(function (d) { return '<th' + (d === 0 ? ' class="on"' : '') + '>' + F.n0(s.fx * (1 + d)) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    [['Costo puesto, ARS', 'landedA', F.n0], ['Contribución antes de pauta', 'contribU', F.n0], ['Contribución después de pauta', 'netaU', F.n0], ['Margen sobre ingreso neto', 'margen', F.pct], ['Precio ÷ costo puesto', 'multLanded', F.x], ['CAC de equilibrio, ARS', 'beCac', F.n0]].forEach(function (l) {
+      h += '<tr><td>' + l[0] + '</td>' + rs.map(function (r, i) { return '<td class="' + (i === 2 ? 'on ' : '') + (r[l[1]] < 0 ? 'neg' : '') + '">' + l[2](r[l[1]]) + '</td>'; }).join('') + '</tr>';
+    });
+    $('tFx').innerHTML = h + '</tbody>';
+  }
+
+  /* ---------- escenarios guardados ---------- */
+  function getEsc() { var e = M.ls.get(M.KEY_ESC); return Array.isArray(e) ? e.slice(0, 3) : []; }
+  function renderEsc(rAct) {
+    var es = getEsc(), cols = [{ s: s, r: rAct, act: true }].concat(es.map(function (e) { var x = M.mk(e); return { s: x, r: M.calc(x) }; }));
+    var h = '<thead><tr><th></th>' + cols.map(function (c, i) { return '<th' + (c.act ? ' class="on"' : '') + '>' + (c.act ? 'Actual' : 'Guardado ' + i) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    var L = [
+      ['Escenario', function (c) { return esc(c.s.nombre); }],
+      ['Vía', function (c) { return M.MODOS[c.s.modo].n; }],
+      ['Canal', function (c) { return M.CANALES[c.s.canal].n; }],
+      ['FOB, USD', function (c) { return F.n2(c.s.fob); }],
+      ['Unidades', function (c) { return F.n0(c.s.unidades); }],
+      ['Precio, ARS', function (c) { return F.n0(c.s.precio); }],
+      ['Tipo de cambio', function (c) { return F.n0(c.s.fx); }],
+      ['Costo puesto, USD', function (c) { return F.n2(c.r.landed); }],
+      ['Costo puesto, ARS', function (c) { return F.n0(c.r.landedA); }],
+      ['Contribución antes de pauta', function (c) { return F.n0(c.r.contribU); }],
+      ['Contribución después de pauta', function (c) { return F.n0(c.r.netaU); }],
+      ['Margen sobre ingreso neto', function (c) { return F.pct(c.r.margen); }],
+      ['Precio ÷ costo puesto', function (c) { return F.x(c.r.multLanded); }],
+      ['CAC de equilibrio, ARS', function (c) { return F.n0(c.r.beCac); }],
+      ['Caja total del pedido, USD', function (c) { return F.n0(c.r.caja.total); }],
+      ['Crédito fiscal inmovilizado, USD', function (c) { return F.n0(c.r.caja.credito); }]
+    ];
+    L.forEach(function (l) { h += '<tr><td>' + l[0] + '</td>' + cols.map(function (c) { return '<td' + (c.act ? ' class="on"' : '') + '>' + l[1](c) + '</td>'; }).join('') + '</tr>'; });
+    if (es.length) h += '<tr class="noprint"><td></td><td class="on"></td>' + es.map(function (e, i) { return '<td><button class="btn" type="button" data-load="' + i + '">Cargar</button> <button class="btn" type="button" data-del="' + i + '">Borrar</button></td>'; }).join('') + '</tr>';
+    $('tEsc').innerHTML = h + '</tbody>';
+  }
+  function say(t) { $('msg').textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { $('msg').textContent = ''; }, 3500); }
+
+  /* ---------- estado: hash + localStorage ---------- */
+  var pt;
+  function persist() {
+    clearTimeout(pt);
+    pt = setTimeout(function () {
+      try { history.replaceState(null, '', '#s=' + M.encode(s)); } catch (e) {}
+      M.ls.set(M.KEY, s);
+    }, 150);
+  }
+  function load() {
+    var m = /[#&]s=([^&]*)/.exec(location.hash), d = m ? M.decode(m[1]) : null;
+    if (d) { s = d; presetActivo = matchPreset(); return; }
+    var l = M.ls.get(M.KEY);
+    if (l && typeof l === 'object') { s = M.mk({}); for (var k in l) if (k in M.DEF && typeof l[k] === typeof M.DEF[k]) s[k] = l[k]; presetActivo = matchPreset(); }
+  }
+  function matchPreset() { for (var p in M.PRESETS) if (M.encode(M.PRESETS[p]) === M.encode(s)) return p; return ''; }
+
+  function csv() {
+    var r = M.calc(s), fx = s.fx, L = [['Sección', 'Concepto', 'Valor', 'Unidad']];
+    function n(x) { return (Math.round(x * 100) / 100).toString().replace('.', ','); }
+    GRUPOS.forEach(function (g) { g.f.forEach(function (f) { if (f[0] === 'cuotasSel') return; var v = s[f[0]]; L.push(['Supuesto · ' + g.t, f[1], typeof v === 'number' ? n(v) : v, f[0] === 'cac' ? s.cacMon : (typeof f[2] === 'string' && ['seg', 'sel', 'text'].indexOf(f[2]) < 0 ? f[2] : '')]); }); });
+    r.partes.forEach(function (p) { L.push(['Costo puesto', p[0], n(p[1]), 'USD/u']); });
+    [['Costo puesto', r.landed, 'USD/u'], ['Costo puesto', r.landedA, 'ARS/u'], ['Ingreso neto de IVA', r.neto, 'ARS/u'], ['Contribución antes de pauta', r.contribU, 'ARS/u'], ['Contribución antes de pauta por orden', r.contribO, 'ARS/orden'],
+      ['Contribución después de pauta', r.netaU, 'ARS/u'], ['Margen sobre ingreso neto', r.margen * 100, '%'], ['Precio ÷ FOB', r.multFob, 'x'], ['Precio ÷ costo puesto', r.multLanded, 'x'],
+      ['CAC de equilibrio', r.beCac, 'ARS/orden'], ['ROAS necesario', r.roasBe, 'x'], ['Órdenes para cubrir fijos', r.beOrdenes, 'órdenes'],
+      ['Caja para importar', r.caja.importacion, 'USD'], ['Caja total del pedido', r.caja.total, 'USD'], ['Caja total del pedido', r.caja.total * fx, 'ARS'], ['Crédito fiscal inmovilizado', r.caja.credito, 'USD']
+    ].forEach(function (x) { L.push(['Resultado', x[0], isFinite(x[1]) ? n(x[1]) : '', x[2]]); });
+    L.push(['Nota', 'Estimación para planificar; no reemplaza asesoramiento impositivo ni aduanero', '', '']);
+    L.push(['Link', location.href, '', '']);
+    var txt = '﻿' + L.map(function (l) { return l.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'calculadora-' + s.nombre.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    return txt;
+  }
+
+  /* ---------- eventos ---------- */
+  buildInputs(); load(); syncInputs(); render();
+
+  document.addEventListener('input', function (e) {
+    var el = e.target, k = el.dataset.k || el.dataset.r;
+    if (!k) return;
+    if (k === 'nombre') s.nombre = el.value;
+    else { var v = parseFloat(el.value); if (!isFinite(v) || v < 0) return; s[k] = v; }
+    presetActivo = ''; syncInputs(); render();
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'i_rubro') { s.rubro = e.target.value; s.derecho = M.RUBROS[s.rubro].d; presetActivo = ''; syncInputs(); render(); }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var g = b.closest('[data-seg]');
+    if (g) { setSeg(g.dataset.seg, b.dataset.v); presetActivo = ''; syncInputs(); render(); return; }
+    if (b.dataset.p) { s = M.mk(M.PRESETS[b.dataset.p]); presetActivo = b.dataset.p; syncInputs(); render(); return; }
+    if (b.closest('#sensModo')) { sensModo = b.dataset.v; b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); renderSens(); return; }
+    if (b.dataset.load) { var es = getEsc(); s = M.mk(es[+b.dataset.load]); presetActivo = matchPreset(); syncInputs(); render(); return; }
+    if (b.dataset.del) { var e2 = getEsc(); e2.splice(+b.dataset.del, 1); M.ls.set(M.KEY_ESC, e2); render(); return; }
+    if (b.id === 'bGuardar') { var e3 = getEsc(); if (e3.length >= 3) { say('Ya hay tres guardados: borrá uno para sumar otro.'); return; } e3.push(JSON.parse(JSON.stringify(s))); say(M.ls.set(M.KEY_ESC, e3) ? 'Guardado.' : 'Este navegador no deja guardar; usá el link.'); render(); return; }
+    if (b.id === 'bLink') { try { history.replaceState(null, '', '#s=' + M.encode(s)); } catch (x) {} var u = location.href; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { say('Link copiado.'); }, function () { say('Copialo de la barra de direcciones.'); }); else say('Copialo de la barra de direcciones.'); return; }
+    if (b.id === 'bCsv') { csv(); say('CSV descargado.'); return; }
+    if (b.id === 'bPrint') { window.print(); return; }
+    if (b.id === 'bReset') { s = M.mk({}); presetActivo = 'kit'; syncInputs(); render(); }
+  });
+  window.addEventListener('hashchange', function () { var m = /[#&]s=([^&]*)/.exec(location.hash); if (m) { var d = M.decode(m[1]); if (d && M.encode(d) !== M.encode(s)) { s = d; presetActivo = matchPreset(); syncInputs(); render(); } } });
+  window.__calc = { get s() { return s; }, csv: csv };
+})();
+</script>
+</body>
+</html>
