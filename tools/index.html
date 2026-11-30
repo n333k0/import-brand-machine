@@ -32,6 +32,10 @@
     <a href="calculadora.html">Calculadora</a>
     <a href="validacion-precio.html">Validación de precio</a>
     <a href="puntaje-producto.html">Puntaje de producto</a>
+    <a href="stock-reposicion.html">Stock</a>
+    <a href="plan-contenido.html">Contenido</a>
+    <a href="simulador-campana.html">Campaña</a>
+    <a href="costo-creativo.html">Costo creativo</a>
     <span class="sep"></span>
     <a href="#herramientas">Herramientas</a>
     <a href="#ideas">Más ideas</a>
@@ -45,7 +49,7 @@
 <section class="ph">
   <div class="meta"><span class="pill accent">Import → Brand → Sell</span><span class="pill">China → Argentina</span><span class="pill">30-11-2026</span></div>
   <h1>Tablero de herramientas</h1>
-  <p class="sub">Tres herramientas para evaluar un producto en minutos: cuánto cuesta puesto y cuánto deja, a qué precio venderlo y cómo probarlo, y en qué orden mirar las ideas. Abren en cualquier navegador, sin cuenta ni servidor.</p>
+  <p class="sub">Siete herramientas: tres para evaluar un producto en minutos (cuánto cuesta puesto y cuánto deja, a qué precio venderlo, en qué orden mirar las ideas) y cuatro para operar INU (stock y reposición, calendario de contenido, simulación de pauta y costo de producción creativa). Abren en cualquier navegador, sin cuenta ni servidor.</p>
   <p class="aviso"><b>Cómo leerlas en una reunión.</b> Cada número lleva un botón con su estado (Verificado, Estimado, A confirmar con despachante o contador, Sin verificar) que abre el extracto de la fuente y la cuenta. Cada herramienta cierra con la lista de supuestos, quién los valida y las preguntas que te pueden hacer. Si cambiás un valor queda marcado en azul como "valor propio".</p>
 </section>
 
@@ -73,6 +77,34 @@
       <div class="big" id="n3">—</div><p class="src" id="s3"></p>
       <span class="go"><span class="btn solid">Abrir el puntaje</span></span>
     </a>
+    <a class="c tool" href="stock-reposicion.html">
+      <span class="n">04 · <span id="b4"></span></span>
+      <h3>Stock y reposición</h3>
+      <p>Stock por producto y color desde el lote 1, venta semanal por escenario, plazos de courier y marítimo con el cierre por Año Nuevo Chino, punto de pedido, cantidad sugerida, caja inmovilizada y línea de tiempo con quiebres. CSV.</p>
+      <div class="big">15 mar</div><p class="src">Con el escenario base, la correa de cada color cruza el punto de pedido el 15 de marzo y pide 70 por color: el lote 2 del plan.</p>
+      <span class="go"><span class="btn solid">Abrir el planificador</span></span>
+    </a>
+    <a class="c tool" href="plan-contenido.html">
+      <span class="n">05 · <span id="b5"></span></span>
+      <h3>Plan de contenido</h3>
+      <p>Semanas, canales y una de las seis campañas; devuelve la grilla de piezas con formato, objetivo, el archivo del proyecto que se reusa, lo que falta generar o filmar y los créditos. Respeta la rampa lámparas → perros. CSV e impresión.</p>
+      <div class="big">59 piezas</div><p class="src">Seis semanas de rampa con «Del techo a la vereda»: 28 reusan un archivo existente y el resto se filma o se genera, por unos 80 créditos.</p>
+      <span class="go"><span class="btn solid">Abrir el plan</span></span>
+    </a>
+    <a class="c tool" href="simulador-campana.html">
+      <span class="n">06 · <span id="b6"></span></span>
+      <h3>Simulador de campaña</h3>
+      <p>Presupuesto, CPM, CTR, conversión y ticket; devuelve órdenes, CAC, ROAS, contribución después de pauta y CPA de equilibrio con el margen de la calculadora. Tres piezas con las reglas de corte y escala de los días 1 a 14, embudo y sensibilidad.</p>
+      <div class="big">ARS 14.667</div><p class="src">CAC del nivel base (US$ 900 por mes): unas 100 órdenes y casi cero después de pauta, porque la orden promedio deja ARS 14.671.</p>
+      <span class="go"><span class="btn solid">Abrir el simulador</span></span>
+    </a>
+    <a class="c tool" href="costo-creativo.html">
+      <span class="n">07 · <span id="b7"></span></span>
+      <h3>Costo creativo</h3>
+      <p>Imágenes, clips de 5 y 10 s, videos con voz, música y reels en créditos de Higgsfield; costo por pieza, por aviso terminado y por mes, al lado de una sesión real con fotógrafo. El precio por crédito queda a confirmar.</p>
+      <div class="big">US$ 9,75</div><p class="src">Un aviso de video con IA: 199 créditos a US$ 0,049 (precio a confirmar). Una foto de sesión cuesta unos US$ 13–16.</p>
+      <span class="go"><span class="btn solid">Abrir el estimador</span></span>
+    </a>
   </div>
 </section>
 
@@ -99,7 +131,7 @@
 (function () {
   'use strict';
   var F = M.fmt, $ = function (id) { return document.getElementById(id); }, k = M.calc(M.PRESETS.kit), km = M.calc(M.PRESETS.kitmar);
-  ['b1', 'b2', 'b3'].forEach(function (i) { $(i).innerHTML = '<span class="tg k">Construida</span>'; });
+  ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7'].forEach(function (i) { $(i).innerHTML = '<span class="tg k">Construida</span>'; });
   $('n1').textContent = F.usd(k.landed);
   $('s1').innerHTML = 'Costo puesto de El Kit por courier; deja ' + F.ars(k.contribU) + ' antes de pauta. Por mar: ' + F.usd(km.landed) + '.';
   $('n2').textContent = 'ARS 68.000';

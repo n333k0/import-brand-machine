@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costo creativo · Import → Brand → Sell</title>
+<meta name="description" content="Estimador de costo de producción creativa para INU: imágenes, clips de 5 y 10 segundos, videos con voz, música y reels en créditos de Higgsfield, costo por pieza, por aviso terminado y por mes, comparado con una sesión de fotos real.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../hub/hub.css">
+<link rel="stylesheet" href="tools.css">
+<style>
+.chip.e-f::before, .chip.e-q::before { background: #E0A100; }
+.cmp { display: grid; gap: .55rem; }
+.cmp .rw { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 6.5rem; gap: .7rem; align-items: center; font-size: .84rem; }
+.cmp .rw span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--graphite); }
+.cmp .tr { height: 1.1rem; background: var(--card-2); border-radius: .35rem; overflow: hidden; }
+.cmp .tr i { display: block; height: 100%; }
+.cmp b { font-family: var(--mono); font-weight: 400; font-size: .78rem; text-align: right; white-space: nowrap; }
+@media (max-width: 700px) { .cmp .rw { grid-template-columns: minmax(0, 1fr) 5.8rem; } .cmp .tr { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+
+<header class="tm">
+  <nav class="tm-row" aria-label="Herramientas">
+    <a class="home" href="index.html">Tablero</a>
+    <a href="calculadora.html">Calculadora</a>
+    <a href="validacion-precio.html">Validación de precio</a>
+    <a href="puntaje-producto.html">Puntaje</a>
+    <a href="stock-reposicion.html">Stock</a>
+    <a href="plan-contenido.html">Contenido</a>
+    <a href="simulador-campana.html">Campaña</a>
+    <a href="costo-creativo.html" aria-current="page">Costo creativo</a>
+    <span class="sep"></span>
+    <a href="#entradas">Supuestos</a>
+    <a href="#resultado">Resultado</a>
+    <a href="#comparar">IA contra sesión</a>
+    <a href="#cuenta">De dónde sale</a>
+    <a href="#supuestos">Validación</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="own-bar noprint"><span class="chip e-p" style="cursor:default" data-own-n></span><span class="src">Los números de pantalla ya no son los del plan.</span><button class="btn" type="button" data-restore>Volver a valores con fuente</button></div>
+  <div class="kp" aria-live="polite">
+    <div><span>Créditos por mes</span><b id="k1">—</b></div>
+    <div><span>IA por mes</span><b id="k2">—</b></div>
+    <div><span>Por aviso terminado</span><b id="k3">—</b></div>
+    <div><span>Contenido por mes</span><b id="k4">—</b></div>
+  </div>
+</header>
+
+<main>
+<section class="ph">
+  <div class="meta"><span class="pill accent">Herramienta 07</span><span class="pill">Higgsfield · sesión real</span><span class="pill warn">Precio por crédito a confirmar</span></div>
+  <h1>Costo creativo</h1>
+  <p class="sub">Cuántos créditos y cuánta plata pide un mes de piezas: imágenes, clips de 5 y 10 segundos, videos con voz, música y reels. Devuelve el costo por pieza, por aviso terminado y por mes, y lo pone al lado de lo que cuesta una sesión real con fotógrafo. Arranca con la producción mensual del plan CEO: 20 imágenes y 4 videos para pauta.</p>
+  <p class="aviso"><b>El precio por crédito no está confirmado.</b> El de partida (US$ 49 por 1.000) sale de un blog de Higgsfield citado en el plan CEO, y otras fuentes publican cifras distintas. Los costos de la sesión real (perro modelo, locación, edición) son lugares para completar: dicen "a cotizar" hasta tener presupuesto.</p>
+  <noscript><p class="aviso" style="grid-column:1/-1">Los resultados se calculan en el navegador. Sin JavaScript se leen las fórmulas y las fuentes de abajo.</p></noscript>
+</section>
+
+<section class="sec split" id="entradas">
+  <div class="stack">
+    <div class="c" id="plan">
+      <h3>Traer del plan de contenido</h3>
+      <p id="planNota" class="src">Si armaste un calendario en <a href="plan-contenido.html">Plan de contenido</a> en este navegador, sus imágenes, clips y música se pueden pasar a cantidades por mes.</p>
+      <div class="btns noprint" style="margin-top:.7rem"><button class="btn" type="button" id="bPlan">Usar el plan de contenido</button></div>
+    </div>
+    <div id="grupos" class="stack"></div>
+  </div>
+
+  <div class="stack" id="resultado">
+    <div class="grid g3">
+      <div class="c fig hl"><div class="l">Créditos por mes</div><div class="v" id="o_cr">—</div><div class="s" id="o_crS">—</div><button class="chip e-n noprint" type="button" data-why="cr" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Costo de IA por mes</div><div class="v" id="o_ia">—</div><div class="s" id="o_iaS">—</div><button class="chip e-n noprint" type="button" data-why="ia" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Costo por aviso terminado</div><div class="v" id="o_av">—</div><div class="s" id="o_avS">—</div><button class="chip e-n noprint" type="button" data-why="av" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Imagen terminada con IA</div><div class="v" id="o_img">—</div><div class="s" id="o_imgS">—</div><button class="chip e-n noprint" type="button" data-why="img" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Sesión real por mes</div><div class="v" id="o_ses">—</div><div class="s" id="o_sesS">—</div><button class="chip e-n noprint" type="button" data-why="ses" style="margin-top:.6rem">¿De dónde sale?</button></div>
+      <div class="c fig"><div class="l">Contenido por mes, todo</div><div class="v" id="o_tot">—</div><div class="s" id="o_totS">—</div><button class="chip e-n noprint" type="button" data-why="tot" style="margin-top:.6rem">¿De dónde sale?</button></div>
+    </div>
+    <div class="c">
+      <h3>Créditos por tipo de pieza <small>por mes</small></h3>
+      <div class="tw"><table class="t" id="tCr"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="comparar">
+  <div class="sh"><h2>IA contra sesión real</h2><p>Costo por pieza terminada. La sesión real se reparte entre las fotos y los avisos de video que salen de ella; la IA no puede reemplazar las piezas que el plan pide filmar (tienda, test, cómo se cruza, reseñas).</p></div>
+  <div class="grid g2">
+    <div class="c"><h3>Por pieza <small>USD</small></h3><div class="cmp" id="cmp"></div></div>
+    <div class="c"><h3>Por mes <small>USD</small></h3><div class="tw"><table class="t" id="tMes"></table></div>
+      <div class="btns noprint" style="margin-top:1rem">
+        <button class="btn solid" type="button" id="bCsv">Exportar CSV</button>
+        <button class="btn" type="button" id="bLink">Copiar link</button>
+        <button class="btn" type="button" id="bPrint">Imprimir</button>
+        <button class="btn" type="button" data-restore>Volver a valores con fuente</button>
+        <span class="src" id="msg" role="status" style="align-self:center"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cuenta">
+  <div class="sh"><h2>¿De dónde sale este número?</h2><p>Paso a paso con los valores cargados ahora.</p></div>
+  <div class="c" id="whyBox"></div>
+</section>
+
+<section class="sec" id="supuestos">
+  <div class="sh"><h2>Supuestos y validación</h2><p>Tocá el estado para ver la fuente.</p></div>
+  <div class="c" id="supBox"></div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="sh"><h2>Preguntas que te pueden hacer</h2><p>Con los valores de partida.</p></div>
+  <div class="c faq" id="faqBox"></div>
+</section>
+
+<section class="sec" id="formulas">
+  <div class="sh"><h2>Fórmulas</h2></div>
+  <div class="c">
+    <ul class="d">
+      <li><b>Imagen terminada</b> = candidatas × créditos por imagen. <b>Clip</b> = créditos del modelo por duración × tomas.</li>
+      <li><b>Aviso terminado</b> = (clips de 5 s × créditos de 5 s + clips de 10 s × créditos de 10 s + clips con voz × créditos de Seedance 10 s) × tomas + pistas de música × créditos por pista, más horas de edición × valor hora.</li>
+      <li><b>Reel con clips IA</b> = clips de 5 s por reel × créditos × tomas + una pista de música.</li>
+      <li><b>Costo de IA por mes</b> = precio del plan + créditos por encima del plan × precio por crédito. El precio del plan = créditos del plan × precio por crédito.</li>
+      <li><b>Sesión real</b> = fotógrafo + perro modelo + locación + edición, por sesión. <b>Pieza real</b> = sesión ÷ (fotos + avisos de video que salen de ella).</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="ft">Import → Brand → Sell · herramientas · 30-11-2026 · precio por crédito a confirmar</footer>
+
+<script src="modelo.js"></script>
+<script src="evidencia.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = M.fmt, $ = function (id) { return document.getElementById(id); }, GTM = E.GTM;
+  E.EST.f = 'A confirmar'; E.EST.q = 'A cotizar';
+  E.SRC['hf'] = { c: 'Higgsfield', t: 'Costos de Higgsfield informados para este proyecto', f: '30-11-2026',
+    x: 'Imagen: ~1 crédito por imagen en calidad media. MAGI-2: clip de 5 s 12,5 créditos, de 10 s 25. Seedance 2.5: clip de 10 s 70 créditos. Música: ~9 créditos por 32 s. Plan: 1.000 créditos. El precio por crédito no está confirmado.' };
+  E.SRC['ceo-66'] = { c: 'Plan CEO', t: 'Plan CEO v001 · Sesenta y seis piezas por mes con mil créditos', h: '../company/plan-ceo-v001.html', f: '30-11-2026',
+    x: 'Un plan de 1.000 créditos por mes alcanza: 4 videos (800), 20 imágenes (100) y 100 de margen. Fotos de producto y de uso con muestras y perros reales: 30 por mes, una sesión mensual de medio día; US$ 0 propias, US$ 400 por sesión con fotógrafo en el tier base: ~US$ 13 por foto. Imágenes con IA: 20, 5 candidatas por imagen, 1 crédito cada una, 5 créditos ≈ US$ 0,25. Videos UGC con IA: 4, 2–3 clips de 12,5–70 créditos, dos tomas por clip, ~200 créditos ≈ US$ 10. Videos de creadores: un kit (US$ 15,49) o US$ 100 por video pago. Plan Plus de Higgsfield a US$ 49 por 1.000 créditos (blog de Higgsfield, octubre de 2026; otras fuentes publican cifras distintas). Un Pack 8 son 1.600 créditos, unos US$ 78, y ocho horas de trabajo. Hasta hoy se usaron unos 270 de 1.000 créditos en 36 imágenes y 3 clips.' };
+  E.SRC['gtm-cont'] = { c: 'Plan INU', t: 'Plan INU v001 · Presupuesto y primeras semanas', h: GTM + '#presupuesto', f: '30-11-2026',
+    x: 'Presupuesto 6 meses, tier base: créditos de contenido IA US$ 250 (Higgsfield: 8 videos con variantes + imágenes; precio del plan a verificar); producción con muestras reales US$ 400 (fotógrafo o media jornada de estudio, perros modelo). Semana 4: sesión de fotos y video con las muestras reales; queda "30 fotos y 10 clips reales".' };
+
+  /* [clave, etiqueta, unidad, min, max, paso, default, nota, estado, fuente, quién, cómo, cuenta] */
+  var GR = [
+    { t: 'Producción por mes', f: [
+      ['nImg', 'Imágenes terminadas con IA', 'u', 0, 100, 1, 20, 'Teaser y feed.', 'e', 'ceo-66', 'Silla 1 (marca)', 'Contar las imágenes publicadas el primer mes.'],
+      ['nAv', 'Avisos de video con IA', 'u', 0, 30, 1, 4, 'Videos estilo UGC, rotulados, para pauta.', 'e', 'ceo-66', 'Silla 1 (marca)', 'Tandas de piezas cada dos semanas.'],
+      ['nReel', 'Reels armados con clips IA', 'u', 0, 30, 1, 0, 'El plan CEO hace los reels con celular: arranca en 0.', 'e', 'ceo-66', 'Silla 1 (marca)', 'Si se suman, medir su alcance contra los reels reales.'],
+      ['n5', 'Clips sueltos de 5 s', 'u', 0, 60, 1, 0, 'Para historias, teasers o TikTok.', 'e', 'propio', 'Silla 1 (marca)', 'Lo que pida el plan de contenido.'],
+      ['n10', 'Clips sueltos de 10 s', 'u', 0, 60, 1, 0, '', 'e', 'propio', 'Silla 1 (marca)', 'Lo que pida el plan de contenido.'],
+      ['nVoz', 'Videos con voz sueltos (Seedance 10 s)', 'u', 0, 30, 1, 0, '', 'e', 'propio', 'Silla 1 (marca)', 'Lo que pida el plan de contenido.'],
+      ['nMus', 'Pistas de música sueltas', 'u', 0, 60, 1, 0, '', 'e', 'propio', 'Silla 1 (marca)', 'Lo que pida el plan de contenido.']
+    ] },
+    { t: 'Receta de un aviso de video', f: [
+      ['a5', 'Clips de 5 s por aviso', 'u', 0, 6, 1, 2, 'Escenas sin voz.', 'e', 'ceo-66', 'Silla 1 (marca)', 'Contar clips del primer aviso terminado.', 'El plan CEO dice 2–3 clips de 12,5–70 créditos con dos tomas, ~200 créditos por video.\n2 clips de 5 s (12,5) + 1 clip con voz (70) = 95 × 2 tomas = 190 + 9 de música = 199.'],
+      ['a10', 'Clips de 10 s por aviso', 'u', 0, 6, 1, 0, '', 'e', 'ceo-66', 'Silla 1 (marca)', 'Igual que arriba.'],
+      ['aVoz', 'Clips con voz por aviso (Seedance 10 s)', 'u', 0, 4, 1, 1, 'Como el video "mate y termo" con voz que ya se hizo.', 'e', 'ceo-66', 'Silla 1 (marca)', 'Igual que arriba.'],
+      ['aMus', 'Pistas de música por aviso', 'u', 0, 3, 1, 1, '', 'e', 'hf', 'Silla 1 (marca)', 'Igual que arriba.'],
+      ['rClips', 'Clips de 5 s por reel', 'u', 1, 8, 1, 3, 'Solo si hay reels con clips IA.', 'e', 'propio', 'Silla 1 (marca)', 'Contar clips del primer reel.'],
+      ['tomas', 'Tomas por clip', 'u', 1, 5, 1, 2, 'Se descarta la toma que no pasa la barra de calidad.', 'e', 'ceo-66', 'Silla 1 (marca)', 'Tomas descartadas ÷ clips usados en el primer mes.'],
+      ['cand', 'Candidatas por imagen', 'u', 1, 10, 1, 5, '', 'e', 'ceo-66', 'Silla 1 (marca)', 'Candidatas generadas ÷ imágenes publicadas.']
+    ] },
+    { t: 'Créditos y precio', f: [
+      ['precio', 'Precio por crédito', 'USD', 0, 0.2, 0.001, 0.049, 'A confirmar en la página de precios de Higgsfield.', 'f', 'ceo-66', 'Fundador', 'Leer la página de precios antes de renovar el plan y cargar el valor real.', 'US$ 49 ÷ 1.000 créditos = US$ 0,049 por crédito (blog de Higgsfield, octubre de 2026).'],
+      ['plan', 'Créditos del plan por mes', 'cr.', 0, 6000, 100, 1000, 'Los créditos de más se cobran al mismo precio (supuesto).', 'e', 'hf', 'Fundador', 'Confirmar cuánto cuestan los créditos extra y si los no usados pasan al mes siguiente.'],
+      ['cImg', 'Créditos por imagen', 'cr.', 0.5, 6, 0.5, 1, 'Calidad media.', 'e', 'hf', 'Fundador', 'Consumo real en la cuenta.'],
+      ['c5', 'Clip de 5 s', 'cr.', 1, 80, 0.5, 12.5, 'MAGI-2. Seedance 2.5 de 5 s no tiene costo informado.', 'e', 'hf', 'Fundador', 'Consumo real en la cuenta.'],
+      ['c10', 'Clip de 10 s', 'cr.', 1, 140, 0.5, 25, 'MAGI-2. Seedance 2.5: 70.', 'e', 'hf', 'Fundador', 'Consumo real en la cuenta.'],
+      ['cVoz', 'Clip con voz, Seedance 2.5 de 10 s', 'cr.', 1, 140, 0.5, 70, '', 'e', 'hf', 'Fundador', 'Consumo real en la cuenta.'],
+      ['cMus', 'Pista de música, 32 s', 'cr.', 0, 30, 0.5, 9, '', 'e', 'hf', 'Fundador', 'Consumo real en la cuenta.'],
+      ['hAv', 'Horas de edición por aviso', 'h', 0, 8, 0.25, 1, 'Un Pack 8 lleva unas ocho horas.', 'e', 'ceo-66', 'Silla 1 (marca)', 'Cronometrar el primer aviso de punta a punta.'],
+      ['vHora', 'Valor de una hora de edición', 'USD', 0, 60, 1, 0, 'El plan no cobra el tiempo del fundador. Si se terceriza, cargá la tarifa.', 'q', 'propio', 'Editor freelance', 'Pedir tarifa por hora o por pieza a dos editores.']
+    ] },
+    { t: 'Sesión real con muestras', f: [
+      ['ses', 'Sesiones por mes', 'u', 0, 4, 1, 1, 'Media jornada con muestras y perros reales.', 'e', 'ceo-66', 'Fundador', 'Agendar la primera para el 22–23 de diciembre.'],
+      ['foto', 'Fotógrafo por sesión', 'USD', 0, 2000, 10, 400, 'Tier base del plan.', 'e', 'ceo-66', 'Fotógrafo', 'Pedir presupuesto por media jornada a dos fotógrafos.'],
+      ['perro', 'Perro modelo', 'USD', 0, 500, 5, 50, 'Lugar para completar.', 'q', 'propio', 'Agencia de perros o dueños del test', 'Cotizar; los 5 perros del test de uso real pueden posar con permiso.'],
+      ['loc', 'Locación', 'USD', 0, 1000, 10, 0, 'El showroom de ikon, si hay permiso.', 'q', 'propio', 'ikon', 'Confirmar si el showroom se puede usar.'],
+      ['edic', 'Edición y retoque', 'USD', 0, 1000, 10, 100, 'Lugar para completar.', 'q', 'propio', 'Fotógrafo o editor', 'Pedir que el presupuesto del fotógrafo separe edición.'],
+      ['fotos', 'Fotos por sesión', 'u', 1, 200, 1, 30, '', 'e', 'ceo-66', 'Fotógrafo', 'Contar fotos entregadas en la primera sesión.'],
+      ['avSes', 'Avisos de video que salen de una sesión', 'u', 0, 20, 1, 4, 'De unos 10 clips reales por sesión.', 'e', 'gtm-cont', 'Silla 1 (marca)', 'Contar avisos terminados con material de la primera sesión.']
+    ] }
+  ];
+  var DEF = {}; GR.forEach(function (g) { g.f.forEach(function (f) { DEF[f[0]] = f[6]; }); });
+  var S = {}; for (var k0 in DEF) S[k0] = DEF[k0];
+
+  function fieldHtml(f) {
+    var k = f[0];
+    E.X['f:' + k] = function () { return E.esc('Valor con fuente: ' + String(f[6]).replace('.', ',') + ' ' + f[2] + (+S[k] !== +f[6] ? '\nValor cargado ahora: ' + String(S[k]).replace('.', ',') + ' (valor propio)' : '') + (f[12] ? '\n\n' + f[12] : '') + '\n\nQuién lo valida: ' + f[10] + '. ' + f[11]); };
+    return '<div class="f"><label for="i_' + k + '">' + f[1] + ' <span data-own-for="i_' + k + '">' + E.chip(f[8], f[9], 'f:' + k) + '</span></label><span class="nw"><input class="num" type="number" inputmode="decimal" step="any" min="0" id="i_' + k + '" data-k="' + k + '" data-def="' + f[6] + '" value="' + f[6] + '"><i>' + f[2] + '</i></span>' +
+      '<input type="range" data-r="' + k + '" min="' + f[3] + '" max="' + f[4] + '" step="' + f[5] + '" value="' + f[6] + '" aria-label="' + E.esc(f[1]) + '">' + (f[7] ? '<div class="nt">' + f[7] + '</div>' : '') + '</div>';
+  }
+  function build() { $('grupos').innerHTML = GR.map(function (g) { return '<div class="c"><h3>' + g.t + '</h3>' + g.f.map(fieldHtml).join('') + '</div>'; }).join(''); }
+
+  /* ---------- modelo ---------- */
+  function calc() {
+    var img = S.cand * S.cImg;
+    var av = (S.a5 * S.c5 + S.a10 * S.c10 + S.aVoz * S.cVoz) * S.tomas + S.aMus * S.cMus;
+    var reel = S.rClips * S.c5 * S.tomas + S.cMus;
+    var L = [
+      ['Imágenes terminadas', S.nImg, img],
+      ['Avisos de video', S.nAv, av],
+      ['Reels con clips IA', S.nReel, reel],
+      ['Clips sueltos de 5 s', S.n5, S.c5 * S.tomas],
+      ['Clips sueltos de 10 s', S.n10, S.c10 * S.tomas],
+      ['Videos con voz sueltos', S.nVoz, S.cVoz * S.tomas],
+      ['Pistas de música sueltas', S.nMus, S.cMus]
+    ];
+    var cr = L.reduce(function (a, l) { return a + l[1] * l[2]; }, 0);
+    var planUsd = S.plan * S.precio, extra = Math.max(0, cr - S.plan), iaMes = (S.plan > 0 ? planUsd : 0) + extra * S.precio;
+    var horas = S.nAv * S.hAv, edicMes = horas * S.vHora;
+    var sesion = S.foto + S.perro + S.loc + S.edic, piezasSes = S.fotos + S.avSes, real = piezasSes > 0 ? sesion / piezasSes : Infinity, sesMes = sesion * S.ses;
+    return { img: img, av: av, reel: reel, L: L, cr: cr, planUsd: planUsd, extra: extra, iaMes: iaMes, uso: S.plan > 0 ? cr / S.plan : Infinity, horas: horas, edicMes: edicMes,
+      avUsd: av * S.precio + S.hAv * S.vHora, imgUsd: img * S.precio, reelUsd: reel * S.precio,
+      sesion: sesion, real: real, sesMes: sesMes, fotoSola: S.fotos > 0 ? sesion / S.fotos : Infinity, tot: iaMes + edicMes + sesMes,
+      piezasMes: S.nImg + S.nAv + S.nReel + S.n5 + S.n10 + S.nVoz + (S.fotos + S.avSes) * S.ses };
+  }
+
+  /* ---------- render ---------- */
+  var R;
+  function usd(x) { return x > 0 && x < 10 ? F.usd(x) : F.usd0(x); }
+  function render() {
+    R = calc();
+    $('k1').textContent = F.n0(R.cr); $('k2').textContent = usd(R.iaMes); $('k3').textContent = usd(R.avUsd); $('k4').textContent = usd(R.tot);
+    $('o_cr').textContent = F.n0(R.cr); $('o_crS').textContent = F.pct(R.uso) + ' del plan de ' + F.n0(S.plan) + (R.extra > 0 ? ' · ' + F.n0(R.extra) + ' créditos de más' : ' · sobran ' + F.n0(S.plan - R.cr));
+    $('k1').classList.toggle('neg', R.extra > 0); $('o_cr').classList.toggle('neg', R.extra > 0);
+    $('o_ia').textContent = usd(R.iaMes); $('o_iaS').textContent = 'Plan ' + usd(R.planUsd) + (R.extra ? ' + extra ' + usd(R.extra * S.precio) : '') + ' · ' + F.ars(R.iaMes * 1630) + ' · precio a confirmar';
+    $('o_av').textContent = usd(R.avUsd); $('o_avS').textContent = F.n0(R.av) + ' créditos' + (S.hAv * S.vHora ? ' + ' + usd(S.hAv * S.vHora) + ' de edición' : ' + ' + String(S.hAv).replace('.', ',') + ' h de edición propia sin costo');
+    $('o_img').textContent = usd(R.imgUsd); $('o_imgS').textContent = F.n0(R.img) + ' créditos · ' + S.cand + ' candidatas por imagen';
+    $('o_ses').textContent = usd(R.sesMes); $('o_sesS').textContent = S.ses + (S.ses === 1 ? ' sesión' : ' sesiones') + ' de ' + usd(R.sesion) + ' · ' + usd(R.real) + ' por pieza real';
+    $('o_tot').textContent = usd(R.tot); $('o_totS').textContent = F.n0(R.piezasMes) + ' piezas · IA ' + usd(R.iaMes) + ' + edición ' + usd(R.edicMes) + ' + sesión ' + usd(R.sesMes);
+
+    var t = '<thead><tr><th>Pieza</th><th>Por mes</th><th>Créditos c/u</th><th>Créditos</th><th>USD</th></tr></thead><tbody>';
+    R.L.forEach(function (l) { t += '<tr><td>' + l[0] + '</td><td' + (l[1] ? '' : ' class="c0"') + '>' + F.n0(l[1]) + '</td><td>' + String(Math.round(l[2] * 10) / 10).replace('.', ',') + '</td><td' + (l[1] ? '' : ' class="c0"') + '>' + F.n0(l[1] * l[2]) + '</td><td>' + F.usd(l[1] * l[2] * S.precio) + '</td></tr>'; });
+    t += '<tr class="tot"><td>Total</td><td>' + F.n0(R.L.reduce(function (a, l) { return a + l[1]; }, 0)) + '</td><td></td><td>' + F.n0(R.cr) + '</td><td>' + F.usd(R.cr * S.precio) + '</td></tr>';
+    $('tCr').innerHTML = t + '</tbody>';
+
+    var C = [['Imagen con IA', R.imgUsd, '#7B93FF'], ['Reel con clips IA', R.reelUsd, '#7B93FF'], ['Aviso de video con IA', R.avUsd, '#3F57D8'], ['Foto real (sesión ÷ fotos)', R.fotoSola, '#6E6E6E'], ['Pieza real (sesión ÷ fotos y avisos)', R.real, '#2A2A2A'], ['Video de creador pago', 100, '#9A9A9A'], ['Kit regalado a un creador', 15.49, '#C4C4C4']];
+    var mx = Math.max.apply(null, C.map(function (x) { return isFinite(x[1]) ? x[1] : 0; })) || 1;
+    $('cmp').innerHTML = C.map(function (x) { return '<div class="rw"><span title="' + x[0] + '">' + x[0] + '</span><div class="tr"><i style="width:' + (isFinite(x[1]) ? Math.max(.5, x[1] / mx * 100) : 0) + '%;background:' + x[2] + '"></i></div><b>' + (isFinite(x[1]) ? F.usd(x[1]) : '—') + '</b></div>'; }).join('') + '<p class="src">Creadores: US$ 100 por video pago o un kit de US$ 15,49 por video sin cobro ' + E.chip('e', 'ceo-66') + '</p>';
+
+    var m = '<thead><tr><th>Por mes</th><th>USD</th><th>ARS</th></tr></thead><tbody>';
+    [['Plan de créditos', S.plan > 0 ? R.planUsd : 0], ['Créditos de más', R.extra * S.precio], ['Edición de avisos (' + String(R.horas).replace('.', ',') + ' h)', R.edicMes], ['Fotógrafo', S.foto * S.ses], ['Perro modelo', S.perro * S.ses], ['Locación', S.loc * S.ses], ['Edición y retoque de la sesión', S.edic * S.ses]].forEach(function (l) { m += '<tr><td>' + l[0] + '</td><td' + (l[1] ? '' : ' class="c0"') + '>' + F.n2(l[1]) + '</td><td' + (l[1] ? '' : ' class="c0"') + '>' + F.n0(l[1] * 1630) + '</td></tr>'; });
+    m += '<tr class="tot"><td>Total del mes</td><td>' + F.n2(R.tot) + '</td><td>' + F.n0(R.tot * 1630) + '</td></tr>';
+    m += '<tr><td>Por pieza publicada (' + F.n0(R.piezasMes) + ')</td><td>' + (R.piezasMes ? F.n2(R.tot / R.piezasMes) : '—') + '</td><td>' + (R.piezasMes ? F.n0(R.tot / R.piezasMes * 1630) : '—') + '</td></tr>';
+    $('tMes').innerHTML = m + '</tbody>';
+    renderWhy(); renderSup(); persist();
+  }
+  function c(t) { return '<code>' + t + '</code>'; }
+  function v(x) { return String(Math.round(x * 1000) / 1000).replace('.', ','); }
+  function renderWhy() {
+    E.why($('whyBox'), [
+      ['Créditos por mes', F.n0(R.cr), R.L.filter(function (l) { return l[1]; }).map(function (l) { return l[0] + ' = ' + c(F.n0(l[1]) + ' × ' + v(l[2]) + ' = ' + F.n0(l[1] * l[2])); }).concat(['Total = ' + c(F.n0(R.cr)) + ' sobre un plan de ' + c(F.n0(S.plan)) + ' = ' + F.pct(R.uso)]), 'cr'],
+      ['Costo de IA por mes', usd(R.iaMes), ['Precio del plan = ' + c(F.n0(S.plan) + ' × US$ ' + v(S.precio) + ' = ' + F.usd(R.planUsd)), 'Créditos de más = ' + c('máx(0, ' + F.n0(R.cr) + ' − ' + F.n0(S.plan) + ') = ' + F.n0(R.extra)) + ' × US$ ' + v(S.precio) + ' = ' + c(F.usd(R.extra * S.precio)), 'El plan se paga entero aunque sobren créditos. El precio por crédito está a confirmar.'], 'ia'],
+      ['Costo por aviso terminado', usd(R.avUsd), ['Clips = ' + c('(' + S.a5 + ' × ' + v(S.c5) + ' + ' + S.a10 + ' × ' + v(S.c10) + ' + ' + S.aVoz + ' × ' + v(S.cVoz) + ') × ' + S.tomas + ' tomas = ' + v((S.a5 * S.c5 + S.a10 * S.c10 + S.aVoz * S.cVoz) * S.tomas)), 'Música = ' + c(S.aMus + ' × ' + v(S.cMus) + ' = ' + v(S.aMus * S.cMus)) + ' · total ' + c(v(R.av) + ' créditos'), 'En dólares = ' + c(v(R.av) + ' × ' + v(S.precio) + ' = US$ ' + F.n2(R.av * S.precio)) + (S.vHora ? ' + edición ' + c(v(S.hAv) + ' h × US$ ' + v(S.vHora)) : ' + edición propia sin costo'), 'El plan CEO estima unos 200 créditos y US$ 10 por video.'], 'av'],
+      ['Imagen terminada con IA', usd(R.imgUsd), ['Créditos = ' + c(S.cand + ' candidatas × ' + v(S.cImg) + ' = ' + v(R.img)), 'En dólares = ' + c(v(R.img) + ' × ' + v(S.precio) + ' = US$ ' + F.n2(R.imgUsd)) + '. El plan CEO dice 5 créditos ≈ US$ 0,25.'], 'img'],
+      ['Sesión real por mes', usd(R.sesMes), ['Sesión = fotógrafo + perro + locación + edición = ' + c(v(S.foto) + ' + ' + v(S.perro) + ' + ' + v(S.loc) + ' + ' + v(S.edic) + ' = US$ ' + F.n0(R.sesion)), 'Por mes = ' + c(F.n0(R.sesion) + ' × ' + S.ses + ' = US$ ' + F.n0(R.sesMes)), 'Pieza real = ' + c(F.n0(R.sesion) + ' ÷ (' + S.fotos + ' fotos + ' + S.avSes + ' avisos) = US$ ' + F.n2(R.real)) + '. Solo fotógrafo y solo fotos: ' + c(F.n0(S.foto) + ' ÷ ' + S.fotos + ' = US$ ' + F.n2(S.fotos ? S.foto / S.fotos : 0)) + ', el número del plan.'], 'ses'],
+      ['Contenido por mes, todo', usd(R.tot), ['Total = IA + edición + sesión = ' + c(F.n2(R.iaMes) + ' + ' + F.n2(R.edicMes) + ' + ' + F.n2(R.sesMes) + ' = US$ ' + F.n2(R.tot)), 'Piezas = imágenes, avisos, reels y clips IA + (fotos + avisos reales) × sesiones = ' + c(F.n0(R.piezasMes)), 'No incluye pauta ni creadores pagos.'], 'tot']
+    ]);
+  }
+  function renderSup() {
+    var rows = [];
+    GR.forEach(function (g) { g.f.forEach(function (f) { rows.push([f[1], String(S[f[0]]).replace('.', ',') + ' ' + f[2], +S[f[0]] !== +f[6] ? 'p' : f[8], f[10], f[11], f[9], 'f:' + f[0]]); }); });
+    rows.push(['Los créditos de más cuestan lo mismo que los del plan', 'mismo precio', 'f', 'Fundador', 'Leer las condiciones de recarga en Higgsfield.', 'propio']);
+    E.tabla($('supBox'), rows);
+  }
+  function faq() {
+    E.faq($('faqBox'), [
+      ['¿Alcanza un plan de 1.000 créditos por mes?', 'Para lo que pide el plan CEO, sí: 20 imágenes (100 créditos) y 4 avisos de video (796) suman 896, y quedan 104 de margen. Un quinto aviso ya lo pasa.', 'ceo-66'],
+      ['¿Cuánto cuesta un aviso hecho con IA?', 'Unos 199 créditos: dos clips de 5 s, uno con voz de 10 s, dos tomas cada uno y una pista de música. A US$ 0,049 por crédito son unos US$ 9,75, más el tiempo de edición. El precio por crédito está a confirmar.', 'ceo-66'],
+      ['¿Sale más barato que una sesión de fotos?', 'Por pieza, sí: una imagen con IA cuesta unos US$ 0,25 y una foto de sesión unos US$ 13 solo de fotógrafo (US$ 16 con perro y edición). Pero la tienda, el test de tracción, el "cómo se cruza" y las reseñas se filman sí o sí: la sesión no se reemplaza, se complementa.', 'ceo-66'],
+      ['¿Por qué los costos de la sesión dicen "a cotizar"?', 'Porque el plan solo tiene el fotógrafo (US$ 400 por media jornada). Perro modelo, locación y edición son lugares para completar con presupuestos; los valores de partida son números redondos para que la cuenta corra.', 'propio', 'q'],
+      ['¿Cuánto se gastó hasta ahora?', 'El plan CEO registra unos 270 de 1.000 créditos en 36 imágenes y 3 clips.', 'ceo-66'],
+      ['¿Se puede usar Seedance para todo?', 'Sí, pero el clip de 10 s cuesta 70 créditos contra 25 de MAGI-2. Con Seedance en todos los clips (el de 5 s estimado en 35, sin costo informado), el aviso pasa de 199 a unos 289 créditos y el plan de 1.000 alcanza para 3 avisos.', 'hf']
+    ]);
+  }
+
+  /* ---------- estado ---------- */
+  function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function dec(h) { try { var b = h.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
+  function diff() { var d = {}; for (var k in DEF) if (S[k] !== DEF[k]) d[k] = S[k]; return d; }
+  function apply(d) { if (!d || typeof d !== 'object') return false; for (var k in d) if (k in DEF && typeof d[k] === typeof DEF[k]) S[k] = d[k]; return true; }
+  var KEY = 'ibm.costo.v1', pt;
+  function persist() { clearTimeout(pt); pt = setTimeout(function () { var d = diff(); try { history.replaceState(null, '', Object.keys(d).length ? '#s=' + enc(d) : location.pathname + location.search); } catch (e) {} M.ls.set(KEY, d); }, 150); }
+  function load() { var m = /[#&]s=([^&]*)/.exec(location.hash); if (m && apply(dec(m[1]))) return; apply(M.ls.get(KEY)); }
+  function sync() {
+    document.querySelectorAll('[data-k]').forEach(function (el) { if (document.activeElement !== el) el.value = S[el.dataset.k]; });
+    document.querySelectorAll('[data-r]').forEach(function (el) { el.value = S[el.dataset.r]; });
+    E.watch();
+  }
+  function say(t) { $('msg').textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { $('msg').textContent = ''; }, 3500); }
+  function csv() {
+    function n(x) { return isFinite(x) ? (Math.round(x * 1000) / 1000).toString().replace('.', ',') : ''; }
+    var L = [['Sección', 'Concepto', 'Valor', 'Unidad', 'Estado']];
+    GR.forEach(function (g) { g.f.forEach(function (f) { L.push(['Supuesto · ' + g.t, f[1], n(S[f[0]]), f[2], E.EST[+S[f[0]] !== +f[6] ? 'p' : f[8]]]); }); });
+    R.L.forEach(function (l) { L.push(['Créditos por mes', l[0], n(l[1] * l[2]), 'créditos', '']); });
+    [['Créditos por mes', R.cr, 'créditos'], ['Costo de IA por mes', R.iaMes, 'USD'], ['Costo por aviso terminado', R.avUsd, 'USD'], ['Costo por imagen', R.imgUsd, 'USD'], ['Sesión real', R.sesion, 'USD'], ['Pieza real', R.real, 'USD'], ['Contenido por mes', R.tot, 'USD']].forEach(function (x) { L.push(['Resultado', x[0], n(x[1]), x[2], '']); });
+    L.push(['Nota', 'Precio por crédito a confirmar; costos de sesión a cotizar']); L.push(['Link', location.href]);
+    var txt = '﻿' + L.map(function (l) { return l.map(function (v2) { return '"' + String(v2).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'costo-creativo-inu.csv'; document.body.appendChild(a); a.click(); a.remove();
+    return txt;
+  }
+  function planInfo() {
+    var p = M.ls.get('ibm.contenido.resumen.v1');
+    if (p && p.semanas) $('planNota').innerHTML = 'Plan de contenido guardado: <b>' + E.esc(p.campana) + '</b>, ' + p.semanas + ' semanas, ' + p.img + ' imágenes, ' + p.clip10 + ' clips de 10 s y ' + p.music + ' pistas a generar (' + F.n0(p.creditos) + ' créditos). Al usarlo se pasa a cantidades por mes (× 4,33 ÷ semanas) y se ponen en 0 los avisos y los reels, para no contar dos veces.';
+    return p;
+  }
+
+  build(); load(); sync(); render(); faq(); planInfo();
+  document.addEventListener('input', function (e) {
+    var el = e.target, k = el.dataset.k || el.dataset.r; if (!k) return;
+    var x = parseFloat(el.value); if (!isFinite(x) || x < 0) return;
+    S[k] = x;
+    if (el.dataset.r) { var nn = $('i_' + k); if (nn) nn.value = x; E.watch(); } else { var r = document.querySelector('[data-r="' + k + '"]'); if (r) r.value = x; }
+    render();
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.why) { var d = $('why-' + b.dataset.why); if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); } return; }
+    if (b.hasAttribute('data-restore')) { setTimeout(function () { for (var k in DEF) S[k] = DEF[k]; sync(); render(); }, 0); return; }
+    if (b.id === 'bPlan') { var p = planInfo(); if (!p || !p.semanas) { say('No hay plan de contenido guardado en este navegador.'); return; } var f = 4.33 / p.semanas; S.nImg = Math.round(p.img * f); S.n10 = Math.round(p.clip10 * f); S.nMus = Math.round(p.music * f); S.nAv = 0; S.nReel = 0; if (p.modelo === 'seed') { S.c10 = 70; S.c5 = 35; } sync(); render(); say('Cantidades del plan de contenido cargadas.'); return; }
+    if (b.id === 'bCsv') { csv(); say('CSV descargado.'); return; }
+    if (b.id === 'bPrint') { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); window.print(); return; }
+    if (b.id === 'bLink') { var u = location.href; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { say('Link copiado.'); }, function () { say('Copialo de la barra de direcciones.'); }); else say('Copialo de la barra de direcciones.'); }
+  });
+  window.addEventListener('hashchange', function () { var m = /[#&]s=([^&]*)/.exec(location.hash); if (m) { var d = dec(m[1]); if (d) { for (var k in DEF) S[k] = DEF[k]; apply(d); sync(); render(); } } });
+  window.__costo = { S: S, get R() { return R; }, csv: csv, render: render, sync: sync };
+})();
+</script>
+<script src="../hub/nav.js" data-pos="bottom" defer></script>
+</body>
+</html>

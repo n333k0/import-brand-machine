@@ -329,7 +329,7 @@
         if (lo > 0.05) { if (primer < 0) primer = w; perdido += lo; }
         serie.push(stock); lost.push(lo);
       }
-      return { r: r, dem: dem, cst: cst, ini: +S[r.key] || 0, rop0: rop0, obj0: obj0, q0: q0, espera0: espera0, b0: b0, q0si: q0si, d4: d4, cobS: cobS, cruce: cruce, serie: serie, lost: lost, llegadas: llegadas, pedidos: pedidos, primer: primer, perdido: perdido };
+      return { r: r, c: r.c, dem: dem, cst: cst, ini: +S[r.key] || 0, rop0: rop0, obj0: obj0, q0: q0, espera0: espera0, b0: b0, q0si: q0si, d4: d4, cobS: cobS, cruce: cruce, serie: serie, lost: lost, llegadas: llegadas, pedidos: pedidos, primer: primer, perdido: perdido };
     }) };
   }
 
@@ -377,7 +377,7 @@
     });
     h += '<tr class="tot"><td>Kit (se arma)</td><td>' + F.n0(kits) + '</td><td>' + n1(kitSem) + '</td><td>' + (kitSem > 0 ? n1(kits / kitSem) + ' sem.' : '—') + '</td><td colspan="5" style="text-align:left">límite: el componente con menos unidades</td></tr>';
     $('tRep').innerHTML = h + '</tbody>';
-    $('tabSub').textContent = 'semana del ' + fd(d0) + ' · ' + (S.ruta === 'courier' ? 'courier' : 'formal') + ' · ' + (R.L0.L + Math.round(S.ss)) + ' semanas de plazo + margen';
+    $('tabSub').textContent = 'semana del ' + fd(d0) + ' · ' + (S.ruta === 'courier' ? 'courier' : 'formal') + ' · pedido hoy: ' + R.L0.L + ' semanas de plazo + ' + Math.round(S.ss) + ' de margen' + (R.L0.hit ? ' (Año Nuevo Chino)' : '');
 
     /* avisos */
     var W = [];

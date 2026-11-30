@@ -258,7 +258,7 @@ window.HUB_SITE = {
    "label": "Costo por creatividad",
    "group": "negocio",
    "stop": 7,
-   "exists": false
+   "exists": true
   },
   {
    "id": "preguntas-socio",
@@ -306,7 +306,7 @@ window.HUB_SITE = {
    "label": "Landing pages de campaña",
    "group": "tienda",
    "stop": 6,
-   "exists": false
+   "exists": true
   },
   {
    "id": "captures",

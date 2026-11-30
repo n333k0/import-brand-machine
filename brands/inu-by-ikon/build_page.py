@@ -6,6 +6,8 @@ sections = [('Photo shoots', 'Dogs in the studio, one solid color each', ['01','
             ('Product', 'Leashes, collars and harnesses on their own', ['04','41','42','43','44','45','40','92','46','47','48','49','50']),
             ('Situations', 'Out in Buenos Aires', ['03','05','08','39','51','52','53','54','55','56','57','58','59','60','90','91'])]
 fs = {os.path.basename(f)[:2]: f for f in sorted(glob.glob('images/*.png'))}
+import json
+TONE = json.load(open('images/_logo-tone.json')) if os.path.exists('images/_logo-tone.json') else {}
 def lock(): return '<div class="lock"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></div>'
 body = ''
 vids = sorted(glob.glob('videos/*.mp4'))
@@ -20,7 +22,7 @@ for title, sub, keys in sections:
     body += f'<section><h2>{title} <span>{sub} · {len(keys)}</span></h2><div class="grid">'
     for k in keys:
         f = fs[k]; label = os.path.basename(f)[3:-4].replace('-', ' ')
-        tone = 'light' if k in LIGHT_BG else 'dark'
+        tone = TONE.get(os.path.basename(f), 'light' if k in LIGHT_BG else 'dark')
         thumb = f'images/_thumbs/{os.path.basename(f)[:-4]}.jpg'
         os.makedirs('images/_thumbs', exist_ok=True)
         if not os.path.exists(thumb):
