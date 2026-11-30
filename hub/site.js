@@ -122,7 +122,7 @@ window.HUB_SITE = {
    "label": "Más tiendas (con video)",
    "group": "tienda",
    "stop": 6,
-   "exists": false
+   "exists": true
   },
   {
    "id": "heroes-v2",

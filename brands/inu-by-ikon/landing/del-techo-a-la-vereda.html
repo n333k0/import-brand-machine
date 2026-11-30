@@ -48,6 +48,26 @@ footer p{margin:.3rem 0;font-size:.9rem}
 @media (min-width:900px){.chap{grid-template-columns:1fr 1fr}.chap.r>:first-child{order:2}}
 .chap img{border-radius:1.4rem;width:100%;aspect-ratio:4/5;object-fit:cover}
 .num{font-size:clamp(4rem,10vw,8rem);line-height:.8;color:#FED869}
+
+/* round 2 · first screen fits: hero = viewport − header − 24px; type capped by vw and vh;
+   photo absolutely placed (cover) so it never sets the height; CTA keeps ≥96px to the bottom edge */
+.hero{--top:6rem;min-height:0}
+.hero h1{font-size:clamp(2.6rem,min(11vw,14svh),10.5rem)!important}
+.hero .lead{font-size:clamp(1rem,min(1.6vw,2.3svh),1.35rem)}
+.hero .ph{position:relative}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 35%)}
+@media (min-width:900px){
+  .hero.split{height:calc(100svh - var(--top) - 24px);padding-top:0;padding-bottom:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+  .hero.split>div:first-child{align-self:center;padding-bottom:72px}
+  .hero.split .ph{height:100%;min-height:0;aspect-ratio:auto!important}
+}
+@media (max-width:899px){
+  .hero{min-height:calc(100svh - var(--top) - 24px);padding-top:1rem;padding-bottom:1rem;grid-template-rows:auto minmax(9rem,1fr);gap:1.2rem;align-items:stretch}
+  .hero h1{font-size:clamp(2.4rem,min(15vw,8.5svh),6rem)!important}
+  .hero .ph{min-height:9rem;aspect-ratio:auto!important}
+  .hero .lead{margin-top:.8rem!important}
+  .hero p[style*="margin-top:2rem"]{margin-top:1rem!important}
+}
 </style></head><body><div class="night"><header class="bar"><span class="lk" role="img" aria-label="INU by ikon" style="font-size:1.6rem;color:#FED869;"><span class="i">INU</span><span class="b">BY</span><span class="k"></span></span><nav><a href="#productos">Productos</a><a href="#resenas">Reseñas</a><a href="#preguntas">Preguntas</a></nav><a class="btn" href="#productos">Ver la línea</a></header><section class="hero split"><div><p class="kick">ikon presenta · INU</p><h1 class="fu">del techo<span class="se">a la vereda.</span></h1>
 <p class="lead" style="margin-top:1.6rem">Pasamos años eligiendo qué colgar del techo de tu casa. Ahora diseñamos lo que sale con vos a la calle: correas de soga, collares y todo lo del paseo, con el mismo cuidado que una lámpara.</p>
 <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap"><a class="btn" href="#productos">Ver la línea</a><a class="btn ghost" href="#historia">Cómo empezó</a></p></div>
@@ -63,4 +83,4 @@ footer p{margin:.3rem 0;font-size:.9rem}
 <div class="cols"><div class="rev"><div class="stars">★★★★★</div><q>Tenemos dos lámparas de ikon y ahora la correa hace juego con el living. El perro no opina, pero la usa.</q><small>Julieta · Colegiales</small></div><div class="rev"><div class="stars">★★★★★</div><q>La soga es firme y no se deshilacha. Mi galga tira poco, pero cuando tira, aguanta.</q><small>Martín · Villa Crespo</small></div><div class="rev"><div class="stars">★★★★★</div><q>La compré por el color y me quedé por el mosquetón.</q><small>Ana · Palermo</small></div></div><p class="note" style="margin-top:1.4rem"><b>Reseñas de ejemplo.</b> Son textos de muestra para diseñar el bloque; se reemplazan por reseñas reales de clientes antes de publicar.</p></section>
 <section id="preguntas" style="background:#fff"><h2 class="fu">preguntas</h2>
 <details><summary>¿Por qué una marca de lámparas hace correas?</summary><p>Porque es el mismo trabajo: elegir un material, un color y un herraje para un objeto que se usa todos los días. ikon sigue haciendo lámparas; INU es la línea para el perro.</p></details><details><summary>¿Cuánto tarda el envío?</summary><p>En CABA, de 24 a 72 h hábiles; al resto del país, de 3 a 7 días con correo. Plazos a confirmar con el operador logístico.</p></details><details><summary>¿Puedo cambiar el color?</summary><p>Sí, dentro de los 30 días y sin uso, siempre que haya stock del color. El envío del cambio corre por nuestra cuenta la primera vez.</p></details><details><summary>¿En cuántas cuotas?</summary><p>Hasta 6 cuotas sin interés con las tarjetas habilitadas (condición borrador, a confirmar con el procesador de pagos).</p></details></section>
-<footer><div><span class="lk" role="img" aria-label="INU by ikon" style="font-size:2.2rem;color:#111;"><span class="i">INU</span><span class="b">BY</span><span class="k"></span></span><p style="margin-top:1rem">Accesorios para perros, de la gente de ikon. Buenos Aires.</p></div><div><p><b>Tienda</b></p><p>Correas · Collares · Arneses</p><p>Porta bolsitas · Porta chapita</p><p>Bandanas · Camas · Cuidado de patitas</p></div><div><p><b>Ayuda</b></p><p>Envíos y cambios</p><p>Guía de talles</p><p>Escribinos por Instagram: @ikon</p></div><div><p class="note">Precios borrador en ARS.</p></div></footer><script src="../../../hub/nav.js" data-pos="bottom" defer></script></body></html>
+<footer><div><span class="lk" role="img" aria-label="INU by ikon" style="font-size:2.2rem;color:#111;"><span class="i">INU</span><span class="b">BY</span><span class="k"></span></span><p style="margin-top:1rem">Accesorios para perros, de la gente de ikon. Buenos Aires.</p></div><div><p><b>Tienda</b></p><p>Correas · Collares · Arneses</p><p>Porta bolsitas · Porta chapita</p><p>Bandanas · Camas · Cuidado de patitas</p></div><div><p><b>Ayuda</b></p><p>Envíos y cambios</p><p>Guía de talles</p><p>Escribinos por Instagram: @ikon</p></div><div><p class="note">Precios borrador en ARS.</p></div></footer><script>(function(){var h=document.querySelector(".hero");if(!h)return;function s(){h.style.setProperty("--top",(h.getBoundingClientRect().top+scrollY)+"px")}s();addEventListener("resize",s);document.fonts&&document.fonts.ready.then(s)})();</script><script src="../../../hub/nav.js" data-pos="bottom" defer></script></body></html>

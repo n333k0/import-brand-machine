@@ -48,10 +48,37 @@ footer p{margin:.3rem 0;font-size:.9rem}
 .steps div{background:#fff;border-radius:1.4rem;padding:1.6rem}
 .steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:#91977B;color:#fff;font-weight:700;margin-bottom:1rem}
 .warn{background:#fff;border-radius:1.4rem;padding:1.6rem;max-width:52rem}
+
+/* round 2 · first screen fits: hero = viewport − header − 24px; type capped by vw and vh;
+   photo absolutely placed (cover) so it never sets the height; CTA keeps ≥96px to the bottom edge */
+.hero{--top:6rem;min-height:0}
+.hero h1{font-size:clamp(2.6rem,min(11vw,14svh),10.5rem)!important}
+.hero .lead{font-size:clamp(1rem,min(1.6vw,2.3svh),1.35rem)}
+.hero .ph{position:relative}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 35%)}
+@media (min-width:900px){
+  .hero.split{height:calc(100svh - var(--top) - 24px);padding-top:0;padding-bottom:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+  .hero.split>div:first-child{align-self:center;padding-bottom:72px}
+  .hero.split .ph{height:100%;min-height:0;aspect-ratio:auto!important}
+}
+@media (max-width:899px){
+  .hero{min-height:calc(100svh - var(--top) - 24px);padding-top:1rem;padding-bottom:1rem;grid-template-rows:auto minmax(9rem,1fr);gap:1.2rem;align-items:stretch}
+  .hero h1{font-size:clamp(2.4rem,min(15vw,8.5svh),6rem)!important}
+  .hero .ph{min-height:9rem;aspect-ratio:auto!important}
+  .hero .lead{margin-top:.8rem!important}
+  .hero p[style*="margin-top:2rem"]{margin-top:1rem!important}
+}
+
+/* centred hero (cuidado): text block on top, arch photo takes what is left of the screen */
+.hero:not(.split){height:calc(100svh - var(--top) - 24px);min-height:30rem;grid-template-rows:auto auto auto auto minmax(0,1fr);align-content:stretch;row-gap:0;padding-bottom:24px}
+.hero:not(.split) .ph{margin-top:min(2.4rem,3svh)!important;height:100%;min-height:8rem;width:min(34rem,100%,calc((100svh - 22rem) * .9))}
+.hero:not(.split) .lead{margin:min(1.4rem,2svh) auto min(2rem,2.6svh)!important}
+.hero:not(.split) h1{font-size:clamp(2.4rem,min(12vw,11svh),11rem)!important}
+@media (max-width:899px){.hero:not(.split){height:auto;min-height:calc(100svh - var(--top) - 24px)}.hero:not(.split) .ph{width:min(34rem,100%)}}
 </style></head><body><header class="bar"><span class="lk" role="img" aria-label="INU by ikon" style="font-size:1.6rem;color:#4A1332;"><span class="i">INU</span><span class="b">BY</span><span class="k"></span></span><nav><a href="#productos">Productos</a><a href="#resenas">Reseñas</a><a href="#preguntas">Preguntas</a></nav><a class="btn" href="#productos">Avisame</a></header><section class="hero"><p class="kick">nuevo · línea de cuidado</p><h1 class="se">patitas<br><span class="fu" style="font-style:normal">de domingo.</span></h1>
 <p class="lead" style="margin:1.4rem auto 2rem">Baldosa caliente, pasto mojado, la vereda de siempre. Una línea chica para limpiar y cuidar las patitas cuando vuelven del paseo.</p>
 <p style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center"><a class="btn" href="#productos">Ver la línea</a><a class="btn ghost" href="#preguntas">Preguntas</a></p>
-<div class="ph" style="margin-top:2.4rem"><img src="../pinterest/_thumbs/07-balsamo-patitas.jpg" alt="Mano aplicando un bálsamo en barra en la almohadilla de un perro"></div></section>
+<div class="ph" style="margin-top:2.4rem"><img src="../pinterest/_thumbs/17-linea-cuidado.jpg" alt="Línea de cuidado de patitas INU by ikon sobre fondo celeste" style="--op:50% 45%"></div></section>
 <section style="background:#91977B;color:#fff"><p class="kick">después del paseo</p><h2 class="fu">tres pasos,<br><span class="se">dos minutos.</span></h2>
 <div class="steps" style="color:#2A1430;margin-top:2rem"><div><h3 style="font-size:1.3rem;margin-bottom:.5rem">Limpiar</h3><p>Limpiador de patitas con un paño húmedo, al volver.</p></div>
 <div><h3 style="font-size:1.3rem;margin-bottom:.5rem">Secar</h3><p>Bien entre los dedos, sobre todo en invierno.</p></div>
@@ -63,4 +90,4 @@ footer p{margin:.3rem 0;font-size:.9rem}
 <div class="cols"><div class="rev"><div class="stars">★★★★★</div><q>En verano la vereda quema. Lo uso a la noche y ella se deja.</q><small>Lu · San Cristóbal</small></div><div class="rev"><div class="stars">★★★★★</div><q>Huele a limpio, no a perfume. Eso buscaba.</q><small>Tomás · Villa Urquiza</small></div><div class="rev"><div class="stars">★★★★★</div><q>La lata roja quedó en la mesa de entrada, al lado de las llaves.</q><small>Vale · Recoleta</small></div></div><p class="note" style="margin-top:1.4rem"><b>Reseñas de ejemplo.</b> Son textos de muestra para diseñar el bloque; se reemplazan por reseñas reales de clientes antes de publicar.</p></section>
 <section id="preguntas"><h2 class="fu">preguntas</h2>
 <details><summary>¿Qué pasa si se lame la pata?</summary><p>Es la primera pregunta que le hacemos al laboratorio: la fórmula tiene que ser segura si el perro la lame. Hasta tener esa respuesta por escrito, el producto no sale.</p></details><details><summary>¿Cuándo sale?</summary><p>La idea es marzo de 2027. Si te anotás, te avisamos primero.</p></details><details><summary>¿Sirve para heridas?</summary><p>No. Si la almohadilla está lastimada o sangra, consultá a tu veterinario.</p></details><details><summary>¿Cuánto tarda el envío?</summary><p>En CABA, de 24 a 72 h hábiles; al resto del país, de 3 a 7 días con correo. Plazos a confirmar con el operador logístico.</p></details></section>
-<footer><div><span class="lk" role="img" aria-label="INU by ikon" style="font-size:2.2rem;color:#4A1332;"><span class="i">INU</span><span class="b">BY</span><span class="k"></span></span><p style="margin-top:1rem">Accesorios para perros, de la gente de ikon. Buenos Aires.</p></div><div><p><b>Tienda</b></p><p>Correas · Collares · Arneses</p><p>Porta bolsitas · Porta chapita</p><p>Bandanas · Camas · Cuidado de patitas</p></div><div><p><b>Ayuda</b></p><p>Envíos y cambios</p><p>Guía de talles</p><p>Escribinos por Instagram: @ikon</p></div><div><p class="note">Precios borrador en ARS.</p></div></footer><script src="../../../hub/nav.js" data-pos="bottom" defer></script></body></html>
+<footer><div><span class="lk" role="img" aria-label="INU by ikon" style="font-size:2.2rem;color:#4A1332;"><span class="i">INU</span><span class="b">BY</span><span class="k"></span></span><p style="margin-top:1rem">Accesorios para perros, de la gente de ikon. Buenos Aires.</p></div><div><p><b>Tienda</b></p><p>Correas · Collares · Arneses</p><p>Porta bolsitas · Porta chapita</p><p>Bandanas · Camas · Cuidado de patitas</p></div><div><p><b>Ayuda</b></p><p>Envíos y cambios</p><p>Guía de talles</p><p>Escribinos por Instagram: @ikon</p></div><div><p class="note">Precios borrador en ARS.</p></div></footer><script>(function(){var h=document.querySelector(".hero");if(!h)return;function s(){h.style.setProperty("--top",(h.getBoundingClientRect().top+scrollY)+"px")}s();addEventListener("resize",s);document.fonts&&document.fonts.ready.then(s)})();</script><script src="../../../hub/nav.js" data-pos="bottom" defer></script></body></html>

@@ -47,6 +47,26 @@ footer p{margin:.3rem 0;font-size:.9rem}
 .cal{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
 .cal div{background:#C10715;border-radius:1.2rem;padding:1.4rem}
 .cal b{font-size:2.2rem;display:block;line-height:1}
+
+/* round 2 · first screen fits: hero = viewport − header − 24px; type capped by vw and vh;
+   photo absolutely placed (cover) so it never sets the height; CTA keeps ≥96px to the bottom edge */
+.hero{--top:6rem;min-height:0}
+.hero h1{font-size:clamp(2.6rem,min(11vw,14svh),10.5rem)!important}
+.hero .lead{font-size:clamp(1rem,min(1.6vw,2.3svh),1.35rem)}
+.hero .ph{position:relative}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 35%)}
+@media (min-width:900px){
+  .hero.split{height:calc(100svh - var(--top) - 24px);padding-top:0;padding-bottom:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+  .hero.split>div:first-child{align-self:center;padding-bottom:72px}
+  .hero.split .ph{height:100%;min-height:0;aspect-ratio:auto!important}
+}
+@media (max-width:899px){
+  .hero{min-height:calc(100svh - var(--top) - 24px);padding-top:1rem;padding-bottom:1rem;grid-template-rows:auto minmax(9rem,1fr);gap:1.2rem;align-items:stretch}
+  .hero h1{font-size:clamp(2.4rem,min(15vw,8.5svh),6rem)!important}
+  .hero .ph{min-height:9rem;aspect-ratio:auto!important}
+  .hero .lead{margin-top:.8rem!important}
+  .hero p[style*="margin-top:2rem"]{margin-top:1rem!important}
+}
 </style></head><body><header class="bar"><span class="lk" role="img" aria-label="INU by ikon" style="font-size:1.6rem;color:#FED869;"><span class="i">INU</span><span class="b">BY</span><span class="k"></span></span><nav><a href="#productos">Productos</a><a href="#resenas">Reseñas</a><a href="#preguntas">Preguntas</a></nav><a class="btn" href="#productos">Regalar</a></header><section class="hero split"><div><p class="kick" style="color:#FED869">navidad 2026</p><h1 class="fu">regalá<br><span class="se" style="color:#FED869">un paseo.</span></h1>
 <p class="lead" style="margin-top:1.4rem">Para el perro que se portó bien todo el año, y para su humano también. El Kit viene en caja, con tarjeta escrita a mano y listo para dejar abajo del árbol.</p>
 <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap"><a class="btn" href="#productos">Ver regalos</a><a class="btn ghost" href="#gift">Tarjeta de regalo</a></p></div>
@@ -63,4 +83,4 @@ footer p{margin:.3rem 0;font-size:.9rem}
 <div class="cols"><div class="rev"><div class="stars">★★★★★</div><q>Se lo regalé a mi novia y su perra estrenó la correa el 25 a la mañana.</q><small>Nico · Belgrano</small></div><div class="rev"><div class="stars">★★★★★</div><q>La caja es tan linda que la guardamos para los juguetes.</q><small>Pau · Flores</small></div><div class="rev"><div class="stars">★★★★★</div><q>Regalé la tarjeta y eligieron el rosa. Obvio.</q><small>Gaby · Chacarita</small></div></div><p class="note" style="margin-top:1.4rem"><b>Reseñas de ejemplo.</b> Son textos de muestra para diseñar el bloque; se reemplazan por reseñas reales de clientes antes de publicar.</p></section>
 <section id="preguntas" style="background:#F4ECDD;color:#111"><h2 class="fu">preguntas</h2>
 <details><summary>¿Puedo mandar el regalo a otra dirección?</summary><p>Sí. En el checkout elegís la dirección de entrega y no incluimos el precio en la caja.</p></details><details><summary>¿Y si no le queda el talle?</summary><p>Se cambia hasta el 31 de enero, aunque lo hayas comprado en diciembre.</p></details><details><summary>¿Cuánto tarda el envío?</summary><p>En CABA, de 24 a 72 h hábiles; al resto del país, de 3 a 7 días con correo. Plazos a confirmar con el operador logístico.</p></details><details><summary>¿Puedo cambiar el color?</summary><p>Sí, dentro de los 30 días y sin uso, siempre que haya stock del color. El envío del cambio corre por nuestra cuenta la primera vez.</p></details><details><summary>¿En cuántas cuotas?</summary><p>Hasta 6 cuotas sin interés con las tarjetas habilitadas (condición borrador, a confirmar con el procesador de pagos).</p></details></section>
-<footer><div><span class="lk" role="img" aria-label="INU by ikon" style="font-size:2.2rem;color:#FED869;"><span class="i">INU</span><span class="b">BY</span><span class="k"></span></span><p style="margin-top:1rem">Accesorios para perros, de la gente de ikon. Buenos Aires.</p></div><div><p><b>Tienda</b></p><p>Correas · Collares · Arneses</p><p>Porta bolsitas · Porta chapita</p><p>Bandanas · Camas · Cuidado de patitas</p></div><div><p><b>Ayuda</b></p><p>Envíos y cambios</p><p>Guía de talles</p><p>Escribinos por Instagram: @ikon</p></div><div><p class="note">Precios borrador en ARS.</p></div></footer><script src="../../../hub/nav.js" data-pos="bottom" defer></script></body></html>
+<footer><div><span class="lk" role="img" aria-label="INU by ikon" style="font-size:2.2rem;color:#FED869;"><span class="i">INU</span><span class="b">BY</span><span class="k"></span></span><p style="margin-top:1rem">Accesorios para perros, de la gente de ikon. Buenos Aires.</p></div><div><p><b>Tienda</b></p><p>Correas · Collares · Arneses</p><p>Porta bolsitas · Porta chapita</p><p>Bandanas · Camas · Cuidado de patitas</p></div><div><p><b>Ayuda</b></p><p>Envíos y cambios</p><p>Guía de talles</p><p>Escribinos por Instagram: @ikon</p></div><div><p class="note">Precios borrador en ARS.</p></div></footer><script>(function(){var h=document.querySelector(".hero");if(!h)return;function s(){h.style.setProperty("--top",(h.getBoundingClientRect().top+scrollY)+"px")}s();addEventListener("resize",s);document.fonts&&document.fonts.ready.then(s)})();</script><script src="../../../hub/nav.js" data-pos="bottom" defer></script></body></html>
