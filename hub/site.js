@@ -106,7 +106,15 @@ window.HUB_SITE = {
    "label": "Referencias de campañas",
    "group": "contenido",
    "stop": 5,
-   "exists": false
+   "exists": true
+  },
+  {
+   "id": "exploracion",
+   "href": "brands/inu-by-ikon/exploracion-v004.html",
+   "label": "Exploración del tablero (afiches, mockups, producto)",
+   "group": "contenido",
+   "stop": 5,
+   "exists": true
   },
   {
    "id": "campania",

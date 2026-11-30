@@ -84,7 +84,13 @@
     v.controls = true; v.playsInline = true; v.preload = 'metadata';
     v.setAttribute('playsinline', '');
     if (it.poster) v.poster = it.poster;
-    var s = el('source'); s.src = it.src; s.type = 'video/mp4';
+    // a few clips open on a letterboxed frame: rest on (and start from) the first clean one
+    var s = el('source'); s.src = it.src + (it.start ? '#t=' + it.start : ''); s.type = 'video/mp4';
+    if (it.start) {   // servers without range requests ignore #t=, so set it by hand as well
+      var skip = function () { if (v.currentTime < it.start) { try { v.currentTime = it.start; } catch (e) {} } };
+      v.addEventListener('loadedmetadata', skip);
+      v.addEventListener('play', skip);
+    }
     v.appendChild(s); box.appendChild(v); f.appendChild(box);
     var c = el('figcaption');
     c.appendChild(el('b', null, (it.n ? it.n + ' · ' : '') + it.label));

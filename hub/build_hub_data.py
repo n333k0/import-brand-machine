@@ -5,7 +5,8 @@ Run from anywhere:  python3 hub/build_hub_data.py
 Re-run after adding images or videos; nothing else needs editing.
 
 Reads (never writes) brands/inu-by-ikon/{images,videos} and
-brands/_other-products/images. Writes only hub/data.js and hub/site.js.
+brands/_other-products/images. Writes only hub/data.js, hub/site.js and, for the few
+clips that open on a letterboxed frame, a poster JPG in hub/posters/.
 Paths in the output are relative to the project root.
 
 hub/data.js  window.HUB       images, videos (with real aspect, via ffprobe), other products
@@ -29,6 +30,7 @@ VIDEOS = BRAND / "videos"
 OTHER = ROOT / "brands" / "_other-products" / "images"
 OUT = ROOT / "hub" / "data.js"
 SITE_OUT = ROOT / "hub" / "site.js"
+POSTERS = ROOT / "hub" / "posters"
 
 SITUATIONS = {3, 5, 8, 51, 52, 53, 54, 55}
 PRODUCT = set(range(41, 49))
@@ -167,7 +169,42 @@ def probe_video(f: Path) -> dict:
                 out["aspect"] = round(cw / ch, 4)
     except Exception:
         pass
+    try:   # some clips carry bars on their opening frames only: find the first clean frame,
+           # so the page can rest on it (#t=) instead of on a letterboxed frame 0
+        want_h = out.get("crop", {}).get("h", h)
+        r = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-i", str(f), "-vf", "cropdetect=limit=24:round=2:reset=1:skip=0",
+             "-frames:v", "20", "-f", "null", "-"],
+            capture_output=True, text=True, timeout=60)
+        rows = re.findall(r"\bt:([0-9.]+).*?crop=\d+:(\d+):", r.stderr)
+        if rows and int(rows[0][1]) < want_h * .985:
+            for t, ch in rows:
+                if int(ch) >= want_h * .985:
+                    out["start"] = round(float(t) + .02, 2)
+                    break
+    except Exception:
+        pass
     return out
+
+
+def clean_poster(f: Path, item: dict):
+    """A clip whose frame 0 is letterboxed gets a poster taken from its first clean frame
+    (written to hub/posters/, the video file is not touched), so the tile never rests on bars."""
+    out = POSTERS / (f.stem + ".jpg")
+    try:
+        if not out.exists() or out.stat().st_mtime < f.stat().st_mtime:
+            POSTERS.mkdir(parents=True, exist_ok=True)
+            vf = "scale=720:-2"
+            c = item.get("crop")
+            if c:
+                vf = f"crop={c['w']}:{c['h']}:{c['x']}:{c['y']}," + vf
+            subprocess.run(
+                ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", str(item["start"] + .1),
+                 "-i", str(f), "-frames:v", "1", "-vf", vf, "-q:v", "3", str(out)],
+                capture_output=True, timeout=60)
+        return rel(out) if out.exists() else None
+    except Exception:
+        return None
 
 
 def scan_videos() -> dict:
@@ -195,6 +232,10 @@ def scan_videos() -> dict:
             if cand.exists():
                 item["poster"] = rel(cand)
                 break
+        if "start" in item and "poster" not in item:
+            made = clean_poster(f, item)
+            if made:
+                item["poster"] = made
         groups[key].append(item)
     return groups
 
@@ -244,6 +285,7 @@ PAGES = [
     ("videos", "index.html#videos", "Videos", "contenido", 4),
     ("campanas", B + "campanas-v001.html", "Campañas", "contenido", 5),
     ("referencias-campanas", B + "referencias-campanas-v001.html", "Referencias de campañas", "contenido", 5),
+    ("exploracion", B + "exploracion-v004.html", "Exploración del tablero (afiches, mockups, producto)", "contenido", 5),
     ("campania", B + "store/campania.html", "Campaña Manos libres", "contenido", 5),
     ("campania-futura", B + "store/campania-futura.html", "Campaña · versión Futura", "contenido", 5),
     ("instagram", B + "instagram-v002.html", "Instagram", "contenido", 5),

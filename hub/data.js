@@ -773,7 +773,9 @@ window.HUB = {
     "w": 1248,
     "h": 1664,
     "aspect": 0.75,
-    "duration": 5.2
+    "duration": 5.2,
+    "start": 0.1,
+    "poster": "hub/posters/anim-04-three-dachshunds.jpg"
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-05-collie-upside-down.mp4",
@@ -783,7 +785,9 @@ window.HUB = {
     "w": 1248,
     "h": 1664,
     "aspect": 0.75,
-    "duration": 5.2
+    "duration": 5.2,
+    "start": 0.1,
+    "poster": "hub/posters/anim-05-collie-upside-down.jpg"
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-06-sheepdog-stack.mp4",
@@ -793,7 +797,9 @@ window.HUB = {
     "w": 1248,
     "h": 1664,
     "aspect": 0.75,
-    "duration": 5.2
+    "duration": 5.2,
+    "start": 0.06,
+    "poster": "hub/posters/anim-06-sheepdog-stack.jpg"
    },
    {
     "src": "brands/inu-by-ikon/videos/anim-07-pug-tilt.mp4",
