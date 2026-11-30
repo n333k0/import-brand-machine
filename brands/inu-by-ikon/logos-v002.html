@@ -19,7 +19,7 @@ button[aria-pressed="true"]{background:#111;color:#fff}
 .lk .mk{--u:.0072;width:calc(var(--vw)*var(--u)*1em);height:calc(var(--vh)*var(--u)*1em);max-width:none;flex:none;color:inherit;overflow:visible}
 .lk.hz .mk{margin-bottom:calc((var(--vh) - var(--base,var(--vh)))*var(--u)*-1em)}
 .lk .l2{display:inline-flex;align-items:baseline;gap:.34em;line-height:1;font-size:calc(var(--s2)*1em);position:relative;left:calc(var(--gx)*1em/var(--s2));top:calc(var(--gy)*1em/var(--s2))}
-.lk .by{font-family:Poppins,sans-serif;font-weight:600;font-size:.7em;letter-spacing:.14em;margin-right:-.14em;position:relative}
+.lk .by{font-family:Poppins,sans-serif;font-weight:600;font-size:.7em;letter-spacing:.11em;margin-right:-.11em;position:relative}
 .lk .ik{display:block;height:1.0435em;width:2.82325em;position:relative;top:.0319em;flex:none;background:currentColor;-webkit-mask:url(logo/logo-ikon.svg) center/100% 100% no-repeat;mask:url(logo/logo-ikon.svg) center/100% 100% no-repeat}
 .lk.st .l2{flex-direction:column;align-items:center;gap:.2em}.lk.inv{color:#fff}
 .tile .lk{font-size:calc(var(--fs,12)*1cqw);transform:translate(calc(var(--dx)*1em),calc(var(--dy)*1em))}
@@ -111,8 +111,8 @@ function parts(lk){const f=lk.querySelector('.inu,.mk'),l2=lk.querySelector('.l2
  const B={l:Math.min(by.l,ik.l),r:Math.max(by.r,ik.r),t:Math.min(by.t,ik.t),b:Math.max(by.b,ik.b)};return{A:A,B:B,by:by,ik:ik,f:f}}
 const fsOf=lk=>parseFloat(getComputedStyle(lk).fontSize);
 const setv=(el,k,v)=>el.style.setProperty(k,String(Math.round(v*1e5)/1e5));
-const GAP=.6; // air between INU, BY and ikon on the one-line lockup, as a share of the INU cap height
-const SGAP=.26; // even gap between the three lines of the stack, as a share of the INU cap height
+const GAP=.3; // air between INU, BY and ikon on the one-line lockup, as a share of the INU cap height
+const SGAP=.2; // even gap between the three lines of the stack, as a share of the INU cap height
 function compose(lk){ // sizes BY + ikon and places them from measured ink
  const st=lk.classList.contains('st'),byEl=lk.querySelector('.by');['--gx','--gy','--dx','--dy'].forEach(k=>lk.style.setProperty(k,'0'));byEl.style.left='';byEl.style.top='';
  let fs=fsOf(lk),p=parts(lk);const cap=(p.A.cb-p.A.ct)/fs;

@@ -38,13 +38,14 @@ p{{max-width:60ch;margin:.8em 0 0;font-size:15px;color:#444}}
 section{{padding:2vw 3vw 1vw}}h2{{font-size:clamp(18px,1.6vw,26px);margin:0 0 1em;font-weight:700;display:flex;align-items:baseline;gap:1em;flex-wrap:wrap}}h2 span{{font-size:13px;font-weight:400;color:#666}}
 .grid{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1vw}}
 @media(max-width:900px){{.grid{{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}section,header{{padding-left:16px;padding-right:16px}}}}
-figure{{margin:0;position:relative;min-width:0}}.ph,video{{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:#ddd}}video{{aspect-ratio:auto;object-fit:contain}}
-.lock{{position:absolute;left:6%;top:4.5%;display:flex;align-items:center;gap:.52em;font-size:clamp(14px,1.9vw,30px);pointer-events:none}}
-.inu{{font-weight:700}}.by{{font-size:.36em;font-weight:500;letter-spacing:.22em;margin-right:-.22em}}.ik{{height:.7em;aspect-ratio:97.4/36;object-fit:none;object-position:-999em 0;background:currentColor;-webkit-mask:url(logo/logo-ikon.svg) center/contain no-repeat;mask:url(logo/logo-ikon.svg) center/contain no-repeat}}
+figure{{margin:0;position:relative;min-width:0;container-type:inline-size}}.ph,video{{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:#ddd}}video{{aspect-ratio:auto;object-fit:contain}}
+.lock{{position:absolute;left:50%;top:62.5cqw;transform:translate(calc(-50% + var(--ox,0em)),calc(-50% + var(--oy,0em)));display:flex;align-items:center;gap:.148em;font-size:11.4cqw;pointer-events:none;color:#111}}
+header .lock{{position:static;transform:none;display:inline-flex;font-size:clamp(28px,4vw,64px)}}
+.inu{{font-weight:700}}.by{{font-size:.36em;font-weight:500;letter-spacing:.16em;margin-right:-.057em}}.ik{{height:.7em;aspect-ratio:97.4/36;object-fit:none;object-position:-999em 0;background:currentColor;-webkit-mask:url(logo/logo-ikon.svg) center/contain no-repeat;mask:url(logo/logo-ikon.svg) center/contain no-repeat}}
 .light .lock{{color:#fff}}
 figcaption{{display:flex;justify-content:space-between;gap:1em;font-size:12px;padding:.7em 0 1.4em}}figcaption span{{color:#666;text-align:right}}
 </style></head><body>
-<header><h1>INU <small>BY</small> <img src="logo/logo-ikon.svg" alt="ikon"></h1>
+<header><h1>{lock()}</h1>
 <p>Draft v003 · all dogs. Photo shoots, product and situations, with the first test videos. Click an image for full size.</p></header>
 {body}</body></html>'''
 open('directions-v003.html', 'w').write(html)

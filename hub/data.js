@@ -1129,7 +1129,7 @@ window.HUB = {
     "items": [
      {
       "src": "brands/_other-products/images/airtag-holder-1.png",
-      "thumb": "brands/_other-products/images/airtag-holder-1.png",
+      "thumb": "brands/_other-products/images/_thumbs/airtag-holder-1.jpg",
       "label": "airtag holder 1"
      }
     ]
@@ -1142,6 +1142,11 @@ window.HUB = {
       "src": "brands/_other-products/images/asado-gloves-1.png",
       "thumb": "brands/_other-products/images/asado-gloves-1.png",
       "label": "asado gloves 1"
+     },
+     {
+      "src": "brands/_other-products/images/asado-gloves-2.png",
+      "thumb": "brands/_other-products/images/_thumbs/asado-gloves-2.jpg",
+      "label": "asado gloves 2"
      }
     ]
    },
@@ -1151,8 +1156,18 @@ window.HUB = {
     "items": [
      {
       "src": "brands/_other-products/images/cooling-mat-1.png",
-      "thumb": "brands/_other-products/images/cooling-mat-1.png",
+      "thumb": "brands/_other-products/images/_thumbs/cooling-mat-1.jpg",
       "label": "cooling mat 1"
+     },
+     {
+      "src": "brands/_other-products/images/cooling-mat-2.png",
+      "thumb": "brands/_other-products/images/_thumbs/cooling-mat-2.jpg",
+      "label": "cooling mat 2"
+     },
+     {
+      "src": "brands/_other-products/images/cooling-mat-3.png",
+      "thumb": "brands/_other-products/images/_thumbs/cooling-mat-3.jpg",
+      "label": "cooling mat 3"
      }
     ]
    },
@@ -1162,8 +1177,13 @@ window.HUB = {
     "items": [
      {
       "src": "brands/_other-products/images/door-curtain-1.png",
-      "thumb": "brands/_other-products/images/door-curtain-1.png",
+      "thumb": "brands/_other-products/images/_thumbs/door-curtain-1.jpg",
       "label": "door curtain 1"
+     },
+     {
+      "src": "brands/_other-products/images/door-curtain-2.png",
+      "thumb": "brands/_other-products/images/_thumbs/door-curtain-2.jpg",
+      "label": "door curtain 2"
      }
     ]
    },
@@ -1173,8 +1193,72 @@ window.HUB = {
     "items": [
      {
       "src": "brands/_other-products/images/mate-bag-1.png",
-      "thumb": "brands/_other-products/images/mate-bag-1.png",
+      "thumb": "brands/_other-products/images/_thumbs/mate-bag-1.jpg",
       "label": "mate bag 1"
+     },
+     {
+      "src": "brands/_other-products/images/mate-bag-2.png",
+      "thumb": "brands/_other-products/images/_thumbs/mate-bag-2.jpg",
+      "label": "mate bag 2"
+     },
+     {
+      "src": "brands/_other-products/images/mate-bag-3.png",
+      "thumb": "brands/_other-products/images/_thumbs/mate-bag-3.jpg",
+      "label": "mate bag 3"
+     }
+    ]
+   },
+   {
+    "key": "neck-pillow",
+    "label": "neck pillow",
+    "items": [
+     {
+      "src": "brands/_other-products/images/neck-pillow-1.png",
+      "thumb": "brands/_other-products/images/_thumbs/neck-pillow-1.jpg",
+      "label": "neck pillow 1"
+     }
+    ]
+   },
+   {
+    "key": "neko-cat",
+    "label": "neko cat",
+    "items": [
+     {
+      "src": "brands/_other-products/images/neko-cat-1.png",
+      "thumb": "brands/_other-products/images/_thumbs/neko-cat-1.jpg",
+      "label": "neko cat 1"
+     },
+     {
+      "src": "brands/_other-products/images/neko-cat-2.png",
+      "thumb": "brands/_other-products/images/_thumbs/neko-cat-2.jpg",
+      "label": "neko cat 2"
+     }
+    ]
+   },
+   {
+    "key": "packing-cubes",
+    "label": "packing cubes",
+    "items": [
+     {
+      "src": "brands/_other-products/images/packing-cubes-1.png",
+      "thumb": "brands/_other-products/images/_thumbs/packing-cubes-1.jpg",
+      "label": "packing cubes 1"
+     }
+    ]
+   },
+   {
+    "key": "solar-lights",
+    "label": "solar lights",
+    "items": [
+     {
+      "src": "brands/_other-products/images/solar-lights-1.png",
+      "thumb": "brands/_other-products/images/_thumbs/solar-lights-1.jpg",
+      "label": "solar lights 1"
+     },
+     {
+      "src": "brands/_other-products/images/solar-lights-2.png",
+      "thumb": "brands/_other-products/images/_thumbs/solar-lights-2.jpg",
+      "label": "solar lights 2"
      }
     ]
    }
