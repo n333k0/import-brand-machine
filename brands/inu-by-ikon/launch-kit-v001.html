@@ -1,0 +1,348 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INU by ikon · Launch kit v001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Fredoka:wght@600&family=Playfair+Display:wght@800&family=Poppins:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{font-size:clamp(15px,calc(.55vw + 7.5px),26px);scroll-behavior:auto;scroll-padding-top:4.5rem}
+body{margin:0;background:#F3F3F5;color:#111;font-family:Poppins,system-ui,sans-serif;line-height:1.5;--g:clamp(16px,4vw,120px);--gap:clamp(8px,1vw,22px);--card:#E8E8EC;--acc:#07399C;--disp:'Bagel Fat One',Poppins,sans-serif}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:inherit}p{margin:0}h1,h2,h3,h4{margin:0}ul{margin:0;padding:0;list-style:none}
+/* lockup: INU + BY + real ikon file, all three on one baseline */
+.lk{display:inline-flex;align-items:baseline;gap:.34em;line-height:1;white-space:nowrap;color:#000}
+.lk .inu{font-family:var(--f),sans-serif;font-weight:var(--w);letter-spacing:var(--ls);margin-right:calc(var(--ls)*-1)}
+.lk .by{font-family:Poppins,sans-serif;font-weight:600;font-size:.28em;letter-spacing:.16em;margin-right:-.16em;position:relative;top:calc((var(--cap,.7) - .1954) / .56 * -1em)}
+.lk .ik{height:calc(var(--cap)*.74*1.0435em);aspect-ratio:97.4/36;width:auto;max-width:none;position:relative;top:calc(var(--cap)*.74*.0319em)}
+.lk.inv{color:#fff}.lk.inv .ik{filter:invert(1)}
+.ctr .lk{transform:translateY(calc(var(--dy)*1em))}
+/* page */
+.menu{position:sticky;top:0;z-index:20;background:#F3F3F5;padding:.8rem var(--g);display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.5rem}
+.menu .lk{font-size:1.75rem;margin-right:auto}
+.menu a{font-size:.82rem;font-weight:500;text-decoration:none;white-space:nowrap}.menu a:hover{text-decoration:underline}
+header.top{padding:clamp(2.5rem,7vw,8rem) var(--g) 0}
+header.top h1{font-size:clamp(2.4rem,7.4vw,9rem);line-height:.95;letter-spacing:-.04em;font-weight:700;max-width:14em}
+header.top p{margin-top:1.4rem;max-width:62ch;color:#444}
+section{padding:clamp(4rem,8vw,9rem) var(--g) 0}
+.sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem var(--gap);align-items:end;margin-bottom:clamp(1.5rem,3vw,3rem)}
+.sh h2{font-size:clamp(2rem,5vw,5.5rem);line-height:1;letter-spacing:-.035em;font-weight:700}
+.sh h2 small{display:block;font-size:.85rem;letter-spacing:0;font-weight:500;margin-bottom:.9rem}
+.tag{display:inline-block;background:#111;color:#fff;font-size:.72rem;font-weight:500;padding:.3em .8em;border-radius:99px;margin-bottom:.8rem;letter-spacing:.01em;line-height:1.5;width:max-content}
+.sh h2 .tag{display:block}
+.note{color:#444;font-size:.95rem;max-width:62ch}
+h3{font-size:1.25rem;font-weight:600;letter-spacing:-.01em;margin:clamp(2.5rem,4vw,4.5rem) 0 .4rem}
+h3+.note{margin-bottom:1.2rem}
+.grid{display:grid;gap:var(--gap)}.grid>*{min-width:0}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--card);border-radius:1rem;padding:1.3rem;min-width:0}
+.card h4{font-size:1.05rem;font-weight:600;margin-bottom:.4rem}
+.card p{font-size:.92rem;color:#333}
+.lbl{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:.6rem;display:block}
+.es{font-family:var(--disp);font-weight:400;line-height:1.05;letter-spacing:0}
+/* 1 logos */
+.tile{container-type:inline-size;aspect-ratio:16/9;display:grid;place-items:center;border-radius:1rem;overflow:hidden;position:relative;min-width:0}
+.tile.w{background:#fff}.tile.k{background:#000}
+.tile .lk{font-size:13cqw}
+.opt{display:grid;gap:var(--gap);align-content:start}
+.opt .meta{padding:.2rem 0 1rem}
+.opt .meta b{font-size:1.15rem;font-weight:600}.opt .meta span{color:#555;font-size:.85rem;margin-left:.6em}
+.opt .meta p{font-size:.9rem;color:#333;margin-top:.3rem;max-width:44ch}
+.tall{aspect-ratio:4/5}
+.tall .lk{font-size:15cqw}
+.ph{padding:0;display:block}.ph img{width:100%;height:100%;object-fit:cover}
+.ph .lk{position:absolute;left:6%;top:5%;font-size:7.5cqw}
+.tile>.sym{width:64%}
+.av{display:flex;align-items:flex-end;justify-content:center;gap:9cqw}
+.av .a1{width:42cqw}.av .a2{width:19cqw}.av .a3{width:10cqw}
+.cap2{font-size:.82rem;color:#444;padding:.5rem 0 1rem}.cap2 b{color:#111;font-weight:600}
+.rec{background:#111;color:#fff;border-radius:1rem;padding:clamp(1.3rem,2.5vw,2.6rem);margin-top:var(--gap);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem var(--gap);align-items:center}
+.rec .lk{font-size:clamp(2.2rem,5vw,5rem)}
+.rec p{font-size:1.05rem;max-width:56ch}.rec .lbl{color:#bbb}
+.files{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.82rem;margin-top:1rem}
+/* 2 manual */
+.pos{font-size:clamp(1.8rem,4.6vw,5rem);max-width:20em}
+.dd li{padding:.75rem 0;font-size:.98rem}
+.dd li span{display:block;font-size:.78rem;color:#555;margin-top:.15rem}
+.sw{border-radius:1rem;padding:1rem;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:flex-end;font-size:.82rem;min-width:0}
+.sw b{font-size:1.05rem;font-weight:600;line-height:1.2}.sw.w{color:#fff}
+.card p.spec{font-size:clamp(2.2rem,4.6vw,5.5rem)}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:var(--gap);margin-bottom:var(--gap)}
+.fam>*{min-width:0}.fam img{width:100%;border-radius:1rem;aspect-ratio:4/5;object-fit:cover}
+.clear{background:#fff;border-radius:1rem;padding:clamp(1rem,3vw,3rem);display:grid;place-items:center;container-type:inline-size;min-width:0}
+.cz{background:#DCE4F5;font-size:11cqw;padding:calc(var(--cap)*1em);display:inline-flex;--cap:.7}
+.cz>span{background:#fff;display:inline-flex}
+.mins{display:flex;align-items:baseline;gap:2rem;flex-wrap:wrap;margin-top:1rem}
+.no{border-radius:1rem;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.no .v{aspect-ratio:4/3;position:relative;background:#111;color:#fff;display:grid;place-items:center;text-align:center;padding:1rem;font-weight:600;line-height:1.2}
+.no .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.no .duo{background:#FB2980}.no .duo img{filter:grayscale(1) contrast(1.3);mix-blend-mode:multiply}
+.no .t{padding:1rem 1.2rem 1.2rem}.no .t b{font-weight:600;display:block}.no .t p{font-size:.88rem;color:#333}
+/* 3 instagram */
+.ig{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,4rem);align-items:start}
+.phone{width:100%;max-width:22rem;background:#111;border-radius:2.7rem;padding:.6rem}
+.scr{background:#fff;border-radius:2.15rem;overflow:hidden;container-type:inline-size}
+.scr>div{font-size:3.5cqw;line-height:1.35}
+.st{display:flex;justify-content:space-between;padding:1.1em 2em .3em;font-weight:600;font-size:.95em}
+.hd{display:flex;justify-content:space-between;padding:.5em 1.2em;font-weight:700;font-size:1.25em}
+.pr{display:flex;align-items:center;gap:1.4em;padding:.6em 1.2em}
+.pr .sym{width:22cqw;flex:none;color:#fff}
+.pr ul{display:flex;gap:1.3em;text-align:center;font-size:.9em}.pr li b{display:block;font-size:1.2em}
+.bio{padding:.2em 1.2em .8em}.bio b{display:block}.bio i{font-style:normal;color:#666;display:block}.bio a{color:#07399C;text-decoration:none;font-weight:500}
+.bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em;padding:0 1.2em}
+.bt span{background:#EDEDF0;border-radius:.7em;text-align:center;padding:.5em 0;font-weight:600;font-size:.92em}.bt span:first-child{background:#07399C;color:#fff}
+.hl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4em;padding:1.1em 1em .9em;text-align:center;font-size:.8em}
+.hl i{display:block;width:13.5cqw;aspect-ratio:1;border-radius:50%;margin:0 auto .4em}
+.tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:.85em;font-weight:600;padding:.6em 0}.tb span:first-child{box-shadow:none;text-decoration:underline;text-underline-offset:.5em}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5cqw;padding-bottom:1.6em}
+.gr img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.capt{background:var(--card);border-radius:1rem;padding:1.2rem;margin-bottom:var(--gap)}
+.capt p{font-size:.95rem}.capt .lbl{margin-bottom:.4rem}
+.cov{container-type:inline-size;position:relative;border-radius:1rem;overflow:hidden;aspect-ratio:9/16;margin-bottom:.5rem;background:#ddd}
+.cov img{width:100%;height:100%;object-fit:cover}
+.cov span{position:absolute;left:7cqw;bottom:14cqw;right:7cqw;font-family:var(--disp);font-size:9.5cqw;line-height:1.42;color:#fff}
+.cov span em{font-style:normal;background:#111;padding:.12em .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.covs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+/* 4 web mocks */
+.browser{background:#DDDDE3;border-radius:1.1rem;overflow:hidden;margin-top:1rem}
+.bar{display:flex;align-items:center;gap:.45rem;padding:.6rem .9rem}
+.bar i{width:.6rem;height:.6rem;border-radius:50%;background:#B9B9C2;flex:none}
+.bar span{margin-left:.6rem;background:#F3F3F5;border-radius:99px;font-size:.72rem;padding:.25em 1em;color:#555;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site{container-type:inline-size;background:var(--sbg);color:#111}
+.s{font-size:1.18cqw;--sg:4cqw;line-height:1.45}
+.s>*{padding-left:var(--sg);padding-right:var(--sg)}
+.s .ann{font-size:.8em;font-weight:500;padding-top:1.2em}
+.s nav{display:flex;align-items:baseline;gap:2em;padding-top:1.5em;padding-bottom:1.5em;font-weight:500;font-size:.95em}
+.s nav .lk{font-size:2.2em;margin-right:auto}
+.s .btn{display:inline-block;background:var(--acc);color:#fff;font-weight:600;border-radius:99px;padding:.8em 1.7em;font-size:1em}
+.s .btn.k{background:#111}
+.s h5{font-family:var(--disp);font-weight:400;font-size:5.6em;line-height:.95;margin:0}
+.s h6{font-family:var(--disp);font-weight:400;font-size:2.6em;line-height:1;margin:0 0 .7em}
+.s .sec{padding-top:5em}
+.s .pg{display:grid;gap:1.4em}
+.s .pg img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1em}
+.s .pg b{display:block;font-weight:600;margin-top:.7em}.s .pg span{color:#333}
+.s .ft{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:2em;padding-top:5em;padding-bottom:3em;font-size:.88em}
+.s .ft .lk{font-size:2.6em}.s .ft b{display:block;font-weight:600;margin-bottom:.5em}.s .ft p{color:#333}
+.s .chips{display:flex;gap:.4em;margin-top:.9em;flex-wrap:wrap}
+.s .chips i{width:1.5em;height:1.5em;border-radius:50%;display:block}
+.s .chips i.on{outline:.14em solid #111;outline-offset:.14em}
+.s .stp{background:rgba(0,0,0,.055);border-radius:1em;padding:1.4em;min-width:0}
+.s .stp small{font-size:.8em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:.5em}
+.s .stp b{font-size:1.25em;font-weight:600;display:block}
+.s .tot{background:#111;color:#fff}.s .tot b{font-family:var(--disp);font-weight:400;font-size:2.3em;line-height:1.05;margin:.1em 0 .2em}
+.s .tot .btn{margin-top:1em;background:#fff;color:#111}
+/* concept A */
+.sa .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3em;align-items:center;padding-top:1em}
+.sa .hero img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:1.4em}
+.sa .hero p{font-size:1.25em;max-width:30em;margin:1.2em 0 1.6em}
+.sa .hero a{margin-left:1.4em;font-weight:500}
+.sa .pg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sa .kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4em}
+.sa .cw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4em}
+.sa .cw div{aspect-ratio:5/3;border-radius:1em;padding:1em;display:flex;align-items:flex-end;font-weight:600}
+/* concept B */
+.sb .hero img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:50% 62%;border-radius:1.4em}
+.sb .hero .hx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3em;align-items:end;padding-top:2.2em}
+.sb .hero p{font-size:1.2em;margin-bottom:1.2em}
+.sb h5{font-size:7.4em}
+.sb .row{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.2fr) minmax(0,2fr) minmax(0,.8fr);gap:1.4em;align-items:center;padding:1.5em 0;background:none}
+.sb .row+.row{margin-top:.1em}
+.sb .row .n{font-family:var(--disp);font-size:3.4em;line-height:1}
+.sb .row b{font-size:1.4em;font-weight:600}
+.sb .row .pr2{text-align:right;font-weight:600;font-size:1.15em}
+.sb .pills{display:flex;flex-wrap:wrap;gap:.5em}
+.sb .pills span{border-radius:99px;padding:.45em 1em;font-weight:500;font-size:.92em;background:rgba(0,0,0,.07)}
+.sb .pills span.on{background:#111;color:#fff}
+.sb .totb{background:#111;color:#fff;border-radius:1.4em;padding:1.6em 2em;display:flex;align-items:center;justify-content:space-between;gap:1.5em;margin-top:1em;flex-wrap:wrap}
+.sb .totb b{font-family:var(--disp);font-weight:400;font-size:2.4em;line-height:1}
+.sb .totb .btn{background:#FED869;color:#111}
+.sb .pg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sb .st2 div{display:flex;justify-content:space-between;align-items:center;padding:1.05em 1.5em;font-weight:600}
+.sb .st2 div:first-child{border-radius:1em 1em 0 0}.sb .st2 div:last-child{border-radius:0 0 1em 1em}
+.sb .st2 span{font-weight:400;font-size:.9em}
+@container (max-width:720px){
+ .s{font-size:3.5cqw;--sg:5cqw}
+ .s nav a{display:none}.s nav a.keep{display:inline}
+ .s h5{font-size:3em}.sb h5{font-size:3.2em}.s h6{font-size:1.9em}
+ .sa .hero,.sb .hero .hx{grid-template-columns:minmax(0,1fr);gap:1.5em}
+ .sb .hero img{aspect-ratio:4/3}
+ .sa .hero p{font-size:1.05em}.sa .hero a{display:block;margin:1em 0 0}
+ .sa .pg,.sa .kit,.sa .cw{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9em}
+ .sb .pg{grid-template-columns:minmax(0,1fr)}
+ .sb .row{grid-template-columns:minmax(0,.35fr) minmax(0,1fr) minmax(0,.9fr)}.sb .row .pills{grid-column:1/-1;grid-row:2}
+ .s .ft{grid-template-columns:repeat(2,minmax(0,1fr))}.s .ft>div:first-child{grid-column:1/-1}
+ .s .sec{padding-top:3.4em}
+}
+.plat{margin-top:1.2rem}
+/* 5 campaign */
+.camp{background:var(--acc);color:#fff;border-radius:1rem;padding:clamp(1.4rem,4vw,5rem)}
+.camp .lbl{color:#C9D6F3}
+.camp h3{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(3rem,11vw,13rem);line-height:.9;letter-spacing:0}
+.camp p{font-size:clamp(1.1rem,2vw,2rem);margin-top:1.2rem;max-width:26em;font-weight:500}
+.camp small{display:block;margin-top:1.2rem;font-size:.9rem;max-width:60ch;color:#DDE5F7}
+.card p.alt{font-family:var(--disp);font-size:clamp(1.3rem,2vw,2.2rem);line-height:1.1}
+.tw{border-radius:1rem;background:var(--card);padding:.4rem 1.3rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#555;font-weight:600;padding:1rem 1rem .5rem 0;vertical-align:bottom}
+td{padding:.7rem 1rem .7rem 0;vertical-align:top}
+
+td b{font-weight:600}td .q{font-weight:500}
+.hl6{font-family:var(--disp);font-size:clamp(1.35rem,2.1vw,2.4rem);line-height:1.08;display:flex;align-items:flex-end;aspect-ratio:3/2;border-radius:1rem;padding:1.2rem}
+/* 6 checklist */
+.chk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;align-items:start;padding:.7rem 0;font-size:.9rem}
+
+.todo{font-size:.68rem;font-weight:600;background:#D9D9DF;border-radius:99px;padding:.25em .8em;white-space:nowrap}
+.must{background:#C10715;color:#fff;border-radius:1rem;padding:clamp(1.3rem,2.5vw,2.6rem);margin-bottom:var(--gap);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start}
+.must h4{font-size:clamp(1.3rem,2.4vw,2.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:.6rem}
+.must p{max-width:70ch}.must .todo{background:#fff;color:#111}.must .lbl{color:#FFD5D8}
+footer.end{padding:clamp(4rem,8vw,9rem) var(--g) 3rem;font-size:.85rem;color:#444}
+footer.end .lk{font-size:2.4rem;margin-bottom:1rem}
+@media(max-width:1000px){
+ .c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .c5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ig{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ig>.cvs{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .sh,.rec,.must{grid-template-columns:minmax(0,1fr)}
+ .c3.one,.c2{grid-template-columns:minmax(0,1fr)}
+ .c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .c4.one{grid-template-columns:minmax(0,1fr)}
+ .fam{grid-template-columns:repeat(3,minmax(0,1fr))}.fam>.card{grid-column:1/-1}
+ .ig{grid-template-columns:minmax(0,1fr)}
+ .phone{margin:0}
+ .tw{padding:.2rem 1rem;overflow-wrap:anywhere}
+ table.stack thead{display:none}table.stack tr{display:block;padding:.9rem 0}table.stack td{display:block;padding:.15rem 0;background:none!important}
+ table.stack td[data-l]::before{content:attr(data-l) " · ";font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#555;font-weight:600}
+}
+</style></head><body>
+<nav class="menu" aria-label="Sections"><span class="lk" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span>
+<a href="#logo">Logo</a><a href="#manual">Brand manual</a><a href="#instagram">Instagram</a><a href="#web">Website</a><a href="#campana">Campaign</a><a href="#checklist">Checklist</a></nav>
+<header class="top"><span class="tag">Draft · for discussion · v001</span>
+<h1>Launch kit for a leash brand that wants a barrio of its own</h1>
+<p>Six sections, all drafts: logo options, a mini brand manual, the Instagram profile, two website ideas, the launch campaign and the checklist before the first sale. Consumer copy is in Rioplatense Spanish; notes like this one are in English. Every photo is from the approved image bank and each appears once. The ikon mark is always the real file, never redrawn.</p></header><section id="logo"><div class="sh"><h2><span class="tag">Draft · for discussion</span><small>01</small>Logo options</h2><p class="note">Six wordmarks for INU, each set in a real Google font and locked up as INU + BY + the ikon file. Black on white and white on black first; colour, photo and avatar only for the two strongest. All three parts sit on one baseline, and the ikon mark stands at 74% of the INU cap height.</p></div><div class="grid c3 one"><div class="opt"><div class="tile w ctr"><span class="lk" data-o="hermano" style="--f:'Poppins';--w:700;--ls:-0.02em;--cap:0.702;--dy:0.0122"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><div class="tile k ctr"><span class="lk inv" data-o="hermano" style="--f:'Poppins';--w:700;--ls:-0.02em;--cap:0.702;--dy:0.0122"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div>
+<div class="meta"><b>1. Hermano</b><span>Poppins 700 · Tight geometric bold</span><p>Same family ikon uses on its site, so INU and ikon read as siblings. Safe, clean, a little quiet.</p></div></div><div class="opt"><div class="tile w ctr"><span class="lk" data-o="mimoso" style="--f:'Fredoka';--w:600;--ls:0em;--cap:0.69;--dy:-0.0188"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><div class="tile k ctr"><span class="lk inv" data-o="mimoso" style="--f:'Fredoka';--w:600;--ls:0em;--cap:0.69;--dy:-0.0188"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div>
+<div class="meta"><b>2. Mimoso</b><span>Fredoka 600 · Rounded and soft</span><p>Friendly round terminals. Warm, though it leans pet-shop and loses the designer edge.</p></div></div><div class="opt"><div class="tile w ctr"><span class="lk" data-o="obelisco" style="--f:'Anton';--w:400;--ls:0.01em;--cap:0.8594;--dy:0.0159"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><div class="tile k ctr"><span class="lk inv" data-o="obelisco" style="--f:'Anton';--w:400;--ls:0.01em;--cap:0.8594;--dy:0.0159"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div>
+<div class="meta"><b>3. Obelisco</b><span>Anton 400 · Condensed and tall</span><p>Poster energy in very little width; fits a leash tag or a box edge. Closest to Valka Kukur, which is also its risk.</p></div></div><div class="opt"><div class="tile w ctr"><span class="lk" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><div class="tile k ctr"><span class="lk inv" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div>
+<div class="meta"><b>4. Soga</b><span>Bagel Fat One 400 · Chunky rope-like display</span><p>Fat rounded strokes with the diameter of a climbing rope. Gives INU its own voice next to the ikon mark.</p></div></div><div class="opt"><div class="tile w ctr"><span class="lk" data-o="alvear" style="--f:'Playfair Display';--w:800;--ls:0.01em;--cap:0.708;--dy:-0.0473"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><div class="tile k ctr"><span class="lk inv" data-o="alvear" style="--f:'Playfair Display';--w:800;--ls:0.01em;--cap:0.708;--dy:-0.0473"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div>
+<div class="meta"><b>5. Alvear</b><span>Playfair Display 800 · High-contrast serif</span><p>Fashion-label feel. Elegant, but the thin strokes fade on embossed hardware and small tags.</p></div></div><div class="opt"><div class="tile w ctr"><span class="lk" data-o="mosqueton" style="--f:'Space Mono';--w:700;--ls:0em;--cap:0.7;--dy:-0.0138"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><div class="tile k ctr"><span class="lk inv" data-o="mosqueton" style="--f:'Space Mono';--w:700;--ls:0em;--cap:0.7;--dy:-0.0138"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div>
+<div class="meta"><b>6. Mosquetón</b><span>Space Mono 700 · Monospace, technical</span><p>Climbing-gear spec sheet. Sharp for packaging details, cold as the main face of a dog brand.</p></div></div></div><h3>The two strongest, taken further</h3><p class="note">On a brand colour, over a photo, and with a symbol for the Instagram avatar shown at 110, 48 and 24 px.</p><div class="grid c4"><div><div class="tile tall ctr" style="background:#FED869"><span class="lk" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><p class="cap2"><b>Soga</b> on La Boca #FED869</p></div>
+<div><div class="tile tall ph"><img src="images/_thumbs/31-dalmatian-jump-cobalt.jpg" alt="Dalmatian jumping on cobalt" width="896" height="1120"><span class="lk inv" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><p class="cap2"><b>Soga</b> over a photo, top left like the approved directions</p></div>
+<div><div class="tile tall" style="background:#FED869;color:#111"><svg class="sym" data-symo="soga" viewBox="0 0 100 100" role="img" aria-label="La manija"><g data-sym="1" transform="translate(13 13) scale(0.74)"><path d="M50 58C40 50 30 42 30 28a20 20 0 0 1 40 0C70 42 60 50 50 58Z" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="round"/><path d="M50 62V92" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><rect x="38" y="52" width="24" height="19" rx="8" fill="currentColor"/></g></svg></div><p class="cap2"><b>La manija</b> · The leash handle from the product photos, loop, knot and rope, standing as the I of INU.</p></div>
+<div><div class="tile tall w" style="color:#fff"><div class="av"><svg class="sym a1" data-symo="soga" viewBox="0 0 100 100" role="img" aria-label="La manija"><circle cx="50" cy="50" r="50" fill="#111"/><g data-sym="1" transform="translate(13 13) scale(0.74)"><path d="M50 58C40 50 30 42 30 28a20 20 0 0 1 40 0C70 42 60 50 50 58Z" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="round"/><path d="M50 62V92" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><rect x="38" y="52" width="24" height="19" rx="8" fill="currentColor"/></g></svg><svg class="sym a2" data-symo="soga" viewBox="0 0 100 100" role="img" aria-label="La manija"><circle cx="50" cy="50" r="50" fill="#111"/><g data-sym="1" transform="translate(13 13) scale(0.74)"><path d="M50 58C40 50 30 42 30 28a20 20 0 0 1 40 0C70 42 60 50 50 58Z" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="round"/><path d="M50 62V92" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><rect x="38" y="52" width="24" height="19" rx="8" fill="currentColor"/></g></svg><svg class="sym a3" data-symo="soga" viewBox="0 0 100 100" role="img" aria-label="La manija"><circle cx="50" cy="50" r="50" fill="#111"/><g data-sym="1" transform="translate(13 13) scale(0.74)"><path d="M50 58C40 50 30 42 30 28a20 20 0 0 1 40 0C70 42 60 50 50 58Z" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="round"/><path d="M50 62V92" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><rect x="38" y="52" width="24" height="19" rx="8" fill="currentColor"/></g></svg></div></div><p class="cap2"><b>Avatar</b> at Instagram sizes; centred by measured ink, not by box</p></div><div><div class="tile tall ctr" style="background:#07399C"><span class="lk inv" data-o="hermano" style="--f:'Poppins';--w:700;--ls:-0.02em;--cap:0.702;--dy:0.0122"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><p class="cap2"><b>Hermano</b> on Costanera #07399C</p></div>
+<div><div class="tile tall ph"><img src="images/_thumbs/36-shiba-highfive-plum.jpg" alt="Shiba giving a high five on plum" width="896" height="1120"><span class="lk inv" data-o="hermano" style="--f:'Poppins';--w:700;--ls:-0.02em;--cap:0.702;--dy:0.0122"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><p class="cap2"><b>Hermano</b> over a photo, top left like the approved directions</p></div>
+<div><div class="tile tall" style="background:#07399C;color:#fff"><svg class="sym" data-symo="hermano" viewBox="0 0 100 100" role="img" aria-label="El collar"><g data-sym="1" transform="translate(10 3.6) scale(0.8)"><path d="M27 20V46a23 23 0 0 0 46 0V20" fill="none" stroke="currentColor" stroke-width="15"/><circle cx="50" cy="88" r="8" fill="currentColor"/></g></svg></div><p class="cap2"><b>El collar</b> · The U of INU as a collar with its ID tag hanging below.</p></div>
+<div><div class="tile tall w" style="color:#fff"><div class="av"><svg class="sym a1" data-symo="hermano" viewBox="0 0 100 100" role="img" aria-label="El collar"><circle cx="50" cy="50" r="50" fill="#111"/><g data-sym="1" transform="translate(10 3.6) scale(0.8)"><path d="M27 20V46a23 23 0 0 0 46 0V20" fill="none" stroke="currentColor" stroke-width="15"/><circle cx="50" cy="88" r="8" fill="currentColor"/></g></svg><svg class="sym a2" data-symo="hermano" viewBox="0 0 100 100" role="img" aria-label="El collar"><circle cx="50" cy="50" r="50" fill="#111"/><g data-sym="1" transform="translate(10 3.6) scale(0.8)"><path d="M27 20V46a23 23 0 0 0 46 0V20" fill="none" stroke="currentColor" stroke-width="15"/><circle cx="50" cy="88" r="8" fill="currentColor"/></g></svg><svg class="sym a3" data-symo="hermano" viewBox="0 0 100 100" role="img" aria-label="El collar"><circle cx="50" cy="50" r="50" fill="#111"/><g data-sym="1" transform="translate(10 3.6) scale(0.8)"><path d="M27 20V46a23 23 0 0 0 46 0V20" fill="none" stroke="currentColor" stroke-width="15"/><circle cx="50" cy="88" r="8" fill="currentColor"/></g></svg></div></div><p class="cap2"><b>Avatar</b> at Instagram sizes; centred by measured ink, not by box</p></div></div><div class="rec"><div><span class="lk inv" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></div><div><span class="lbl">Recommended</span><p><b>Option 4, Soga.</b> Its strokes are as thick and round as the rope itself, so the product is already in the name, and it is different enough from the ikon mark for the two brands to read as partners instead of one long word.</p><p style="margin-top:.8rem;color:#bbb;font-size:.9rem">Runner-up: option 1, Hermano, if the owner wants INU to look like a product line of ikon more than a brand with its own voice.</p></div></div>
+<p class="files"><b>SVG files (live text, font named in a comment; outlining comes after a choice):</b> <a href="logo/options/inu-by-ikon-lockup-01-hermano.svg">01 Hermano</a> <a href="logo/options/inu-by-ikon-lockup-02-mimoso.svg">02 Mimoso</a> <a href="logo/options/inu-by-ikon-lockup-03-obelisco.svg">03 Obelisco</a> <a href="logo/options/inu-by-ikon-lockup-04-soga.svg">04 Soga</a> <a href="logo/options/inu-by-ikon-lockup-05-alvear.svg">05 Alvear</a> <a href="logo/options/inu-by-ikon-lockup-06-mosqueton.svg">06 Mosquetón</a> <a href="logo/options/inu-symbol-soga.svg">Symbol La manija</a> <a href="logo/options/inu-symbol-hermano.svg">Symbol El collar</a></p></section><section id="manual"><div class="sh"><h2><span class="tag">Draft · for discussion</span><small>02</small>Brand manual (mini)</h2><p class="note">The short version: what INU says, how it sounds, its colours, type, photos and the rules for the lockup. Written to be argued with.</p></div><span class="lbl">Positioning line</span><p class="es pos">Correas de soga de escalada en colores de barrio, para pasear por Buenos Aires con las manos libres.</p>
+<p class="note" style="margin-top:1rem">In English, for the team: the designer leash system for Buenos Aires, priced in the open slot between the generic leash (ARS 12–14k) and Zee.Dog (ARS 82–89k).</p>
+<h3>Personality</h3><p class="note">Four traits, named the way a porteño would say them.</p><div class="grid c4">
+<div class="card"><h4>Callejera</h4><p>Lives on the vereda: broken tiles, cafés with dogs under the table, the 8 a.m. plaza crowd. Talks about real walks.</p></div>
+<div class="card"><h4>Colorinche</h4><p>Loud colour on purpose. One saturated tone per image, ten colourways, zero beige.</p></div>
+<div class="card"><h4>Firme</h4><p>Climbing rope and metal hardware. Says what was tested and how, with the number once the pull-test exists.</p></div>
+<div class="card"><h4>Cómplice</h4><p>On the dog's side of the joke. Teases the owner a little, never talks down, never baby-talks.</p></div></div>
+<h3>Tone of voice</h3><p class="note">Vos, short sentences, one concrete detail per line. A joke only if it lands on something true about walking a dog here.</p><div class="grid c2">
+<div class="card"><span class="lbl">Así sí</span><ul class="dd">
+<li>Cruzate la correa y dejá las manos para el mate.<span>Benefit told through a local habit.</span></li>
+<li>Soga de escalada, mosquetón de metal y un color que se ve desde la otra cuadra.<span>Materials first, then the wink.</span></li>
+<li>¿Tu perro es más Chacarita o más Saavedra? Elegile barrio.<span>Colour names double as a question to answer.</span></li>
+<li>Si tira cuando ve una paloma, vos seguís con el café en la mano.<span>A scene every owner knows.</span></li></ul></div>
+<div class="card"><span class="lbl">Así no</span><ul class="dd">
+<li>¡¡Oferta imperdible para tu peludito!!<span>Shouting, and "peludito" is every other pet shop.</span></li>
+<li>Descubre tu nueva correa favorita.<span>Tú form. INU speaks in vos: "descubrí".</span></li>
+<li>Somos una marca premium con productos de la más alta calidad.<span>Says nothing a buyer can check.</span></li>
+<li>La correa irrompible que tu mascota merece.<span>A promise the pull-test has not backed, and "mascota" is cold.</span></li></ul></div></div>
+<h3>Colour: ten barrios</h3><p class="note">Hex values sampled from the studio backgrounds of the approved photos. They rotate: one background per image, never two in one frame.</p><div class="grid c5"><div class="sw w" style="background:#07399C"><b>Costanera</b>cobalto · #07399C</div><div class="sw k" style="background:#CBABDC"><b>Retiro</b>lila · #CBABDC</div><div class="sw w" style="background:#C10715"><b>San Telmo</b>rojo tomate · #C10715</div><div class="sw w" style="background:#4A1332"><b>Almagro</b>ciruela · #4A1332</div><div class="sw k" style="background:#FED869"><b>La Boca</b>manteca · #FED869</div><div class="sw k" style="background:#7BB5DA"><b>Belgrano</b>celeste · #7BB5DA</div><div class="sw k" style="background:#91977B"><b>Palermo</b>salvia · #91977B</div><div class="sw k" style="background:#FC6A21"><b>Villa Crespo</b>mandarina · #FC6A21</div><div class="sw k" style="background:#FB2980"><b>Chacarita</b>rosa chicle · #FB2980</div><div class="sw w" style="background:#015F3D"><b>Saavedra</b>esmeralda · #015F3D</div></div><div class="grid c4" style="margin-top:var(--gap)">
+<div class="sw w" style="background:#07399C"><span class="lbl" style="color:#C9D6F3">Primary accent</span><b>Costanera</b>#07399C · buttons, links, the one colour for UI</div>
+<div class="sw w" style="background:#111"><b>Tinta</b>#111111 · text and the black lockup</div>
+<div class="sw" style="background:#fff"><b>Blanco</b>#FFFFFF · product still lifes, cards</div>
+<div class="sw" style="background:#E8E8EC"><b>Papel ikon</b>#F3F3F5 page · #E8E8EC card fill</div></div>
+<h3>Typography</h3><p class="note">Two families. The display face follows the recommended wordmark and changes if another logo option wins. Poppins is already on ikon's site; its other font, Sofia Pro, needs a licence, so it is left out for now.</p><div class="grid c2">
+<div class="card"><span class="lbl">Headlines · Bagel Fat One Regular</span><p class="es spec" style="color:#111">Paseá con las manos libres</p><p style="margin-top:1rem">Short lines only, sentence case, tight leading (0.95–1.05). Never for paragraphs or prices.</p></div>
+<div class="card"><span class="lbl">Body and UI · Poppins 400 / 500 / 600</span><p style="font-size:1.5rem;font-weight:600;color:#111;line-height:1.2">El Kit: correa manos libres, portabolsitas y porta rastreador</p><p style="margin-top:.8rem;font-size:1rem">Soga de escalada de 10 mm, herrajes de metal y diez colores con nombre de barrio. ARS 68.000 en caja de regalo. ABCDEFGHIJKLMNÑOPQRSTUVWXYZ áéíóú ¿? ¡! 0123456789</p></div></div>
+<h3>Photo rules: three families</h3><p class="note">Natural colour in every family. Dogs only.</p><div class="fam"><div class="card"><h4>Photo shoots</h4><p>One dog (or one gag with several) in the studio on a single solid, saturated background. The dog wears the product; the pose carries the joke.</p></div><img src="images/_thumbs/14-frenchie-red.jpg" alt="Frenchie in a pink collar on red" width="896" height="1120"><img src="images/_thumbs/15-greyhound-lilac.jpg" alt="Greyhound in a sage harness on lilac" width="896" height="1120"><img src="images/_thumbs/38-rescue-shake-butter.jpg" alt="Scruffy dog shaking on butter yellow" width="896" height="1120"></div><div class="fam"><div class="card"><h4>Product</h4><p>Still lifes with hard, direct shadows on white or one palette colour. Rope texture and hardware readable at phone size.</p></div><img src="images/_thumbs/42-product-coil-butter.jpg" alt="Coiled cobalt leash on butter yellow" width="896" height="1120"><img src="images/_thumbs/45-product-collar-tower.jpg" alt="Stack of braided collars on pink" width="896" height="1120"><img src="images/_thumbs/46-product-crossbody-hook.jpg" alt="Crossbody leash hanging from a hook on sky blue" width="896" height="1120"></div><div class="fam"><div class="card"><h4>Situations</h4><p>Candid Buenos Aires street moments in daylight: café, bike lane, car window. The leash is in use and the city is recognisable.</p></div><img src="images/_thumbs/51-cafe-red.jpg" alt="Dog under a café table in Buenos Aires" width="896" height="1120"><img src="images/_thumbs/52-bike-cobalt.jpg" alt="Cyclist with a dog on a crossbody leash" width="896" height="1120"><img src="images/_thumbs/55-car-window-sage.jpg" alt="Golden retriever leaning out of a car window" width="896" height="1120"></div><h3>Lockup: clear space and minimum size</h3><p class="note">Keep one cap height of INU (the height of the I) free on every side; the tinted band below is that zone. Under the minimum width, drop the lockup and use the symbol.</p><div class="grid c2">
+<div class="clear"><span class="cz" style="--cap:0.73"><span><span class="lk" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></span></span></div>
+<div class="card"><h4>Minimum size</h4><p>Screen: 120 px wide. Print: 30 mm wide. Below that BY stops being readable.</p><div class="mins"><span style="font-size:27px"><span class="lk" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span></span><span style="font-size:.78rem;color:#555">120 px, the smallest allowed</span></div>
+<h4 style="margin-top:1.4rem">Fixed relationships</h4><p>INU, BY and ikon share one baseline. ikon stands at 74% of the INU cap height. BY is Poppins 600 at 28% of the INU size, tracked +16%. Black or white only; on colour pick whichever reads. The ikon mark always comes from <code>logo/logo-ikon.svg</code>.</p></div></div>
+<h3>Things to avoid</h3><p class="note">The two photos here are from the earlier lamp tests, shown only as examples of what stays out.</p><div class="grid c4">
+<div class="no"><div class="v duo"><img src="images/_thumbs/05-whippet-lamp.jpg" alt="Example of a duotone treatment to avoid" width="896" height="1120"></div><div class="t"><b>Duotone or solarized colour</b><p>Photos keep their natural colour. The background does the colour work.</p></div></div>
+<div class="no"><div class="v" style="background:#4A1332">Carpinchos, guanacos, ñandúes</div><div class="t"><b>Animals that are not dogs</b><p>Cute once, confusing as a system. Every model is a dog.</p></div></div>
+<div class="no"><div class="v"><img src="images/_thumbs/04-leashes-lamp.jpg" alt="Example of a lamp as the main subject, to avoid" width="896" height="1120"></div><div class="t"><b>Lamps as the main subject</b><p>ikon endorses INU through the lockup. A lamp in frame turns the photo into a lamp ad.</p></div></div>
+<div class="no"><div class="v" style="background:#C10715">Logo: only from the file</div><div class="t"><b>A logo drawn by AI</b><p>Image models misdraw letterforms. Generate photos without text and add the lockup in code or in the layout.</p></div></div></div></section><section id="instagram"><div class="sh"><h2><span class="tag">Draft · for discussion</span><small>03</small>Instagram mockup</h2><p class="note">The profile as it could look on launch day. The handle @inu.byikon is a placeholder and needs checking for availability. Follower counts are left blank on purpose.</p></div><div class="ig"><div class="phone"><div class="scr"><div>
+<div class="st"><span>9:41</span><span>5G</span></div>
+<div class="hd"><span>inu.byikon</span><span>≡</span></div>
+<div class="pr"><svg class="sym" data-symo="soga" viewBox="0 0 100 100" role="img" aria-label="La manija"><circle cx="50" cy="50" r="50" fill="#111"/><g data-sym="1" transform="translate(13 13) scale(0.74)"><path d="M50 58C40 50 30 42 30 28a20 20 0 0 1 40 0C70 42 60 50 50 58Z" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="round"/><path d="M50 62V92" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><rect x="38" y="52" width="24" height="19" rx="8" fill="currentColor"/></g></svg><ul><li><b>12</b>publicaciones</li><li><b>—</b>seguidores</li><li><b>—</b>seguidos</li></ul></div>
+<div class="bio"><b>INU by ikon</b><i>Tienda de artículos para mascotas</i>Correas de soga de escalada para pasear con las manos libres.<br>Diez colores con nombre de barrio.<br>Buenos Aires primero, el resto del país en camino.<br><a>Armá tu kit: inubyikon.com.ar</a></div>
+<div class="bt"><span>Seguir</span><span>Mensaje</span><span>Contacto</span></div>
+<div class="hl"><span><i style="background:#07399C"></i>Kit</span><span><i style="background:#FB2980"></i>Colores</span><span><i style="background:#FED869"></i>Cómo va</span><span><i style="background:#015F3D"></i>Clientes</span><span><i style="background:#FC6A21"></i>Envíos</span></div>
+<div class="tb"><span>Publicaciones</span><span>Reels</span><span>Etiquetadas</span></div>
+<div class="gr"><img src="images/_thumbs/33-pug-pink.jpg" alt="Pug in a cobalt collar on pink" width="896" height="1120"><img src="images/_thumbs/41-product-leashes-white.jpg" alt="Pile of rope leashes in every colour" width="896" height="1120"><img src="images/_thumbs/53-park-mate-friends.jpg" alt="Friends with mate and dogs in the park" width="896" height="1120"><img src="images/_thumbs/17-poodle-sky.jpg" alt="Black poodle holding an orange leash on sky blue" width="896" height="1120"><img src="images/_thumbs/47-product-hand-knot.jpg" alt="Hand gripping a lilac rope handle" width="896" height="1120"><img src="images/_thumbs/03-pov-pink-leash.jpg" alt="Looking down at a pink leash and a dog on the pavement" width="896" height="1120"><img src="images/_thumbs/06-afghan-emerald.jpg" alt="Afghan hound in a lilac collar on emerald" width="896" height="1120"><img src="images/_thumbs/43-product-set-grid.jpg" alt="Orange set: leash, collar, harness, holders" width="896" height="1120"><img src="images/_thumbs/08-crossbody-blue.jpg" alt="Blue rope leash worn crossbody over a blazer" width="896" height="1120"><img src="images/_thumbs/63-sheepdog-stack-pink.jpg" alt="Sheepdog with a stack of collars on pink" width="896" height="1120"><img src="images/_thumbs/44-product-collar-macro.jpg" alt="Sage braided collar close-up on white" width="896" height="1120"><img src="images/_thumbs/54-elevator-tangerine.jpg" alt="Schnauzer in a lift on an orange leash" width="896" height="1120"></div></div></div></div>
+<div><span class="lbl">Grid rhythm</span><p class="note" style="margin-bottom:1.4rem">Each row reads left to right as photo shoot, product, situation, so the columns stay consistent as the feed grows: a colour-block dog on the left, the object in the middle, the street on the right. Two neighbours never share a background colour. The avatar is the symbol on black. The domain in the bio is a placeholder too.</p>
+<div class="capt"><span class="lbl">Caption · photo shoot (pug)</span><p>Rocco estrenó collar Costanera y ahora posa hasta para bajar la basura. Soga trenzada, hebilla de metal y chapita para grabarle el nombre. Link en la bio.</p></div>
+<div class="capt"><span class="lbl">Caption · product (leashes)</span><p>Cada color lleva el nombre de un barrio. ¿Tu perro es más Chacarita o más Saavedra? Contanos abajo cuál le queda y por qué, que el más votado sale primero.</p></div>
+<div class="capt"><span class="lbl">Caption · situation (park)</span><p>Domingo en el parque con el mate en una mano, los bizcochitos en la otra y la correa cruzada. Armá tu kit manos libres desde ARS 55.000.</p></div></div>
+<div class="cvs"><span class="lbl">Two story / reel cover ideas</span><div class="covs">
+<div><div class="cov"><img src="images/_thumbs/35-samoyed-tangled-sky.jpg" alt="Samoyed tangled in coloured ropes on sky blue" width="896" height="1120"><span><em>Cómo NO guardar tus correas</em></span></div><p class="cap2"><b>Reel series "Cómo va".</b> 15-second how-tos: cross it, clip it to the waist, coil it.</p></div>
+<div><div class="cov"><img src="images/_thumbs/64-dog-circle-butter.jpg" alt="Circle of dogs seen from above on butter yellow" width="896" height="1120"><span><em>Reunión de consorcio</em></span></div><p class="cap2"><b>Story highlight "Clientes".</b> Customer dogs, grouped by barrio.</p></div></div></div></div></section><section id="web"><div class="sh"><h2><span class="tag">Draft · for discussion</span><small>04</small>Website ideas</h2><p class="note">Two homepage concepts as mock sections in a browser frame. Prices are placeholders inside the brief's ranges and the domain is unchecked. Both are full width with a proportional gutter, one background colour each, flat.</p></div><h3>Concept A · "Vidriera"</h3><p class="note">A classic shop: the photo sells the mood, the grid sells the product, the kit builder sits third. Lowest risk and closest to a ready-made Tiendanube theme.</p>
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inubyikon.com.ar</span></div><div class="site" style="--sbg:#F3F3F5"><div class="s sa">
+<div class="ann">Envío gratis en CABA desde ARS 60.000 (monto a definir)</div>
+<nav><span class="lk" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span><a>El Kit</a><a>Correas</a><a>Collares</a><a>Colores</a><a class="keep">Carrito (0)</a></nav>
+<div class="hero"><div><h5>Paseá con las manos libres</h5><p>Una correa de soga de escalada que se cruza al cuerpo como una bandolera y, cuando querés, vuelve a la mano. En diez colores con nombre de barrio.</p><span class="btn">Armá tu kit</span><a>Ver correas sueltas</a></div><img src="images/_thumbs/32-three-dachshunds-lilac.jpg" alt="Three dachshunds on one leash on lilac" width="896" height="1120"></div>
+<div class="sec"><h6>Lo más pedido</h6><div class="pg">
+<div><img src="images/_thumbs/01-borzoi-butter.jpg" alt="Borzoi in a cobalt braided collar" width="896" height="1120"><b>Collar trenzado · Costanera</b><span>ARS 22.000</span></div>
+<div><img src="images/_thumbs/10-street-dog-pink.jpg" alt="Street dog on a stool with a cobalt rope leash" width="896" height="1120"><b>Correa manos libres · Costanera</b><span>ARS 45.000</span></div>
+<div><img src="images/_thumbs/34-collie-upside-tangerine.jpg" alt="Collie upside down in a sage harness" width="896" height="1120"><b>Arnés de soga · Palermo</b><span>ARS 38.000</span></div>
+<div><img src="images/_thumbs/18-dane-chihuahua-plum.jpg" alt="Great Dane and chihuahua joined by a lime leash" width="896" height="1120"><b>El Kit · edición flúo</b><span>ARS 68.000</span></div></div></div>
+<div class="sec"><h6>Armá tu kit</h6><div class="kit">
+<div class="stp"><small>Paso 1</small><b>Correa manos libres</b>ARS 45.000<div class="chips"><i class=on style="background:#07399C" title="Costanera"></i><i style="background:#FB2980" title="Chacarita"></i><i style="background:#91977B" title="Palermo"></i><i style="background:#FC6A21" title="Villa Crespo"></i><i style="background:#CBABDC" title="Retiro"></i></div></div>
+<div class="stp"><small>Paso 2</small><b>Portabolsitas</b>ARS 15.000<div class="chips"><i style="background:#07399C" title="Costanera"></i><i style="background:#FB2980" title="Chacarita"></i><i style="background:#91977B" title="Palermo"></i><i class=on style="background:#FC6A21" title="Villa Crespo"></i><i style="background:#CBABDC" title="Retiro"></i></div></div>
+<div class="stp"><small>Paso 3</small><b>Porta rastreador</b>ARS 19.000<div class="chips"><i style="background:#07399C" title="Costanera"></i><i class=on style="background:#FB2980" title="Chacarita"></i><i style="background:#91977B" title="Palermo"></i><i style="background:#FC6A21" title="Villa Crespo"></i><i style="background:#CBABDC" title="Retiro"></i></div></div>
+<div class="stp tot"><small>Tu kit</small><b>ARS 68.000</b>Por separado serían ARS 79.000. Va en caja de regalo.<br><span class="btn">Sumar al carrito</span></div></div></div>
+<div class="sec"><h6>Elegile barrio</h6><div class="cw"><div style="background:#07399C;color:#fff">Costanera</div><div style="background:#CBABDC;color:#111">Retiro</div><div style="background:#C10715;color:#fff">San Telmo</div><div style="background:#4A1332;color:#fff">Almagro</div><div style="background:#FED869;color:#111">La Boca</div><div style="background:#7BB5DA;color:#111">Belgrano</div><div style="background:#91977B;color:#111">Palermo</div><div style="background:#FC6A21;color:#111">Villa Crespo</div><div style="background:#FB2980;color:#111">Chacarita</div><div style="background:#015F3D;color:#fff">Saavedra</div></div></div>
+<div class="ft"><div><span class="lk" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span><p style="margin-top:1em;max-width:26em">INU es la línea para perros de ikon. Soga de escalada, herrajes de metal y colores con nombre de barrio.</p></div>
+<div><b>Tienda</b><p>El Kit<br>Correas<br>Collares<br>Colores</p></div><div><b>Ayuda</b><p>Envíos y cambios<br>Guía de talles<br>Botón de arrepentimiento<br>WhatsApp</p></div><div><b>Pagos</b><p>Mercado Pago<br>Cuotas sin interés (a definir)<br>Transferencia</p></div></div></div></div></div>
+<p class="note plat"><b>Platform:</b> Tiendanube fits this one as is: Mercado Pago, cuotas and Correo Argentino / Andreani shipping are built in, and billing is in pesos.</p>
+
+<h3>Concept B · "Tres pasos"</h3><p class="note">A kit-first page on a single butter-yellow background. The builder comes right after the hero and behaves like a configurator; single products come later. More distinctive, and it pushes the higher-ticket kit.</p>
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>inubyikon.com.ar/kit</span></div><div class="site" style="--sbg:#FED869"><div class="s sb">
+<nav><span class="lk" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span><a>Cómo funciona</a><a>Sueltos</a><a>Barrios</a><a class="keep">Carrito (0)</a></nav>
+<div class="hero"><img src="images/_thumbs/62-tug-of-war-tangerine.jpg" alt="Two dogs playing tug of war with a rope leash on tangerine" width="896" height="1120"><div class="hx"><h5>Armá tu kit en tres pasos</h5><div><p>Elegí la correa, sumale el portabolsitas y el porta rastreador, y combiná los colores como quieras. Aguanta el tironeo de dos.</p><span class="btn k">Empezar por la correa</span></div></div></div>
+<div class="sec">
+<div class="row"><span class="n">1</span><b>Correa manos libres</b><div class="pills"><span class="on">Costanera</span><span>Chacarita</span><span>Palermo</span><span>Villa Crespo</span><span>Retiro</span></div><span class="pr2">ARS 45.000</span></div>
+<div class="row"><span class="n">2</span><b>Portabolsitas</b><div class="pills"><span>Costanera</span><span>Chacarita</span><span>Palermo</span><span class="on">Villa Crespo</span><span>Retiro</span></div><span class="pr2">ARS 15.000</span></div>
+<div class="row"><span class="n">3</span><b>Porta rastreador</b><div class="pills"><span>Costanera</span><span class="on">Chacarita</span><span>Palermo</span><span>Villa Crespo</span><span>Retiro</span></div><span class="pr2">ARS 19.000</span></div>
+<div class="totb"><div>Tu kit en caja de regalo, ARS 11.000 menos que por separado<br><b>ARS 68.000</b></div><span class="btn">Sumar al carrito</span></div></div>
+<div class="sec"><h6>También sueltos</h6><div class="pg">
+<div><img src="images/_thumbs/37-wolfhound-yorkie-emerald.jpg" alt="Wolfhound and yorkie joined by a pink leash on emerald" width="896" height="1120"><b>Correa manos libres · Chacarita</b><span>ARS 45.000</span></div>
+<div><img src="images/_thumbs/61-dog-tower-sage.jpg" alt="Tower of four dogs in braided collars on sage" width="896" height="1120"><b>Collar trenzado · cuatro talles</b><span>ARS 22.000</span></div>
+<div><img src="images/_thumbs/48-product-harness-basenji.jpg" alt="Basenji in a sage rope harness on the street" width="896" height="1120"><b>Arnés de soga · Palermo</b><span>ARS 38.000</span></div></div></div>
+<div class="sec"><h6>Un color por barrio</h6><div class="st2"><div style="background:#07399C;color:#fff">Costanera<span>cobalto</span></div><div style="background:#CBABDC;color:#111">Retiro<span>lila</span></div><div style="background:#C10715;color:#fff">San Telmo<span>rojo tomate</span></div><div style="background:#4A1332;color:#fff">Almagro<span>ciruela</span></div><div style="background:#FED869;color:#111">La Boca<span>manteca</span></div><div style="background:#7BB5DA;color:#111">Belgrano<span>celeste</span></div><div style="background:#91977B;color:#111">Palermo<span>salvia</span></div><div style="background:#FC6A21;color:#111">Villa Crespo<span>mandarina</span></div><div style="background:#FB2980;color:#111">Chacarita<span>rosa chicle</span></div><div style="background:#015F3D;color:#fff">Saavedra<span>esmeralda</span></div></div></div>
+<div class="ft"><div><span class="lk" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span><p style="margin-top:1em;max-width:26em">INU es la línea para perros de ikon. Soga de escalada, herrajes de metal y colores con nombre de barrio.</p></div>
+<div><b>Tienda</b><p>El Kit<br>Correas<br>Collares<br>Colores</p></div><div><b>Ayuda</b><p>Envíos y cambios<br>Guía de talles<br>Botón de arrepentimiento<br>WhatsApp</p></div><div><b>Pagos</b><p>Mercado Pago<br>Cuotas sin interés (a definir)<br>Transferencia</p></div></div></div></div></div>
+<p class="note plat"><b>Platform:</b> Shopify is the alternative here, since bundle-builder apps and theme control are stronger; the cost is billing in USD and extra apps for Mercado Pago cuotas and local shipping. On Tiendanube the same idea works as a simpler kit product with colour variants.</p></section><section id="campana"><div class="sh"><h2><span class="tag">Draft · for discussion</span><small>05</small>Launch campaign</h2><p class="note">One idea, four weeks. The hands-free leash is the hero and the mate is the proof: everyone in Buenos Aires knows what it is to run out of hands.</p></div><div class="camp"><span class="lbl">Campaign name</span><h3>Manos libres</h3><p>Cruzate la correa y dejá las manos para el mate.</p><small>Every piece shows the same beat: hands busy with something porteño (mate, termo, medialunas, the SUBE card, a stroller) while the dog walks on a crossbody leash.</small></div>
+<h3>Three alternative taglines</h3><div class="grid c3 one">
+<div class="card"><p class="alt" style="color:#111">Tu perro a la cintura, el mate en la mano.</p></div>
+<div class="card"><p class="alt" style="color:#111">Soga de escalada para veredas porteñas.</p></div>
+<div class="card"><p class="alt" style="color:#111">Salí con correa, volvé con piropos.</p></div></div>
+<h3>Four-week sequence</h3><div class="tw"><table class="stack"><thead><tr><th>Week</th><th>Phase</th><th>What goes out</th><th>Channels</th><th>What it should prove</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td data-l="Phase"><b>Teaser</b></td><td data-l="Out">Colour-block dog portraits with no product name, one barrio per day. Waitlist link: "Avisame cuando salga".</td><td data-l="Channels">Instagram grid and stories, TikTok</td><td data-l="Proves">Which colourways and dogs get saved and shared</td></tr>
+<tr><td><b>2</b></td><td data-l="Phase"><b>Launch</b></td><td data-l="Out">Store opens. Hero video "Manos libres", kit unboxing, first four AI-UGC videos as ads. Waitlist gets 48 hours first.</td><td data-l="Channels">Meta and TikTok ads, email or WhatsApp to the waitlist, Mercado Libre listing live</td><td data-l="Proves">That the kit sells at the planned price</td></tr>
+<tr><td><b>3</b></td><td data-l="Phase"><b>Proof</b></td><td data-l="Out">Real customer dogs, seeding content from dog accounts and paseadores, the pull-test video, reviews.</td><td data-l="Channels">Reposts, stories, remaining four videos as ads</td><td data-l="Proves">That it holds up on real dogs, shown by people who are not us</td></tr>
+<tr><td><b>4</b></td><td data-l="Phase"><b>Push</b></td><td data-l="Out">Best two videos get the budget. Gift angle ("regalale a su perro"), a restock or last-units notice only if true.</td><td data-l="Channels">Retargeting on Meta, Mercado Libre ads</td><td data-l="Proves">Which hook and persona to scale in month two</td></tr></tbody></table></div>
+<h3>Ad formats: the eight AI-UGC storylines and their hooks</h3><p class="note">Vertical 9:16, 15–25 seconds, the hook spoken and on screen in the first two seconds. All eight carry the AI-content label.</p><div class="tw"><table class="stack"><thead><tr><th>#</th><th>Persona</th><th>Storyline</th><th>Hook (first line)</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td><b>Runner, Bosques de Palermo</b></td><td data-l="Story">Clips the leash to her waist in a second and runs</td><td data-l="Hook" class="q">"Probé correr con mi perro sin soltar el celu y mirá cómo salió."</td></tr>
+<tr><td><b>2</b></td><td><b>Mate walker</b></td><td data-l="Story">Mate and termo in hand, leash across her body</td><td data-l="Hook" class="q">"Mate, termo y correa: me faltaba una mano hasta que me la crucé."</td></tr>
+<tr><td><b>3</b></td><td><b>Mum with stroller</b></td><td data-l="Story">Both hands on the stroller, dog alongside</td><td data-l="Hook" class="q">"Cochecito y perro a la vez, con las dos manos en el cochecito."</td></tr>
+<tr><td><b>4</b></td><td><b>First puppy, CABA flat</b></td><td data-l="Story">Unboxes the gift kit, puppy photo shoot</td><td data-l="Hook" class="q">"Le compré a mi cachorro su primera correa linda. Abrimos la caja."</td></tr>
+<tr><td><b>5</b></td><td><b>Fashion girl</b></td><td data-l="Story">Swaps colourways to match outfits</td><td data-l="Hook" class="q">"Mi correa combina con mi outfit y tengo una para cada día."</td></tr>
+<tr><td><b>6</b></td><td><b>Dog escaped last summer</b></td><td data-l="Story">Shows the tracker holder, finds the dog on her phone</td><td data-l="Hook" class="q">"El verano pasado se me escapó. Hoy sé dónde está en diez segundos."</td></tr>
+<tr><td><b>7</b></td><td><b>Boyfriend gift</b></td><td data-l="Story">Gives the kit; her dog in matching colours</td><td data-l="Hook" class="q">"No sabía qué regalarle a mi novia, así que le regalé a su perra."</td></tr>
+<tr><td><b>8</b></td><td><b>Senior, small dog (TINY)</b></td><td data-l="Story">Light leash, easy clasp, a walk through San Telmo</td><td data-l="Hook" class="q">"A mis setenta no quiero una correa que pese más que el perro."</td></tr></tbody></table></div>
+<h3>Six ad headlines</h3><div class="grid c3">
+<div class="hl6" style="background:#FED869">La correa que te deja tomar mate.</div>
+<div class="hl6" style="background:#CBABDC">Una correa que se cruza como una bandolera.</div>
+<div class="hl6" style="background:#07399C;color:#fff">Soga de escalada para veredas porteñas.</div>
+<div class="hl6" style="background:#FC6A21">Tu perro ya tiene barrio, ahora elegile el color.</div>
+<div class="hl6" style="background:#015F3D;color:#fff">El regalo que le llega a ella y lo usa su perra.</div>
+<div class="hl6" style="background:#FB2980">Correa, portabolsitas y porta rastreador en una sola caja.</div></div>
+<h3>Seeding and KPIs</h3><div class="grid c2">
+<div class="card"><h4>Seeding: "Los paseadores"</h4><p>Buenos Aires has its own dog influencer: the paseador with eight dogs on one hand. Equip five paseadores in Palermo, Villa Crespo and Colegiales with a full colour set, so each morning walk is a moving billboard and a ready-made video. In parallel, send thirty kits to local dog accounts (1k–30k followers), each in the colourway of the barrio where that dog lives, with one ask: film the first walk. Gifted, disclosed as a gift, no script.</p></div>
+<div class="card"><h4>KPIs to watch (no targets promised)</h4><p>Hook rate (3-second views over impressions) and hold rate per video. Click-through rate and cost per click per hook. Add-to-cart and checkout conversion. Cost per purchase against kit margin. Share of orders that are the kit, and average order value. Saves and shares per post. Waitlist sign-ups to first-week buyers. Mercado Libre questions that turn into sales. Returns and breakages.</p></div></div></section><section id="checklist"><div class="sh"><h2><span class="tag">Draft · for discussion</span><small>06</small>Launch checklist</h2><p class="note">Everything that has to be true before the first sale. Nothing here is done yet.</p></div><div class="must"><div><span class="lbl">Must confirm before anything is published</span><h4>Written permission to use the ikon name and logo</h4><p>The whole lockup depends on it. Get it in writing from whoever owns the ikon trademark: where the name and mark may appear (packaging, store, ads, Mercado Libre), for how long, and whether ikon reviews pieces before they go out. Without it, INU launches alone and this kit needs a second pass.</p></div><span class="todo">To do</span></div><div class="grid c3"><div class="card"><h4>Name and legal</h4><ul class="chk"><li><span>INPI trademark search for INU and "INU by ikon", at least class 18 (leashes, collars) and class 35 (retail)</span><span class="todo">To do</span></li><li><span>Instagram and TikTok handle: @inu.byikon is a placeholder, check and reserve</span><span class="todo">To do</span></li><li><span>Domain: check inubyikon.com.ar at NIC Argentina, plus a .com</span><span class="todo">To do</span></li><li><span>Seller setup: tax registration and invoicing for online sales</span><span class="todo">To do</span></li></ul></div><div class="card"><h4>Product</h4><ul class="chk"><li><span>Samples from 3 suppliers: crossbody rope leash, bag holder, tracker-tag holder</span><span class="todo">To do</span></li><li><span>Pull-test each sample and record the breaking load on video</span><span class="todo">To do</span></li><li><span>Check hardware: clasp spring, rust after a wet week, stitching at the knot</span><span class="todo">To do</span></li><li><span>Final colourways matched to the ten barrio hex values</span><span class="todo">To do</span></li></ul></div><div class="card"><h4>Pricing and packaging</h4><ul class="chk"><li><span>Landed cost per unit, then final prices inside ARS 55–80k (kit) and 35–55k (leash)</span><span class="todo">To do</span></li><li><span>Hand-check prices and seller counts on Mercado Libre</span><span class="todo">To do</span></li><li><span>Gift box and insert card with the chosen lockup, outlined to vector</span><span class="todo">To do</span></li><li><span>Care and safety note inside the box</span><span class="todo">To do</span></li></ul></div><div class="card"><h4>Store and selling</h4><ul class="chk"><li><span>Store setup on Tiendanube (or Shopify): products, colour variants, kit builder</span><span class="todo">To do</span></li><li><span>Payments: Mercado Pago, cuotas, bank transfer</span><span class="todo">To do</span></li><li><span>Shipping: CABA same-day option, Correo Argentino or Andreani for the rest</span><span class="todo">To do</span></li><li><span>Mercado Libre listing with its own photos and a returns policy</span><span class="todo">To do</span></li></ul></div><div class="card"><h4>Import</h4><ul class="chk"><li><span>Ask the customs broker for the NCM code and total duty</span><span class="todo">To do</span></li><li><span>Ask whether commercial courier works for a first run of about 200 units</span><span class="todo">To do</span></li><li><span>Ask about labelling or origin-marking rules for pet accessories</span><span class="todo">To do</span></li><li><span>Lead time from order to stock in Buenos Aires</span><span class="todo">To do</span></li></ul></div><div class="card"><h4>Content</h4><ul class="chk"><li><span>Content bank: 12 launch posts, 8 videos, product photos per colourway</span><span class="todo">To do</span></li><li><span>Photograph the real samples; AI images of the product cannot be the product photos in the store</span><span class="todo">To do</span></li><li><span>AI-content disclosure labels switched on for every AI-made piece on Meta and TikTok</span><span class="todo">To do</span></li><li><span>Waitlist form and the first three emails or WhatsApp messages</span><span class="todo">To do</span></li></ul></div></div></section><footer class="end"><span class="lk" data-o="soga" style="--f:'Bagel Fat One';--w:400;--ls:0.01em;--cap:0.73;--dy:-0.0615"><span class="inu">INU</span><span class="by">BY</span><img class="ik" src="logo/logo-ikon.svg" alt="ikon"></span><p>INU by ikon · launch kit v001 · 30 November 2026 · draft for discussion. Photos are AI-generated concept images from the approved bank; prices, handle and domain are placeholders.</p></footer>
+</body></html>
