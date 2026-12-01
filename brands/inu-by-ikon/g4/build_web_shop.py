@@ -62,6 +62,8 @@ CATALOG = [
      [('Material', 'Soga de escalada trenzada con nudos.'), ('Medidas', 'Chico: 25 cm. Grande: 40 cm.')]),
 ]
 BY_SLUG = {c[0]: c for c in CATALOG}
+# versions built by their own builder (not in PAGES), listed in the versions menu too
+EXTRA = [dict(n=20, name='Tienda calma · Correas')]
 # the colour each main photo shows
 MAIN = {'correa-soga': 'Cobalto', 'correa-corta': 'Lila', 'collar-trenzado': 'Esmeralda', 'arnes-soga': 'Esmeralda', 'kit-correa-collar': 'Esmeralda', 'set-completo': 'Mandarina', 'juguete-soga': 'Manteca', 'correa-manos-libres': 'Rosa chicle'}
 ALIAS = {'Correa de soga': 'correa-soga', 'Manos libres': 'correa-manos-libres', 'Kit regalo': 'kit-correa-collar'}
@@ -92,7 +94,7 @@ def header(home=False):
 
 def vers(cur=None, bg='#C3A6E6', fg='#4A1332'):
     return (f'<nav class="vers" style="background:{bg};color:{fg}" aria-label="Versiones de la web animada">' + ''.join(
-        f'<a href="web-animada-v{q["n"]:03d}.html"{" class=on" if q["n"] == cur else ""}>v{q["n"]} · {esc(q["name"])}</a>' for q in PAGES) + '</nav>')
+        f'<a href="web-animada-v{q["n"]:03d}.html"{" class=on" if q["n"] == cur else ""}>v{q["n"]} · {esc(q["name"])}</a>' for q in PAGES + EXTRA) + '</nav>')
 
 
 FOOT = ('<footer class="ft"><div>' + LK + '<p style="max-width:30ch;margin-top:14px">Sogas de escalada para perros, diseñadas por ikon en Buenos Aires.</p></div>'

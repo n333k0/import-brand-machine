@@ -406,6 +406,8 @@ def build():
         no_white(doc, f)
         open(os.path.join(BRAND, f), 'w').write(doc); print('wrote', f)
     _S().build_shop()
+    import build_web_flux
+    build_web_flux.build()
 
 
 if __name__ == '__main__':

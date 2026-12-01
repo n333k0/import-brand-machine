@@ -1,0 +1,129 @@
+/* INU web animada v20 "Tienda calma": an editorial, quiet shop home (owner's reference: fluxwoodlighting.com), INU colours. */
+body.flux{--ink:#2A1A22;--pale:#E6F0F5;--line:rgba(42,26,34,.14);background:#FBEAD0;color:var(--ink);font-family:Poppins,system-ui,sans-serif;margin:0}
+body.flux h1,body.flux h2{font-family:Jost,Poppins,sans-serif;font-weight:300;letter-spacing:-.01em;line-height:1.08;margin:0}
+body.flux main,body.flux .ff{padding-left:84px}
+.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:.8em 1.5em;font:500 .9rem/1 Poppins;color:var(--ink);text-decoration:none;background:transparent;cursor:pointer;transition:background-color .25s ease-out,color .25s ease-out}
+.pill:hover{background:var(--ink);color:#FBEAD0}.pill.dark{background:var(--ink);color:#FBEAD0}.pill.dark:hover{background:#4A1332}
+/* left rail: menu button on top, the logo turned on its side at the bottom */
+.rail{position:fixed;z-index:95;left:0;top:0;bottom:0;width:84px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:30px 0 40px;box-sizing:border-box;pointer-events:none}
+.rail>*{pointer-events:auto}
+.burger{width:40px;height:40px;border:0;background:#FBEAD0;border-radius:50%;cursor:pointer;display:grid;place-content:center;gap:6px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.burger i{display:block;width:18px;height:1.5px;background:var(--ink);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+body.open .burger i:first-child{transform:translateY(3.75px) rotate(45deg)}body.open .burger i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.vlogo{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;color:var(--ink)}
+.vlogo .lk{font-size:30px;color:var(--ink)}
+.shopnow{position:fixed;z-index:95;left:104px;top:30px;background:#FBEAD0;border-color:#FBEAD0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.tr{position:fixed;z-index:95;right:28px;top:26px;display:flex;gap:8px}
+.tr .cartb{background:#FBEAD0;width:46px;height:46px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.menu{position:fixed;inset:0;z-index:94;background:#FBEAD0;display:flex;align-items:center;padding:0 8vw 0 160px}
+.menu[hidden]{display:none}
+.menu div{display:flex;flex-direction:column;gap:8px}
+.menu a{font:300 clamp(2.2rem,5vw,4.2rem)/1.15 Jost;color:var(--ink);text-decoration:none}.menu a:hover{color:#FF3EA5}
+/* hero: full-bleed photo, thin centred title */
+.fh{position:relative;height:100svh;min-height:560px;margin-left:-84px;overflow:hidden;display:grid;place-items:center}
+.fh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.fh h1{position:relative;color:#FBEAD0;font-size:clamp(3rem,7.2vw,7.4rem);text-align:center;margin-top:-26vh}
+.fh .bl,.fh .br{position:absolute;bottom:34px;font:500 .9rem/1 Poppins;color:#FBEAD0}.fh .bl{left:110px}.fh .br{right:36px}
+/* intro */
+.intro{padding:16vh 8vw 8vh 6vw;max-width:1100px}
+.intro h2{font-size:clamp(1.9rem,3vw,2.6rem);margin-bottom:28px}
+.intro p{font:400 1.02rem/1.75 Poppins;margin:0 0 18px;max-width:72ch}
+.intro .pill{margin-top:18px}
+/* product grid, two rows of four */
+.grid8{padding:2vh 6vw 14vh}
+.grid8 .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+.pc{text-decoration:none;color:var(--ink)}
+.pc .im{position:relative;aspect-ratio:4/5;background:#FFF7E8;overflow:hidden;border-radius:4px}
+.pc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.pc:hover img{transform:scale(1.04)}
+.pc .im span{position:absolute;top:12px;left:12px;background:#FBEAD0;padding:.45em .9em;border-radius:99px;font:500 .72rem/1 Poppins}
+.pc b{display:block;font:400 1.05rem/1.3 Jost;margin-top:14px}.pc small{display:block;font:500 .78rem/1 Poppins;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-top:8px}
+/* split features on a pale tint */
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6vw;align-items:center;background:var(--pale);padding:12vh 6vw}
+.feat+.feat{padding-top:0}
+.feat.rv .ph{order:2}
+.feat .ph{aspect-ratio:4/5;max-height:80vh;overflow:hidden;border-radius:4px}.feat .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.feat small{font:500 .78rem/1 Poppins;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.feat h2{font-size:clamp(2rem,3.4vw,3.2rem);margin:16px 0 20px}
+.feat p{font:400 1rem/1.75 Poppins;margin:0 0 18px;max-width:46ch}
+.feat ul{list-style:none;padding:0;margin:0 0 28px;font:400 .95rem/2.1 Poppins;border-top:1px solid var(--line)}.feat li{border-bottom:1px solid var(--line)}
+/* trust points */
+.behind2,.steps2,.cols2,.ig2,.revs2,.faq2,.news2{padding:14vh 6vw 0}
+body.flux section h2{font-size:clamp(1.9rem,3vw,2.6rem);margin-bottom:6vh}
+.behind2 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.behind2 .g div,.steps2 .g div{padding:32px 28px 36px 0;border-bottom:1px solid var(--line)}
+.behind2 i,.steps2 i{font:300 1rem/1 Jost;font-style:normal;opacity:.6}
+.behind2 b,.steps2 b{display:block;font:400 1.3rem/1.3 Jost;margin:14px 0 10px}.behind2 p,.steps2 p{font:400 .95rem/1.65 Poppins;margin:0;max-width:36ch}
+/* colours */
+.cols2>p{font:400 1rem Poppins;margin:-4vh 0 5vh}
+.cols2 .g{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:14px}
+.cols2 a{text-decoration:none;color:var(--ink);font:400 .85rem/1.2 Poppins}
+.cols2 i{display:block;aspect-ratio:1/2;border-radius:99px;margin-bottom:12px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cols2 a:hover i{transform:translateY(-8px)}
+.steps2 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+/* instagram */
+.ig2 .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ig2 a{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:4px}.ig2 img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.ig2 a:hover img{transform:scale(1.04)}
+.ig2 .row{display:flex;justify-content:center;margin-top:28px}
+/* reviews */
+.revs2 .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:stretch}
+.score{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.score b{font:600 1.1rem Poppins;letter-spacing:.04em}.score small{font:400 .8rem/1.4 Poppins;opacity:.7}
+.st{color:#E8A200;letter-spacing:.08em;font-size:1.1rem}
+.revs2 .track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.revs2 article{background:#FFF7E8;border-radius:10px;padding:22px}
+.revs2 .who{display:flex;gap:12px;align-items:center;margin-bottom:10px}.revs2 .who b{display:block;font:500 .95rem Poppins}.revs2 .who small{font:400 .76rem Poppins;opacity:.65}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#C3A6E6;color:#4A1332;font:600 1rem Poppins;flex:none}
+.revs2 p{font:400 .92rem/1.6 Poppins;margin:10px 0 0}
+/* faq */
+.faq2 .l{max-width:900px;border-top:1px solid var(--line)}
+.faq2 details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq2 summary{cursor:pointer;list-style:none;font:400 1.2rem/1.3 Jost}.faq2 summary::after{content:"+";float:right;font-weight:300}.faq2 details[open] summary::after{content:"−"}
+.faq2 p{font:400 .98rem/1.7 Poppins;margin:14px 0 0;max-width:64ch}
+/* newsletter */
+.news2{padding-bottom:16vh}.news2 form{display:flex;gap:10px;max-width:560px}
+.news2 input{flex:1;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font:400 1rem Poppins;padding:12px 2px;color:var(--ink);outline:none}
+/* footer: pale tint, giant wordmark */
+.ff{background:var(--pale);padding-top:12vh;padding-right:6vw;padding-bottom:3vh;overflow:hidden}
+.ff .top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;padding-left:6vw}
+.ff h2{font-size:clamp(2rem,3.6vw,3.4rem)}
+.ff .soc{display:flex;gap:10px}.ff .soc a{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 .72rem Poppins;color:var(--ink);text-decoration:none}
+.ff .links{display:flex;flex-wrap:wrap;gap:12px 34px;padding:12vh 0 4vh 6vw;border-bottom:1px solid var(--line);font:400 .95rem Poppins}.ff .links a{color:var(--ink);text-decoration:none}
+.ff .word{font:400 clamp(9rem,30vw,30rem)/.78 'Bagel Fat One';color:#4A1332;text-align:center;margin:6vh 0 2vh;letter-spacing:-.02em}
+.ff small{display:block;padding-left:6vw;font:400 .78rem Poppins;opacity:.6}
+/* floating WhatsApp button */
+.wa{position:fixed;z-index:96;right:24px;bottom:24px;width:60px;height:60px;border-radius:50%;background:#25D366;color:#FBEAD0;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.wa:hover{transform:scale(1.08)}
+/* reveals: slow and soft */
+.rise{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+/* phone: the rail becomes a top bar */
+@media (max-width:860px){
+  body.flux main,body.flux .ff{padding-left:0}
+  .rail{bottom:auto;right:0;width:auto;height:76px;flex-direction:row;padding:0 18px;justify-content:flex-start;gap:12px}
+  .vlogo{writing-mode:horizontal-tb;transform:none}.vlogo .lk{font-size:24px;color:#FBEAD0}
+  .shopnow{display:none}.tr{right:16px;top:15px}
+  .fh{margin-left:0}.fh h1{font-size:12vw;margin-top:-30svh}.fh .bl{left:18px}.fh .br{right:18px}
+  .menu{padding:0 8vw}
+  .grid8 .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+  .feat{grid-template-columns:1fr;gap:28px}.feat.rv .ph{order:0}
+  .behind2 .g,.steps2 .g{grid-template-columns:1fr}
+  .cols2 .g{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ig2 .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .revs2 .wrap{grid-template-columns:1fr}.revs2 .track{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory}.revs2 article{scroll-snap-align:start}
+  .ff .top{flex-direction:column;padding-left:6vw}.ff .links{padding-left:6vw}
+  .wa{right:16px;bottom:84px}
+}
+body.open .vlogo .lk{color:var(--ink)}
+.fh h1{font-weight:400}
+@media (max-width:860px){
+  .rail{background:#FBEAD0}.vlogo .lk{color:var(--ink)}.burger,.tr .cartb{box-shadow:none}
+  .fh{height:calc(100svh - 76px);margin-top:76px}.fh img{object-position:36% 60%}.fh h1{margin-top:-34svh}
+}
+/* footer: "INU by ikon" across the whole width (sized by script to the footer's width) */
+.ff .word{font:inherit;line-height:1;margin:8vh 0 3vh;padding-left:0;white-space:nowrap;text-align:left;color:#4A1332}
+.ff .word .lk{color:#4A1332;display:inline-flex}
+@media (max-width:860px){.fh img{object-position:42% 60%}}
+.ff .word{margin-right:calc(24px - 6vw);margin-left:24px}

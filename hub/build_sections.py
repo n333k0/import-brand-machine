@@ -77,6 +77,7 @@ THEMES = [
     ]),
     ('web', 'Web y tienda', 'Web y tienda', 'La web es la tienda: todas las versiones juntas, los heroes y las piezas sueltas.', 'tienda', [
         ('webs', 'Webs', [
+            ('Tienda calma · Correas', B + 'web-animada-v020.html', 'Home de tienda calma y editorial, con todo lo de la v19 y botón de WhatsApp.'),
             ('Tienda completa · Correas', B + 'web-animada-v019.html', 'La versión enfocada en las correas, con una landing por correa.'),
             ('Tienda completa · Sale volando', B + 'web-animada-v016.html', 'Home de tienda completa: avisos, más elegidos, reseñas, producto por producto, preguntas y comunidad.'),
             ('Tienda completa · Capota baja', B + 'web-animada-v017.html', 'La misma tienda completa con foto a pantalla completa.'),
