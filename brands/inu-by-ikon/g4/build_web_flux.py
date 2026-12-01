@@ -33,14 +33,14 @@ HERO = [  # three columns of studio clips that change one after another (black b
     ['10-corgi-wiggle', '18-mujer-terranova'],
     ['23-flash-pasto', '04-three-dachshunds', '02-tug-of-war']]
 IG = ['images/_thumbs/17-poodle-sky.jpg', 'images/_thumbs/39-palermo-amigas.jpg', 'images/_thumbs/52-bike-cobalt.jpg', 'images/_thumbs/31-dalmatian-jump-cobalt.jpg',
-      'images/_thumbs/53-park-mate-friends.jpg', 'images/_thumbs/65-corgi-behind-pink.jpg', 'images/_thumbs/60-costanera-running-lime.jpg', 'images/_thumbs/86-golden-bandana-cobalt.jpg']
+      'images/_thumbs/53-park-mate-friends.jpg', 'images/_thumbs/65-corgi-behind-pink.jpg', 'images/_thumbs/75-labrador-spiral-tangerine.jpg', 'images/_thumbs/86-golden-bandana-cobalt.jpg']
 
 
-IMG = {'33-pug-pink': 'images/_thumbs/33-pug-pink.jpg', '31-dalmatian-jump-cobalt': 'images/_thumbs/31-dalmatian-jump-cobalt.jpg', '36-shiba-highfive-plum': 'images/_thumbs/36-shiba-highfive-plum.jpg', '66-saint-bernard-hat-cobalt': 'images/_thumbs/66-saint-bernard-hat-cobalt.jpg', '65-corgi-behind-pink': 'images/_thumbs/65-corgi-behind-pink.jpg', '83-mujer-terranova-plum': 'images/_thumbs/83-mujer-terranova-plum.jpg', '18-dane-chihuahua-plum': 'images/_thumbs/18-dane-chihuahua-plum.jpg', '85-tres-patas-salto-pink': 'images/_thumbs/85-tres-patas-salto-pink.jpg', '86-golden-bandana-cobalt': 'images/_thumbs/86-golden-bandana-cobalt.jpg'}
-SLIDES = [  # v21: trios of studio photos, a new trio every few seconds
-    ['33-pug-pink', '31-dalmatian-jump-cobalt', '36-shiba-highfive-plum'],
-    ['66-saint-bernard-hat-cobalt', '65-corgi-behind-pink', '83-mujer-terranova-plum'],
-    ['18-dane-chihuahua-plum', '85-tres-patas-salto-pink', '86-golden-bandana-cobalt']]
+SLIDES = [
+    ['33-pug-pink', '65-corgi-behind-pink', '36-shiba-highfive-plum'],
+    ['66-saint-bernard-hat-cobalt', '85-tres-patas-salto-pink', '83-mujer-terranova-plum'],
+    ['18-dane-chihuahua-plum', '67-vizsla-catch-lilac', '86-golden-bandana-cobalt']]
+IMG = {k: 'images/_thumbs/' + k + '.jpg' for t in SLIDES for k in t}
 
 
 def build():
@@ -70,7 +70,7 @@ def build_one(n):
         m = bg.get(k, dict(h=1664, top=56, bot=56)); vis = m['h'] - m['top'] - m['bot']  # the clip without its black bars
         return (f'<video class="{"on" if i == 0 else ""}" muted playsinline loop preload="{"auto" if i == 0 else "none"}" poster="videos/_posters/anim-{k}.jpg"{" autoplay" if i == 0 else ""}'
                 f' style="height:{m["h"] / vis * 100 + 1:.2f}%;top:{-m["top"] / vis * 100 - .5:.2f}%"><source src="videos/anim-{k}.mp4" type="video/mp4"></video>')
-    if n == 21:
+    if n == 20:
         hero = '<div class="sl">' + ''.join(f'<div class="sd{" on" if i == 0 else ""}">' + ''.join(
             f'<img src="{IMG[k]}" alt="" {"" if i == 0 else "loading=lazy "}>' for k in trio) + '</div>' for i, trio in enumerate(SLIDES)) + '</div>'
         hero += '<div class="dots">' + ''.join(f'<button type="button" aria-label="Foto {i + 1}"{" class=on" if i == 0 else ""}></button>' for i in range(len(SLIDES))) + '</div>'
@@ -79,15 +79,15 @@ def build_one(n):
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>' for q, r in FAQ)
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INU by ikon · Web animada v{n} · Tienda calma · Correas{' · fotos' if n == 21 else ''}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=44"><link rel="stylesheet" href="web/flux.css?v=23"></head>
+<title>INU by ikon · Web animada v{n} · Tienda calma · {'Correas' if n == 20 else 'Videos'}</title><meta name="robots" content="noindex">{FONTS}
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=44"><link rel="stylesheet" href="web/flux.css?v=25"></head>
 <body class="flux">
 <aside class="rail"><button class="burger" type="button" aria-label="Abrir el menú" aria-expanded="false"><i></i><i></i></button><a class="vlogo" href="#top" aria-label="INU by ikon">{LK}</a></aside>
 <a class="shopnow pill" href="web-tienda.html">Comprar</a>
 <div class="tr">{CART_ICON}</div>
 <nav class="menu" aria-label="Menú" hidden><div>{menu}</div></nav>
 <main id="top">
-<section class="fh{' photos' if n == 21 else ''}">{hero}<h1>Sogas de escalada<br>para perros</h1><span class="bl">Hecho en Buenos Aires</span><span class="br">Diseño de ikon</span></section>
+<section class="fh{' photos' if n == 20 else ''}">{hero}<h1>Sogas de escalada<br>para perros</h1><span class="bl">Hecho en Buenos Aires</span><span class="br">Diseño de ikon</span></section>
 <section class="intro rise"><h2>Correas de soga de escalada, hechas en Buenos Aires</h2>
 <p>Una buena correa se nota en la mano: no pesa, no raspa, no se corta. Las hacemos con soga de escalada, la misma que aguanta a una persona colgada, y herrajes de metal macizo.</p>
 <p>Cada pieza se arma a mano y sale en caja. Correas, collares, arneses y kits en diez colores que combinan entre sí, con cambio de talle sin vueltas y envío a todo el país. Precios de ejemplo para el diseño.</p>

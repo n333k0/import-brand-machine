@@ -216,3 +216,9 @@ body.onhero .vlogo{background:transparent;box-shadow:none}
 .steps2 i{display:block;font-size:1.6rem;margin-bottom:6px}.steps2 b{margin-top:22px}
 .pill{padding:1.05em 1.95em}
 .revs2 .track{cursor:grab}
+/* logo top centre: no pill, bigger; cream over the hero, ink on the light page (owner 2026-12-01) */
+.vlogo,body.onhero .vlogo{background:transparent;box-shadow:none;padding:0;height:46px;top:27px}
+.vlogo .lk{font-size:40px}
+@media (max-width:860px){.vlogo{top:0;height:76px}.vlogo .lk{font-size:30px}}
+.vlogo .lk{font-size:52px}.vlogo{height:56px;top:22px}
+@media (max-width:860px){.vlogo{top:0;height:76px}.vlogo .lk{font-size:34px}}

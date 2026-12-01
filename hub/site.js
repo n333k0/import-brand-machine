@@ -552,7 +552,7 @@ window.HUB_SITE = {
   {
    "id": "web-webs-0",
    "href": "brands/inu-by-ikon/web-animada-v021.html",
-   "label": "Tienda calma · Fotos",
+   "label": "Tienda calma · Videos",
    "group": "web",
    "stop": 0,
    "exists": true,
