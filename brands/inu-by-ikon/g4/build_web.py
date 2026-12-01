@@ -42,7 +42,7 @@ def lines(ls):
 
 def hero(h):
     k = h['kind']; f = h.get('font', 'anton'); fg = h['fg']
-    foot = f'<div class="foot"><p>{esc(h.get("sub", ""))}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div>'
+    foot = f'<div class="foot{" up" if h.get("up") else ""}"><p>{esc(h.get("sub", ""))}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div>'
     if k == 'clip':
         c = h['clip']
         sc = f' style="height:{h["scale"] * 100:.0f}%"' if h.get('scale') else ''
@@ -148,6 +148,8 @@ def story(p):
     e = list(p['end'])
     e[2] = CBG[e[5]]          # rule: a cut-out dog always sits on its own photo colour (no halo)
     e[3] = ink_on(e[2])
+    if p.get('endink'):
+        e[3] = p['endink']
     if p['stream'][0].lower() == e[2].lower():
         p['stream'] = ('#FBEAD0', '#111111')
     dog = f'<div class="dog"><img src="cutouts/{e[5]}.webp" alt="" loading="lazy"></div>'
@@ -156,7 +158,7 @@ def story(p):
         end = (f'<section class="end side {p.get("endcls", "")}" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><div class="txt"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{esc(e[1])}</p>'
                f'<a class="btn" href="web-tienda.html">Ir a la tienda</a></div>{dog}{foot}</section>')
     else:
-        end = (f'<section class="end" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{esc(e[1])}</p>'
+        end = (f'<section class="end {p.get("endcls", "")}" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{esc(e[1])}</p>'
                f'<a class="btn" href="web-tienda.html">Ir a la tienda</a>{dog}{foot}</section>')
     fb = full_blocks(p) if p.get('full') else dict(behind='', best='', revs='', each='', faq='', fam='', ft='')
     if p.get('full'):
@@ -301,9 +303,9 @@ PAGES = [
          big=('19-chihuahua-trono', ['rey de la vereda'], 'Una soga de cada color, para cada día.', '#FFD43B', 'anton'),
          steps=('#FBEAD0', '#0E9F57'), stream=('#0E9F57', '#FBEAD0'), end=(['Cebá uno', 'y salimos.'], 'Con las manos libres, la ronda sigue caminando.', '#FBEAD0', '#0E9F57', 'anton', '86-golden-bandana-cobalt')),
     dict(n=10, name='Primera soga', note='El cachorro a pantalla completa.',
-         hero=dict(kind='clip', clip='13-puppy-rope-nest', title=['primera', 'soga'], font='bagel', fg='#6A3FA0', sub='Kit cachorro: correa, collar y caja de regalo.', cta='Ver el kit'),
+         hero=dict(kind='clip', clip='13-puppy-rope-nest', title=['primera', 'soga'], font='bagel', fg='#6A3FA0', up=True, sub='Su primer kit: correa, collar y caja de regalo.', cta='Ver el kit'),
          mani='La primera soga no se olvida. La muerde, la arrastra, duerme arriba. Por eso la hacemos para que aguante todo eso y más.',
-         big=None, steps=('#6A3FA0', '#FDDA7C'), stream=('#FBEAD0', '#6A3FA0'), end=(['Bienvenido', 'a casa.'], 'El kit cachorro llega en caja, listo para el primer paseo.', '#FDDA7C', '#6A3FA0', 'bagel', '38-rescue-shake-butter')),
+         big=None, endink='#6A3FA0', endcls='lift', steps=('#6A3FA0', '#FDDA7C'), stream=('#FBEAD0', '#6A3FA0'), end=(['Bienvenido', 'a casa.'], 'El kit cachorro llega en caja, listo para el primer paseo.', '#FDDA7C', '#6A3FA0', 'bagel', '38-rescue-shake-butter')),
     dict(n=11, name='Olfato de barrio', note='Portada en dos mitades, el golden de cerca.',
          hero=dict(kind='splitp', img='pinterest/_thumbs/75-golden-nariz.jpg', bg='#07399C', fg='#FBEAD0', pw='50vw', title=['olfato', 'de barrio.'], font='serif',
                    sub='Collar de soga de escalada con chapita. Desde $24.000.', cta='Comprar collar'),
@@ -387,7 +389,7 @@ def build():
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=29"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=33"></head>
 <body class="{'full' if p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>

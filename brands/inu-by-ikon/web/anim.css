@@ -328,3 +328,14 @@ body.full .hero{height:calc(100svh - 34px);min-height:600px}
 .hero.cbox .foot .btn{background:var(--fg);color:#FBEAD0}
 @media (max-width:760px){.hero.cbox .vw{height:auto;width:72vw;top:auto;bottom:22svh;transform:translateX(-50%)}}
 @media (max-width:760px){.hero.cbox .t2{font-size:15vw}}
+/* hero line and button raised and bigger (v10): readable over the rope, the button easy to find */
+.hero .foot.up{bottom:17vh}
+.hero .foot.up p{font:600 clamp(1.15rem,1.6vw,1.5rem)/1.35 Poppins;color:#4A1332;margin-bottom:22px}
+.hero .foot.up .btn{font-size:1.2rem;padding:1.1em 2.6em;background:#4A1332;color:#FBEAD0}
+@media (max-width:760px){.hero .foot.up{bottom:9svh;padding:0 6vw}.hero .foot.up .btn{font-size:1.05rem}}
+.hero .foot.up p{display:inline-block;background:#FBEAD0;padding:.55em 1.2em;border-radius:99px}
+@media (max-width:760px){.hero .foot.up p{font-size:1rem}}
+.hero .foot.up p{display:table;margin:0 auto 18px}
+@media (max-width:760px){.hero .foot.up p{border-radius:20px}}
+/* closing dog lifted off the bottom edge (v10) */
+.end.lift .dog{margin-bottom:12vh}
