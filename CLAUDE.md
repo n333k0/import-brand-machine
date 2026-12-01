@@ -47,6 +47,13 @@ Installed for web work (user scope): Taste (`design-taste-frontend`), Impeccable
 
 ## Open items (as of 2026-12-01, end of the long session)
 Owner's notes not done yet — start here in a new conversation:
+0. MERGE PAGES (owner, last request): fewer pages, not just fewer links. One real page per kind with everything inside:
+   stories v1+v2+v3 in one page, feeds v1+v2+v3 in one, heroes v1–v4 in one, campaigns in one, brand kits in one,
+   videos in one. Keep every piece (nothing deleted), newest first, old file names redirecting to the merged page.
+   Today `secciones/*.html` only links to the separate versions with a preview.
+   Also from that message: in phone mockups fill any empty space left under the content; the round badge must always
+   step a little onto the title (done in `m_story`, check the other recipes); home "Todo lo que exploramos" is now long
+   rows with hand-picked thumbnails (`ROW_THUMBS` in `hub/build_sections.py`) — keep thumbnails good and well cropped.
 1. `campanas-v003.html` (built by `v3_build.py` / `fotos-v3/build_v3.py`) has many errors: a different/misaligned logo in
    places, the street/bus-stop mockup looks bad, the poster wall repeats the same poster, some text unreadable, dogs out
    of frame in some video crops. Review the whole page with the skill; make a new version rather than patching blindly.

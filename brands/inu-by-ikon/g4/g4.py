@@ -502,8 +502,9 @@ def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=No
     cp = (f'<span class="cta" style="bottom:7cqw;z-index:4;background:{ink};color:{bg};font-size:3.4cqw;padding:2.2cqw 4.6cqw">'
           f'{esc(copy)}</span>') if copy else ''
     # the badge sits at the right where the dog starts, so title, dog and badge read as one block
-    bpos = {'top': f'right:5cqw;top:{max(ptop + 2, 60):.1f}cqw;' if at != 'bottom' else '', 'bottom': 'right:5cqw;top:44cqw;',
-            'above': f'right:5cqw;top:{ptop + 2:.1f}cqw;'}[at]
+    # the badge sits at the right, stepping a little onto the last line of the title (owner's rule)
+    bpos = {'top': f'right:4cqw;top:{max(ptop - 15, 44):.1f}cqw;' if at != 'bottom' else '', 'bottom': 'right:4cqw;bottom:34cqw;',
+            'above': f'right:4cqw;top:{ptop - 15:.1f}cqw;'}[at]
     b = badge(bc=acc, bt=bg, size=15 if at == 'above' else 19, pos=bpos) if badge_on else ''
     lk = lockup(lk_color or ink, 5.6, f'left:50%;transform:translateX(-50%);top:{LK_TOP}cqw;')
     pl = f';background:{plate(name, "s")},{bg}' if (kind == 'video' or name in PHOTO_PLATES) else ''

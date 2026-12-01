@@ -240,15 +240,6 @@ def write_home_menu():
     idx.write_text(h, encoding='utf-8')
 
 
-GALLERY_CSS = (".xg{margin:var(--gap,24px) 0}.xg h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.4rem);margin:0}"
-               ".xg .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 4px}"
-               "@media (max-width:760px){.xg .row{grid-template-columns:repeat(2,minmax(0,1fr))}}"
-               ".xg .row a{display:block;text-decoration:none;color:inherit}.xg .row img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 0;border-radius:10px;background:#e9e7e2}"
-               ".xg .row span{display:block;font-size:.78rem;margin-top:6px;color:#444}"
-               ".xg .xh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:28px}"
-               ".xg .xh a{font-size:.85rem;white-space:nowrap}")
-
-
 def shots_index():
     f = ROOT / 'hub' / 'shots' / 'index.json'
     import json
@@ -274,24 +265,33 @@ def pick_shots(theme, n=4, idx=None):
     return out
 
 
+# hand-picked, good-quality thumbnails per theme (photos and clean crops only; themes without visuals show none)
+B_ = 'brands/inu-by-ikon/'
+ROW_THUMBS = {
+    'marca': [B_ + 'fotos-v3/_thumbs/53-logo-caja-felpudo.jpg', B_ + 'fotos-v3/_thumbs/57-tag-metal-inu.jpg', B_ + 'fotos-v3/_thumbs/77-mockup-pins.jpg', B_ + 'fotos-v3/_thumbs/80-buzo-humano.jpg'],
+    'campanas': ['hub/shots/brands-inu-by-ikon-campanas-surreales-v001-0.jpg', 'hub/shots/brands-inu-by-ikon-campanas-surreales-v001-1.jpg', 'hub/shots/brands-inu-by-ikon-campanas-surreales-v001-2.jpg', B_ + 'pinterest/_thumbs/81-ronda-de-mate.jpg'],
+    'redes': ['hub/shots/brands-inu-by-ikon-stories-v003-0.jpg', 'hub/shots/brands-inu-by-ikon-stories-v003-1.jpg', 'hub/shots/brands-inu-by-ikon-stories-v003-3.jpg', 'hub/shots/brands-inu-by-ikon-stories-v002-0.jpg'],
+    'fotos': [B_ + 'images/_thumbs/17-poodle-sky.jpg', B_ + 'images/_thumbs/63-sheepdog-stack-pink.jpg', B_ + 'images/_thumbs/31-dalmatian-jump-cobalt.jpg', B_ + 'images/_thumbs/69-basset-ears-sky.jpg'],
+    'web': ['hub/shots/brands-inu-by-ikon-heroes-v004-0.jpg', 'hub/shots/brands-inu-by-ikon-heroes-v004-1.jpg', 'hub/shots/brands-inu-by-ikon-heroes-v002-1.jpg', 'hub/shots/brands-inu-by-ikon-heroes-v002-0.jpg'],
+}
+GALLERY_CSS = (".xg{margin:var(--gap,24px) 0}.xr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) auto;gap:20px;align-items:center;padding:16px 0;border-top:1px solid #ddd;text-decoration:none;color:inherit}"
+               ".xr h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.5rem,2.6vw,2.2rem);margin:0 0 4px;line-height:.95}"
+               ".xr p{margin:0;font-size:.85rem;color:#555;max-width:34ch}"
+               ".xr .th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.xr .th img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;border-radius:8px;background:#e9e7e2}"
+               ".xr .go{font-size:.85rem;white-space:nowrap}"
+               "@media (max-width:760px){.xr{grid-template-columns:1fr}.xr .go{justify-self:start}}")
+
+
 def write_home_gallery():
-    """the home shows a slice of every theme (four crops, eight for web), each row with a button to the whole theme"""
-    idx = shots_index()
-    if not idx:
-        return
+    """the home lists the eight themes as long rows: title, one line, four small good thumbnails, and a link to the theme page"""
     rows = ''
     for t in THEMES:
-        n = 8 if t[0] == 'web' else 4
-        cards = pick_shots(t, n, idx)
-        if not cards:
-            continue
-        grid = ''.join(f'<a href="{f}"><img src="{src}" alt="{esc(title)}" loading="lazy"><span>{esc(title)}</span></a>' for title, src, f in cards)
-        rows += (f'<div class="xh"><h3>{esc(t[1])}</h3><a class="lnk more" href="secciones/{t[0]}.html">Ver todo · {esc(t[1])} →</a></div>'
-                 f'<div class="row">{grid}</div>')
+        th = ''.join(f'<img src="{src}" alt="" loading="lazy">' for src in ROW_THUMBS.get(t[0], []) if (ROOT / src).is_file())
+        rows += (f'<a class="xr" href="secciones/{t[0]}.html"><div><h3>{esc(t[1])}</h3><p>{esc(t[3])}</p></div>'
+                 f'<div class="th">{th}</div><span class="go">Ver todo →</span></a>')
     block = (f'<!-- sec:gallery -->\n<section class="sec xg" id="explora"><style>{GALLERY_CSS}</style>'
-             f'<div class="plate"><div class="top"><span class="idx">Todo lo que exploramos</span><span class="label">Un poco de cada camino</span></div>'
-             f'<h2>Todo lo que exploramos</h2><p>Una muestra de cada tema: heroes, tiendas, campañas, stories, feeds, fotos, marca y negocio. '
-             f'Cada fila abre su página con todas las versiones.</p></div>{rows}</section>\n<!-- /sec:gallery -->')
+             f'<div class="plate"><div class="top"><span class="idx">Todo lo que exploramos</span><span class="label">Ocho temas</span></div>'
+             f'<h2>Todo lo que exploramos</h2><p>Cada fila abre su página con todas las versiones.</p></div>{rows}</section>\n<!-- /sec:gallery -->')
     idxf = ROOT / 'index.html'
     h = idxf.read_text(encoding='utf-8')
     if '<!-- sec:gallery -->' in h:

@@ -661,6 +661,8 @@ def hub_inject():
   {st}
   <div class="ghead" style="margin-top:34px"><h3>Heroes con video</h3><a class="lnk more" href="{B}heroes-v004.html">Página propia: heroes-v004</a></div>
   {hs}
+  <div class="ghead" style="margin-top:34px"><h3>Heroes con foto</h3><a class="lnk more" href="{B}heroes-v002.html">Los 24: heroes-v002</a></div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">{''.join(f'<a href="{B}heroes-v002.html"><img src="hub/shots/brands-inu-by-ikon-heroes-v002-{i}.jpg" alt="Hero {i + 1} de Heroes v2" loading="lazy" style="display:block;width:100%;border-radius:12px"></a>' for i in range(8))}</div>
 </div>"""
     idx = os.path.join(os.path.dirname(os.path.dirname(BRAND)), 'index.html')
     h = open(idx).read()
