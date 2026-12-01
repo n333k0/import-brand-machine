@@ -422,7 +422,7 @@ PHONE_CSS = """
 .rl-b .u em{font-style:normal;border:.3cqw solid #fff;border-radius:2cqw;padding:.6cqw 2.2cqw;font-size:3.2cqw;font-weight:600}
 .rl-b .au{display:flex;align-items:center;gap:1.4cqw;margin-top:2cqw;font-size:3.2cqw}.rl-b .au svg{width:3.6cqw;height:3.6cqw}
 /* content on the photo: white text, no boxes */
-.tx{position:absolute;left:7cqw;right:7cqw;top:27cqw;z-index:2;text-shadow:0 .3cqw 2.4cqw rgba(0,0,0,.35)}
+.tx{position:absolute;left:7cqw;right:7cqw;top:27cqw;z-index:2;text-shadow:none}
 .tx.low{top:auto;bottom:24cqw}.tx.mid{top:44%}
 .h{font-family:var(--fut);font-weight:700;font-size:11cqw;line-height:.95;text-transform:lowercase;letter-spacing:-.015em}
 .h.xl{font-size:15cqw}.h.s{font-size:8.4cqw}
@@ -742,8 +742,8 @@ POSTER_CSS = """
 .pst .cn{position:absolute;font:600 2.3cqw/1.25 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .pst .cn.tl{top:5cqw;left:5cqw}.pst .cn.tr{top:5cqw;right:5cqw;text-align:right}.pst .cn.bl{bottom:5cqw;left:5cqw}.pst .cn.br{bottom:5cqw;right:5cqw;text-align:right}
 .pst .big{position:absolute;left:4cqw;right:4cqw;font-family:var(--cond);font-weight:800;text-transform:uppercase;line-height:.84;font-size:24cqw;letter-spacing:-.005em}
-.pst .fut{position:absolute;left:7cqw;right:7cqw;font-family:var(--fut);font-weight:700;text-transform:lowercase;line-height:.95;font-size:11cqw;letter-spacing:-.015em;text-shadow:0 .3cqw 2cqw rgba(0,0,0,.3)}
-.pst .ser{position:absolute;left:7cqw;right:7cqw;font-family:var(--serif);font-style:italic;line-height:1;font-size:12cqw;text-shadow:0 .3cqw 2cqw rgba(0,0,0,.3)}
+.pst .fut{position:absolute;left:7cqw;right:7cqw;font-family:var(--fut);font-weight:700;text-transform:lowercase;line-height:.95;font-size:11cqw;letter-spacing:-.015em;text-shadow:none}
+.pst .ser{position:absolute;left:7cqw;right:7cqw;font-family:var(--serif);font-style:italic;line-height:1;font-size:12cqw;text-shadow:none}
 .pst .bag{position:absolute;left:0;right:0;text-align:center;font-family:var(--bagel);line-height:.9;font-size:21cqw}
 .pst .side{position:absolute;right:5cqw;font:700 3cqw/1.05 var(--fut);text-transform:uppercase;text-align:right}
 .pst .lgx{position:absolute;left:0;right:0;bottom:6cqw;display:flex;justify-content:center}
@@ -834,7 +834,7 @@ CAMP_CSS = PHONE_CSS + POSTER_CSS + """
 .feed .ty{display:flex;flex-direction:column;justify-content:space-between;padding:9%}
 .feed .ty p{font-family:var(--fut);font-weight:700;text-transform:lowercase;font-size:13cqw;line-height:.95;letter-spacing:-.015em}
 .feed .tl{position:absolute;left:0;right:0;bottom:8cqw;display:flex;justify-content:center}
-.feed .hx{position:absolute;top:9cqw;left:9cqw;right:9cqw;color:#fff;font-family:var(--fut);font-weight:700;font-size:11cqw;line-height:.95;text-transform:lowercase;text-shadow:0 .3cqw 2cqw rgba(0,0,0,.35)}
+.feed .hx{position:absolute;top:9cqw;left:9cqw;right:9cqw;color:#fff;font-family:var(--fut);font-weight:700;font-size:11cqw;line-height:.95;text-transform:lowercase;text-shadow:none}
 .row2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1.4rem,3vw,3rem);align-items:start}
 @media(max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}}
 .stl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;text-decoration:none;background:#fff;border-radius:1rem;padding:1rem}
@@ -1243,7 +1243,7 @@ def build_kit():
                    ex(None, top_ok, True), ex(None, top_no, False)))
     if b:
         dd.append(('texto blanco sobre la foto', 'En stories el texto va directo sobre la imagen, sin barras de color arriba.',
-                   ex(b, '<p style="position:absolute;left:8cqw;right:8cqw;top:12cqw;color:#fff;font:700 11cqw/.95 var(--fut);text-transform:lowercase;text-shadow:0 .3cqw 2cqw rgba(0,0,0,.35)">mirá para arriba.</p>', True),
+                   ex(b, '<p style="position:absolute;left:8cqw;right:8cqw;top:12cqw;color:#fff;font:700 11cqw/.95 var(--fut);text-transform:lowercase;text-shadow:none">mirá para arriba.</p>', True),
                    ex(b, '<p style="position:absolute;left:0;right:0;top:0;padding:8cqw;background:#07399C;color:#FED869;font:700 11cqw/.95 var(--fut);text-transform:lowercase">mirá para arriba.</p>', False)))
     dd.append(('dos bloques, dos colores', 'Si la pieza se parte en dos, cada mitad lleva un color distinto. Nunca el mismo color al lado.',
                ex(None, '<div style="position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr"><div style="background:#FED869"></div><div style="background:#07399C"></div></div>', True),

@@ -1,8 +1,8 @@
 /* Brand Machine · keeps the INU by ikon lockup readable on every photo.
    For each lockup overlaid on a photo or video it reads the pixels right under the logo,
-   then picks white or near-black and, when white alone is not enough, darkens only the
-   band behind the logo with a soft gradient. White is preferred; black is used only on
-   light photos where white would need heavy darkening.
+   The logo is always white, with no shadow and no local gradient (owner's rule, 2026-12-01).
+   Only when the photo under the logo is very light is the whole photo darkened, evenly,
+   just enough for white to read.
    Loaded by hub/nav.js on pages with overlaid lockups and by index.html. Safe to run twice. */
 (function () {
   'use strict';
@@ -11,13 +11,13 @@
   var SEL = window.BM_LOGO_OVERLAY ||
     '[data-logo-overlay], .tile .lock, figure > .lock, .bs-photo .lock, .tile.ph .lk, .ph .lk';
   var HOST = '.tile, figure, .bs-photo, .ph, [data-logo-host]';
-  var WHITE_MAX = 0.30;   // luminance under white text for contrast >= 3:1
-  var MAX_DIM = 0.62;     // strongest local darkening allowed
+  var LIGHT = 0.50;       // median luminance under the logo above which white starts to fail
+  var TARGET = 0.36;      // median luminance we darken the photo down to
+  var MIN_B = 0.62;       // darkest brightness() we ever apply to a photo
 
   var css = document.createElement('style');
   css.textContent =
     '.bm-tone-w,.bm-tone-w *{color:#fff!important}' +
-    '.bm-tone-w{filter:drop-shadow(0 1px 10px rgba(0,0,0,.22))}' +
     '.bm-tone-k,.bm-tone-k *{color:#111!important}' +
     '.bm-scrim{position:absolute;inset:0;pointer-events:none;z-index:0}' +
     'html.bm-nologo .bm-scrim{display:none}';
@@ -61,7 +61,7 @@
     for (var i = 0; i < d.length; i += 4) if (d[i + 3] > 10) L.push(lum(d[i], d[i + 1], d[i + 2]));
     if (L.length < 50) return null;
     L.sort(function (a, b) { return a - b; });
-    return { lo: pct(L, 0.12), hi: pct(L, 0.88), cx: (lr.left + lr.width / 2 - hr.left) / hr.width, cy: (lr.top + lr.height / 2 - hr.top) / hr.height, rw: lr.width / hr.width, rh: lr.height / hr.height };
+    return { mid: pct(L, 0.5), lo: pct(L, 0.12), hi: pct(L, 0.88), cx: (lr.left + lr.width / 2 - hr.left) / hr.width, cy: (lr.top + lr.height / 2 - hr.top) / hr.height, rw: lr.width / hr.width, rh: lr.height / hr.height };
   }
 
   function apply(el) {
@@ -81,23 +81,14 @@
     }
     var s = sample(media, host, el);
     if (!s) return;
-    var dim = Math.max(0, 1 - WHITE_MAX / Math.max(s.hi, 1e-3));
-    var blackOk = (s.lo + 0.05) / 0.0556 >= 4.5;
-    var tone = (dim > 0.45 && blackOk) ? 'k' : 'w';
-    el.setAttribute('data-bm-tone', tone);
-    el.classList.remove('bm-tone-w', 'bm-tone-k');
-    el.classList.add('bm-tone-' + tone);
-    if (tone === 'w' && dim > 0.04) {
-      dim = Math.min(MAX_DIM, dim + 0.06);
-      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
-      var sc = document.createElement('div');
-      sc.className = 'bm-scrim';
-      var ex = Math.min(95, s.rw * 75 + 18), ey = Math.min(60, s.rh * 130 + 10);
-      sc.style.background = 'radial-gradient(ellipse ' + ex + '% ' + ey + '% at ' + (s.cx * 100).toFixed(1) + '% ' + (s.cy * 100).toFixed(1) +
-        '%, rgba(0,0,0,' + dim.toFixed(2) + ') 0%, rgba(0,0,0,' + (dim * 0.55).toFixed(2) + ') 55%, rgba(0,0,0,0) 100%)';
-      host.insertBefore(sc, el);
-      var z = parseInt(getComputedStyle(el).zIndex, 10);
-      if (isNaN(z) || z < 1) { el.style.zIndex = '1'; if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; }
+    el.setAttribute('data-bm-tone', 'w');
+    el.classList.remove('bm-tone-k');
+    el.classList.add('bm-tone-w');
+    if (s.mid > LIGHT && !media.__bmDim) {
+      // brightness() scales sRGB values; luminance follows roughly the 2.2 power of that scale
+      var b = Math.max(MIN_B, Math.pow(TARGET / s.mid, 1 / 2.2));
+      media.__bmDim = 1;
+      media.style.filter = (media.style.filter ? media.style.filter + ' ' : '') + 'brightness(' + b.toFixed(2) + ')';
     }
   }
 

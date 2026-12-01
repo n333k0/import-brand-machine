@@ -1,0 +1,162 @@
+{
+ "01-dog-tower": {
+  "bg": "#8F9475",
+  "w": 1248,
+  "h": 1664,
+  "top": 56,
+  "bot": 55,
+  "left": 0
+ },
+ "02-tug-of-war": {
+  "bg": "#F64702",
+  "w": 1248,
+  "h": 1664,
+  "top": 55,
+  "bot": 54,
+  "left": 0
+ },
+ "03-samoyed-tangled": {
+  "bg": "#76AFD4",
+  "w": 1248,
+  "h": 1664,
+  "top": 0,
+  "bot": 0,
+  "left": 0
+ },
+ "04-three-dachshunds": {
+  "bg": "#D0A7DC",
+  "w": 1248,
+  "h": 1664,
+  "top": 51,
+  "bot": 24,
+  "left": 0
+ },
+ "05-collie-upside-down": {
+  "bg": "#FE661D",
+  "w": 1248,
+  "h": 1664,
+  "top": 55,
+  "bot": 54,
+  "left": 0
+ },
+ "06-sheepdog-stack": {
+  "bg": "#999597",
+  "w": 1248,
+  "h": 1664,
+  "top": 55,
+  "bot": 54,
+  "left": 0
+ },
+ "07-pug-tilt": {
+  "bg": "#FE2582",
+  "w": 1248,
+  "h": 1664,
+  "top": 50,
+  "bot": 19,
+  "left": 0
+ },
+ "08-dalmatian-jump": {
+  "bg": "#002B98",
+  "w": 1248,
+  "h": 1664,
+  "top": 54,
+  "bot": 56,
+  "left": 0
+ },
+ "09-shiba-wave": {
+  "bg": "#450330",
+  "w": 1248,
+  "h": 1664,
+  "top": 55,
+  "bot": 55,
+  "left": 0
+ },
+ "10-corgi-wiggle": {
+  "bg": "#FD358B",
+  "w": 1248,
+  "h": 1664,
+  "top": 0,
+  "bot": 0,
+  "left": 0
+ },
+ "11-saint-bernard-hat": {
+  "bg": "#0030AB",
+  "w": 1248,
+  "h": 1664,
+  "top": 55,
+  "bot": 55,
+  "left": 0
+ },
+ "12-basset-ears": {
+  "bg": "#58BFE9",
+  "w": 1248,
+  "h": 1664,
+  "top": 54,
+  "bot": 56,
+  "left": 0
+ },
+ "13-puppy-rope-nest": {
+  "bg": "#FDD77B",
+  "w": 1248,
+  "h": 1664,
+  "top": 55,
+  "bot": 55,
+  "left": 0
+ },
+ "14-boxer-sniff": {
+  "bg": "#530037",
+  "w": 1248,
+  "h": 1664,
+  "top": 56,
+  "bot": 55,
+  "left": 0
+ },
+ "19-chihuahua-trono": {
+  "bg": "#FD147D",
+  "w": 1248,
+  "h": 1664,
+  "top": 54,
+  "bot": 54,
+  "left": 0
+ },
+ "20-salchicha-corre": {
+  "bg": "#66CCF6",
+  "w": 1248,
+  "h": 1664,
+  "top": 56,
+  "bot": 56,
+  "left": 0
+ },
+ "22-cucha": {
+  "bg": "#FDD46E",
+  "w": 1248,
+  "h": 1664,
+  "top": 52,
+  "bot": 53,
+  "left": 0
+ },
+ "27-habla-beagle": {
+  "bg": "#2FC0F8",
+  "w": 1080,
+  "h": 1920,
+  "top": 0,
+  "bot": 0,
+  "left": 1
+ },
+ "28-habla-corgi": {
+  "bg": "#FDD760",
+  "w": 1080,
+  "h": 1920,
+  "top": 0,
+  "bot": 0,
+  "left": 0
+ },
+ "29-habla-pug": {
+  "bg": "#F71316",
+  "w": 1080,
+  "h": 1920,
+  "top": 0,
+  "bot": 0,
+  "left": 0
+ }
+}

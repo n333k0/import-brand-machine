@@ -47,6 +47,36 @@ P = {
 }
 
 
+# each cut-out sits best on the colour of its own photo (no halo on the hair): bg sampled from the photo
+BG = json.load(open(os.path.join(BRAND, 'cutouts', 'bg.json')))
+FAMILY = [  # (words in the photo name, ink, accent) · ink is the big type, accent the badge / doodles
+    (('sky', 'celeste', 'cielo'), '#07399C', '#FF3EA5'),
+    (('pink', 'rosa'), '#FBEAD0', '#D7F264'),
+    (('cobalt', 'cobalto'), '#FF8FC0', '#FFD43B'),
+    (('lilac',), '#4A1332', '#FC6A21'),
+    (('emerald',), '#FF8FC0', '#FBEAD0'),
+    (('butter',), '#C10715', '#07399C'),
+    (('red', 'rojo'), '#FBEAD0', '#FFD43B'),
+    (('plum',), '#D7F264', '#FF8FC0'),
+    (('byn',), '#E1001A', '#111'),
+]
+
+
+def own(k, ink=None, acc=None):
+    """palette name for a piece on the cut-out's own background colour"""
+    i, a = '#111', '#FF3EA5'
+    if k.startswith('z'):
+        i, a = '#FF3EA5', '#0E9F57'
+    else:
+        for words, wi, wa in FAMILY:
+            if any(w in k for w in words):
+                i, a = wi, wa
+                break
+    name = f'own:{k}:{ink or i}:{acc or a}'
+    P[name] = dict(bg=BG[k], ink=ink or i, acc=acc or a)
+    return name
+
+
 def style(p, extra=''):
     c = P[p]
     return f'--bg:{c["bg"]};--ink:{c["ink"]};--acc:{c["acc"]};{extra}'
@@ -158,11 +188,11 @@ def story_top(bars=3, on=1, color='#fff', who='ikonlamps', t='2 h'):
 
 # ---------- recipe 1 · type behind the dog (Good Company) ----------
 def company(k, lines, pal='company', ratio='r916', corners=None, side=None, mid=None, ch=118, cx='c',
-            top=12, label='', fit=90, color=None, lk=True, lkcolor=None, align='left'):
+            top=12, label='', fit=90, color=None, lk=True, lkcolor=None, align='center'):
     corners = corners or ['Paseo comunitario', 'Gente · perros · onda', 'Más que una vuelta', 'Nuevos amigos, colas de verdad']
     mc = ''.join(f'<div class="mc {c}">{esc(t)}</div>' for c, t in zip(['tl', 'tr'], corners))
     s = big(lines, top=top, fit=fit, color=color or 'var(--acc)', uniform=True, align=align, extra='left:5cqw;right:5cqw')
-    sd = f'<div class="side" style="right:5cqw;top:{top + 1}cqw;font-size:4.4cqw">{"<br>".join(esc(x) for x in side)}</div>' if side else ''
+    sd = f'<div class="side" style="right:5cqw;top:{top + 1}cqw;font-size:4.4cqw">{"<br>".join(esc(x) for x in side)}</div>' if side and align == 'left' else ''
     md = f'<div class="mid" style="bottom:30cqw">{esc(mid[0])}<small>{esc(mid[1])}</small></div>' if mid else ''
     l = lockup(lkcolor or 'var(--acc)', 3.4, 'left:50%;transform:translateX(-50%);top:4.6cqw;') if lk else ''
     return art(mc + s + sd + cut(k, cx, 0, height=ch) + md + l, pal, ratio, label=label or ' '.join(lines))
@@ -170,7 +200,9 @@ def company(k, lines, pal='company', ratio='r916', corners=None, side=None, mid=
 
 # ---------- recipe 2 · funny zoom on cream + round badge (awaw) ----------
 def awaw(k, word, pal='awaw', ratio='r43', ch=58, cutx='c', top=4, badge_pos='left:6cqw;bottom:8cqw;',
-         bc=None, bt=None, label='', lkpos='right:5cqw;bottom:5cqw;', fit=92, size_badge=20):
+         bc=None, bt=None, label='', lkpos='right:5cqw;bottom:5cqw;', fit=92, size_badge=20, ownbg=True):
+    if ownbg and k in BG:
+        pal = own(k, P[pal]['ink'] if P[pal]['ink'] != '#FBEAD0' else None, P[pal]['acc'])
     c = P[pal]
     s = big([word], cls='g-round', top=top, fit=fit, color='var(--ink)', maxs=48)
     b = badge(bc=bc or c['acc'], bt=bt or c['bg'], size=size_badge, pos=badge_pos)
@@ -204,33 +236,44 @@ def card_badges(k, word, pal='awaw-pink', ch=70, cutx='c'):
 
 
 # ---------- recipe 4 · story trio pieces (Bow Wow) ----------
-def st_type(lines, pal='bow-lime', dood='collar', dpos='left:10cqw;top:24cqw;', lk=True, rot=-12, fit=84, top=40):
+def st_type(lines, pal='bow-lime', dood='collar', dpos='left:10cqw;top:24cqw;', lk=True, rot=-12, fit=84, top=40, k=None, ch=78, lead=1.0):
+    """type story; with k, a cut-out dog stands at the bottom on its own photo colour and the type moves up"""
+    if k:
+        pal = own(k, P[pal]['ink'] if pal.startswith('own:') else None)
     c = P[pal]
-    s = big(lines, cls='g-cond', top=top, fit=fit, color=c['ink'], uniform=True)
-    l = lockup(c['acc'], 7, 'left:50%;transform:translateX(-50%);bottom:9cqw;') if lk else ''
-    return art(story_top(color=c['ink']) + doodle(dood, 22, 'position:absolute;' + dpos, c['acc'], rot) + s + l,
-               pal, 'r916 round', label=' '.join(lines))
+    s = big(lines, cls='g-cond', top=top if not k else 30, fit=fit if not k else 70, color=c['ink'], uniform=True,
+            extra=f'line-height:{lead}')
+    dog = cut(k, 'c', 0, height=ch) if k else ''
+    lkp = 'bottom:9cqw;' if not k else 'top:19cqw;'
+    l = lockup(c['ink'] if k else c['acc'], 5.4 if k else 7, 'left:50%;transform:translateX(-50%);' + lkp) if lk else ''
+    dd = doodle(dood, 22 if not k else 16, 'position:absolute;' + (dpos if not k else 'right:7cqw;bottom:74cqw;'), c['acc'], rot)
+    return art(story_top(color=c['ink']) + dd + s + dog + l, pal, 'r916 round', label=' '.join(lines))
 
 
-def st_photo(k, pal='bow-green', lk=True, word=None):
+def st_photo(k, pal='bow-green', lk=True, word=None, word_top=19, dog_h=132, ink=None, acc=None):
     src = src_of(k)
     c = P[pal]
     l = lockup('#fff', 8.5, 'left:50%;transform:translateX(-50%);bottom:30cqw;', cls='') if lk else ''
     w = big([word], cls='g-cond', top=30, fit=92, color=c['ink']) if word else ''
     if word:
-        w = big([word], cls='g-round', top=26, fit=96, color=c['ink'], maxs=60)
-        lk = lockup(c['ink'], 6, 'left:50%;transform:translateX(-50%);bottom:8cqw;')
-        return art(story_top(color=c['ink']) + w + cut(k, 'c', 0, height=118) + lk, pal, 'r916 round', label=word)
+        pal = own(k, ink, acc)
+        c = P[pal]
+        w = big([word], cls='g-round', top=word_top, fit=96, color=c['ink'], maxs=62)
+        lk = lockup(c['ink'], 6, 'left:50%;transform:translateX(-50%);bottom:7cqw;')
+        return art(story_top(color=c['ink']) + w + cut(k, 'c', 0, height=dog_h) + lk, pal, 'r916 round', label=word)
     return art(story_top(color='#fff', on=2) + f'<img class="ph" src="{PRE}{src}" alt="" loading="lazy">' +
                f'<div data-logo-host style="position:absolute;inset:0;z-index:4">{l}</div>', pal, 'r916 round', label='foto')
 
 
-def st_stamp(lines, pal='bow-cream', dood='hydrant', fit=84):
+def st_stamp(lines, pal='bow-cream', dood='hydrant', fit=84, k=None, ch=74, lead=1.0):
+    if k:
+        pal = own(k)
     c = P[pal]
-    s = big(lines, cls='g-cond', top=36, fit=fit, color=c['ink'], uniform=True)
-    b = badge(bc='transparent', bt=c['acc'], size=26, pos='right:6cqw;top:17cqw;', core='knot')
-    return art(story_top(color=c['acc'], on=3) + b + s + doodle(dood, 24, 'position:absolute;left:8cqw;bottom:10cqw;', c['acc'], 0),
-               pal, 'r916 round', label=' '.join(lines))
+    s = big(lines, cls='g-cond', top=36 if not k else 30, fit=fit if not k else 66, color=c['ink'], uniform=True, extra=f'line-height:{lead}')
+    b = badge(bc='transparent' if not k else c['acc'], bt=c['acc'] if not k else c['bg'], size=26 if not k else 22,
+              pos='right:6cqw;top:17cqw;' if not k else 'right:5cqw;bottom:56cqw;', core='knot')
+    dog = cut(k, 'c', 0, height=ch) if k else doodle(dood, 24, 'position:absolute;left:8cqw;bottom:10cqw;', c['acc'], 0)
+    return art(story_top(color=c['ink'] if k else c['acc'], on=3) + b + s + dog, pal, 'r916 round', label=' '.join(lines))
 
 
 # ---------- recipe 5 · blob mask with the dog breaking out (Petiscos) ----------
@@ -267,15 +310,16 @@ def popout(k, L, T, W, shape='oval', shift=(0, 0), scale_h=1.0):
 def petiscos(k, top_lines, bot_lines, pal='pet', rep='qualidade que seu pet ama!', W=78, L=11, T=17, shape='oval',
              shift=(3, 10), scale_h=.72, ratio='', label=''):
     c = P[pal]
-    t = big(top_lines, cls='g-heavy', top=7, fit=80, color=c['ink'], uniform=True)
+    solo = not bot_lines  # all the copy on top: smaller lines, stars and lockup move out of the way
+    t = big(top_lines, cls='g-heavy', top=8, fit=64 if solo else 80, color=c['ink'], uniform=True)
     b = big(bot_lines, cls='g-heavy', bottom=8, fit=80, color=c['ink'], extra='z-index:3', uniform=True)
     r1 = f'<div class="rep" style="top:2.4cqw;color:{c["ink"]}"><span>{esc(rep)}</span><span>{esc(rep)}</span></div>'
     r2 = f'<div class="rep" style="bottom:2.4cqw;color:{c["ink"]}"><span>{esc(rep)}</span><span>{esc(rep)}</span></div>'
-    s1 = f'<div class="star" style="--sc:{c["acc"]};width:20cqw;height:20cqw;right:2cqw;top:12cqw">{star()}</div>'
+    s1 = f'<div class="star" style="--sc:{c["acc"]};width:20cqw;height:20cqw;right:2cqw;top:{62 if solo else 12}cqw">{star()}</div>'
     s2 = f'<div class="star" style="--sc:{c["acc"]};width:16cqw;height:16cqw;left:3cqw;top:44cqw">{star(10, .55)}</div>'
     s3 = f'<div class="star" style="--sc:{c["acc"]};width:22cqw;height:22cqw;left:-5cqw;bottom:14cqw">{star(12, .6)}</div>'
     return art(r1 + r2 + t + popout(k, L, T, W, shape, shift, scale_h) + b + s1 + s2 + s3 +
-               lockup(c['ink'], 3.4, 'right:5cqw;top:43cqw;'), pal, ratio, label=label or ' '.join(top_lines + bot_lines))
+               lockup(c['ink'], 3.4, 'left:50%;transform:translateX(-50%);bottom:8cqw;' if solo else 'right:5cqw;top:43cqw;'), pal, ratio, label=label or ' '.join(top_lines + bot_lines))
 
 
 # ---------- recipe 6 · type walls, blobs, loops (Fluffy) ----------
@@ -339,9 +383,9 @@ def paw_cut(k, lines, cta, pal='paw-pink', pos='50% 30%'):
 
 
 def paw_over(k, lines, small, pal='paw', pos='50% 35%', color='#F7B526'):
-    sh = 'z-index:3;text-shadow:0 .4cqw 2.4cqw rgba(0,0,0,.35)'
+    sh = 'z-index:3;text-shadow:none'
     t = big(lines[:2], cls='g-cond', top=86, fit=62, color=color, extra=sh, uniform=True)
-    m = f'<div style="position:absolute;left:0;right:0;top:122cqw;z-index:3;text-align:center;font:600 8cqw/1 Poppins;color:{color};text-shadow:0 .4cqw 2.4cqw rgba(0,0,0,.35)">{esc(small)}</div>'
+    m = f'<div style="position:absolute;left:0;right:0;top:122cqw;z-index:3;text-align:center;font:600 8cqw/1 Poppins;color:{color};text-shadow:none">{esc(small)}</div>'
     t2 = big(lines[2:], cls='g-cond', top=131, fit=62, color=color, extra=sh, uniform=True)
     return art(story_top(color='#fff') + f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos}">' +
                t + m + t2, pal, 'r916 round', label=' '.join(lines))
@@ -358,3 +402,90 @@ def paw_photo_cta(k, line, cta, pal='paw', pos='50% 40%'):
 
 def board(pieces, color, cls=''):
     return f'<div class="board {cls}" style="--fb:{color}">{"".join(pieces)}</div>'
+
+
+# ---------- recipe 8 · media stories (looping video or tight studio photo on its own colour) ----------
+VBG = json.load(open(os.path.join(BRAND, 'videos', 'bg.json')))
+_PBG = {}
+
+
+def photo_bg(k):
+    """background colour of a studio photo, sampled from its top corners"""
+    if k not in _PBG:
+        from PIL import Image
+        im = Image.open(os.path.join(BRAND, src_of(k))).convert('RGB').resize((60, 75))
+        px = [im.getpixel((x, y)) for y in range(0, 8) for x in list(range(0, 6)) + list(range(54, 60))]
+        px.sort(key=sum)
+        r, g, b = px[len(px) // 2]
+        _PBG[k] = f'#{r:02X}{g:02X}{b:02X}'
+    return _PBG[k]
+
+
+def media(kind, name, bottom=0, width=100, left=None, fade=14, extra='', pos=None, zoom=1.0):
+    """a clip or photo placed in the piece; video letterbox bars are cropped; the top edge fades into the background"""
+    if kind == 'video':
+        v = VBG[name]
+        pad = 6  # px trimmed past the letterbox on both ends, so no dark line shows
+        H = v['h'] - v['top'] - v['bot'] - 2 * pad if v['top'] or v['bot'] else v['h']
+        ar = f'{v["w"]}/{H}'
+        mt = f'margin-top:{-(v["top"] + (pad if v["top"] else 0)) / v["w"] * 100:.3f}%'
+        el = (f'<video src="{PRE}videos/anim-{name}.mp4" poster="{PRE}fotos-v3/_thumbs/poster-anim-{name}.jpg" '
+              f'autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;{mt}"></video>')
+    else:
+        ar = '4/5'
+        op = f'object-position:{pos};' if pos else ''
+        el = (f'<img src="{PRE}{src_of(name)}" alt="" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;{op}'
+              f'transform:scale({zoom});transform-origin:{(pos or "50% 0").split()[0]} 0">')
+    lf = f'left:{left}cqw;' if left is not None else f'left:{(100 - width) / 2}cqw;'
+    mask = (f'-webkit-mask-image:linear-gradient(transparent,#000 {fade}%);mask-image:linear-gradient(transparent,#000 {fade}%);' if fade else '')
+    return (f'<div class="mwrap" style="{lf}width:{width}cqw;bottom:{bottom}cqw;aspect-ratio:{ar};{mask}{extra}">{el}</div>')
+
+
+def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=24, word2=None, copy=None,
+            bg=None, width=100, on=1, badge_on=True, lk_color=None, maxs=None, lead=.92, pos=None, zoom=1.0, drop=None):
+    """9:16 story: big type on the plain top of the frame, the clip below it, lockup and a small line"""
+    bg = bg or (VBG[name]['bg'] if kind == 'video' else photo_bg(name))
+    t = big(lines, cls=cls, top=top, fit=fit, color=ink, uniform=True, maxs=maxs, extra=f'line-height:{lead};z-index:3')
+    if drop is None:  # push the clip down so the title never sits on the dog's head
+        n = len(lines)
+        drop = ({1: 0, 2: 20, 3: 34} if cls == 'g-round' else {1: 0, 2: 10, 3: 24}).get(n, 34) + (10 if kind == 'photo' and n > 1 else 0)
+    m = media(kind, name, -drop, width, pos=pos, zoom=zoom)
+    cp = (f'<span class="cta" style="bottom:7cqw;z-index:4;background:{ink};color:{bg};font-size:3.4cqw;padding:2.2cqw 4.6cqw">'
+          f'{esc(copy)}</span>') if copy else ''
+    b = badge(bc=acc, bt=bg, size=19, pos='right:5cqw;bottom:24cqw;') if badge_on else ''
+    lk = lockup(lk_color or ink, 4.6, 'left:50%;transform:translateX(-50%);top:15.5cqw;')
+    return art(story_top(color=ink, on=on) + t + m + cp + b + lk, 'company', 'r916 round',
+               label=' '.join(lines), extra=f'--bg:{bg}')
+
+
+def web_hero(kind, name, left_word, right_word, sub, cta, ink, acc='#FFD43B', bg=None, cls='g-cond', url='inu.ikon.com.ar'):
+    """browser mockup: the clip in the middle, the headline split left and right of it, sub on top, button below, all centred"""
+    bg = bg or (VBG[name]['bg'] if kind == 'video' else photo_bg(name))
+    nav = (f'<div style="position:absolute;left:4cqw;right:4cqw;top:3cqw;z-index:5;display:flex;justify-content:space-between;'
+           f'align-items:center;font:500 1.25cqw/1 Poppins;color:{ink}">'
+           f'{lockup(ink, 2.2, "position:static;")}<span style="display:flex;gap:2.6cqw"><span>Sogas</span><span>Kits</span>'
+           f'<span>Barrios</span><span>Nosotros</span></span><span>Carrito (0)</span></div>')
+    v = VBG.get(name, {'w': 4, 'h': 5, 'top': 0, 'bot': 0})
+    ar = v['w'] / (v['h'] - v['top'] - v['bot'])
+    vw = 56.25 * .92 * ar  # clip height = 92% of a 16:9 frame
+    mk = ('linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 10%,#000 94%,transparent)')
+    m = media(kind, name, 0, vw, fade=0, extra=f'z-index:2;-webkit-mask-image:{mk};mask-image:{mk};'
+                                                 f'-webkit-mask-composite:source-in;mask-composite:intersect')
+    side = (50 - vw / 2) - 3
+    # one size for both words (set by the longer one), so the headline is balanced around the dog
+    fs = min(15, side / max(len(left_word), len(right_word), 1) * 1.9)
+    w1 = (f'<div class="{cls}" style="position:absolute;left:2cqw;width:{side}cqw;top:50%;transform:translateY(-50%);z-index:3;text-align:center;'
+          f'color:{ink};font-size:{fs:.2f}cqw">{esc(left_word)}</div>')
+    w2 = (f'<div class="{cls}" style="position:absolute;right:2cqw;width:{side}cqw;top:50%;transform:translateY(-50%);z-index:3;text-align:center;'
+          f'color:{ink};font-size:{fs:.2f}cqw">{esc(right_word)}</div>')
+    s = (f'<div style="position:absolute;left:0;right:0;top:9.5cqw;z-index:3;text-align:center;font:500 1.5cqw/1.3 Poppins;color:{ink}">{esc(sub)}</div>')
+    c = (f'<span class="cta fill" style="bottom:3.6cqw;font-size:1.4cqw;padding:1cqw 2.6cqw;--cb:{ink};--ct:{bg};z-index:4">{esc(cta)}</span>')
+    bar = (f'<div class="wb-bar"><i></i><i></i><i></i><span>{esc(url)}</span></div>')
+    frame = art(nav + s + w1 + m + w2 + c, 'company', 'r169', label=f'{left_word} {right_word}', extra=f'--bg:{bg}')
+    return f'<div class="web">{bar}{frame}</div>'
+
+
+def phone(inner, notch=True):
+    """phone frame around a 9:16 piece (keeps the dynamic island visible on desktop too)"""
+    n = '<i class="ph-isl"></i>' if notch else ''
+    return f'<div class="phone">{n}{inner}</div>'

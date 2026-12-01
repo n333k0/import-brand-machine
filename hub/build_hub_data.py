@@ -302,6 +302,8 @@ PAGES = [
     ("brand-kit-v2", B + "brand-kit-v002.html", "Brand kit v2: calle, refugio, stickers, remeras, gorras, tote", "marca", 2),
     ("stories-v2", B + "stories-v002.html", "Stories v2: doce tríos sobre color", "contenido", 5),
     ("feeds-v3", B + "feeds-v003.html", "Feeds v3: seis grillas con la gráfica nueva", "contenido", 5),
+    ("stories-v3", B + "stories-v003.html", "Stories v3: animadas, tipografía futura y zooms", "contenido", 5),
+    ("heroes-v4", B + "heroes-v004.html", "Heroes v4: web con video en loop", "tienda", 3),
     ("narrativas-campana", B + "narrativas-campana-v001.html", "Narrativas en modo campaña: manifiestos y guiones", "marca", 3),
     ("diseno-grafico-v2", B + "diseno-grafico-v002.html", "Diseño gráfico v2: perros que hablan, cintas, reseñas", "contenido", 5),
     ("heroes", B + "heroes-v001.html", "Heroes y headers web", "tienda", 6),

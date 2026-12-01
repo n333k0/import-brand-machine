@@ -229,6 +229,22 @@ window.HUB_SITE = {
    "exists": true
   },
   {
+   "id": "stories-v3",
+   "href": "brands/inu-by-ikon/stories-v003.html",
+   "label": "Stories v3: animadas, tipografía futura y zooms",
+   "group": "contenido",
+   "stop": 5,
+   "exists": true
+  },
+  {
+   "id": "heroes-v4",
+   "href": "brands/inu-by-ikon/heroes-v004.html",
+   "label": "Heroes v4: web con video en loop",
+   "group": "tienda",
+   "stop": 3,
+   "exists": true
+  },
+  {
    "id": "narrativas-campana",
    "href": "brands/inu-by-ikon/narrativas-campana-v001.html",
    "label": "Narrativas en modo campaña: manifiestos y guiones",
