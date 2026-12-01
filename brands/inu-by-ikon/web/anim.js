@@ -40,7 +40,9 @@
     var play = function (i) { var v = slides[i].querySelector('video'); if (v) v.play().catch(function () {}); };
     var bars = function () {
       clearTimeout(timer); dots.forEach(function (d, i) { gsap.killTweensOf(d); gsap.set(d, { scaleX: i < cur ? 1 : 0 }); });
-      if (reduce) return;
+      // colour bands: tap or click opens one (hover does it on desktop)
+  $$('.bands > div').forEach(function (d) { d.addEventListener('click', function () { var on = d.classList.contains('on'); $$('.bands > div').forEach(function (x) { x.classList.remove('on'); }); if (!on) d.classList.add('on'); }); });
+  if (reduce) return;
       gsap.to(dots[cur], { scaleX: 1, duration: 4.5, ease: 'none' });
       timer = setTimeout(function () { go((cur + 1) % slides.length); }, 4500);
     };
@@ -78,16 +80,20 @@
       gsap.from(ch, { yPercent: 110, stagger: .025, duration: .7, ease: 'power4.out', scrollTrigger: { trigger: sec, start: 'top 62%' } });
     });
   });
-  // gallery: pinned horizontal scroll, photos only
-  $$('.gal').forEach(function (g) {
-    var tr = g.querySelector('.track');
-    var dist = function () { return Math.max(0, tr.scrollWidth - window.innerWidth); };
-    gsap.to(tr, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: g, start: 'top top', end: function () { return '+=' + dist(); }, pin: g.querySelector('.pin'), scrub: .6, invalidateOnRefresh: true } });
+  // gallery: native sideways scroll + drag with the mouse (photos only)
+  $$('.gal .track').forEach(function (tr) {
+    var down = false, x0 = 0, s0 = 0;
+    tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; x0 = e.clientX; s0 = tr.scrollLeft; tr.classList.add('drag'); tr.setPointerCapture(e.pointerId); });
+    tr.addEventListener('pointermove', function (e) { if (down) tr.scrollLeft = s0 - (e.clientX - x0); });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { tr.addEventListener(ev, function () { down = false; tr.classList.remove('drag'); }); });
+    gsap.from(tr.children, { x: 80, opacity: 0, stagger: .05, duration: .6, ease: 'power3.out', scrollTrigger: { trigger: tr, start: 'top 82%' } });
   });
+  // shop grid
+  $$('.shop .grid').forEach(function (g) { gsap.from(g.children, { y: 40, opacity: 0, stagger: .05, duration: .5, ease: 'power3.out', scrollTrigger: { trigger: g, start: 'top 85%' } }); });
   // stack
   $$('.stack .card').forEach(function (c, i, all) {
     if (i === all.length - 1) return;
-    gsap.to(c, { scale: .92, filter: 'brightness(.86)', ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top 13%', scrub: true } });
+    gsap.to(c, { scale: .94, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top 13%', scrub: true } });
   });
   // colour bands rise one by one
   $$('.bands').forEach(function (b) { gsap.from(b.children, { scaleY: 0, stagger: .05, duration: .6, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 80%' } }); });

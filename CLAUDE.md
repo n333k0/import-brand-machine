@@ -20,7 +20,7 @@ read it first, apply it while building, and validate before saying done.
 - Don't spend Higgsfield credits without asking; new photos need the owner's go-ahead.
 
 ## Navigation: eight themes, one list
-Marca · Campañas · Redes · Fotos y videos · Web y tienda · Negocio · Herramientas · Otras marcas.
+Marca · Campañas · Redes · Fotos y videos · Webs (two groups only: Webs, Heroes) · Negocio · Herramientas · Otras marcas.
 `hub/build_sections.py` (THEMES) is the single list: it writes `secciones/<tema>.html` (newest version with a live
 preview, older ones as archive), the home's top menu and theme strip, and feeds the sub-page pill via
 `hub/build_hub_data.py`. A new page is added to THEMES in its theme/category (newest first) — never as a new menu
@@ -37,9 +37,9 @@ Bump the `?v=` on `g4/g4.css` and `g4/fit.js` when they change (browsers cache t
 
 ## Web animada (GSAP)
 `brands/inu-by-ikon/web/anim.css` + `web/anim.js` are the shared styles and motion; `g4/build_web.py` (PAGES) writes
-`web-animada-v002…v009.html`: one story site (preloader, hero, manifesto, big clip, photo-only gallery, product stack,
-ten colour bands, steps, word stream, closing) with a different cover each. v001 is the first draft, kept as archive.
-Add a version = add a dict to PAGES, add it to THEMES (`web` → `animada`), rebuild. Check a section without the
+`web-animada-v001…v013.html`: one story site (preloader, hero, manifesto, big clip, photo-only gallery, product stack,
+ten colour bands, steps, word stream, closing) with a different cover each. `web-animada-v000-borrador.html` is the first draft, kept as archive.
+Add a version = add a dict to PAGES, add it to THEMES (`web` → `webs`), rebuild. Check a section without the
 preloader with `?at=.selector&dy=px`. The browser pane throttles animation when hidden: reveals can look half-done there.
 Installed for web work (user scope): Taste (`design-taste-frontend`), Impeccable, Emil Kowalski's skills (`animate`,
 `review-animations`, `improve-animations`, `emil-design-eng`, `break-ui`), Figma MCP, Playwright MCP, annnimate MCP
@@ -47,6 +47,10 @@ Installed for web work (user scope): Taste (`design-taste-frontend`), Impeccable
 
 ## Open items (as of 2026-12-01, end of the long session)
 Owner's notes not done yet — start here in a new conversation:
+-1. LANDING PAGES (owner, very last request): improve `landing-pages-v001.html` (in every hero the square on the right
+   touches the block below / a red band shows) and build web versions with those designs; "Patitas de domingo" is a
+   favourite: its hero should grow as you scroll. Also still to check by eye, top to bottom, desktop and 375 px: all
+   13 web-animada versions (only heroes of v1, v2, v7, v10 and shop/colours/closing of v2 were seen).
 0. MERGE PAGES (owner, last request): fewer pages, not just fewer links. One real page per kind with everything inside:
    stories v1+v2+v3 in one page, feeds v1+v2+v3 in one, heroes v1–v4 in one, campaigns in one, brand kits in one,
    videos in one. Keep every piece (nothing deleted), newest first, old file names redirecting to the merged page.

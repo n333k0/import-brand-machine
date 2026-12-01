@@ -1,257 +1,27 @@
 <!doctype html>
-<html lang="es-AR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INU by ikon · Web animada v1</title><meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Instrument+Serif:ital@0;1&family=Jost:wght@500;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="store/lockup.css">
-<!-- Web animada v1 (2026-12-01): motion patterns like the ones in annnimate's library (gooey preloader, split
-     reveal, mask slider, circular slider, section stack, colour shift, word stream), recreated with GSAP so we can
-     see how an advanced INU site would feel. Rules: titles big and centred, small logo, flat walls, no faces covered,
-     ease-out, short UI motion, everything off with prefers-reduced-motion. -->
-<style>
-:root{--cream:#FBEAD0;--pink:#FF3EA5;--cobalt:#07399C;--lime:#D7F264;--plum:#4A1332;--sky:#70D0F8;--ink:#111}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Poppins,system-ui,sans-serif;overflow-x:hidden}
-a{color:inherit}img,video{display:block;max-width:100%}
-.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.86;letter-spacing:-.005em}
-.bagel{font-family:'Bagel Fat One',Poppins,sans-serif;font-weight:400;line-height:.86}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
-.split .ch{display:inline-block;will-change:transform}.split .ln{display:block;overflow:hidden;padding-bottom:.04em}
-/* top bar */
-.bar{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,4vw,48px);mix-blend-mode:difference;color:#fff}
-.bar nav{display:flex;gap:22px;font:500 .85rem/1 Poppins}.bar nav a{text-decoration:none}
-@media (max-width:700px){.bar nav{display:none}}
-.lk{font-size:22px}
-/* preloader: gooey blobs */
-.pre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--cream)}
-.pre svg{width:min(60vw,420px);height:auto;overflow:visible}
-.pre .cnt{position:absolute;bottom:8vh;font:600 .8rem/1 Poppins;letter-spacing:.12em}
-/* hero A: split reveal + expanding clip */
-.heroA{position:relative;height:100svh;min-height:620px;display:grid;place-items:center;overflow:hidden;background:var(--sky)}
-.heroA .clip{position:absolute;inset:0;background:var(--sky)}
-.vw{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:1248/1540;transform:translateX(-50%);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
-.vw video{position:absolute;left:0;top:-4.1%;width:100%;height:108.2%;object-fit:cover}
-.heroA .t{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;display:flex;justify-content:space-between;padding:0 4vw;color:var(--cobalt);font-size:min(8vw,17vh);pointer-events:none}
-.heroA .t .ln{width:calc(50% - 21vh - 4vw);text-align:center;white-space:nowrap}
-@media (max-width:700px){.heroA .t{top:15svh;transform:none;flex-direction:column;align-items:center;font-size:15vw;padding:0}.heroA .t .ln{width:auto}.heroA .vw{height:56%}}
-.heroA .sub{position:absolute;z-index:3;left:50%;bottom:7vh;transform:translateX(-50%);text-align:center;color:var(--cobalt)}
-.heroA .sub p{margin:0 0 14px;font:500 1rem/1.4 Poppins}
-.btn{display:inline-block;border:0;cursor:pointer;padding:.9em 1.8em;border-radius:99px;background:var(--cobalt);color:var(--cream);font:600 .95rem/1 Poppins;text-decoration:none;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
-.btn:active{transform:scale(.97)}
-/* hero B: mask slider */
-.heroB{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#111;cursor:pointer}
-.slide{position:absolute;inset:0;display:grid;place-items:center;clip-path:circle(0% at 50% 50%)}
-.slide.on{clip-path:circle(150% at 50% 50%)}
-.slide h2{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;display:flex;justify-content:space-between;padding:0 4vw;font-size:min(7.6vw,15vh)}
-.slide h2 span{width:calc(50% - 21vh - 4vw);text-align:center;white-space:nowrap}
-@media (max-width:700px){.slide h2{top:15svh;transform:none;flex-direction:column;align-items:center;font-size:14vw;padding:0}.slide h2 span{width:auto}.slide .vw{height:56%}}
-.heroB .dots{position:absolute;z-index:5;left:50%;bottom:5vh;transform:translateX(-50%);display:flex;gap:10px}
-.heroB .dots i{width:34px;height:3px;border-radius:9px;background:rgba(255,255,255,.4);overflow:hidden;position:relative}
-.heroB .dots i b{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:0 50%}
-.heroB .hint{position:absolute;z-index:5;right:clamp(16px,4vw,48px);bottom:5vh;color:#fff;font:500 .78rem/1 Poppins;opacity:.8}
-/* circular slider */
-.ring{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--lime);touch-action:pan-y}
-.ring .wheel{position:absolute;left:50%;top:calc(100% + 62vh);width:230vh;height:230vh;margin:-115vh 0 0 -115vh;border-radius:50%;cursor:grab}
-.ring .dog{position:absolute;left:50%;top:0;width:30vh;margin-left:-15vh;transform-origin:50% 115vh}
-.ring .dog img{width:100%;height:auto;max-height:44vh;object-fit:contain;object-position:50% 100%;pointer-events:none;user-select:none}
-.ring .lab{position:absolute;z-index:3;left:0;right:0;top:13vh;pointer-events:none;text-align:center;color:var(--plum)}
-.ring .lab .bagel{font-size:min(10vw,20vh);display:block;margin-bottom:.12em}
-.ring .lab small{font:500 .9rem/1.4 Poppins}
-/* section stack */
-.stack{position:relative;background:var(--cream);padding:12vh 0 6vh}
-.stack h2{text-align:center;margin:0 0 6vh;font-size:clamp(2.8rem,8vw,7rem)}
-.card{position:sticky;top:12vh;height:76vh;margin:0 auto 6vh;width:min(1100px,92vw);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;transform-origin:50% 0}
-@media (max-width:760px){.card{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
-.card .tx{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6%}
-.card .tx h3{margin:0 0 .3em;font-size:clamp(2.4rem,6vw,5.4rem)}
-.card .tx p{margin:0 0 1.2em;max-width:30ch;font:500 1rem/1.45 Poppins}
-.card .ph{position:relative}.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* colour shift */
-.shift{position:relative;height:300vh;background:var(--pink)}
-.shift .pin{position:sticky;top:0;height:100svh;overflow:hidden}
-.shift .w{position:absolute;left:0;right:0;top:13vh;text-align:center;font-size:min(11vw,17vh);color:var(--cream)}
-.shift .w .ln{display:inline-block;margin:0 .12em}
-.shift .tower{position:absolute;left:50%;bottom:0;height:58vh;transform:translateX(-50%)}
-.shift .tower img{height:100%;width:auto;max-width:none}
-/* word stream */
-.stream{background:var(--cobalt);color:var(--cream);padding:9vh 0;overflow:hidden}
-.stream .row{display:flex;align-items:center;gap:3vw;white-space:nowrap;will-change:transform}
-.stream .row span{font-size:clamp(3rem,9vw,8rem)}
-.stream .row img{height:clamp(4rem,10vw,9rem);width:auto}
-/* end */
-.end{min-height:90svh;display:grid;place-items:center;text-align:center;background:var(--cream);padding:10vh 16px}
-.end h2{margin:0 0 .3em;font-size:clamp(3.4rem,12vw,11rem);color:var(--pink)}
-.end .btn{background:var(--pink);color:var(--cream);font-size:1.1rem}
-.note{position:fixed;z-index:60;left:16px;bottom:16px;top:auto;transform:none;background:#111;color:#fff;font:500 .7rem/1.3 Poppins;padding:.5em 1em;border-radius:99px;opacity:.9}
-@media (prefers-reduced-motion:reduce){.pre{display:none}.slide{clip-path:none!important;opacity:0}.slide.on{opacity:1}}
-</style>
-</head>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INU by ikon · Web animada v1 · Salimos ya</title><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Instrument+Serif:ital@0;1&family=Jost:wght@500;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=5"></head>
 <body>
-<div class="pre" aria-hidden="true">
-  <svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
-    <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg>
-  <span class="cnt">0%</span>
-</div>
+<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
+<g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>
+<header class="hd"><span class="lk" aria-label="INU by ikon"><span class="inu">INU</span><span class="lk-by"><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></span><nav><a href="#linea">Sogas</a><a href="#linea">Collares</a><a href="#linea">Kits</a><a href="#colores">Colores</a><a href="#fin">Regalos</a></nav><a class="btn" href="store/index.html">Tienda</a></header>
+<section class="hero" style="--bg:#0234AA;--fg:#FF8FC0"><div class="wall" style="background:url('plates/08-dalmatian-jump-h.png') 0 0/100% 100% no-repeat,#0234AA"><div class="vw"><video src="videos/anim-08-dalmatian-jump.mp4" poster="fotos-v3/_thumbs/poster-anim-08-dalmatian-jump.jpg" muted loop playsinline autoplay preload="metadata"></video></div></div><h1 class="t2 bagel split"><span class="ln">salimos</span><span class="ln">ya</span></h1><div class="foot"><p>Sogas, collares y correas cruzadas para el paseo de todos los días.</p><a class="btn" href="#linea">Ver la línea</a></div></section>
 
-<header class="bar"><span class="lk" aria-label="INU by ikon"><span class="inu">INU</span><span class="lk-by"><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></span>
-<nav><a href="#sogas">Sogas</a><a href="#colores">Colores</a><a href="#kits">Kits</a><a href="#comprar">Comprar</a></nav></header>
+<section class="mani"><p class="serif">Cuando ve la soga, ya está en la puerta. Hacemos las cosas que hacen que ese momento pase todos los días.</p><small>INU by ikon · sogas de escalada para perros · Buenos Aires</small></section>
+<section class="shop" id="linea"><div class="hdr"><h2 class="anton">La línea</h2><p>Todo se arma en caja y sale a todo el país. Precios de ejemplo.</p></div><div class="grid"><a class="prod" href="store/producto.html"><div class="im"><img src="images/_thumbs/42-product-coil-butter.jpg" alt="Correa de soga 1,8 m" loading="lazy"><span class="tag">Más vendida</span><span class="add">Agregar</span></div><div class="row"><span>Correa de soga 1,8 m</span><span>$54.000</span></div><div class="sub">Soga de escalada trenzada</div><div class="dots"><i style=background:#07399C></i><i style=background:#FF3EA5></i><i style=background:#D7F264></i><i style=background:#E1001A></i></div></a><a class="prod" href="store/producto.html"><div class="im"><img src="images/_thumbs/44-product-collar-macro.jpg" alt="Collar trenzado" loading="lazy"><span class="add">Agregar</span></div><div class="row"><span>Collar trenzado</span><span>$24.000</span></div><div class="sub">Hebilla de metal</div><div class="dots"><i style=background:#0E9F57></i><i style=background:#FF3EA5></i><i style=background:#07399C></i><i style=background:#C3A6E6></i></div></a><a class="prod" href="store/producto.html"><div class="im"><img src="images/_thumbs/46-product-crossbody-hook.jpg" alt="Correa manos libres" loading="lazy"><span class="add">Agregar</span></div><div class="row"><span>Correa manos libres</span><span>$55.000</span></div><div class="sub">Cruzada al pecho</div><div class="dots"><i style=background:#FF3EA5></i><i style=background:#07399C></i><i style=background:#D7F264></i></div></a><a class="prod" href="store/producto.html"><div class="im"><img src="images/_thumbs/48-product-harness-basenji.jpg" alt="Arnés de soga" loading="lazy"><span class="tag">Nuevo</span><span class="add">Agregar</span></div><div class="row"><span>Arnés de soga</span><span>$48.000</span></div><div class="sub">Del XS al XL</div><div class="dots"><i style=background:#0E9F57></i><i style=background:#FC6A21></i><i style=background:#07399C></i></div></a><a class="prod" href="store/producto.html"><div class="im"><img src="images/_thumbs/50-product-gift-box.jpg" alt="Kit correa + collar" loading="lazy"><span class="tag">Regalo</span><span class="add">Agregar</span></div><div class="row"><span>Kit correa + collar</span><span>$74.900</span></div><div class="sub">En caja de regalo</div><div class="dots"><i style=background:#0E9F57></i><i style=background:#FF3EA5></i><i style=background:#07399C></i></div></a><a class="prod" href="store/producto.html"><div class="im"><img src="fotos-v3/_thumbs/57-tag-metal-inu.jpg" alt="Chapita grabada" loading="lazy"><span class="add">Agregar</span></div><div class="row"><span>Chapita grabada</span><span>$15.000</span></div><div class="sub">Con su nombre y tu teléfono</div><div class="dots"><i style=background:#C9C9C9></i><i style=background:#C8A24A></i></div></a><a class="prod" href="store/producto.html"><div class="im"><img src="images/_thumbs/43-product-set-grid.jpg" alt="Set completo" loading="lazy"><span class="add">Agregar</span></div><div class="row"><span>Set completo</span><span>$119.000</span></div><div class="sub">Correa, collar, arnés y bolsita</div><div class="dots"><i style=background:#FC6A21></i><i style=background:#0E9F57></i><i style=background:#07399C></i></div></a><a class="prod" href="store/producto.html"><div class="im"><img src="fotos-v3/_thumbs/71-soga-juguete.jpg" alt="Juguete de soga" loading="lazy"><span class="add">Agregar</span></div><div class="row"><span>Juguete de soga</span><span>$12.000</span></div><div class="sub">Nudo para tironear</div><div class="dots"><i style=background:#FED968></i><i style=background:#FF3EA5></i></div></a></div></section>
+<section class="gal" aria-label="Galería de fotos"><div class="lab"><span>Galería</span><span>Arrastrá →</span></div><div class="track"><img src="images/_thumbs/17-poodle-sky.jpg" alt="" loading="lazy"><img src="images/_thumbs/63-sheepdog-stack-pink.jpg" alt="" loading="lazy"><img src="images/_thumbs/31-dalmatian-jump-cobalt.jpg" alt="" loading="lazy"><img src="images/_thumbs/69-basset-ears-sky.jpg" alt="" loading="lazy"><img src="images/_thumbs/65-corgi-behind-pink.jpg" alt="" loading="lazy"><img src="images/_thumbs/66-saint-bernard-hat-cobalt.jpg" alt="" loading="lazy"><img src="images/_thumbs/38-rescue-shake-butter.jpg" alt="" loading="lazy"><img src="images/_thumbs/74-dachshund-speed-sky.jpg" alt="" loading="lazy"><img src="images/_thumbs/82-xolo-red.jpg" alt="" loading="lazy"><img src="images/_thumbs/15-greyhound-lilac.jpg" alt="" loading="lazy"></div></section>
 
-<!-- 01 · hero A: split reveal, the clip opens from a small window -->
-<section class="heroA" id="top">
-  <div class="clip" style="background:url('plates/20-salchicha-corre-h.png') 0 0/100% 100% no-repeat,#70D0F8"><div class="vw"><video src="videos/anim-20-salchicha-corre.mp4" poster="fotos-v3/_thumbs/poster-anim-20-salchicha-corre.jpg" muted loop playsinline autoplay preload="auto"></video></div></div>
-  <h1 class="t anton split"><span class="ln l1">Sale</span><span class="ln l2">volando</span></h1>
-  <div class="sub"><p>Sogas de escalada para perros, diseñadas por ikon.</p><a class="btn" href="#sogas">Armá tu kit</a></div>
-</section>
-
-<!-- 02 · hero B: mask slider, each slide opens in a circle from where you click -->
-<section class="heroB" id="sogas" aria-label="Slider de heroes: clic para pasar">
-  <div class="slide on" style="background:url('plates/12-basset-ears-h.png') 0 0/100% 100% no-repeat,#5CBFEA"><div class="vw"><video src="videos/anim-12-basset-ears.mp4" muted loop playsinline preload="metadata"></video></div><h2 class="anton" style="color:#FFD43B"><span>orejas</span><span>al viento</span></h2></div>
-  <div class="slide" style="background:url('plates/10-corgi-wiggle-h.png') 0 0/100% 100% no-repeat,#FD358D"><div class="vw"><video src="videos/anim-10-corgi-wiggle.mp4" muted loop playsinline preload="metadata"></video></div><h2 class="bagel" style="color:#FBEAD0"><span>meneo</span><span>incluido</span></h2></div>
-  <div class="slide" style="background:url('plates/13-puppy-rope-nest-h.png') 0 0/100% 100% no-repeat,#FDDA7C"><div class="vw"><video src="videos/anim-13-puppy-rope-nest.mp4" muted loop playsinline preload="metadata"></video></div><h2 class="bagel" style="color:#6A3FA0"><span>primera</span><span>soga</span></h2></div>
-  <div class="slide" style="background:url('plates/09-shiba-wave-h.png') 0 0/100% 100% no-repeat,#4B0233"><div class="vw"><video src="videos/anim-09-shiba-wave.mp4" muted loop playsinline preload="metadata"></video></div><h2 class="anton" style="color:#D7F264"><span>chau,</span><span>me voy</span></h2></div>
-  <div class="dots"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-  <span class="hint">Clic para pasar</span>
-</section>
-
-<!-- 03 · circular slider: drag the wheel of dogs -->
-<section class="ring" id="colores" aria-label="Rueda de perros: arrastrá">
-  <div class="lab"><span class="bagel" id="ringName">pug</span><small id="ringLine">Collar azul, lengua afuera. Arrastrá la rueda.</small></div>
-  <div class="wheel" id="wheel"></div>
-</section>
-
-<!-- 04 · section stack: cards that stack while you scroll -->
-<section class="stack" id="kits">
-  <h2 class="anton">La línea</h2>
-  <article class="card" style="background:#07399C;color:#FBEAD0"><div class="tx"><h3 class="anton">Correa de soga</h3><p>Soga de escalada trenzada, 1,8 m. No se corta, no lastima la mano y se lava.</p><a class="btn" style="background:#FBEAD0;color:#07399C" href="#comprar">$54.000</a></div><div class="ph"><img src="images/_thumbs/42-product-coil-butter.jpg" alt="Correa de soga azul enrollada" loading="lazy"></div></article>
-  <article class="card" style="background:#FF3EA5;color:#FBEAD0"><div class="tx"><h3 class="anton">Collar trenzado</h3><p>Diez colores, hebilla de metal y chapita grabada con su nombre.</p><a class="btn" style="background:#FBEAD0;color:#FF3EA5" href="#comprar">$24.000</a></div><div class="ph"><img src="images/_thumbs/45-product-collar-tower.jpg" alt="Torre de collares de colores" loading="lazy"></div></article>
-  <article class="card" style="background:#D7F264;color:#4A1332"><div class="tx"><h3 class="anton">Manos libres</h3><p>Correa cruzada al pecho: dos manos para el mate y la bolsita.</p><a class="btn" style="background:#4A1332;color:#D7F264" href="#comprar">$55.000</a></div><div class="ph"><img src="images/_thumbs/46-product-crossbody-hook.jpg" alt="Correa cruzada rosa" loading="lazy"></div></article>
-  <article class="card" style="background:#FBE3EC;color:#B0145E"><div class="tx"><h3 class="anton">Kit regalo</h3><p>Correa, collar y bolsita, en su caja con moño y tarjeta.</p><a class="btn" style="background:#B0145E;color:#FBE3EC" href="#comprar">$74.900</a></div><div class="ph"><img src="images/_thumbs/50-product-gift-box.jpg" alt="Caja de regalo con correa y collar" loading="lazy"></div></article>
-</section>
-
-<!-- 05 · colour shift: the wall changes colour while the words stay -->
-<section class="shift" id="shift" aria-label="Diez colores">
-  <div class="pin"><div class="w anton split"><span class="ln">diez</span><span class="ln">colores</span></div>
-  <div class="tower"><img src="cutouts/76-chihuahua-throne-pink.webp" alt="Chihuahua sobre una torre de sogas de colores"></div></div>
-</section>
-
-<!-- 06 · word stream: words and dogs flow, faster when you scroll -->
-<section class="stream" aria-hidden="true">
-  <div class="row bagel" id="row1"></div>
-</section>
-
-<section class="end" id="comprar"><div><h2 class="bagel">¿salimos?</h2><a class="btn" href="store/index.html">Ir a la tienda</a></div></section>
-
-<span class="note">Borrador · web animada v1 · movimiento recreado con GSAP</span>
-
+<section class="cols" id="colores"><h2 class="bagel split" style="color:#FF3EA5"><span class="ln">diez colores</span></h2><p>Tocá un color para ver el collar.</p><div class="bands"><div style="background:#FF3EA5;color:#fff"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar rosa chicle" loading="lazy" style="filter:hue-rotate(230deg) saturate(1.5)"><span>Rosa chicle</span><em>Collar rosa chicle · $24.000</em></div><div style="background:#07399C;color:#fff"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar cobalto" loading="lazy" style="filter:hue-rotate(125deg) saturate(1.6) brightness(.8)"><span>Cobalto</span><em>Collar cobalto · $24.000</em></div><div style="background:#D7F264;color:#111"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar lima" loading="lazy" style="filter:hue-rotate(-28deg) saturate(1.6) brightness(1.25)"><span>Lima</span><em>Collar lima · $24.000</em></div><div style="background:#4A1332;color:#fff"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar ciruela" loading="lazy" style="filter:hue-rotate(225deg) saturate(1.1) brightness(.5)"><span>Ciruela</span><em>Collar ciruela · $24.000</em></div><div style="background:#70D0F8;color:#111"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar cielo" loading="lazy" style="filter:hue-rotate(95deg) saturate(1.3) brightness(1.3)"><span>Cielo</span><em>Collar cielo · $24.000</em></div><div style="background:#FED968;color:#111"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar manteca" loading="lazy" style="filter:hue-rotate(-52deg) saturate(1.5) brightness(1.5)"><span>Manteca</span><em>Collar manteca · $24.000</em></div><div style="background:#FC6A21;color:#fff"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar mandarina" loading="lazy" style="filter:hue-rotate(-78deg) saturate(2) brightness(1.15)"><span>Mandarina</span><em>Collar mandarina · $24.000</em></div><div style="background:#0E9F57;color:#fff"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar esmeralda" loading="lazy" style="filter:hue-rotate(45deg) saturate(1.6) brightness(.9)"><span>Esmeralda</span><em>Collar esmeralda · $24.000</em></div><div style="background:#C3A6E6;color:#111"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar lila" loading="lazy" style="filter:hue-rotate(170deg) saturate(.8) brightness(1.4)"><span>Lila</span><em>Collar lila · $24.000</em></div><div style="background:#E1001A;color:#fff"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar rojo" loading="lazy" style="filter:hue-rotate(-105deg) saturate(2.2) brightness(.95)"><span>Rojo</span><em>Collar rojo · $24.000</em></div></div></section>
+<section class="steps" style="--bg:#FF3EA5;--fg:#FBEAD0"><h2 class="anton split"><span class="ln">Así llega</span></h2><div class="row">
+  <div><span class="n bagel">1</span><h3>Elegís color y talle</h3><p>Del XS al XL, en diez colores. Te ayudamos con el talle por WhatsApp.</p></div>
+  <div><span class="n bagel">2</span><h3>Lo armamos en caja</h3><p>Correa, collar y bolsita, con moño y tarjeta si es regalo.</p></div>
+  <div><span class="n bagel">3</span><h3>Sale a pasear</h3><p>Envío a todo el país. Si no le queda, lo cambiamos.</p></div></div></section>
+<section class="stream" style="--fg:#D7F264;--bg:#4A1332" aria-hidden="true"><div class="row bagel"><span>soga de escalada</span><img src="cutouts/33-pug-pink.webp" alt="" loading="lazy"><span>diez colores</span><img src="cutouts/14-frenchie-red.webp" alt="" loading="lazy"><span>hecho por ikon</span><img src="cutouts/36-shiba-highfive-plum.webp" alt="" loading="lazy"><span>salimos</span><img src="cutouts/86-golden-bandana-cobalt.webp" alt="" loading="lazy"></div></section>
+<section class="end side" id="fin" style="--bg:#07399C;--fg:#FF8FC0"><div class="txt"><h2 class="bagel split"><span class="ln">¿Salimos?</span><span class="ln">Salimos.</span></h2><p>Elegí tu soga y avisale. Aunque ya lo sabe.</p><a class="btn" href="store/index.html">Ir a la tienda</a></div><div class="dog"><img src="cutouts/31-dalmatian-jump-cobalt.webp" alt="" loading="lazy"></div><footer>INU by ikon · borrador para presentar · precios de ejemplo</footer></section>
+<nav class="vers" aria-label="Versiones de la web animada"><a href="web-animada-v000-borrador.html">borrador viejo</a><a href="web-animada-v001.html" class=on>v1 · Salimos ya</a><a href="web-animada-v002.html">v2 · Sale volando</a><a href="web-animada-v003.html">v3 · Orejas al viento</a><a href="web-animada-v004.html">v4 · El cielo también se pasea</a><a href="web-animada-v005.html">v5 · Capota baja, correa corta</a><a href="web-animada-v006.html">v6 · La medialuna espera</a><a href="web-animada-v007.html">v7 · Perro boca abajo</a><a href="web-animada-v008.html">v8 · Ellas pasean, ellos posan</a><a href="web-animada-v009.html">v9 · Manos libres</a><a href="web-animada-v010.html">v10 · Primera soga</a><a href="web-animada-v011.html">v11 · Olfato de barrio</a><a href="web-animada-v012.html">v12 · Chau, me voy</a><a href="web-animada-v013.html">v13 · Rey de la vereda</a></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
-<script src="store/lockup.js" defer></script>
-<script>
-(function () {
-  'use strict';
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var AT = new URLSearchParams(location.search).get('at');  // ?at=.selector jumps to a section without the preloader (for checks)
-  gsap.registerPlugin(ScrollTrigger, Draggable);
-
-  // split every .split line into characters
-  document.querySelectorAll('.split .ln').forEach(function (ln) {
-    var t = ln.textContent; ln.textContent = '';
-    for (var i = 0; i < t.length; i++) { var s = document.createElement('span'); s.className = 'ch'; s.textContent = t[i] === ' ' ? ' ' : t[i]; ln.appendChild(s); }
-  });
-
-  // 01 · preloader → hero A
-  var heroIn = gsap.timeline({ paused: true })
-    .fromTo('.heroA .clip', { clipPath: 'inset(32% 38% 32% 38% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.1, ease: 'power3.inOut' })
-    .from('.heroA .t .ch', { yPercent: 110, duration: .8, ease: 'power4.out', stagger: .035 }, '-=.55')
-    .from('.heroA .sub', { y: 16, opacity: 0, duration: .3, ease: 'power2.out' }, '-=.3');
-  if (reduce || AT) { document.querySelector('.pre').remove(); }
-  else {
-    var cnt = { v: 0 };
-    gsap.timeline()
-      .to('.pre .g', { x: function (i) { return [90, 20, -20, -90][i]; }, duration: .9, ease: 'power2.inOut', stagger: .05 })
-      .to(cnt, { v: 100, duration: 1.1, ease: 'power1.inOut', onUpdate: function () { document.querySelector('.pre .cnt').textContent = Math.round(cnt.v) + '%'; } }, 0)
-      .to('.pre .g', { x: 0, duration: .5, ease: 'power3.in' })
-      .to('.pre', { yPercent: -100, duration: .6, ease: 'power3.inOut', onStart: function () { heroIn.play(); } })
-      .set('.pre', { display: 'none' });
-  }
-  if (reduce || AT) heroIn.progress(1);
-  if (AT) window.addEventListener('load', function () { var e = document.querySelector(AT); if (e) window.scrollTo(0, e.getBoundingClientRect().top + scrollY + (+new URLSearchParams(location.search).get('dy') || 0)); ScrollTrigger.refresh(); });
-
-  // 02 · mask slider: circle opens from the click point; autoplay with progress bars
-  var slides = gsap.utils.toArray('.heroB .slide'), dots = gsap.utils.toArray('.heroB .dots b'), cur = 0, busy = false, timer;
-  function play(i) { var v = slides[i].querySelector('video'); if (v) v.play().catch(function () {}); }
-  function go(n, x, y) {
-    if (busy || n === cur) return; busy = true;
-    var a = slides[cur], b = slides[n];
-    x = x == null ? 50 : x; y = y == null ? 50 : y;
-    gsap.set(b, { zIndex: 2 }); gsap.set(a, { zIndex: 1 }); b.classList.add('on'); play(n);
-    gsap.fromTo(b, { clipPath: 'circle(0% at ' + x + '% ' + y + '%)' }, { clipPath: 'circle(150% at ' + x + '% ' + y + '%)', duration: reduce ? 0 : .9, ease: 'power3.inOut',
-      onComplete: function () { a.classList.remove('on'); gsap.set(a, { clipPath: 'circle(0% at 50% 50%)' }); busy = false; } });
-    gsap.from(b.querySelectorAll('h2 span'), { yPercent: 40, opacity: 0, duration: .5, ease: 'power3.out', stagger: .08, delay: .35 });
-    cur = n; bars();
-  }
-  function bars() {
-    clearTimeout(timer); dots.forEach(function (d, i) { gsap.killTweensOf(d); gsap.set(d, { scaleX: i < cur ? 1 : 0 }); });
-    if (reduce) return;
-    gsap.to(dots[cur], { scaleX: 1, duration: 4.5, ease: 'none' });
-    timer = setTimeout(function () { go((cur + 1) % slides.length); }, 4500);
-  }
-  document.querySelector('.heroB').addEventListener('click', function (e) {
-    var r = this.getBoundingClientRect();
-    go((cur + 1) % slides.length, (e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100);
-  });
-  ScrollTrigger.create({ trigger: '.heroB', start: 'top 70%', once: true, onEnter: function () { play(0); bars(); } });
-
-  // 03 · circular slider: a wheel of cut-out dogs you can drag; the one on top names itself
-  var D = [['33-pug-pink', 'pug', 'Collar azul, lengua afuera.', '#FB2B82'], ['14-frenchie-red', 'frenchie', 'Collar rosa, mirada de cómplice.', '#C00615'],
-           ['86-golden-bandana-cobalt', 'golden', 'Bandana lila, soga en la boca.', '#003BBF'], ['36-shiba-highfive-plum', 'shiba', 'Choca los cinco y sale.', '#480D35'],
-           ['15-greyhound-lilac', 'galgo', 'Arnés de soga, paso largo.', '#BA9DCD'], ['38-rescue-shake-butter', 'mestizo', 'Recién bañado, collar de tres colores.', '#FED968'],
-           ['63-sheepdog-stack-pink', 'pastor', 'Todos los colores juntos.', '#F7367C'], ['73-schnauzer-standing-cobalt', 'schnauzer', 'Parado, listo para salir.', '#003ECD']];
-  var wheel = document.getElementById('wheel'), step = 360 / 16;
-  D.forEach(function (d, i) {
-    var el = document.createElement('div'); el.className = 'dog';
-    el.style.transform = 'rotate(' + (i * step) + 'deg)';
-    el.innerHTML = '<img src="cutouts/' + d[0] + '.webp" alt="' + d[1] + '" loading="lazy">';
-    wheel.appendChild(el);
-  });
-  function front(rot) {
-    var i = Math.round(-rot / step) % D.length; if (i < 0) i += D.length;
-    var d = D[i]; document.getElementById('ringName').textContent = d[1]; document.getElementById('ringLine').textContent = d[2] + ' Arrastrá la rueda.';
-  }
-  gsap.set(wheel, { rotation: 0 });
-  Draggable.create(wheel, { type: 'rotation', dragResistance: .2, onDrag: function () { front(this.rotation); },
-    onDragEnd: function () { var snap = Math.round(this.rotation / step) * step; gsap.to(wheel, { rotation: snap, duration: .5, ease: 'power3.out', onUpdate: function () { front(gsap.getProperty(wheel, 'rotation')); } }); } });
-  if (!reduce) gsap.from('.ring .dog', { yPercent: 60, opacity: 0, stagger: .05, duration: .6, ease: 'power3.out', scrollTrigger: { trigger: '.ring', start: 'top 60%' } });
-
-  // 04 · section stack: each card shrinks a touch as the next one slides over it
-  gsap.utils.toArray('.stack .card').forEach(function (c, i, all) {
-    if (i === all.length - 1 || reduce) return;
-    gsap.to(c, { scale: .92, filter: 'brightness(.85)', ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top 12%', scrub: true } });
-  });
-
-  // 05 · colour shift: the wall goes through the palette; the words rise in
-  var cols = ['#FF3EA5', '#07399C', '#D7F264', '#4A1332', '#70D0F8'];
-  if (!reduce) {
-    var tl = gsap.timeline({ scrollTrigger: { trigger: '.shift', start: 'top top', end: 'bottom bottom', scrub: .6 } });
-    // quick cuts with holds: the wall never sits on a muddy in-between colour
-    cols.slice(1).forEach(function (c, i) { tl.to('.shift', { backgroundColor: c, duration: .18, ease: 'power2.out' }, i + .8); });
-    tl.to('.shift .w', { color: '#4A1332', duration: .18 }, 1.8).to('.shift .w', { color: '#FBEAD0', duration: .18 }, 2.8).to('.shift .w', { color: '#07399C', duration: .18 }, 3.8).to({}, { duration: .2 }, 4);
-  }
-
-  // 06 · word stream: words and dogs loop; scrolling speeds it up for a moment
-  var words = ['soga de escalada', '33-pug-pink', 'diez colores', '14-frenchie-red', 'hecho por ikon', '36-shiba-highfive-plum', 'salimos', '86-golden-bandana-cobalt'];
-  var row = document.getElementById('row1'), html = '';
-  for (var k = 0; k < 2; k++) words.forEach(function (w) { html += /-/.test(w) ? '<img src="cutouts/' + w + '.webp" alt="" loading="lazy">' : '<span>' + w + '</span>'; });
-  row.innerHTML = html;
-  if (!reduce) {
-    var loop = gsap.to(row, { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
-    ScrollTrigger.create({ onUpdate: function (s) { var v = Math.min(Math.abs(s.getVelocity()) / 400, 4); gsap.to(loop, { timeScale: 1 + v, duration: .2, overwrite: true }); gsap.to(loop, { timeScale: 1, duration: 1, delay: .25 }); } });
-  }
-})();
-</script>
+<script src="store/lockup.js" defer></script><script src="web/anim.js?v=4"></script>
 <script src="../../hub/nav.js" data-pos="bottom" defer></script>
-</body>
-</html>
+</body></html>

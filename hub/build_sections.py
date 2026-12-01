@@ -75,8 +75,8 @@ THEMES = [
         ('exploracion', 'Exploración', [
             ('Exploración del tablero', B + 'exploracion-v004.html', 'Afiches, mockups y producto a partir del Pinterest.')]),
     ]),
-    ('web', 'Web y tienda', 'Web y tienda', 'La tienda navegable, los heroes, las landings y las capturas.', 'tienda', [
-        ('animada', 'Web animada', [
+    ('web', 'Webs', 'Webs', 'Todas las webs en un lugar: las animadas, la tienda navegable, las landings y los heroes.', 'tienda', [
+        ('webs', 'Webs', [
             ('Web animada v2 · Sale volando', B + 'web-animada-v002.html', 'La historia completa: portada, manifiesto, video grande, galería, línea, colores, cómo llega y cierre.'),
             ('v3 · Orejas al viento', B + 'web-animada-v003.html', 'Portada con cuatro clips que se abren en círculo.'),
             ('v4 · El cielo también se pasea', B + 'web-animada-v004.html', 'Portada con video de cielo a pantalla completa.'),
@@ -85,22 +85,25 @@ THEMES = [
             ('v7 · Perro boca abajo', B + 'web-animada-v007.html', 'Portada en dos mitades.'),
             ('v8 · Ellas pasean, ellos posan', B + 'web-animada-v008.html', 'Portada en dos mitades con video.'),
             ('v9 · Manos libres', B + 'web-animada-v009.html', 'Portada en dos mitades, la ronda de mate.'),
-            ('Web animada v1 · primer borrador', B + 'web-animada-v001.html', 'El primer intento, queda como archivo.')]),
+            ('v10 · Primera soga', B + 'web-animada-v010.html', 'El cachorro a pantalla completa.'),
+            ('v11 · Olfato de barrio', B + 'web-animada-v011.html', 'Portada en dos mitades, el golden de cerca.'),
+            ('v12 · Chau, me voy', B + 'web-animada-v012.html', 'El shiba que saluda.'),
+            ('v13 · Rey de la vereda', B + 'web-animada-v013.html', 'El chihuahua en su trono.'),
+            ('v1 · Salimos ya', B + 'web-animada-v001.html', 'La v1 rehecha con el sistema nuevo.'),
+            ('Borrador viejo', B + 'web-animada-v000-borrador.html', 'El primer intento, queda como archivo.'),
+            ('Tienda · inicio', B + 'store/index.html', 'Prototipo navegable.'),
+            ('Tienda · producto', B + 'store/producto.html', 'Ficha de producto.'),
+            ('Tienda · armá tu kit', B + 'store/kit.html', 'El armador de kit.'),
+            ('Tiendas v3 · siete formatos', B + 'store-v3/index.html', 'Siete formatos nuevos con video.'),
+            ('Tiendas v2', B + 'store-v2/index.html', 'Más tiendas con video.'),
+            ('Landing pages de campaña', B + 'landing-pages-v001.html', 'Una landing por campaña.'),
+            ('Conceptos web v001', B + 'launch-kit-v001.html#web', 'Los primeros conceptos.'),
+            ('Capturas', B + 'captures.html', 'Capturas de la tienda.')]),
         ('heroes', 'Heroes', [
             ('Heroes v4 · video', B + 'heroes-v004.html', 'Clips en loop: palabra a cada lado, apilado, dos bloques.'),
             ('Heroes v3', B + 'heroes-v003.html', 'Cielo animado, blanco y negro, desde la correa.'),
             ('Heroes v2', B + 'heroes-v002.html', 'Splits de dos colores, video, stickers.'),
             ('Heroes v1', B + 'heroes-v001.html', 'Dieciocho heroes, escritorio y celular.')]),
-        ('tiendas', 'Tiendas', [
-            ('Tienda · inicio', B + 'store/index.html', 'Prototipo navegable.'),
-            ('Tienda · producto', B + 'store/producto.html', 'Ficha de producto.'),
-            ('Tienda · armá tu kit', B + 'store/kit.html', 'El armador de kit.'),
-            ('Tiendas v3 · siete formatos', B + 'store-v3/index.html', 'Siete formatos nuevos con video.'),
-            ('Tiendas v2', B + 'store-v2/index.html', 'Más tiendas con video.')]),
-        ('landings', 'Landings y capturas', [
-            ('Landing pages de campaña', B + 'landing-pages-v001.html', 'Una landing por campaña.'),
-            ('Conceptos web v001', B + 'launch-kit-v001.html#web', 'Los primeros conceptos.'),
-            ('Capturas', B + 'captures.html', 'Capturas de la tienda.')]),
     ]),
     ('negocio', 'Negocio', 'Negocio', 'El plan, el mercado, la competencia y cómo se importa.', 'negocio', [
         ('plan', 'Plan', [
