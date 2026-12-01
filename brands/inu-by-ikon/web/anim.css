@@ -246,3 +246,6 @@ body.full .hd{top:46px}
 @media (max-width:760px){.bands img.leash{width:30vw}}
 
 .cols h2{margin-bottom:.38em}.hero.bleed.mid .tb,.hero.bleed.left .tb{margin-bottom:.34em}.hero.bleed.mid.big .tb{margin-bottom:.22em}
+
+/* centred closing: the dog is centred too (align-self:end pushed it to the right in the column layout) */
+.end:not(.side) .dog{align-self:center}
