@@ -136,3 +136,32 @@ a{color:inherit}img,video{display:block;max-width:100%}h1,h2,h3,p{margin:0}
 @media (max-width:760px){.end.side{grid-template-columns:1fr;text-align:center;padding-top:16vh}.end.side .txt{align-items:center;padding-bottom:2vh}.end.side h2{font-size:11vw}.end.side .dog{height:46vh}.end h2{font-size:11vw}}
 .hero .t2.bagel,.hero .t2.futura{font-size:min(5.6vw,13vh)}
 @media (max-width:760px){.hero .t2.bagel,.hero .t2.futura{font-size:14vw}}
+
+/* round 4 (owner's notes) */
+.hero.bleed.full .media{object-position:50% 40%}
+.hero.bleed.full .tb{bottom:auto;top:15vh;font-size:min(9vw,15vh)}.hero.bleed.full .tb .ln{display:inline-block;white-space:nowrap;margin:0 .14em}
+.hero.bleed.mid .tb{position:static;font-size:min(8.4vw,15vh);padding:0;margin-bottom:.25em}
+.hero.bleed.mid .box{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 4vw}
+.hero.bleed.mid .box p{font:500 1.05rem/1.4 Poppins;margin-bottom:1.2em}
+.hero.bleed.left .box{position:absolute;z-index:2;left:5vw;bottom:9vh;text-align:left;max-width:60vw}
+.hero.bleed.left .tb{position:static;text-align:left;font-size:min(7.6vw,14vh);padding:0;margin-bottom:.2em}
+.hero.bleed.left .box p{font:500 1.05rem/1.4 Poppins;margin-bottom:1.2em}
+@media (max-width:760px){.hero.bleed.left .box{left:6vw;right:6vw;max-width:none;bottom:12vh}.hero.bleed.left .tb,.hero.bleed.mid .tb{font-size:12vw}.hero.bleed.full .tb{font-size:13vw}.hero.bleed.full .tb .ln{display:block}}
+/* stream: round photo chips instead of cut-outs (no halo on a foreign colour) */
+.stream .row img{height:clamp(4rem,9vw,8rem);aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:50%}
+/* closing: footer line sits under the dog, never on it */
+.end footer{position:static;margin:0;padding:10px 0 14px;width:100%;background:transparent}
+.end .dog{margin-bottom:0}.end.side footer{grid-column:1/-1}
+/* the four best sellers as a row of tall cards */
+.top4{background:var(--cream);padding:6vh 6vw 12vh}.top4 h2{font-size:clamp(2.6rem,7vw,6rem);margin-bottom:5vh;text-align:center}
+.top4 .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.top4 a{position:relative;display:block;aspect-ratio:3/5;border-radius:20px;overflow:hidden;text-decoration:none}
+.top4 a img{position:absolute;inset:0;width:100%;height:62%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.top4 a:hover img{transform:scale(1.05)}
+.top4 a div{position:absolute;left:0;right:0;bottom:0;height:38%;padding:8% 8%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:inherit}
+.top4 h3{font-size:clamp(1.3rem,2.4vw,2.2rem);margin-bottom:.3em}.top4 span{font:600 .95rem/1 Poppins}
+@media (max-width:900px){.top4 .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* round 4b: split words never run off the frame; full-width clip keeps the title clear of the dog */
+.hero .t2{font-size:min(6.4vw,15vh)}
+.hero.bleed.full .media{object-position:50% 33%}
+.hero.bleed.full .tb{top:13vh;font-size:min(6.6vw,11vh)}

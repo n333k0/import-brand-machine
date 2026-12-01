@@ -20,7 +20,7 @@ window.HUB_SITE = {
   },
   {
    "id": "web",
-   "label": "Webs"
+   "label": "Web y tienda"
   },
   {
    "id": "negocio",
@@ -534,7 +534,7 @@ window.HUB_SITE = {
   {
    "id": "tema-web",
    "href": "secciones/web.html",
-   "label": "Webs · ver todo",
+   "label": "Web y tienda · ver todo",
    "group": "web",
    "stop": 0,
    "exists": true,
@@ -713,8 +713,8 @@ window.HUB_SITE = {
   },
   {
    "id": "web-webs-18",
-   "href": "brands/inu-by-ikon/landing-pages-v001.html",
-   "label": "Landing pages de campaña",
+   "href": "brands/inu-by-ikon/web-animada-v014.html",
+   "label": "v14 · La vereda es la pasarela",
    "group": "web",
    "stop": 0,
    "exists": true,
@@ -722,17 +722,8 @@ window.HUB_SITE = {
   },
   {
    "id": "web-webs-19",
-   "href": "brands/inu-by-ikon/launch-kit-v001.html#web",
-   "label": "Conceptos web v001",
-   "group": "web",
-   "stop": 0,
-   "exists": true,
-   "menu": false
-  },
-  {
-   "id": "web-webs-20",
-   "href": "brands/inu-by-ikon/captures.html",
-   "label": "Capturas",
+   "href": "brands/inu-by-ikon/web-animada-v015.html",
+   "label": "v15 · Home office, correa puesta",
    "group": "web",
    "stop": 0,
    "exists": true,
@@ -778,6 +769,42 @@ window.HUB_SITE = {
    "id": "web-heroes-3",
    "href": "brands/inu-by-ikon/heroes-v001.html",
    "label": "Heroes v1",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "tema-web-piezas",
+   "href": "secciones/web.html#piezas",
+   "label": "Piezas sueltas",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "web-piezas-0",
+   "href": "brands/inu-by-ikon/landing-pages-v001.html",
+   "label": "Landing pages de campaña",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-piezas-1",
+   "href": "brands/inu-by-ikon/launch-kit-v001.html#web",
+   "label": "Conceptos web v001",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-piezas-2",
+   "href": "brands/inu-by-ikon/captures.html",
+   "label": "Capturas",
    "group": "web",
    "stop": 0,
    "exists": true,

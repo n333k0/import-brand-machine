@@ -75,7 +75,7 @@ THEMES = [
         ('exploracion', 'Exploración', [
             ('Exploración del tablero', B + 'exploracion-v004.html', 'Afiches, mockups y producto a partir del Pinterest.')]),
     ]),
-    ('web', 'Webs', 'Webs', 'Todas las webs en un lugar: las animadas, la tienda navegable, las landings y los heroes.', 'tienda', [
+    ('web', 'Web y tienda', 'Web y tienda', 'La web es la tienda: todas las versiones juntas, los heroes y las piezas sueltas.', 'tienda', [
         ('webs', 'Webs', [
             ('Web animada v2 · Sale volando', B + 'web-animada-v002.html', 'La historia completa: portada, manifiesto, video grande, galería, línea, colores, cómo llega y cierre.'),
             ('v3 · Orejas al viento', B + 'web-animada-v003.html', 'Portada con cuatro clips que se abren en círculo.'),
@@ -95,14 +95,17 @@ THEMES = [
             ('Tienda · armá tu kit', B + 'store/kit.html', 'El armador de kit.'),
             ('Tiendas v3 · siete formatos', B + 'store-v3/index.html', 'Siete formatos nuevos con video.'),
             ('Tiendas v2', B + 'store-v2/index.html', 'Más tiendas con video.'),
-            ('Landing pages de campaña', B + 'landing-pages-v001.html', 'Una landing por campaña.'),
-            ('Conceptos web v001', B + 'launch-kit-v001.html#web', 'Los primeros conceptos.'),
-            ('Capturas', B + 'captures.html', 'Capturas de la tienda.')]),
+            ('v14 · La vereda es la pasarela', B + 'web-animada-v014.html', 'Foto a pantalla completa, texto abajo a la izquierda.'),
+            ('v15 · Home office, correa puesta', B + 'web-animada-v015.html', 'Portada en dos mitades.')]),
         ('heroes', 'Heroes', [
             ('Heroes v4 · video', B + 'heroes-v004.html', 'Clips en loop: palabra a cada lado, apilado, dos bloques.'),
             ('Heroes v3', B + 'heroes-v003.html', 'Cielo animado, blanco y negro, desde la correa.'),
             ('Heroes v2', B + 'heroes-v002.html', 'Splits de dos colores, video, stickers.'),
             ('Heroes v1', B + 'heroes-v001.html', 'Dieciocho heroes, escritorio y celular.')]),
+        ('piezas', 'Piezas sueltas', [
+            ('Landing pages de campaña', B + 'landing-pages-v001.html', 'Una landing por campaña.'),
+            ('Conceptos web v001', B + 'launch-kit-v001.html#web', 'Los primeros conceptos.'),
+            ('Capturas', B + 'captures.html', 'Capturas de la tienda.')]),
     ]),
     ('negocio', 'Negocio', 'Negocio', 'El plan, el mercado, la competencia y cómo se importa.', 'negocio', [
         ('plan', 'Plan', [

@@ -20,7 +20,7 @@ read it first, apply it while building, and validate before saying done.
 - Don't spend Higgsfield credits without asking; new photos need the owner's go-ahead.
 
 ## Navigation: eight themes, one list
-Marca · Campañas · Redes · Fotos y videos · Webs (two groups only: Webs, Heroes) · Negocio · Herramientas · Otras marcas.
+Marca · Campañas · Redes · Fotos y videos · Web y tienda (three groups only: Webs, Heroes, Piezas sueltas) · Negocio · Herramientas · Otras marcas.
 `hub/build_sections.py` (THEMES) is the single list: it writes `secciones/<tema>.html` (newest version with a live
 preview, older ones as archive), the home's top menu and theme strip, and feeds the sub-page pill via
 `hub/build_hub_data.py`. A new page is added to THEMES in its theme/category (newest first) — never as a new menu
@@ -37,7 +37,7 @@ Bump the `?v=` on `g4/g4.css` and `g4/fit.js` when they change (browsers cache t
 
 ## Web animada (GSAP)
 `brands/inu-by-ikon/web/anim.css` + `web/anim.js` are the shared styles and motion; `g4/build_web.py` (PAGES) writes
-`web-animada-v001…v013.html`: one story site (preloader, hero, manifesto, big clip, photo-only gallery, product stack,
+`web-animada-v001…v015.html`: one story site (preloader, hero, manifesto, big clip, photo-only gallery, product stack,
 ten colour bands, steps, word stream, closing) with a different cover each. `web-animada-v000-borrador.html` is the first draft, kept as archive.
 Add a version = add a dict to PAGES, add it to THEMES (`web` → `webs`), rebuild. Check a section without the
 preloader with `?at=.selector&dy=px`. The browser pane throttles animation when hidden: reveals can look half-done there.
