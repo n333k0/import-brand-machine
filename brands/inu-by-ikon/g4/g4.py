@@ -250,7 +250,7 @@ def st_type(lines, pal='bow-lime', dood='collar', dpos='left:10cqw;top:24cqw;', 
     return art(story_top(color=c['ink']) + dd + s + dog + l, pal, 'r916 round', label=' '.join(lines))
 
 
-def st_photo(k, pal='bow-green', lk=True, word=None, word_top=19, dog_h=132, ink=None, acc=None):
+def st_photo(k, pal='bow-green', lk=True, word=None, word_top=19, dog_h=132, ink=None, acc=None, maxs=62):
     src = src_of(k)
     c = P[pal]
     l = lockup('#fff', 8.5, 'left:50%;transform:translateX(-50%);bottom:30cqw;', cls='') if lk else ''
@@ -258,7 +258,7 @@ def st_photo(k, pal='bow-green', lk=True, word=None, word_top=19, dog_h=132, ink
     if word:
         pal = own(k, ink, acc)
         c = P[pal]
-        w = big([word], cls='g-round', top=word_top, fit=96, color=c['ink'], maxs=62)
+        w = big([word], cls='g-round', top=word_top, fit=84, color=c['ink'], maxs=maxs)
         lk = lockup(c['ink'], 6, 'left:50%;transform:translateX(-50%);bottom:7cqw;')
         return art(story_top(color=c['ink']) + w + cut(k, 'c', 0, height=dog_h) + lk, pal, 'r916 round', label=word)
     return art(story_top(color='#fff', on=2) + f'<img class="ph" src="{PRE}{src}" alt="" loading="lazy">' +
@@ -456,11 +456,13 @@ def full(kind, name, pos='50% 50%', zoom=1.0):
     return f'<div class="mwrap" style="inset:0">{el}</div>'
 
 
-def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=24, word2=None, copy=None,
+def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=28, word2=None, copy=None,
             bg=None, width=100, on=1, badge_on=True, lk_color=None, maxs=None, lead=None, pos='50% 50%', zoom=1.0, drop=None, at='top'):
     """9:16 story: the clip fills the frame, big type on the plain top of the shot, lockup above it, a line at the bottom"""
     bg = bg or (VBG[name].get('edge_top', VBG[name]['bg']) if kind == 'video' else photo_bg(name))
     lead = lead or (.8 if cls == 'g-round' else .84)
+    if cls == 'g-round':
+        top += 4  # the rounded face has a tall line box: more room under the lockup
     if at == 'bottom':  # dog's head high in the frame: the title goes under it, never on the face
         t = big(lines, cls=cls, bottom=10, fit=fit, color=ink, uniform=True, maxs=maxs, extra=f'line-height:{lead};z-index:3')
         drop = 0 if drop is None else drop
@@ -519,13 +521,13 @@ def web_hero(kind, name, left_word, right_word, sub, cta, ink, acc='#FFD43B', bg
                 f'<span data-fit="{fitp:.1f}" data-max="{mx}" style="white-space:nowrap;display:block">{esc(t)}</span></div>')
     sd = 0
     if layout == 'split':
-        sd = min(side, 50 - vw / 2 - 2)
-        w = (word(left_word, f'left:3cqw;width:{sd}cqw;top:50%;transform:translateY(-50%)', sd * .9) +
-             word(right_word, f'right:3cqw;width:{sd}cqw;top:50%;transform:translateY(-50%)', sd * .9))
+        sd = min(side, 50 - vw / 2 - 6)
+        w = (word(left_word, f'left:5cqw;width:{sd}cqw;top:50%;transform:translateY(-50%)', sd * .9) +
+             word(right_word, f'right:5cqw;width:{sd}cqw;top:50%;transform:translateY(-50%)', sd * .9))
     elif layout in ('left', 'right'):
         sd = cx - vw / 2 - 5 if layout == 'left' else 100 - (cx + vw / 2) - 5
         pos = 'left:4cqw' if layout == 'left' else 'right:4cqw'
-        w = (f'<div style="position:absolute;{pos};width:{sd:.2f}cqw;top:50%;transform:translateY(-58%)">'
+        w = (f'<div style="position:absolute;{pos};width:{sd:.2f}cqw;top:50%;transform:translateY(-50%)">'
              + word(left_word, 'position:relative', sd * .92, 16).replace('position:absolute;', '')
              + word(right_word, 'position:relative', sd * .92, 16).replace('position:absolute;', '') + '</div>')
     else:  # top

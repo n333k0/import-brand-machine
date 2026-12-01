@@ -237,6 +237,14 @@ window.HUB_SITE = {
    "exists": true
   },
   {
+   "id": "brand-kit-v3",
+   "href": "brands/inu-by-ikon/brand-kit-v003.html",
+   "label": "Brand kit v3: case con mockups fotográficos",
+   "group": "marca",
+   "stop": 2,
+   "exists": true
+  },
+  {
    "id": "heroes-v4",
    "href": "brands/inu-by-ikon/heroes-v004.html",
    "label": "Heroes v4: web con video en loop",

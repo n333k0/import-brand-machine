@@ -85,7 +85,7 @@ def test():
 import mockups as M
 
 CHIPS = [('Gráfica v4', 'grafica-v004.html'), ('Stories v3 · animadas', 'stories-v003.html'), ('Heroes v4 · video', 'heroes-v004.html'), ('Stories v2', 'stories-v002.html'), ('Feeds v3', 'feeds-v003.html'),
-         ('Brand kit v2', 'brand-kit-v002.html'), ('Contraste del logo', 'grafica-v004.html#reglas')]
+         ('Brand kit v3', 'brand-kit-v003.html'), ('Brand kit v2', 'brand-kit-v002.html'), ('Contraste del logo', 'grafica-v004.html#reglas')]
 
 
 def grafica():
@@ -304,9 +304,9 @@ def zoom_trio():
 
 
 def zoom_trio2():
-    return board([st_photo('14-frenchie-red', word='mmm', ink='#FBEAD0', acc='#FFD43B', dog_h=104),
-                  st_photo('86-golden-bandana-cobalt', word='ñam', ink='#FF8FC0', acc='#FFD43B', dog_h=108),
-                  st_photo('36-shiba-highfive-plum', word='¡hola!', ink='#D7F264', acc='#FF8FC0', dog_h=104)], '#FBEAD0')
+    return board([st_photo('14-frenchie-red', word='mmm', ink='#FBEAD0', acc='#FFD43B', dog_h=104, maxs=44),
+                  st_photo('86-golden-bandana-cobalt', word='ñam', ink='#FF8FC0', acc='#FFD43B', dog_h=108, maxs=44),
+                  st_photo('36-shiba-highfive-plum', word='¡hola!', ink='#D7F264', acc='#FF8FC0', dog_h=104, maxs=44)], '#FBEAD0')
 
 
 def anim():
@@ -320,32 +320,32 @@ def anim():
         m_story('video', '19-chihuahua-trono', ['rey de la', 'vereda'], '#FFD43B', '#0E9F57', cls='g-cond', fit=80, at='bottom'),
         m_story('video', '22-cucha', ['casa', 'nueva'], '#07399C', '#FF3EA5')]),
     ('Hecha para tironear', '#07399C', [
-        m_story('video', '02-tug-of-war', ['hecha para', 'tironear'], '#FBEAD0', '#07399C', cls='g-heavy', fit=82, top=31),
+        m_story('video', '02-tug-of-war', ['hecha para', 'tironear'], '#FBEAD0', '#07399C', cls='g-heavy', fit=82, top=35),
         m_story('video', '03-samoyed-tangled', ['me', 'enredé'], '#07399C', '#FF3EA5'),
         m_story('video', '05-collie-upside-down', ['patas', 'arriba'], '#FBEAD0', '#7B2FBE', cls='g-heavy', fit=82)]),
     ('Caras', '#D7F264', [
         m_story('video', '07-pug-tilt', ['¿¿y el', 'paseo??'], '#FBEAD0', '#07399C', drop=24),
-        m_story('video', '14-boxer-sniff', ['huele a', 'plaza'], '#D7F264', '#FF8FC0', cls='g-cond', fit=80, drop=20),
+        m_story('video', '14-boxer-sniff', ['huele a', 'plaza'], '#D7F264', '#FF8FC0', cls='g-cond', fit=76, top=31, drop=22),
         m_story('video', '09-shiba-wave', ['¡chau,', 'me voy!'], '#FFD43B', '#FF8FC0')]),
 ]
 
 def futura():
   return [
-    m_story('video', '10-corgi-wiggle', ['meneo', '<i>con estilo</i>'.replace('<i>', '').replace('</i>', '')], '#FBEAD0', '#07399C', cls='g-futura', fit=76, top=26),
-    m_story('video', '11-saint-bernard-hat', ['dos', 'pisos'], '#FFD43B', '#FF3EA5', cls='g-futura', fit=70, top=26),
-    m_story('video', '06-sheepdog-stack', ['todos', 'los', 'colores'], '#07399C', '#FF3EA5', cls='g-futura', fit=66, top=24, lead=.86),
+    m_story('video', '10-corgi-wiggle', ['meneo', '<i>con estilo</i>'.replace('<i>', '').replace('</i>', '')], '#FBEAD0', '#07399C', cls='g-futura', fit=76, top=30),
+    m_story('video', '11-saint-bernard-hat', ['dos', 'pisos'], '#FFD43B', '#FF3EA5', cls='g-futura', fit=70, top=30),
+    m_story('video', '06-sheepdog-stack', ['todos', 'los', 'colores'], '#07399C', '#FF3EA5', cls='g-futura', fit=66, top=28, lead=.86),
 ]
 
 def zoomsets():
   return [
     ('Zoom de estudio · cielo y rosa', '#FBEAD0', [
-        m_story('photo', '17-poodle-sky', ['¿qué', 'mirás?'], '#07399C', '#FF3EA5', top=24, pos='50% 18%', zoom=1.28, copy='Soga naranja, pelo negro, cero dudas.'),
-        m_story('photo', '63-sheepdog-stack-pink', ['no veo', 'nada'], '#FBEAD0', '#07399C', top=24, pos='50% 22%', zoom=1.3, copy='…pero salgo igual.'),
-        m_story('photo', '72-boxer-closeup-plum', ['¿y mi', 'soga?'], '#D7F264', '#FF8FC0', top=24, pos='50% 30%', zoom=1.12, copy='La pregunta de todas las mañanas.')]),
+        m_story('photo', '17-poodle-sky', ['¿qué', 'mirás?'], '#07399C', '#FF3EA5', top=28, pos='50% 18%', zoom=1.28, copy='Soga naranja, pelo negro, cero dudas.'),
+        m_story('photo', '63-sheepdog-stack-pink', ['no veo', 'nada'], '#FBEAD0', '#07399C', top=28, pos='50% 22%', zoom=1.3, copy='…pero salgo igual.'),
+        m_story('photo', '72-boxer-closeup-plum', ['¿y mi', 'soga?'], '#D7F264', '#FF8FC0', top=28, pos='50% 30%', zoom=1.12, copy='La pregunta de todas las mañanas.')]),
     ('Zoom de estudio · cobalto y rojo', '#FF8FC0', [
-        m_story('photo', '33-pug-pink', ['sonreí'], '#FBEAD0', '#07399C', top=26, pos='50% 30%', zoom=1.25, copy='Collar azul, lengua afuera.'),
-        m_story('photo', '14-frenchie-red', ['mmm…'], '#FBEAD0', '#FFD43B', top=26, pos='50% 30%', zoom=1.2, copy='Está pensando a dónde ir.'),
-        m_story('photo', '31-dalmatian-jump-cobalt', ['¡ya!'], '#FF8FC0', '#FFD43B', top=24, pos='50% 40%', zoom=1.1, copy='Cinco segundos después de ver la soga.')]),
+        m_story('photo', '33-pug-pink', ['sonreí'], '#FBEAD0', '#07399C', top=30, pos='50% 30%', zoom=1.25, copy='Collar azul, lengua afuera.'),
+        m_story('photo', '14-frenchie-red', ['mmm…'], '#FBEAD0', '#FFD43B', top=30, pos='50% 30%', zoom=1.2, copy='Está pensando a dónde ir.'),
+        m_story('photo', '31-dalmatian-jump-cobalt', ['¡ya!'], '#FF8FC0', '#FFD43B', top=31, pos='50% 40%', zoom=1.1, copy='Cinco segundos después de ver la soga.')]),
 ]
 
 
@@ -379,19 +379,20 @@ def heroes_list():
 
 
 def heroes_more():
+  # all headlines sit on the vertical centre; split = one word each side, side = both words stacked beside an off-centre dog
   return [
-    ('video', '03-samoyed-tangled', 'me', 'enredé', 'Por suerte se lava en el lavarropas.', 'Ver sogas', '#07399C', 'g-round', 'left'),
+    ('video', '03-samoyed-tangled', 'me', 'enredé', 'Por suerte se lava en el lavarropas.', 'Ver sogas', '#07399C', 'g-round', 'split'),
+    ('video', '02-tug-of-war', 'hecha para', 'tironear', 'Soga de escalada: aguanta los tirones de verdad.', 'Comprar', '#FBEAD0', 'g-heavy', 'split'),
+    ('video', '19-chihuahua-trono', 'rey de', 'la vereda', 'Una soga de cada color, para cada día.', 'Ver la gama', '#FFD43B', None, 'split'),
+    ('video', '04-three-dachshunds', 'tres', 'salchichas', 'Talles del XS al XL, misma soga.', 'Ver talles', '#4A1332', None, 'split'),
+    ('video', '22-cucha', 'casa', 'nueva', 'Llega en caja, con moño y tarjeta.', 'Regalar', '#07399C', 'g-round', 'split'),
+    ('video', '06-sheepdog-stack', 'todos los', 'colores', 'La gama completa, de una.', 'Ver la gama', '#07399C', 'g-futura', 'split'),
     ('video', '11-saint-bernard-hat', 'dos', 'pisos', 'Un collar para el grande, uno para el chico.', 'Ver collares', '#FFD43B', 'g-futura', 'right'),
-    ('video', '02-tug-of-war', 'hecha para', 'tironear', 'Soga de escalada: aguanta los tirones de verdad.', 'Comprar', '#FBEAD0', 'g-heavy', 'top'),
     ('video', '05-collie-upside-down', 'patas', 'arriba', 'Diez colores para elegir con calma.', 'Elegí tu color', '#FBEAD0', 'g-heavy', 'left'),
     ('video', '07-pug-tilt', '¿y el', 'paseo?', 'Correa, collar y bolsita: todo en un kit.', 'Armá tu kit', '#FBEAD0', 'g-round', 'right'),
-    ('video', '19-chihuahua-trono', 'rey de', 'la vereda', 'Una soga de cada color, para cada día.', 'Ver la gama', '#FFD43B', None, 'top'),
     ('video', '14-boxer-sniff', 'huele a', 'plaza', 'Paseos largos, sogas que duran.', 'Comprar', '#D7F264', None, 'left'),
-    ('video', '22-cucha', 'casa', 'nueva', 'Llega en caja, con moño y tarjeta.', 'Regalar', '#07399C', 'g-round', 'right'),
-    ('video', '04-three-dachshunds', 'tres', 'salchichas', 'Talles del XS al XL, misma soga.', 'Ver talles', '#4A1332', 'g-futura', 'top'),
-    ('video', '06-sheepdog-stack', 'todos los', 'colores', 'La gama completa, de una.', 'Ver la gama', '#07399C', 'g-futura', 'left'),
-    ('video', '20-salchicha-corre', 'sale', 'volando', 'Sogas de escalada para perros, diseñadas por ikon.', 'Armá tu kit', '#07399C', 'g-round', 'top'),
     ('video', '12-basset-ears', 'orejas', 'al viento', 'Paseos más largos, con una soga que no se corta.', 'Ver sogas', '#07399C', 'g-futura', 'right'),
+    ('video', '13-puppy-rope-nest', 'primera', 'soga', 'Kit cachorro: correa, collar y caja de regalo.', 'Regalar', '#7B2FBE', 'g-round', 'left'),
   ]
 
 
@@ -402,15 +403,104 @@ def heroes4():
     rows = sec('01 · Palabra a cada lado', 'Split', 'El clip al medio, una palabra a cada lado del perro, mismo tamaño. La pared de atrás copia el color del borde del video, así el clip se funde sin corte. El botón siempre abajo al medio, con su línea arriba.',
                ''.join(f'<div style="margin-bottom:22px">{hero(t)}</div>' for t in heroes_list()))
     more = heroes_more()
-    rows += sec('02 · Título apilado al costado', 'Apilado', 'El perro corrido a un lado y el título apilado del otro.',
+    rows += sec('02 · Palabra a cada lado · más clips', 'Split, más', 'Mismo armado: perro al centro, título en una línea partido a los dos lados, centrado en el eje vertical.',
+                ''.join(f'<div style="margin-bottom:22px">{hero(t)}</div>' for t in more if t[8] == 'split'))
+    rows += sec('03 · Título apilado al costado', 'Apilado', 'El perro corrido a un lado y el título apilado del otro, centrado en el eje vertical, con su línea y botón abajo.',
                 ''.join(f'<div style="margin-bottom:22px">{hero(t)}</div>' for t in more if t[8] in ('left', 'right')))
-    rows += sec('03 · Título arriba', 'Arriba', 'Una línea de título sobre el perro, centrada.',
-                ''.join(f'<div style="margin-bottom:22px">{hero(t)}</div>' for t in more if t[8] == 'top'))
     mob = board([phone(m_story('video', '20-salchicha-corre', ['sale', 'volando'], '#07399C', '#FF3EA5', badge_on=False)),
                  phone(m_story('video', '12-basset-ears', ['orejas', 'al viento'], '#FFD43B', '#07399C', cls='g-cond', fit=80, badge_on=False)),
                  phone(m_story('video', '10-corgi-wiggle', ['meneo', 'incluido'], '#FBEAD0', '#07399C', cls='g-futura', fit=72, badge_on=False))], '#ECEAE6')
     rows += sec('04 · Mobile', 'El mismo hero en el celular', 'En mobile el título va arriba, centrado, y el clip abajo.', mob)
-    page('heroes-v004.html', 'Heroes v4', 'Heroes v4 · video', f'{len(heroes_list()) + len(more)} heroes para la tienda con los clips de estudio en loop, sobre la pared de estudio a pantalla completa. Tres armados: palabra a cada lado, título apilado al costado y título arriba. Los heroes anteriores siguen en Heroes v3.', rows, CHIPS)
+    page('heroes-v004.html', 'Heroes v4', 'Heroes v4 · video', f'{len(heroes_list()) + len(more)} heroes para la tienda con los clips de estudio en loop, sobre la pared de estudio a pantalla completa. Dos armados: palabra a cada lado (perro al centro) y título apilado al costado; el título siempre centrado en el eje vertical. Los heroes anteriores siguen en Heroes v3.', rows, CHIPS)
+
+# ---------- Brand kit v3 · Behance-style case with the photographic mockups (2026-12-01) ----------
+BK_CSS = """
+.bk{--gap:clamp(10px,1.4vw,18px)}
+.bk-row{display:grid;gap:var(--gap);margin-bottom:var(--gap)}
+.bk-2{grid-template-columns:repeat(2,minmax(0,1fr))}.bk-3{grid-template-columns:repeat(3,minmax(0,1fr))}.bk-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bk-12{grid-template-columns:1fr 2fr}.bk-21{grid-template-columns:2fr 1fr}
+@media (max-width:760px){.bk-2,.bk-3,.bk-4,.bk-12,.bk-21{grid-template-columns:1fr}}
+.bk figure{margin:0;position:relative;border-radius:6px;overflow:hidden;background:#e9e7e2}
+.bk figure img{display:block;width:100%;height:100%;object-fit:cover}
+.bk figcaption{position:absolute;left:12px;bottom:10px;font:500 .68rem/1 Poppins;letter-spacing:.06em;text-transform:uppercase;color:#fff;
+  background:rgba(17,17,17,.0);}
+.bk .cap2{font:500 .7rem/1.4 Poppins;letter-spacing:.06em;text-transform:uppercase;color:#777;margin:6px 0 0}
+.bk-plate{border-radius:6px;display:grid;place-items:center;position:relative;container-type:inline-size;aspect-ratio:4/5}
+.bk-plate .k{position:absolute;left:14px;bottom:12px;font:500 .68rem/1 Poppins;letter-spacing:.06em;text-transform:uppercase}
+.bk-sw{border-radius:6px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;font:500 .75rem/1.4 Poppins}
+.bk-sw b{display:block;font:600 1rem/1.2 Poppins}
+.bk-type{border-top:1px solid #ddd;padding:22px 0;display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:baseline}
+.bk-type .n{font:500 .72rem/1.4 Poppins;letter-spacing:.06em;text-transform:uppercase;color:#777}
+@media (max-width:760px){.bk-type{grid-template-columns:1fr}}
+.bk-cover{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+@media (max-width:760px){.bk-cover{grid-template-columns:1fr}}
+.bk-txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);font-size:1.02rem;color:#333;max-width:1100px}
+@media (max-width:760px){.bk-txt{grid-template-columns:1fr}}
+"""
+
+
+def bk_img(p, cap='', ratio='4/5', pos='50% 50%'):
+    return (f'<figure style="aspect-ratio:{ratio}"><img src="{p}" alt="{esc(cap)}" loading="lazy" style="object-position:{pos}">'
+            f'</figure><p class="cap2">{esc(cap)}</p>')
+
+
+def bk_row(items, cls='bk-2'):
+    return f'<div class="bk-row {cls}">' + ''.join(f'<div>{x}</div>' for x in items) + '</div>'
+
+
+def brandkit3():
+    F = 'fotos-v3/_thumbs/'
+    I = 'images/_thumbs/'
+    def plate(bg, fg, label, size=13, stack=False):
+        return (f'<div class="bk-plate" style="background:{bg};color:{fg}">{lockup(fg, size, "position:static;", stack=stack)}'
+                f'<span class="k">{esc(label)}</span></div>')
+    cover = (f'<div class="bk-cover"><div class="bk-plate" style="background:#07399C;color:#FBEAD0;aspect-ratio:4/5">'
+             f'{lockup("#FBEAD0", 15, "position:static;")}<span class="k">INU by ikon · identidad · 2026</span></div>'
+             f'<div>{bk_img(F + "53-logo-caja-felpudo.jpg", "La caja, en la puerta")}</div></div>')
+    over = ('<div class="bk-txt"><p><b>INU by ikon</b> es la línea de accesorios para perros de ikon, el estudio que diseña y fabrica lámparas en Buenos Aires. '
+            'Sogas de escalada, collares, correas cruzadas y todo lo que sale a la calle con el perro.</p>'
+            '<p>La marca cuelga de una idea: <b>walking economy</b>, la economía de salir a caminar. Lo que se usa afuera se ve, se pregunta y se fotografía, '
+            'así que cada pieza está pensada para verse bien en la vereda, en la plaza y en el celular.</p></div>')
+    logo = (bk_row([plate('#FBEAD0', '#FF3EA5', 'Crema · rosa'), plate('#07399C', '#FBEAD0', 'Cobalto · crema'), plate('#111', '#D7F264', 'Negro · lima')], 'bk-3')
+            + bk_row([plate('#FF3EA5', '#FBEAD0', 'Rosa · crema', 11), plate('#D7F264', '#4A1332', 'Lima · ciruela', 11), plate('#4A1332', '#FF8FC0', 'Ciruela · rosa', 11), plate('#FFD43B', '#07399C', 'Amarillo · cobalto', 11)], 'bk-4'))
+    sw = ''.join(f'<div class="bk-sw" style="background:{c};color:{t}"><b>{n}</b>{c}</div>' for n, c, t in [
+        ('Crema', '#FBEAD0', '#111'), ('Rosa', '#FF3EA5', '#fff'), ('Cobalto', '#07399C', '#fff'), ('Lima', '#D7F264', '#111'),
+        ('Ciruela', '#4A1332', '#fff'), ('Amarillo', '#FFD43B', '#111'), ('Cielo', '#66CCF6', '#111'), ('Negro', '#111111', '#fff')])
+    colors = f'<div class="bk-row bk-4">{sw}</div>'
+    type_ = ''.join(f'<div class="bk-type"><span class="n">{n}</span><div style="{st}">{t}</div></div>' for n, st, t in [
+        ('Anton · titulares', 'font-family:Anton;font-size:clamp(3rem,8vw,7rem);line-height:.86;text-transform:uppercase', 'Salimos juntos'),
+        ('Bagel Fat One · gritos', "font-family:'Bagel Fat One';font-size:clamp(3rem,8vw,7rem);line-height:.86;color:#FF3EA5", 'guau'),
+        ('Jost 800 · moda', 'font-family:Jost;font-weight:800;font-size:clamp(2.6rem,7vw,6rem);line-height:.9;text-transform:uppercase;letter-spacing:-.03em', 'Todos los colores'),
+        ('Poppins · texto', 'font-family:Poppins;font-size:1.2rem;max-width:52ch', 'Sogas de escalada para perros, diseñadas por ikon en Buenos Aires. Aguantan, no lastiman la mano y se lavan.')])
+    pack = (bk_row([bk_img(F + '76-mockup-papel-seda.jpg', 'Papel de seda y sticker'), bk_img(I + '50-product-gift-box.jpg', 'Caja de regalo')])
+            + bk_row([bk_img(F + '78-lata-galletitas.jpg', 'Lata de galletitas'), bk_img(F + '70-balsamo-pata-logo.jpg', 'Bálsamo para patas'), bk_img(F + '79-bowl-terrazo.jpg', 'Bowl')], 'bk-3'))
+    stat = (bk_row([bk_img(F + '75-mockup-papeleria.jpg', 'Papelería'), bk_img(F + '77-mockup-pins.jpg', 'Pins')])
+            + bk_row([bk_img(F + '72-mockup-credencial.jpg', 'Credencial'), bk_img(F + '73-mockup-stickers.jpg', 'Stickers'), bk_img(F + '54-logo-bolsa-picaporte.jpg', 'Tote')], 'bk-3'))
+    merch = (bk_row([bk_img(F + '80-buzo-humano.jpg', 'Buzo'), bk_img(F + '81-gorro-tejido.jpg', 'Gorro tejido')])
+             + bk_row([bk_img(F + '82-toallon-bano.jpg', 'Toallón'), bk_img(F + '68-cama-naranja-logo.jpg', 'Cama'), bk_img(F + '69-cena-verde-logo.jpg', 'Plato')], 'bk-3'))
+    tags = bk_row([bk_img(F + '57-tag-metal-inu.jpg', 'Chapita INU'), bk_img(F + '58-tag-pata-cielo.jpg', 'Chapita pata'), bk_img(F + '56-logo-chapita-cielo.jpg', 'Chapita redonda')], 'bk-3')
+    prod = (bk_row([bk_img(I + '92-product-gama-completa.jpg', 'La gama'), bk_img(I + '45-product-collar-tower.jpg', 'Collares')])
+            + bk_row([bk_img(I + '42-product-coil-butter.jpg', 'Correa'), bk_img(I + '46-product-crossbody-hook.jpg', 'Correa cruzada'), bk_img(I + '47-product-hand-knot.jpg', 'El nudo')], 'bk-3')
+            + bk_row([bk_img(I + '43-product-set-grid.jpg', 'Kit'), bk_img(I + '49-product-collar-grid.jpg', 'Diez colores'), bk_img(I + '40-product-heart-knot.jpg', 'Corazón'), bk_img(F + '71-soga-juguete.jpg', 'Juguete')], 'bk-4'))
+    digital = bk_row([phone(m_story('video', '20-salchicha-corre', ['¡frená!'], '#07399C', '#FF3EA5')),
+                      phone(m_story('video', '13-puppy-rope-nest', ['mi primera', 'soga'], '#7B2FBE', '#FF3EA5', cls='g-cond', fit=80)),
+                      phone(m_story('photo', '17-poodle-sky', ['¿qué', 'mirás?'], '#07399C', '#FF3EA5', top=28, pos='50% 18%', zoom=1.28))], 'bk-3')
+    web = web_hero('video', '12-basset-ears', 'orejas', 'al viento', 'Paseos más largos, con una soga que no se corta.', 'Ver sogas', '#FFD43B')
+    body = (f'<style>{BK_CSS}</style><div class="bk">'
+            + sec('00', 'INU by ikon', '', cover, 'cover')
+            + sec('01 · La idea', 'Walking economy', '', over, 'idea')
+            + sec('02 · Logo', 'El lockup', 'INU en grande, BY chico y el logo real de ikon. Siempre en un par de colores que chocan un poco.', logo, 'logo')
+            + sec('03 · Color', 'Ocho colores', '', colors, 'color')
+            + sec('04 · Tipografía', 'Cuatro voces', '', type_, 'tipo')
+            + sec('05 · Packaging', 'Lo que llega a casa', '', pack, 'packaging')
+            + sec('06 · Papelería', 'Lo que se reparte', '', stat, 'papeleria')
+            + sec('07 · Merch y casa', 'Lo que se queda', '', merch, 'merch')
+            + sec('08 · Chapitas', 'Lo que cuelga del collar', '', tags, 'chapitas')
+            + sec('09 · Producto', 'La línea', '', prod, 'producto')
+            + sec('10 · Digital', 'Stories y web', '', digital + f'<div style="margin-top:18px">{web}</div>', 'digital')
+            + '</div>')
+    page('brand-kit-v003.html', 'Brand kit v3', 'Brand kit v3', 'La identidad de INU armada como un case de estudio: logo, color, tipografía y la marca puesta en packaging, papelería, merch, chapitas, producto y digital, con las fotos de producto que ya generamos. El brand kit anterior sigue en v2.', body, CHIPS)
+
 
 def hub_inject():
     """Writes the Gráfica v4 blocks into the hub (index.html) between <!-- g4:NAME --> markers."""
@@ -436,8 +526,9 @@ def hub_inject():
     marca = f"""<div class="g4band" style="margin-top:var(--gap,24px)">
   <div class="plate inu-plate on-light" style="--pc:#FBEAD0"><div class="top"><span class="idx">01 · Marca · Gráfica v4</span><span class="label">Nuevo · diciembre</span></div>
   <h2>La gráfica nueva</h2><p>Tipografía atrás del perro, perros que se acercan a la cámara, badges que giran, la forma corrida y colores que chocan. Sin cajas negras, y el logo siempre legible.</p>
-  <p><a style="{btn}" href="{B}grafica-v004.html">Gráfica v4</a><a style="{btn}" href="{B}brand-kit-v002.html">Brand kit v2 · mockups</a><a style="{btn}" href="{B}stories-v003.html">Stories v3 · animadas</a><a style="{btn}" href="{B}heroes-v004.html">Heroes v4 · video</a><a style="{btn}" href="{B}stories-v002.html">Stories v2</a><a style="{btn}" href="{B}feeds-v003.html">Feeds v3</a></p></div>
-  <div style="{G};margin-top:14px">{awaw('z1-doberman-rosa', 'guau', ratio='r34', ch=100, top=3, cutx='c', badge_pos='left:5cqw;bottom:6cqw;')}{company('60-byn-gran-danes-cobalto', ['Salimos', 'juntos'], pal='cobalt-pink', ratio='r34', ch=80, top=12)}{petiscos('67-vizsla-catch-lilac', ['sogas que', 'tu perro', 'va a amar!!'], [], ratio='r34', rep='soga de escalada para perros', T=40)}</div>
+  <p><a style="{btn}" href="{B}grafica-v004.html">Gráfica v4</a><a style="{btn}" href="{B}brand-kit-v003.html">Brand kit v3 · case</a><a style="{btn}" href="{B}brand-kit-v002.html">Brand kit v2</a><a style="{btn}" href="{B}stories-v003.html">Stories v3 · animadas</a><a style="{btn}" href="{B}heroes-v004.html">Heroes v4 · video</a><a style="{btn}" href="{B}stories-v002.html">Stories v2</a><a style="{btn}" href="{B}feeds-v003.html">Feeds v3</a></p></div>
+  <div class="bk" style="margin-top:14px"><style>{BK_CSS}</style>{bk_row([bk_img(B + 'fotos-v3/_thumbs/75-mockup-papeleria.jpg', 'Papelería'), bk_img(B + 'fotos-v3/_thumbs/76-mockup-papel-seda.jpg', 'Packaging'), bk_img(B + 'fotos-v3/_thumbs/80-buzo-humano.jpg', 'Merch'), bk_img(B + 'images/_thumbs/92-product-gama-completa.jpg', 'La gama')], 'bk-4')}</div>
+  <div style="{G};margin-top:14px">{awaw('z1-doberman-rosa', 'guau', ratio='r34', ch=100, top=4, cutx='c', badge_pos='left:5cqw;bottom:6cqw;', fit=84)}{company('60-byn-gran-danes-cobalto', ['Salimos', 'juntos'], pal='cobalt-pink', ratio='r34', ch=80, top=15)}{petiscos('67-vizsla-catch-lilac', ['sogas que', 'tu perro', 'va a amar!!'], [], ratio='r34', rep='soga de escalada para perros', T=40)}</div>
 </div>"""
     sp = '<div style="height:14px"></div>'
     def sub(t):
@@ -496,4 +587,4 @@ if __name__ == '__main__':
     if 'test' in sys.argv:
         test()
     else:
-        grafica(); stories(); feeds(); brandkit(); stories3(); heroes4(); hub_inject()
+        grafica(); stories(); feeds(); brandkit(); brandkit3(); stories3(); heroes4(); hub_inject()
