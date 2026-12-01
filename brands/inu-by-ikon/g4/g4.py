@@ -475,17 +475,17 @@ def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=No
     bg = bg or (VBG[name].get('edge_top', VBG[name]['bg']) if kind == 'video' else photo_bg(name))
     lead = lead or (.8 if cls == 'g-round' else .84)
     n = len(lines)
-    t0 = LK_TOP + (9 if cls == 'g-round' else 7.5)       # title starts right under the lockup
+    t0 = LK_TOP + (7.5 if cls == 'g-round' else 6.5)     # title starts right under the lockup: one composition
     clip_h = width * 1.25 if kind == 'photo' else width * (VBG[name]['h'] - VBG[name]['top'] - VBG[name]['bot']) / VBG[name]['w']
     if at == 'bottom':  # dog's head high in the frame: the title goes under it, never on the face
         t = big(lines, cls=cls, bottom=10, fit=fit, color=ink, uniform=True, maxs=maxs, extra=f'line-height:{lead};z-index:3')
         drop = 0 if drop is None else drop
     else:
-        target = {1: 26, 2: 21, 3: 15}.get(n, 12)          # wished size of each line, cqw
+        target = ({1: 34, 2: 27, 3: 18} if kind == 'photo' else {1: 28, 2: 23, 3: 16}).get(n, 13)  # big headline, small lockup
         ink_h = 1.02 if cls == 'g-round' else .92  # real height of a line of ink per cqw of font size (rounded face is taller)
         if drop is None:  # lower the clip just enough for the title at its wished size
             need = t0 + n * target * ink_h + 4 - (177.8 - clip_h) - head
-            drop = max(0, min(40, need))
+            drop = max(0, min(60 if kind == 'photo' else 42, need))
         ptop = 177.8 - clip_h + drop + head                 # where the dog starts
         mx = (ptop - t0 - 4) / (n * ink_h)
         if maxs:

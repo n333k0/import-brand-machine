@@ -317,8 +317,8 @@ def anim():
         m_story('video', '08-dalmatian-jump', ['¡salimos!'], '#FF8FC0', '#FFD43B')]),
     ('La soga en casa', '#FFD43B', [
         m_story('video', '13-puppy-rope-nest', ['mi primera', 'soga'], '#7B2FBE', '#FF3EA5', cls='g-cond', fit=80),
-        m_story('video', '19-chihuahua-trono', ['rey de la', 'vereda'], '#FFD43B', '#0E9F57', cls='g-cond', fit=60, at='above', head=4),
-        m_story('video', '22-cucha', ['casa', 'nueva'], '#07399C', '#FF3EA5')]),
+        m_story('video', '19-chihuahua-trono', ['rey de la', 'vereda'], '#FFD43B', '#0E9F57', cls='g-cond', fit=60, at='above', head=4, width=82),
+        m_story('video', '22-cucha', ['casa', 'nueva'], '#07399C', '#FF3EA5', width=86, head=-10)]),
     ('Hecha para tironear', '#07399C', [
         m_story('video', '02-tug-of-war', ['hecha para', 'tironear'], '#FBEAD0', '#07399C', cls='g-heavy', fit=82),
         m_story('video', '03-samoyed-tangled', ['me', 'enredé'], '#07399C', '#FF3EA5', width=86),
@@ -493,10 +493,10 @@ def brandkit3():
         ('Bagel Fat One · gritos', "font-family:'Bagel Fat One';font-size:clamp(3rem,8vw,7rem);line-height:.86;color:#FF3EA5", 'guau'),
         ('Jost 800 · moda', 'font-family:Jost;font-weight:800;font-size:clamp(2.6rem,7vw,6rem);line-height:.9;text-transform:uppercase;letter-spacing:-.03em', 'Todos los colores'),
         ('Poppins · texto', 'font-family:Poppins;font-size:1.2rem;max-width:52ch', 'Sogas de escalada para perros, diseñadas por ikon en Buenos Aires. Aguantan, no lastiman la mano y se lavan.')])
-    pack = (bk_row([bk_img(F + '76-mockup-papel-seda.jpg', 'Papel de seda y sticker'), bk_img(I + '50-product-gift-box.jpg', 'Caja de regalo')])
-            + bk_row([bk_img(F + '78-lata-galletitas.jpg', 'Lata de galletitas'), bk_img(F + '70-balsamo-pata-logo.jpg', 'Bálsamo para patas'), bk_img(F + '79-bowl-terrazo.jpg', 'Bowl')], 'bk-3'))
-    stat = (bk_row([bk_img(F + '75-mockup-papeleria.jpg', 'Papelería'), bk_img(F + '77-mockup-pins.jpg', 'Pins')])
-            + bk_row([bk_img(F + '72-mockup-credencial.jpg', 'Credencial'), bk_img(F + '73-mockup-stickers.jpg', 'Stickers'), bk_img(F + '54-logo-bolsa-picaporte.jpg', 'Tote')], 'bk-3'))
+    # the AI stationery (navy + mustard, loose lockup) and the tissue-paper box are out until they are regenerated in the new palette
+    pack = (bk_row([bk_img(I + '50-product-gift-box.jpg', 'Caja de regalo'), bk_img(F + '78-lata-galletitas.jpg', 'Lata de galletitas')])
+            + bk_row([bk_img(F + '70-balsamo-pata-logo.jpg', 'Bálsamo para patas'), bk_img(F + '79-bowl-terrazo.jpg', 'Bowl'), bk_img(F + '54-logo-bolsa-picaporte.jpg', 'Tote')], 'bk-3'))
+    stat = bk_row([bk_img(F + '72-mockup-credencial.jpg', 'Credencial'), bk_img(F + '77-mockup-pins.jpg', 'Pins'), bk_img(F + '73-mockup-stickers.jpg', 'Stickers')], 'bk-3')
     merch = (bk_row([bk_img(F + '80-buzo-humano.jpg', 'Buzo'), bk_img(F + '81-gorro-tejido.jpg', 'Gorro tejido')])
              + bk_row([bk_img(F + '82-toallon-bano.jpg', 'Toallón'), bk_img(F + '68-cama-naranja-logo.jpg', 'Cama'), bk_img(F + '69-cena-verde-logo.jpg', 'Plato')], 'bk-3'))
     tags = bk_row([bk_img(F + '57-tag-metal-inu.jpg', 'Chapita INU'), bk_img(F + '58-tag-pata-cielo.jpg', 'Chapita pata'), bk_img(F + '56-logo-chapita-cielo.jpg', 'Chapita redonda')], 'bk-3')
@@ -514,7 +514,7 @@ def brandkit3():
             + sec('03 · Color', 'Ocho colores', '', colors, 'color')
             + sec('04 · Tipografía', 'Cuatro voces', '', type_, 'tipo')
             + sec('05 · Packaging', 'Lo que llega a casa', '', pack, 'packaging')
-            + sec('06 · Papelería', 'Lo que se reparte', '', stat, 'papeleria')
+            + sec('06 · Papelería', 'Lo que se reparte', 'La papelería se rehace en la paleta nueva cuando haya créditos de generación.', stat, 'papeleria')
             + sec('07 · Merch y casa', 'Lo que se queda', '', merch, 'merch')
             + sec('08 · Chapitas', 'Lo que cuelga del collar', '', tags, 'chapitas')
             + sec('09 · Producto', 'La línea', '', prod, 'producto')
@@ -630,7 +630,7 @@ def hub_inject():
   <div class="plate inu-plate on-light" style="--pc:#FBEAD0"><div class="top"><span class="idx">01 · Marca · Gráfica v4</span><span class="label">Nuevo · diciembre</span></div>
   <h2>La gráfica nueva</h2><p>Tipografía atrás del perro, perros que se acercan a la cámara, badges que giran, la forma corrida y colores que chocan. Sin cajas negras, y el logo siempre legible.</p>
   <p><a style="{btn}" href="{B}grafica-v004.html">Gráfica v4</a><a style="{btn}" href="{B}brand-kit-v003.html">Brand kit v3 · case</a><a style="{btn};background:#FF3EA5" href="{B}campanas-surreales-v001.html">Campañas surreales</a><a style="{btn}" href="{B}brand-kit-v002.html">Brand kit v2</a><a style="{btn}" href="{B}stories-v003.html">Stories v3 · animadas</a><a style="{btn}" href="{B}heroes-v004.html">Heroes v4 · video</a><a style="{btn}" href="{B}stories-v002.html">Stories v2</a><a style="{btn}" href="{B}feeds-v003.html">Feeds v3</a></p></div>
-  <div class="bk" style="margin-top:14px"><style>{BK_CSS}</style>{bk_row([bk_img(B + 'fotos-v3/_thumbs/75-mockup-papeleria.jpg', 'Papelería'), bk_img(B + 'fotos-v3/_thumbs/76-mockup-papel-seda.jpg', 'Packaging'), bk_img(B + 'fotos-v3/_thumbs/80-buzo-humano.jpg', 'Merch'), bk_img(B + 'images/_thumbs/92-product-gama-completa.jpg', 'La gama')], 'bk-4')}{bk_row([bk_img(B + 'fotos-v3/_thumbs/77-mockup-pins.jpg', 'Pins'), bk_img(B + 'fotos-v3/_thumbs/81-gorro-tejido.jpg', 'Gorro'), bk_img(B + 'fotos-v3/_thumbs/57-tag-metal-inu.jpg', 'Chapita'), bk_img(B + 'fotos-v3/_thumbs/53-logo-caja-felpudo.jpg', 'Caja')], 'bk-4')}</div>
+  <div class="bk" style="margin-top:14px"><style>{BK_CSS}</style>{bk_row([bk_img(B + 'images/_thumbs/50-product-gift-box.jpg', 'Caja de regalo'), bk_img(B + 'fotos-v3/_thumbs/73-mockup-stickers.jpg', 'Stickers'), bk_img(B + 'fotos-v3/_thumbs/80-buzo-humano.jpg', 'Merch'), bk_img(B + 'images/_thumbs/92-product-gama-completa.jpg', 'La gama')], 'bk-4')}{bk_row([bk_img(B + 'fotos-v3/_thumbs/77-mockup-pins.jpg', 'Pins'), bk_img(B + 'fotos-v3/_thumbs/81-gorro-tejido.jpg', 'Gorro'), bk_img(B + 'fotos-v3/_thumbs/57-tag-metal-inu.jpg', 'Chapita'), bk_img(B + 'fotos-v3/_thumbs/53-logo-caja-felpudo.jpg', 'Caja')], 'bk-4')}</div>
   <div style="{G};margin-top:14px">{awaw('z1-doberman-rosa', 'guau', ratio='r34', ch=100, top=4, cutx='c', badge_pos='left:5cqw;bottom:6cqw;', fit=84)}{company('60-byn-gran-danes-cobalto', ['Salimos', 'juntos'], pal='cobalt-pink', ratio='r34', ch=80, top=15)}{petiscos('67-vizsla-catch-lilac', ['sogas que tu perro', 'va a amar!!'], [], ratio='r34', rep='soga de escalada para perros', T=17, title_y=19)}</div>
 </div>"""
     sp = '<div style="height:14px"></div>'

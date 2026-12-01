@@ -53,14 +53,20 @@ def rain(k, lines, ink, line, ratio='', seed=1, ch=None, story=False, cls='g-con
         limit = H
     else:
         t, limit = title_above(lines, ink, H, ch, story, cls, 86)
-    r = random.Random(seed)
-    items = ''
+    # an ordered rain: same size, alternating tilt, placed in slots around the dog and outside the title band
     ks = list(PROD)
-    for i in range(9 if not wide else 14):
-        kk = ks[i % len(ks)]
-        size = r.uniform(9, 16) * (0.6 if kk == '44-product-collar-macro' else 1) * (.6 if wide else 1)
-        y = r.uniform(-6, H * .8)
-        items += prod(kk, r.uniform(-4, 92), y, size, r.uniform(-50, 50), 3 if y > limit and not wide else 0)
+    if wide:
+        slots = [(4, 6), (16, 30), (6, 42), (28, 8), (70, 6), (84, 28), (90, 6), (76, 40)]
+        size = 7
+    else:
+        top0 = limit if not wide else 0
+        slots = ([] if story else [(4, 4), (82, 4)]) + [(x, top0 + dy) for x, dy in [(2, 6), (84, 4), (6, 30), (80, 32), (2, 56), (86, 58)]]
+        size = 12
+    items = ''
+    for i, (x, y) in enumerate(slots):
+        kk = ks[(i + seed) % len(ks)]
+        w = size * (0.7 if kk == '44-product-collar-macro' else 1)
+        items += prod(kk, x, y, w, (-24 if i % 2 else 24) + (seed % 3) * 6, 0)
     top = story_top(color=ink) if story else ''
     lk = lockup(ink, 4.6 if not wide else 2.2, 'left:50%;transform:translateX(-50%);top:' + ('15cqw;' if story else '5cqw;' if not wide else '2.4cqw;'))
     return art(top + items + t + cut(k, 'c', 0, height=ch) + sub(line, ink, 4 if wide else 7, 1.5 if wide else 3.2) + lk,
