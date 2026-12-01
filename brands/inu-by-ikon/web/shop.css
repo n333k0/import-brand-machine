@@ -87,3 +87,22 @@ body.inner main{padding-top:110px}
 .top.big .ph{aspect-ratio:4/5;max-height:66vh;justify-self:end;border-radius:28px;overflow:hidden}
 .top.big .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
 @media (max-width:860px){.top.big{grid-template-columns:1fr;margin-top:-92px;padding:120px 6vw 6vh}.top.big .ph{justify-self:stretch;max-height:none}}
+/* shop banner: full-width sky clip behind, everything centred, not too tall; cobalt text reads on the sky */
+.top.vid{position:relative;overflow:hidden;margin-top:-110px;height:max(460px,58vh);display:grid;place-items:center;text-align:center;padding:96px 6vw 4vh;box-sizing:border-box;color:#07399C}
+.top.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 85%}
+.top.vid .tx{position:relative;display:flex;flex-direction:column;align-items:center}
+.top.vid h1{font-size:clamp(3.6rem,9vw,8rem);margin:0 0 10px}
+.top.vid>.tx>p:not(.crumb){font:500 1.08rem/1.45 Poppins;max-width:44ch;margin:0}
+.top.vid .crumb a{color:#07399C}.top.vid .chips{justify-content:center}
+.top.vid .chips a{color:#07399C;border-color:#07399C;background:rgba(251,234,208,.55)}.top.vid .chips a:hover{background:#07399C;color:#FBEAD0}
+@media (max-width:860px){.top.vid{margin-top:-92px;height:auto;min-height:78svh;place-items:start center;padding-top:120px}.top.vid video{object-position:96% 50%}}
+/* the dog keeps clear of the text: narrower title and line; the category chips go in a bar under the banner */
+.top.vid h1{font-size:clamp(3.4rem,7vw,6.4rem)}
+.top.vid>.tx>p:not(.crumb){max-width:30ch}
+.catbar{justify-content:center;margin:0;padding:18px 6vw;background:var(--cream);position:sticky;top:0;z-index:5}
+@media (max-width:860px){.catbar{position:static}}
+/* the dog in this clip moves from the right towards the middle, so the text sits on the left over the sky */
+.top.vid{place-items:center start;text-align:left}
+.top.vid .tx{align-items:flex-start;max-width:44vw}
+.top.vid video{object-position:50% 30%}
+@media (max-width:860px){.top.vid{place-items:start;min-height:82svh}.top.vid .tx{max-width:none}.top.vid video{object-position:78% 50%}}

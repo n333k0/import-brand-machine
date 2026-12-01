@@ -339,3 +339,10 @@ body.full .hero{height:calc(100svh - 34px);min-height:600px}
 @media (max-width:760px){.hero .foot.up p{border-radius:20px}}
 /* closing dog lifted off the bottom edge (v10) */
 .end.lift .dog{margin-bottom:12vh}
+/* v10: "primera soga" 20% bigger */
+.hero:has(.foot.up) .t2.bagel{font-size:min(6.72vw,15.6vh)}
+@media (max-width:760px){.hero:has(.foot.up) .t2.bagel{font-size:16.8vw}}
+/* top four: the whole product photo (4:5, not cropped), the name and price in a short band under it */
+.top4 a{aspect-ratio:auto;display:flex;flex-direction:column}
+.top4 a img{position:relative;inset:auto;height:auto;aspect-ratio:4/5;flex:none}
+.top4 a div{position:relative;height:auto;padding:26px 8% 30px}
