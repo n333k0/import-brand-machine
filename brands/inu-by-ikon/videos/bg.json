@@ -5,7 +5,9 @@
   "h": 1664,
   "top": 56,
   "bot": 55,
-  "left": 0
+  "left": 0,
+  "edge_top": "#8F9375",
+  "edge_side": "#919676"
  },
  "02-tug-of-war": {
   "bg": "#F64702",
@@ -13,7 +15,9 @@
   "h": 1664,
   "top": 55,
   "bot": 54,
-  "left": 0
+  "left": 0,
+  "edge_top": "#F44703",
+  "edge_side": "#FB5106"
  },
  "03-samoyed-tangled": {
   "bg": "#76AFD4",
@@ -21,7 +25,9 @@
   "h": 1664,
   "top": 0,
   "bot": 0,
-  "left": 0
+  "left": 0,
+  "edge_top": "#76B0D5",
+  "edge_side": "#7AB1D7"
  },
  "04-three-dachshunds": {
   "bg": "#D0A7DC",
@@ -29,7 +35,9 @@
   "h": 1664,
   "top": 51,
   "bot": 24,
-  "left": 0
+  "left": 0,
+  "edge_top": "#D1A7DD",
+  "edge_side": "#D1A8DF"
  },
  "05-collie-upside-down": {
   "bg": "#FE661D",
@@ -37,7 +45,9 @@
   "h": 1664,
   "top": 55,
   "bot": 54,
-  "left": 0
+  "left": 0,
+  "edge_top": "#FD671D",
+  "edge_side": "#FE6C23"
  },
  "06-sheepdog-stack": {
   "bg": "#999597",
@@ -45,7 +55,9 @@
   "h": 1664,
   "top": 55,
   "bot": 54,
-  "left": 0
+  "left": 0,
+  "edge_top": "#9A9597",
+  "edge_side": "#979495"
  },
  "07-pug-tilt": {
   "bg": "#FE2582",
@@ -53,7 +65,9 @@
   "h": 1664,
   "top": 50,
   "bot": 19,
-  "left": 0
+  "left": 0,
+  "edge_top": "#FD2782",
+  "edge_side": "#FD2384"
  },
  "08-dalmatian-jump": {
   "bg": "#002B98",
@@ -61,7 +75,9 @@
   "h": 1664,
   "top": 54,
   "bot": 56,
-  "left": 0
+  "left": 0,
+  "edge_top": "#002B97",
+  "edge_side": "#0234AA"
  },
  "09-shiba-wave": {
   "bg": "#450330",
@@ -69,7 +85,9 @@
   "h": 1664,
   "top": 55,
   "bot": 55,
-  "left": 0
+  "left": 0,
+  "edge_top": "#450430",
+  "edge_side": "#4B0233"
  },
  "10-corgi-wiggle": {
   "bg": "#FD358B",
@@ -77,7 +95,9 @@
   "h": 1664,
   "top": 0,
   "bot": 0,
-  "left": 0
+  "left": 0,
+  "edge_top": "#FC368C",
+  "edge_side": "#FD358D"
  },
  "11-saint-bernard-hat": {
   "bg": "#0030AB",
@@ -85,7 +105,9 @@
   "h": 1664,
   "top": 55,
   "bot": 55,
-  "left": 0
+  "left": 0,
+  "edge_top": "#0030AB",
+  "edge_side": "#0033B6"
  },
  "12-basset-ears": {
   "bg": "#58BFE9",
@@ -93,7 +115,9 @@
   "h": 1664,
   "top": 54,
   "bot": 56,
-  "left": 0
+  "left": 0,
+  "edge_top": "#59BEE8",
+  "edge_side": "#5CBFEA"
  },
  "13-puppy-rope-nest": {
   "bg": "#FDD77B",
@@ -101,7 +125,9 @@
   "h": 1664,
   "top": 55,
   "bot": 55,
-  "left": 0
+  "left": 0,
+  "edge_top": "#FDD67B",
+  "edge_side": "#FDDA7C"
  },
  "14-boxer-sniff": {
   "bg": "#530037",
@@ -109,7 +135,9 @@
   "h": 1664,
   "top": 56,
   "bot": 55,
-  "left": 0
+  "left": 0,
+  "edge_top": "#560038",
+  "edge_side": "#561736"
  },
  "19-chihuahua-trono": {
   "bg": "#FD147D",
@@ -117,7 +145,9 @@
   "h": 1664,
   "top": 54,
   "bot": 54,
-  "left": 0
+  "left": 0,
+  "edge_top": "#FC167D",
+  "edge_side": "#FD107A"
  },
  "20-salchicha-corre": {
   "bg": "#66CCF6",
@@ -125,7 +155,9 @@
   "h": 1664,
   "top": 56,
   "bot": 56,
-  "left": 0
+  "left": 0,
+  "edge_top": "#66CBF4",
+  "edge_side": "#70D0F8"
  },
  "22-cucha": {
   "bg": "#FDD46E",
@@ -133,7 +165,9 @@
   "h": 1664,
   "top": 52,
   "bot": 53,
-  "left": 0
+  "left": 0,
+  "edge_top": "#FDD36F",
+  "edge_side": "#FDD870"
  },
  "27-habla-beagle": {
   "bg": "#2FC0F8",
@@ -141,7 +175,9 @@
   "h": 1920,
   "top": 0,
   "bot": 0,
-  "left": 1
+  "left": 1,
+  "edge_top": "#30C0F7",
+  "edge_side": "#36C2FA"
  },
  "28-habla-corgi": {
   "bg": "#FDD760",
@@ -149,7 +185,9 @@
   "h": 1920,
   "top": 0,
   "bot": 0,
-  "left": 0
+  "left": 0,
+  "edge_top": "#FED75D",
+  "edge_side": "#FCD767"
  },
  "29-habla-pug": {
   "bg": "#F71316",
@@ -157,6 +195,8 @@
   "h": 1920,
   "top": 0,
   "bot": 0,
-  "left": 0
+  "left": 0,
+  "edge_top": "#F81315",
+  "edge_side": "#FB1516"
  }
 }

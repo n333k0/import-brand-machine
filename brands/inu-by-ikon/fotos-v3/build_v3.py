@@ -399,8 +399,8 @@ PHONE_CSS = """
 .scr .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .scr .bgblur{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(22px) brightness(.8);z-index:-3}
 .scr video.mid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);width:100%;height:auto;z-index:-2}
-.scr .scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 34%,rgba(0,0,0,0) 66%,rgba(0,0,0,.42))}
-.scr .scrim.hard{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.08) 46%,rgba(0,0,0,0) 62%,rgba(0,0,0,.5))}
+.scr .scrim{position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.16)}
+.scr .scrim.hard{background:rgba(0,0,0,.16)}
 .sb{position:absolute;top:0;left:0;right:0;height:11.6cqw;display:flex;align-items:center;justify-content:space-between;padding:1.4cqw 7.5cqw 0 9cqw;font-size:3.8cqw;z-index:3}
 .sb b{font-weight:600}.sb span{display:flex;gap:1.4cqw;align-items:center}.sb svg{height:3cqw;width:auto}
 .isl{position:absolute;left:50%;top:2.6cqw;transform:translateX(-50%);width:27cqw;height:7.6cqw;background:#000;border-radius:99px}
@@ -738,7 +738,7 @@ POSTER_CSS = """
 .pst{position:relative;aspect-ratio:4/5;overflow:hidden;container-type:inline-size;background:#222;color:#fff;isolation:isolate}
 .pst.tall{aspect-ratio:2/3}
 .pst>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.pst .sc{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,0) 40%,rgba(0,0,0,0) 70%,rgba(0,0,0,.3))}
+.pst .sc{position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.16)}
 .pst .cn{position:absolute;font:600 2.3cqw/1.25 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .pst .cn.tl{top:5cqw;left:5cqw}.pst .cn.tr{top:5cqw;right:5cqw;text-align:right}.pst .cn.bl{bottom:5cqw;left:5cqw}.pst .cn.br{bottom:5cqw;right:5cqw;text-align:right}
 .pst .big{position:absolute;left:4cqw;right:4cqw;font-family:var(--cond);font-weight:800;text-transform:uppercase;line-height:.84;font-size:24cqw;letter-spacing:-.005em}
@@ -823,7 +823,7 @@ CAMP_CSS = PHONE_CSS + POSTER_CSS + """
 .shel .box .pst{height:100%;aspect-ratio:auto;width:100%}
 .shel .bench{position:absolute;left:3cqw;width:14cqw;bottom:8cqw;height:1.4cqw;background:#55585e}
 .shel .curb{position:absolute;left:-12cqw;right:-12cqw;bottom:-2cqw;height:2cqw;background:#9a958b}
-.wall{position:relative;overflow:hidden;background:#8b8079 repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 22px);container-type:inline-size;padding:7% 6%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;align-content:center}
+.wall{position:relative;overflow:hidden;background:#8b8079 repeating-rgba(0,0,0,.16);container-type:inline-size;padding:7% 6%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;align-content:center}
 .wall .pst{aspect-ratio:2/3;box-shadow:0 1cqw 2cqw rgba(0,0,0,.25)}
 .wall .pst:nth-child(2n){transform:rotate(.8deg)}.wall .pst:nth-child(3n){transform:rotate(-.6deg)}
 .wall::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.08),rgba(0,0,0,.12));pointer-events:none}
