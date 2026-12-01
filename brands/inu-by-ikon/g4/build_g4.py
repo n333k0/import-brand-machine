@@ -42,12 +42,12 @@ def page(fname, title, h1, lead, body, chips=()):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · {title}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="g4/g4.css?v=20261201d"><style>{PAGE_CSS}</style></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="g4/g4.css?v=20261201e"><style>{PAGE_CSS}</style></head>
 <body>{blob_defs()}<div class="wrap"><div class="pg-top">{lockup('#111', 1.6, 'position:static;font-size:1.6rem')}<span class="v">{title}</span></div>
 <header class="intro"><h1>{h1}</h1><p>{lead}</p><div class="chips">{ch}</div></header>
 {body}
 <footer>Borradores para presentar · diciembre 2026. Las fotos son generadas con IA; los perros recortados en la compu con el recorte de macOS. Tipografía, colores y logo en código, con el archivo real de ikon.</footer></div>
-<script src="g4/fit.js?v=20261201d" defer></script><script src="../../hub/nav.js" data-pos="bottom" defer></script></body></html>"""
+<script src="g4/fit.js?v=20261201e" defer></script><script src="../../hub/nav.js" data-pos="bottom" defer></script></body></html>"""
     open(os.path.join(BRAND, fname), 'w').write(doc)
     print('wrote', fname, len(doc) // 1024, 'KB')
 
@@ -317,7 +317,7 @@ def anim():
         m_story('video', '08-dalmatian-jump', ['¡salimos!'], '#FF8FC0', '#FFD43B')]),
     ('La soga en casa', '#FFD43B', [
         m_story('video', '13-puppy-rope-nest', ['mi primera', 'soga'], '#7B2FBE', '#FF3EA5', cls='g-cond', fit=80),
-        m_story('video', '19-chihuahua-trono', ['rey de la', 'vereda'], '#FFD43B', '#0E9F57', cls='g-cond', fit=60, at='above', head=4, width=82),
+        m_story('video', '19-chihuahua-trono', ['rey de la', 'vereda'], '#FFD43B', '#0E9F57', cls='g-cond', fit=80, width=82),
         m_story('video', '22-cucha', ['casa', 'nueva'], '#07399C', '#FF3EA5', width=86, head=-10)]),
     ('Hecha para tironear', '#07399C', [
         m_story('video', '02-tug-of-war', ['hecha para', 'tironear'], '#FBEAD0', '#07399C', cls='g-heavy', fit=82),

@@ -473,10 +473,11 @@ def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=No
     """9:16 story: lockup just below the IG safe zone, the title right under it, the clip below the title.
     The title is sized to the space that is left above the clip, so it never sits on the dog's head."""
     bg = bg or (VBG[name].get('edge_top', VBG[name]['bg']) if kind == 'video' else photo_bg(name))
-    lead = lead or (.8 if cls == 'g-round' else .84)
+    lead = lead or (.7 if cls == 'g-round' else .92)  # condensed lines get a little air, rounded lines sit tight
     n = len(lines)
-    t0 = LK_TOP + (7.5 if cls == 'g-round' else 6.5)     # title starts right under the lockup: one composition
+    t0 = LK_TOP + {'g-round': 6, 'g-futura': 8.5, 'g-heavy': 8}.get(cls, 6.5)  # title right under the lockup; faces with tall caps need a bit more
     clip_h = width * 1.25 if kind == 'photo' else width * (VBG[name]['h'] - VBG[name]['top'] - VBG[name]['bot']) / VBG[name]['w']
+    ptop = 60
     if at == 'bottom':  # dog's head high in the frame: the title goes under it, never on the face
         t = big(lines, cls=cls, bottom=10, fit=fit, color=ink, uniform=True, maxs=maxs, extra=f'line-height:{lead};z-index:3')
         drop = 0 if drop is None else drop
@@ -499,7 +500,9 @@ def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=No
     m = media(kind, name, -drop, width, pos=pos if kind == 'photo' else None, zoom=zoom, fade=0 if kind == 'photo' else 12)  # wall plate above matches the clip's top edge
     cp = (f'<span class="cta" style="bottom:7cqw;z-index:4;background:{ink};color:{bg};font-size:3.4cqw;padding:2.2cqw 4.6cqw">'
           f'{esc(copy)}</span>') if copy else ''
-    bpos = {'top': 'right:5cqw;bottom:24cqw;', 'bottom': 'right:5cqw;top:30cqw;', 'above': 'right:5cqw;top:58cqw;'}[at]
+    # the badge sits at the right where the dog starts, so title, dog and badge read as one block
+    bpos = {'top': f'right:5cqw;top:{max(ptop + 2, 60):.1f}cqw;' if at != 'bottom' else '', 'bottom': 'right:5cqw;top:44cqw;',
+            'above': f'right:5cqw;top:{ptop + 2:.1f}cqw;'}[at]
     b = badge(bc=acc, bt=bg, size=15 if at == 'above' else 19, pos=bpos) if badge_on else ''
     lk = lockup(lk_color or ink, 5.6, f'left:50%;transform:translateX(-50%);top:{LK_TOP}cqw;')
     pl = f';background:{plate(name, "s")},{bg}' if (kind == 'video' or name in PHOTO_PLATES) else ''
