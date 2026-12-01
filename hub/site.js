@@ -551,6 +551,33 @@ window.HUB_SITE = {
   },
   {
    "id": "web-webs-0",
+   "href": "brands/inu-by-ikon/web-animada-v016.html",
+   "label": "Tienda completa · Sale volando",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-webs-1",
+   "href": "brands/inu-by-ikon/web-animada-v017.html",
+   "label": "Tienda completa · Capota baja",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-webs-2",
+   "href": "brands/inu-by-ikon/web-animada-v018.html",
+   "label": "Tienda completa · La medialuna espera",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-webs-3",
    "href": "brands/inu-by-ikon/web-animada-v002.html",
    "label": "Web animada v2 · Sale volando",
    "group": "web",
@@ -559,7 +586,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-1",
+   "id": "web-webs-4",
    "href": "brands/inu-by-ikon/web-animada-v003.html",
    "label": "v3 · Orejas al viento",
    "group": "web",
@@ -568,7 +595,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-2",
+   "id": "web-webs-5",
    "href": "brands/inu-by-ikon/web-animada-v004.html",
    "label": "v4 · El cielo también se pasea",
    "group": "web",
@@ -577,7 +604,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-3",
+   "id": "web-webs-6",
    "href": "brands/inu-by-ikon/web-animada-v005.html",
    "label": "v5 · Capota baja, correa corta",
    "group": "web",
@@ -586,7 +613,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-4",
+   "id": "web-webs-7",
    "href": "brands/inu-by-ikon/web-animada-v006.html",
    "label": "v6 · La medialuna espera",
    "group": "web",
@@ -595,7 +622,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-5",
+   "id": "web-webs-8",
    "href": "brands/inu-by-ikon/web-animada-v007.html",
    "label": "v7 · Perro boca abajo",
    "group": "web",
@@ -604,7 +631,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-6",
+   "id": "web-webs-9",
    "href": "brands/inu-by-ikon/web-animada-v008.html",
    "label": "v8 · Ellas pasean, ellos posan",
    "group": "web",
@@ -613,7 +640,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-7",
+   "id": "web-webs-10",
    "href": "brands/inu-by-ikon/web-animada-v009.html",
    "label": "v9 · Manos libres",
    "group": "web",
@@ -622,7 +649,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-8",
+   "id": "web-webs-11",
    "href": "brands/inu-by-ikon/web-animada-v010.html",
    "label": "v10 · Primera soga",
    "group": "web",
@@ -631,7 +658,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-9",
+   "id": "web-webs-12",
    "href": "brands/inu-by-ikon/web-animada-v011.html",
    "label": "v11 · Olfato de barrio",
    "group": "web",
@@ -640,7 +667,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-10",
+   "id": "web-webs-13",
    "href": "brands/inu-by-ikon/web-animada-v012.html",
    "label": "v12 · Chau, me voy",
    "group": "web",
@@ -649,7 +676,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-11",
+   "id": "web-webs-14",
    "href": "brands/inu-by-ikon/web-animada-v013.html",
    "label": "v13 · Rey de la vereda",
    "group": "web",
@@ -658,7 +685,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-12",
+   "id": "web-webs-15",
    "href": "brands/inu-by-ikon/web-animada-v001.html",
    "label": "v1 · Salimos ya",
    "group": "web",
@@ -667,7 +694,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-13",
+   "id": "web-webs-16",
    "href": "brands/inu-by-ikon/store/index.html",
    "label": "Tienda · inicio",
    "group": "web",
@@ -676,7 +703,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-14",
+   "id": "web-webs-17",
    "href": "brands/inu-by-ikon/store/producto.html",
    "label": "Tienda · producto",
    "group": "web",
@@ -685,7 +712,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-15",
+   "id": "web-webs-18",
    "href": "brands/inu-by-ikon/store/kit.html",
    "label": "Tienda · armá tu kit",
    "group": "web",
@@ -694,7 +721,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-16",
+   "id": "web-webs-19",
    "href": "brands/inu-by-ikon/store-v3/index.html",
    "label": "Tiendas v3 · siete formatos",
    "group": "web",
@@ -703,7 +730,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-17",
+   "id": "web-webs-20",
    "href": "brands/inu-by-ikon/store-v2/index.html",
    "label": "Tiendas v2",
    "group": "web",
@@ -712,7 +739,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-18",
+   "id": "web-webs-21",
    "href": "brands/inu-by-ikon/web-animada-v014.html",
    "label": "v14 · La vereda es la pasarela",
    "group": "web",
@@ -721,7 +748,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-19",
+   "id": "web-webs-22",
    "href": "brands/inu-by-ikon/web-animada-v015.html",
    "label": "v15 · Home office, correa puesta",
    "group": "web",

@@ -77,6 +77,9 @@ THEMES = [
     ]),
     ('web', 'Web y tienda', 'Web y tienda', 'La web es la tienda: todas las versiones juntas, los heroes y las piezas sueltas.', 'tienda', [
         ('webs', 'Webs', [
+            ('Tienda completa · Sale volando', B + 'web-animada-v016.html', 'Home de tienda completa: avisos, más elegidos, reseñas, producto por producto, preguntas y comunidad.'),
+            ('Tienda completa · Capota baja', B + 'web-animada-v017.html', 'La misma tienda completa con foto a pantalla completa.'),
+            ('Tienda completa · La medialuna espera', B + 'web-animada-v018.html', 'La misma tienda completa con portada en dos mitades.'),
             ('Web animada v2 · Sale volando', B + 'web-animada-v002.html', 'La historia completa: portada, manifiesto, video grande, galería, línea, colores, cómo llega y cierre.'),
             ('v3 · Orejas al viento', B + 'web-animada-v003.html', 'Portada con cuatro clips que se abren en círculo.'),
             ('v4 · El cielo también se pasea', B + 'web-animada-v004.html', 'Portada con video de cielo a pantalla completa.'),

@@ -47,7 +47,9 @@
     var seq = $$('.hero .seq'); if (seq.length < 2 || reduce) return;
     var i = 0;
     setInterval(function () {
-      var n = (i + 1) % seq.length; seq[n].currentTime = 0; seq[n].play().catch(function () {});
+      var n = (i + 1) % seq.length;
+      if (seq[n].readyState < 2) { seq[n].preload = 'auto'; seq[n].load(); return; }  // not ready yet: keep the current clip, try again next time
+      seq[n].currentTime = 0; seq[n].play().catch(function () {});
       seq[n].classList.add('on'); seq[i].classList.remove('on');
       var old = seq[i]; setTimeout(function () { old.pause(); }, 800); i = n;
     }, 4200);
