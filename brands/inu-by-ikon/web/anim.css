@@ -249,3 +249,10 @@ body.full .hd{top:46px}
 
 /* centred closing: the dog is centred too (align-self:end pushed it to the right in the column layout) */
 .end:not(.side) .dog{align-self:center}
+
+/* full shop: the hero fits the first screen under the announcement bar, so the product in the photo is never below the fold */
+body.full .hero{height:calc(100svh - 34px);min-height:600px}
+
+/* on the web mockups the presentation pill shrinks to its back button and sits in the corner, so it never covers the product */
+.bm-nav .bm-groups,.bm-nav .bm-step,.bm-nav .bm-all{display:none!important}
+.bm-nav{left:16px!important;right:auto!important;transform:none!important}
