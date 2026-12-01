@@ -47,6 +47,9 @@ def hero(h):
         c = h['clip']
         sc = f' style="height:{h["scale"] * 100:.0f}%"' if h.get('scale') else ''
         clipdiv = vw(c).replace('<div class="vw">', '<div class="vw"' + sc + '>', 1)
+        if h.get('box'):  # same layout, the clip inside a rounded box on a flat colour
+            return (f'<section class="hero cbox" style="--bg:{h["bg"]};--fg:{fg}">{vw(c)}'
+                    f'<h1 class="t2 {f} split">{lines(h["title"])}</h1>{foot}</section>')
         return (f'<section class="hero" style="--bg:{VBG[c]["edge_side"]};--fg:{fg}"><div class="wall" style="{wall(c)}">{clipdiv}</div>'
                 f'<h1 class="t2 {f} split">{lines(h["title"])}</h1>{foot}</section>')
     if k == 'slider':
@@ -76,6 +79,11 @@ def hero(h):
              if h.get('video') else f'<img src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")};transform:scale({h.get("zoom", 1)});transform-origin:{h.get("origin", "50% 100%")}">')
         return (f'<section class="hero splitp" style="--bg:{h["bg"]};--fg:{fg};--pw:{h.get("pw", "46vw")}"><div class="panel"><h1 class="{f} split">{lines(h["title"])}</h1>'
                 f'<p>{esc(h["sub"])}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div><div class="ph">{m}</div></section>')
+    if k == 'box':  # flat colour, the clip inside a rounded box on the right, text on the left
+        c = h['clip']
+        return (f'<section class="hero boxh" style="--bg:{h["bg"]};--fg:{fg}"><div class="tx"><h1 class="{f} split">{lines(h["title"])}</h1>'
+                f'<p>{esc(h["sub"])}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div>'
+                f'<div class="bx"><video src="videos/anim-{c}.mp4" poster="fotos-v3/_thumbs/poster-anim-{c}.jpg" muted loop playsinline autoplay preload="metadata"></video></div></section>')
     raise ValueError(k)
 
 
@@ -145,7 +153,7 @@ def story(p):
     dog = f'<div class="dog"><img src="cutouts/{e[5]}.webp" alt="" loading="lazy"></div>'
     foot = '<footer>INU by ikon · borrador para presentar · precios de ejemplo</footer>'
     if p['n'] % 2:  # text on the left, big dog on the right
-        end = (f'<section class="end side" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><div class="txt"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{esc(e[1])}</p>'
+        end = (f'<section class="end side {p.get("endcls", "")}" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><div class="txt"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{esc(e[1])}</p>'
                f'<a class="btn" href="web-tienda.html">Ir a la tienda</a></div>{dog}{foot}</section>')
     else:
         end = (f'<section class="end" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{esc(e[1])}</p>'
@@ -155,8 +163,8 @@ def story(p):
         stack = ''
     return f"""
 <section class="mani"><p class="serif">{esc(p['mani'])}</p><small>INU by ikon · sogas de escalada para perros · Buenos Aires</small></section>
-{fb['behind']}
 {fb['best']}
+{fb['behind']}
 {spots() if p.get('focus') == 'correas' else ''}
 <section class="shop" id="linea"><div class="hdr"><h2 class="anton">La línea</h2><p>Todo se arma en caja y sale a todo el país. Precios de ejemplo.</p></div><div class="grid">{shop}</div></section>
 <section class="gal" aria-label="Galería de fotos"><div class="lab"><span>Galería</span><span>Arrastrá →</span></div><div class="track">{imgs}</div></section>
@@ -269,7 +277,7 @@ PAGES = [
          big=('12-basset-ears', ['orejas al viento'], 'Paseos más largos, con una soga que no se corta.', '#FFD43B', 'anton'),
          steps=('#E1001A', '#FBEAD0'), stream=('#4A1332', '#D7F264'), end=(['Subite,', 'que salimos.'], 'Elegí color, nosotros llevamos la soga.', '#FED968', '#E1001A', 'anton', '86-golden-bandana-cobalt')),
     dict(n=6, name='La medialuna espera', note='Portada en dos mitades, foto entera.',
-         hero=dict(kind='splitp', img='pinterest/_thumbs/80-collie-medialuna.jpg', bg='#FED968', fg='#C00615', pw='52vw', zoom=1.14, origin='50% 100%', title=['La medialuna', 'espera.', 'Vos también.'], font='anton',
+         hero=dict(kind='splitp', img='pinterest/_thumbs/80-collie-medialuna.jpg', pos='50% 100%', bg='#FED968', fg='#C00615', pw='44vw', zoom=1.0, origin='50% 100%', title=['La medialuna', 'espera.', 'Vos también.'], font='anton',
                    sub='Correa cruzada: las dos manos libres para el café y la medialuna.', cta='Ver manos libres'),
          mani='El paseo de la mañana tiene sus rituales: el café, la medialuna, la vuelta a la manzana. La soga cruzada deja las manos para lo importante.',
          big=('09-shiba-wave', ['chau, me voy'], 'Correa cruzada al pecho.', '#D7F264', 'anton'),
@@ -326,19 +334,20 @@ PAGES = [
          mani='Salir a caminar es lo mejor del día, para los dos. Hacemos sogas de escalada para que ese rato dure más y se vea mejor.',
          big=None, steps=('#07399C', '#FBEAD0'), stream=('#FF3EA5', '#FBEAD0'), end=(['La soga ya está', 'en la puerta.'], 'Falta que elijas el color.', '#D7F264', '#4A1332', 'anton', '36-shiba-highfive-plum')),
     dict(n=17, name='Tienda completa · Capota baja', note='Home de tienda completa con foto a pantalla completa.', full=True,
-         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 62%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#FBEAD0', dim=.12, lay='left right',
+         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 62%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#FBEAD0', dim=.18, lay='mid cap',
                    sub='Sogas para salir en serio, aunque sea a la vuelta.', cta='Comprar ahora'),
          mani='Hay paseos de cinco cuadras y paseos de ruta. Para los dos, la misma soga.',
          big=None, steps=('#E1001A', '#FBEAD0'), stream=('#4A1332', '#D7F264'), end=(['Subite,', 'que salimos.'], 'Elegí color, nosotros llevamos la soga.', '#FED968', '#E1001A', 'anton', '86-golden-bandana-cobalt')),
     dict(n=18, name='Tienda completa · La medialuna espera', note='Home de tienda completa con portada en dos mitades.', full=True,
-         hero=dict(kind='splitp', img='pinterest/_thumbs/80-collie-medialuna.jpg', bg='#FED968', fg='#C00615', pw='52vw', zoom=1.14, origin='50% 100%', title=['La medialuna', 'espera.', 'Vos también.'], font='anton',
+         hero=dict(kind='splitp', img='pinterest/_thumbs/80-collie-medialuna.jpg', pos='50% 100%', bg='#FED968', fg='#C00615', pw='44vw', zoom=1.0, origin='50% 100%', title=['La medialuna', 'espera.', 'Vos también.'], font='anton',
                    sub='Correa cruzada: las dos manos libres para el café y la medialuna.', cta='Comprar ahora'),
          mani='El paseo de la mañana tiene sus rituales: el café, la medialuna, la vuelta a la manzana.',
          big=None, steps=('#C00615', '#FED968'), stream=('#07399C', '#FED968'), end=(['El café', 'se enfría.'], 'Agarrá la soga y andá.', '#07399C', '#FED968', 'anton', '14-frenchie-red')),
     dict(n=19, name='Tienda completa · Correas', note='La versión enfocada en las correas, con una landing por correa.', full=True, focus='correas',
-         hero=dict(kind='clip', clip='20-salchicha-corre', title=['correas', 'de soga'], font='anton', fg='#07399C', sub='Soga de escalada trenzada, en diez colores. Desde $42.000.', cta='Ver correas'),
+         ann=('#07399C', '#D7F264'), endcls='big',
+         hero=dict(kind='clip', box=True, clip='20-salchicha-corre', bg='#FF3EA5', title=['correas', 'de soga'], font='anton', fg='#4A1332', sub='Soga de escalada trenzada, en diez colores. Desde $42.000.', cta='Ver correas'),
          mani='Una buena correa se nota en la mano: no pesa, no raspa, no se corta. Las hacemos con soga de escalada, la misma que aguanta a una persona colgada.',
-         big=None, steps=('#FF3EA5', '#FBEAD0'), stream=('#07399C', '#FBEAD0'), end=(['Agarrá', 'la correa.'], 'Elegí largo y color. Sale a pasear esta semana.', '#D7F264', '#4A1332', 'anton', '86-golden-bandana-cobalt')),
+         big=None, steps=('#FF3EA5', '#FBEAD0'), stream=('#6A3FA0', '#D7F264'), end=(['Agarrá', 'la correa.'], 'Elegí largo y color. Sale a pasear esta semana.', '#D7F264', '#4A1332', 'anton', '86-golden-bandana-cobalt')),
 ]
 
 
@@ -373,11 +382,12 @@ def build():
     check()
     for p in PAGES:
         msg = '<span>Envío gratis desde $60.000</span><span>6 cuotas sin interés</span><span>Cambio de talle sin vueltas</span><span>10% en tu primera compra</span>'
-        ann = f'<div class="ann" aria-label="Avisos"><div>{msg * 4}</div></div>' if p.get('full') else ''
+        ac = p.get('ann', ('#111', '#FBEAD0'))
+        ann = f'<div class="ann" style="background:{ac[0]};color:{ac[1]}" aria-label="Avisos"><div>{msg * 4}</div></div>' if p.get('full') else ''
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=22"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=29"></head>
 <body class="{'full' if p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>

@@ -114,7 +114,7 @@ def page(title, body, desc=''):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · {esc(title)}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=22"><link rel="stylesheet" href="web/shop.css?v=2"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=29"><link rel="stylesheet" href="web/shop.css?v=3"></head>
 <body class="inner">
 {header()}
 <main>{body}</main>
@@ -140,8 +140,9 @@ def shop_page():
         items = ''.join(card(c) for c in CATALOG if k in c[6])
         secs += f'<section class="shop cat" id="{k}"><div class="hdr"><h2 class="anton">{esc(t)}</h2><p>{esc(d)}</p></div><div class="grid">{items}</div></section>'
     pal = ''.join(f'<a href="web-producto-correa-soga.html?c={esc(n)}" style="background:{h};color:{t}"><span>{esc(n)}</span></a>' for n, h, t in COLORS)
-    body = (f'<section class="top"><p class="crumb"><a data-home href="web-animada-v016.html">Inicio</a> / Tienda</p><h1 class="anton">La tienda</h1>'
-            f'<p>Todo en soga de escalada, en diez colores. Envío a todo el país y 6 cuotas sin interés.</p><nav class="chips">{chips}</nav></section>{secs}'
+    body = (f'<section class="top big"><div class="tx"><p class="crumb"><a data-home href="web-animada-v016.html">Inicio</a> / Tienda</p><h1 class="anton">La tienda</h1>'
+            f'<p>Todo en soga de escalada, en diez colores. Envío a todo el país y 6 cuotas sin interés.</p><nav class="chips">{chips}</nav></div>'
+            f'<div class="ph"><img src="images/_thumbs/04-leashes-lamp.jpg" alt="Correas de soga de colores colgadas bajo una lámpara"></div></section>{secs}'
             f'<section class="pal" id="colores"><div class="hdr"><h2 class="bagel">diez colores</h2><p>Tocá un color para ver la correa en ese color.</p></div><div class="g">{pal}</div></section>')
     write('web-tienda.html', page('Tienda', body))
 

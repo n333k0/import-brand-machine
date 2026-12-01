@@ -80,3 +80,10 @@ body.inner main{padding-top:110px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--cream);padding:14px 22px;border-radius:99px;font:500 .92rem Poppins;opacity:0;pointer-events:none;transition:opacity .2s ease-out,transform .2s ease-out;z-index:120}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast a{color:#D7F264;margin-left:6px}
 @media (max-width:860px){body.inner main{padding-top:92px}}
+/* shop banner: bigger, on the photo's own warm grey, with the leashes photo in a rounded box */
+.top.big{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5vw;align-items:center;background:#C2AFA5;color:#4A1332;margin:-110px 0 0;padding:150px 6vw 8vh;min-height:78vh;box-sizing:border-box}
+.top.big h1{font-size:clamp(4rem,12vw,10.5rem)}.top.big .crumb a,.top.big .chips a{color:#4A1332;border-color:#4A1332}
+.top.big .chips a:hover{background:#4A1332;color:#FBEAD0}
+.top.big .ph{aspect-ratio:4/5;max-height:66vh;justify-self:end;border-radius:28px;overflow:hidden}
+.top.big .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
+@media (max-width:860px){.top.big{grid-template-columns:1fr;margin-top:-92px;padding:120px 6vw 6vh}.top.big .ph{justify-self:stretch;max-height:none}}

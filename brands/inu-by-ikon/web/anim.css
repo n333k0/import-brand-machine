@@ -255,11 +255,14 @@ body.full .hero{height:calc(100svh - 34px);min-height:600px}
 
 /* on the web mockups the presentation pill shrinks to its back button and sits in the corner, so it never covers the product */
 @media (hover:hover) and (min-width:901px){
-  /* small and centred; on rollover it opens to the full pill, growing from the centre */
-  .bm-nav .bm-groups,.bm-nav .bm-step{max-width:0;opacity:0;overflow:hidden;margin-left:0;padding-left:0;
-    transition:max-width .4s cubic-bezier(.2,.8,.2,1),opacity .2s ease-out,overflow 0s;transition-behavior:allow-discrete}
-  .bm-nav:hover .bm-groups,.bm-nav:focus-within .bm-groups{max-width:1400px;opacity:1;overflow:visible;transition-delay:0s,.08s,.4s}
-  .bm-nav:hover .bm-step,.bm-nav:focus-within .bm-step{max-width:160px;opacity:1;margin-left:2px;padding-left:4px;transition-delay:0s,.08s,.4s}
+  /* small and centred, same space on both sides; on rollover it opens slowly to the full pill, growing from the centre
+     (".bm-nav .bm-bar" beats hub/nav.css, which loads later) */
+  body .bm-nav .bm-bar{gap:0}
+  body .bm-nav .bm-bar .bm-home{padding:0 16px}
+  body .bm-nav .bm-bar .bm-groups,body .bm-nav .bm-bar .bm-step{max-width:0;opacity:0;overflow:hidden;margin-left:0;padding-left:0;
+    transition:max-width .8s cubic-bezier(.65,0,.35,1),margin-left .8s cubic-bezier(.65,0,.35,1),padding-left .8s cubic-bezier(.65,0,.35,1),opacity .35s ease-out,overflow 0s;transition-behavior:allow-discrete}
+  body .bm-nav:hover .bm-bar .bm-groups,body .bm-nav:focus-within .bm-bar .bm-groups{max-width:800px;opacity:1;margin-left:4px;overflow:visible;transition-delay:0s,0s,0s,.25s,.8s;transition-duration:.8s,.8s,.8s,.5s,0s}
+  body .bm-nav:hover .bm-bar .bm-step,body .bm-nav:focus-within .bm-bar .bm-step{max-width:80px;opacity:1;margin-left:4px;padding-left:4px;transition-delay:0s,0s,0s,.25s,.8s;transition-duration:.8s,.8s,.8s,.5s,0s}
 }
 
 /* versions menu: its own colour, apart from the black footer */
@@ -295,3 +298,33 @@ body.full .hero{height:calc(100svh - 34px);min-height:600px}
 .hero.bleed.left.right .box{left:auto;right:5vw;text-align:right;max-width:52vw}
 .hero.bleed.left.right .tb{text-align:right}
 @media (max-width:760px){.hero.bleed.left.right .media{object-position:22% 50%!important}.hero.bleed.left.right .box{left:6vw;right:6vw;bottom:4vh;max-width:none}.hero.bleed.left.right .tb{font-size:10.5vw}}
+
+/* hero "box": flat colour, the clip inside a rounded box, text on the left (v19) */
+.hero.boxh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5vw;padding:120px 6vw 6vh;box-sizing:border-box}
+.hero.boxh h1{font-size:min(10vw,19vh);line-height:.86;margin:0 0 .32em}
+.hero.boxh p{font:500 1.1rem/1.45 Poppins;max-width:34ch;margin:0 0 1.4em}
+.hero.boxh .btn{background:var(--fg);color:#FBEAD0}
+.hero.boxh .bx{height:100%;max-height:76vh;aspect-ratio:3/4;border-radius:32px;overflow:hidden;background:#70D0F8}
+.hero.boxh .bx video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.hero.boxh{grid-template-columns:1fr;height:auto;min-height:0;padding:110px 6vw 6vh;gap:4vh;text-align:center}.hero.boxh h1{font-size:17vw}
+  .hero.boxh p{margin-left:auto;margin-right:auto}.hero.boxh .bx{height:auto;width:72vw;margin:0 auto}}
+/* product by product: full width and bigger */
+.each{padding:14vh 4vw}.each .l{max-width:none;gap:16px}
+.each a{grid-template-columns:220px 1fr auto;gap:32px;padding:14px 34px 14px 14px;border-radius:24px}
+.each img{width:220px;height:160px;border-radius:16px}.each b{font-size:1.7rem;line-height:1.2}.each span{font-size:1.05rem}.each em{font-size:1.4rem}
+.each h2{font-size:clamp(3rem,8vw,7rem)}
+@media (max-width:760px){.each a{grid-template-columns:110px 1fr;gap:16px;padding:10px}.each img{width:110px;height:90px}.each b{font-size:1.15rem}.each em{font-size:1rem}}
+/* closing with a title twice as big (v19) */
+.end.side.big{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.end.side.big h2{font-size:min(13vw,25vh)}
+@media (max-width:760px){.end.side.big{grid-template-columns:1fr}.end.side.big h2{font-size:20vw}}
+/* capota baja (v17): title, line and button as one block in the middle of the screen */
+.hero.bleed.mid.cap .tb{font-size:min(6.6vw,12vh)}
+.hero.bleed.mid.cap .box p{max-width:36ch;margin-left:auto;margin-right:auto}
+.end.side.big h2{font-size:min(12.2vw,24vh)}
+/* clip hero in a rounded box (v19): title either side, box in the middle, flat colour around */
+.hero.cbox .vw{top:50%;bottom:auto;height:58vh;aspect-ratio:3/4;transform:translate(-50%,-56%);border-radius:32px;-webkit-mask-image:none;mask-image:none;background:#70D0F8}
+.hero.cbox .vw video{top:-4.1%;height:108.2%}
+.hero.cbox .foot .btn{background:var(--fg);color:#FBEAD0}
+@media (max-width:760px){.hero.cbox .vw{height:auto;width:72vw;top:auto;bottom:22svh;transform:translateX(-50%)}}
+@media (max-width:760px){.hero.cbox .t2{font-size:15vw}}
