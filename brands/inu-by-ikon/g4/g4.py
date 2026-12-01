@@ -1,0 +1,360 @@
+"""INU by ikon · Gráfica v4 component library (Python → static HTML).
+Used by g4/build_g4.py. Every function returns an HTML string for one piece (.art).
+Sizes are in cqw of the piece, so a piece looks the same at any width.
+Big type lines carry data-fit="<percent of width>"; g4/fit.js sizes them after fonts load.
+"""
+import json, math, os, html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BRAND = os.path.dirname(HERE)
+CUTS = json.load(open(os.path.join(BRAND, 'cutouts', 'cutouts.json')))
+PRE = ''  # path prefix from the page to brands/inu-by-ikon/, set by the page builder
+
+
+def src_of(k):
+    for p in (f'images/_thumbs/{k}.jpg', f'fotos-v3/_thumbs/{k}.jpg', f'zoom/{k}.jpg'):
+        if os.path.exists(os.path.join(BRAND, p)):
+            return p
+    raise KeyError(k)
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+# ---------- palettes (dissonant pairs from the references) ----------
+P = {
+    'company': dict(bg='#ECEAE6', ink='#111', acc='#E1001A'),
+    'awaw': dict(bg='#FBEAD0', ink='#FF3EA5', acc='#FF3EA5'),
+    'awaw-green': dict(bg='#0E9F57', ink='#FBEAD0', acc='#FF3EA5'),
+    'awaw-pink': dict(bg='#FF3EA5', ink='#FBEAD0', acc='#0E9F57'),
+    'bow-lime': dict(bg='#A6C83A', ink='#F3EBD3', acc='#2F5E2E'),
+    'bow-green': dict(bg='#4E8F55', ink='#F3EBD3', acc='#D2468F'),
+    'bow-cream': dict(bg='#F1E9D2', ink='#D2468F', acc='#2F5E2E'),
+    'fl-sky': dict(bg='#A9E3F5', ink='#6B3A2E', acc='#F47FB5'),
+    'fl-yellow': dict(bg='#FFF04D', ink='#6B3A2E', acc='#F47FB5'),
+    'fl-brown': dict(bg='#6B3A2E', ink='#FFF04D', acc='#F47FB5'),
+    'fl-pink': dict(bg='#F9A8CF', ink='#6B3A2E', acc='#FFF04D'),
+    'pet': dict(bg='#FF8FC0', ink='#111', acc='#FFD43B'),
+    'pet-cobalt': dict(bg='#1F3FD1', ink='#FFF04D', acc='#FF8FC0'),
+    'pet-lime': dict(bg='#D7F264', ink='#111', acc='#FF3EA5'),
+    'paw': dict(bg='#FDEFC7', ink='#4A0E0E', acc='#F7B526'),
+    'paw-pink': dict(bg='#F79BC0', ink='#4A0E0E', acc='#F7B526'),
+    'red-cream': dict(bg='#C10715', ink='#FBEAD0', acc='#FBEAD0'),
+    'cobalt-pink': dict(bg='#07399C', ink='#FF8FC0', acc='#FF8FC0'),
+    'plum-lime': dict(bg='#4A1332', ink='#D7F264', acc='#D7F264'),
+    'tan-lilac': dict(bg='#FC6A21', ink='#C3A6E6', acc='#4A1332'),
+}
+
+
+def style(p, extra=''):
+    c = P[p]
+    return f'--bg:{c["bg"]};--ink:{c["ink"]};--acc:{c["acc"]};{extra}'
+
+
+# ---------- shared bits ----------
+def lockup(color=None, size=6, pos='', stack=False, cls=''):
+    st = f'font-size:{size}cqw;{pos}' + (f'color:{color};' if color else '')
+    k = ' stack' if stack else ''
+    return (f'<span class="lk{k} {cls}" style="{st}" aria-label="INU by ikon"><span class="inu">INU</span>'
+            f'<span class="lk-by"><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></span>')
+
+
+def cut(k, left, bottom=None, width=60, top=None, extra='', cls='', height=None):
+    if height is not None:
+        width = height * CUTS[k]['w'] / CUTS[k]['h']
+        if left == 'c':
+            left = round((100 - width) / 2, 2)
+    v = f'left:{left}cqw;width:{width}cqw;'
+    v += f'top:{top}cqw;' if top is not None else f'bottom:{bottom if bottom is not None else 0}cqw;'
+    return (f'<div class="cut {cls}" style="{v}{extra}"><img src="{PRE}cutouts/{k}.webp" alt="" loading="lazy" '
+            f'width="{CUTS[k]["w"]}" height="{CUTS[k]["h"]}"></div>')
+
+
+def big(lines, cls='g-cond', top=None, bottom=None, fit=94, color=None, extra='', align='center', gap=0, uniform=False, maxs=None):
+    pos = (f'top:{top}cqw;' if top is not None else '') + (f'bottom:{bottom}cqw;' if bottom is not None else '')
+    col = f'color:{color};' if color else ''
+    mx = f' data-max="{maxs}"' if maxs else ''
+    inner = ''.join(f'<span data-fit="{fit}"{mx} style="margin-bottom:{gap}cqw">{esc(l)}</span>' for l in lines)
+    u = ' data-uniform' if uniform else ''
+    return f'<div class="big {cls}"{u} style="{pos}{col}text-align:{align};{extra}">{inner}</div>'
+
+
+PAW = ('<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="66" rx="22" ry="18"/>'
+       '<ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/>'
+       '<ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></svg>')
+KNOT = ('<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true">'
+        '<path d="M14 64c10-30 36-34 44-14s-8 34-22 22 6-44 30-40 26 30 20 44"/></svg>')
+_badge_n = [0]
+
+
+def badge(text='INU BY IKON · SOGA DE ESCALADA · BUENOS AIRES · ', bc='#FF3EA5', bt='#FBEAD0',
+          size=24, pos='left:6cqw;bottom:8cqw;', core='paw'):
+    _badge_n[0] += 1
+    i = f'bdg{_badge_n[0]}'
+    ico = PAW if core == 'paw' else KNOT
+    return (f'<div class="badge" style="--bc:{bc};--bt:{bt};width:{size}cqw;{pos}" aria-label="{esc(text.strip(" ·"))}">'
+            f'<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="{i}" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>'
+            f'<text><textPath href="#{i}">{esc(text * 2)[:120]}</textPath></text></svg><span class="core">{ico}</span></div>')
+
+
+def star(pts=12, inner=.62):
+    s = []
+    for j in range(pts * 2):
+        r = 50 if j % 2 == 0 else 50 * inner
+        a = math.pi * j / pts - math.pi / 2
+        s.append(f'{50 + r * math.cos(a):.1f},{50 + r * math.sin(a):.1f}')
+    return f'<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="{" ".join(s)}" fill="currentColor"/></svg>'
+
+
+def cloud(n=9, amp=.1, rx=48, ry=46, seed=0):
+    """scalloped blob as an SVG path in a 0..100 box"""
+    pts = []
+    for j in range(180):
+        t = 2 * math.pi * j / 180
+        r = 1 + amp * abs(math.cos(n * t / 2 + seed))
+        pts.append((50 + rx * r * math.cos(t) / (1 + amp), 50 + ry * r * math.sin(t) / (1 + amp)))
+    return 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + 'Z'
+
+
+def blobshape(color, w, h, pos, text='', tcls='g-cond', tsize=8, tcolor='#6B3A2E', kind='cloud', seed=0):
+    if kind == 'pill':
+        sh = '<rect x="1" y="1" width="98" height="98" rx="49" ry="49"/>'
+    elif kind == 'ellipse':
+        sh = '<ellipse cx="50" cy="50" rx="49" ry="49"/>'
+    else:
+        sh = f'<path d="{cloud(seed=seed)}"/>'
+    return (f'<div class="blob" style="width:{w}cqw;height:{h}cqw;{pos}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" '
+            f'fill="{color}" aria-hidden="true">{sh}</svg><b class="{tcls}" style="font-size:{tsize}cqw;color:{tcolor}">{esc(text)}</b></div>')
+
+
+DOODLES = {
+    'collar': '<ellipse cx="50" cy="38" rx="34" ry="13"/><path d="M16 38v8c0 7 15 13 34 13s34-6 34-13v-8"/><path d="M50 59v8"/><circle cx="50" cy="76" r="9"/><path d="M46 76h8"/>',
+    'hydrant': '<path d="M34 88h32M38 88V40h24v48M34 40h32M40 40c0-12 4-18 10-18s10 6 10 18M50 22v-6M38 56h-8v12h8M62 56h8v12h-8"/><circle cx="50" cy="62" r="5"/>',
+    'bone': '<path d="M30 58 58 30M24 54a8 8 0 1 1 8-12 8 8 0 1 1 12 8M62 34a8 8 0 1 1 12 8 8 8 0 1 1-8 12M40 74 74 40"/>',
+    'ball': '<circle cx="50" cy="50" r="30"/><path d="M24 36c14 6 14 22 0 28M76 36c-14 6-14 22 0 28"/>',
+    'lamp': '<path d="M50 6v30M38 36h24l12 24H26z"/><path d="M44 66a6 6 0 0 0 12 0"/>',
+    'leash': '<path d="M20 20c30 0 40 20 30 34s-26 8-20-6 34-12 42 8 0 30-14 36"/><path d="M56 92l6-10 6 4-6 10z"/>',
+    'bowl': '<path d="M18 52h64l-8 24H26z"/><path d="M34 52c0-6 6-10 16-10s16 4 16 10"/>',
+    'heart': '<path d="M50 80S18 60 18 38a16 16 0 0 1 32-6 16 16 0 0 1 32 6c0 22-32 42-32 42z"/>',
+}
+
+
+def doodle(name, size=20, pos='', color='currentColor', rot=0):
+    return (f'<svg class="doodle" viewBox="0 0 100 100" style="width:{size}cqw;height:{size}cqw;{pos}color:{color};'
+            f'transform:rotate({rot}deg)" aria-hidden="true">{DOODLES[name]}</svg>')
+
+
+def art(inner, pal, ratio='', cls='', label='', extra=''):
+    r = f' {ratio}' if ratio else ''
+    return f'<div class="art{r} {cls}" style="{style(pal, extra)}" role="img" aria-label="{esc(label)}">{inner}</div>'
+
+
+def story_top(bars=3, on=1, color='#fff', who='ikonlamps', t='2 h'):
+    b = ''.join(f'<i class="{"on" if j < on else ""}"></i>' for j in range(bars))
+    return (f'<div class="sc-top" style="color:{color}"><div class="sc-bars">{b}</div>'
+            f'<div class="sc-who"><img src="{PRE}logo/ikon-ig-avatar.jpg" alt="">{who} <em>{t}</em></div></div>')
+
+
+# ---------- recipe 1 · type behind the dog (Good Company) ----------
+def company(k, lines, pal='company', ratio='r916', corners=None, side=None, mid=None, ch=118, cx='c',
+            top=12, label='', fit=90, color=None, lk=True, lkcolor=None, align='left'):
+    corners = corners or ['Paseo comunitario', 'Gente · perros · onda', 'Más que una vuelta', 'Nuevos amigos, colas de verdad']
+    mc = ''.join(f'<div class="mc {c}">{esc(t)}</div>' for c, t in zip(['tl', 'tr'], corners))
+    s = big(lines, top=top, fit=fit, color=color or 'var(--acc)', uniform=True, align=align, extra='left:5cqw;right:5cqw')
+    sd = f'<div class="side" style="right:5cqw;top:{top + 1}cqw;font-size:4.4cqw">{"<br>".join(esc(x) for x in side)}</div>' if side else ''
+    md = f'<div class="mid" style="bottom:30cqw">{esc(mid[0])}<small>{esc(mid[1])}</small></div>' if mid else ''
+    l = lockup(lkcolor or 'var(--acc)', 3.4, 'left:50%;transform:translateX(-50%);top:4.6cqw;') if lk else ''
+    return art(mc + s + sd + cut(k, cx, 0, height=ch) + md + l, pal, ratio, label=label or ' '.join(lines))
+
+
+# ---------- recipe 2 · funny zoom on cream + round badge (awaw) ----------
+def awaw(k, word, pal='awaw', ratio='r43', ch=58, cutx='c', top=4, badge_pos='left:6cqw;bottom:8cqw;',
+         bc=None, bt=None, label='', lkpos='right:5cqw;bottom:5cqw;', fit=92, size_badge=20):
+    c = P[pal]
+    s = big([word], cls='g-round', top=top, fit=fit, color='var(--ink)', maxs=48)
+    b = badge(bc=bc or c['acc'], bt=bt or c['bg'], size=size_badge, pos=badge_pos)
+    return art(s + cut(k, cutx, 0, height=ch) + b + lockup('var(--ink)', 3.6, lkpos), pal, ratio, label=label or word)
+
+
+# ---------- recipe 3 · card trio pieces ----------
+def card_text(k, lead, it, pal='awaw-pink', ch=78, cutx='c'):
+    c = P[pal]
+    t = (f'<div class="g-light" style="position:absolute;left:8cqw;top:10cqw;right:30cqw;z-index:3;font-size:9cqw;color:{c["ink"]}">'
+         f'<span style="display:block;font-size:9cqw;margin-bottom:2cqw">↘</span>{esc(lead)}<br><i>{esc(it)}</i></div>')
+    b = badge(bc=c['ink'], bt=c['bg'], size=24, pos='right:5cqw;top:5cqw;')
+    return art(t + b + cut(k, cutx, 0, height=ch), pal, 'r34 round', label=f'{lead} {it}')
+
+
+def card_word(k, word, pal='awaw-green', ch=92, cutx='c', top=12):
+    c = P[pal]
+    s = big([word], cls='g-round', top=top, fit=112, color=c['ink'])
+    b = badge(bc=c['acc'], bt=c['ink'], size=17, pos='right:8cqw;bottom:18cqw;')
+    return art(s + cut(k, cutx, 0, height=ch) + b, pal, 'r34 round', label=word)
+
+
+def card_badges(k, word, pal='awaw-pink', ch=70, cutx='c'):
+    c = P[pal]
+    s = big([word], cls='g-round', top=46, fit=112, color=c['ink'])
+    bs = (badge(bc=c['ink'], bt=c['acc'], size=34, pos='left:33cqw;top:9cqw;') +
+          badge(bc=c['ink'], bt=c['acc'], size=17, pos='left:-5cqw;top:6cqw;') +
+          badge(bc=c['ink'], bt=c['acc'], size=17, pos='right:-5cqw;top:-4cqw;') +
+          badge(bc=c['ink'], bt=c['acc'], size=15, pos='right:-3cqw;bottom:-3cqw;'))
+    return art(s + bs + cut(k, cutx, 0, height=ch), pal, 'r34 round', label=word)
+
+
+# ---------- recipe 4 · story trio pieces (Bow Wow) ----------
+def st_type(lines, pal='bow-lime', dood='collar', dpos='left:10cqw;top:24cqw;', lk=True, rot=-12, fit=84, top=40):
+    c = P[pal]
+    s = big(lines, cls='g-cond', top=top, fit=fit, color=c['ink'], uniform=True)
+    l = lockup(c['acc'], 7, 'left:50%;transform:translateX(-50%);bottom:9cqw;') if lk else ''
+    return art(story_top(color=c['ink']) + doodle(dood, 22, 'position:absolute;' + dpos, c['acc'], rot) + s + l,
+               pal, 'r916 round', label=' '.join(lines))
+
+
+def st_photo(k, pal='bow-green', lk=True, word=None):
+    src = src_of(k)
+    c = P[pal]
+    l = lockup('#fff', 8.5, 'left:50%;transform:translateX(-50%);bottom:30cqw;', cls='') if lk else ''
+    w = big([word], cls='g-cond', top=30, fit=92, color=c['ink']) if word else ''
+    if word:
+        w = big([word], cls='g-round', top=26, fit=96, color=c['ink'], maxs=60)
+        lk = lockup(c['ink'], 6, 'left:50%;transform:translateX(-50%);bottom:8cqw;')
+        return art(story_top(color=c['ink']) + w + cut(k, 'c', 0, height=118) + lk, pal, 'r916 round', label=word)
+    return art(story_top(color='#fff', on=2) + f'<img class="ph" src="{PRE}{src}" alt="" loading="lazy">' +
+               f'<div data-logo-host style="position:absolute;inset:0;z-index:4">{l}</div>', pal, 'r916 round', label='foto')
+
+
+def st_stamp(lines, pal='bow-cream', dood='hydrant', fit=84):
+    c = P[pal]
+    s = big(lines, cls='g-cond', top=36, fit=fit, color=c['ink'], uniform=True)
+    b = badge(bc='transparent', bt=c['acc'], size=26, pos='right:6cqw;top:17cqw;', core='knot')
+    return art(story_top(color=c['acc'], on=3) + b + s + doodle(dood, 24, 'position:absolute;left:8cqw;bottom:10cqw;', c['acc'], 0),
+               pal, 'r916 round', label=' '.join(lines))
+
+
+# ---------- recipe 5 · blob mask with the dog breaking out (Petiscos) ----------
+BLOBS = {
+    'oval': 'M0.5,0.02 C0.82,0.02 1,0.25 0.98,0.52 C0.96,0.8 0.75,0.99 0.47,0.98 C0.2,0.97 0.01,0.78 0.02,0.5 C0.03,0.22 0.2,0.02 0.5,0.02Z',
+    'bean': 'M0.3,0.05 C0.55,-0.02 0.95,0.1 0.97,0.45 C0.99,0.8 0.7,0.98 0.45,0.95 C0.2,0.92 0.02,0.75 0.04,0.48 C0.06,0.25 0.12,0.1 0.3,0.05Z',
+    'rock': 'M0.12,0.18 C0.3,0.0 0.75,0.02 0.92,0.2 C1.02,0.36 0.98,0.7 0.85,0.86 C0.68,1.0 0.3,1.0 0.12,0.84 C-0.02,0.7 -0.02,0.32 0.12,0.18Z',
+    'squircle': 'M0.5,0 C0.92,0 1,0.08 1,0.5 C1,0.92 0.92,1 0.5,1 C0.08,1 0,0.92 0,0.5 C0,0.08 0.08,0 0.5,0Z',
+}
+
+
+def blob_defs():
+    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+            ''.join(f'<clipPath id="g4-{k}" clipPathUnits="objectBoundingBox"><path d="{d}"/></clipPath>' for k, d in BLOBS.items()) +
+            '</defs></svg>')
+
+
+def popout(k, L, T, W, shape='oval', shift=(0, 0), scale_h=1.0):
+    """original photo clipped to a blob + the cut-out dog on top, aligned, so the head breaks out of the shape.
+    The blob window is the photo box shifted by `shift` (cqw) and squashed vertically by scale_h."""
+    m = CUTS[k]
+    H = W * m['H'] / m['W']
+    x0, y0, x1, y1 = m['bb']
+    sx, sy = shift
+    bh = H * scale_h
+    clip = (f'<div class="blobwrap" style="left:{L + sx}cqw;top:{T + sy + (H - bh)}cqw;width:{W}cqw;height:{bh}cqw;'
+            f'clip-path:url(#g4-{shape});-webkit-clip-path:url(#g4-{shape})">'
+            f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="left:{-sx}cqw;top:{-(sy + (H - bh))}cqw;'
+            f'width:{W}cqw;height:{H}cqw;inset:auto"></div>')
+    co = cut(k, L + x0 / m['W'] * W, None, (x1 - x0) / m['W'] * W, top=T + y0 / m['H'] * H)
+    return clip + co
+
+
+def petiscos(k, top_lines, bot_lines, pal='pet', rep='qualidade que seu pet ama!', W=78, L=11, T=17, shape='oval',
+             shift=(3, 10), scale_h=.72, ratio='', label=''):
+    c = P[pal]
+    t = big(top_lines, cls='g-heavy', top=7, fit=80, color=c['ink'], uniform=True)
+    b = big(bot_lines, cls='g-heavy', bottom=8, fit=80, color=c['ink'], extra='z-index:3', uniform=True)
+    r1 = f'<div class="rep" style="top:2.4cqw;color:{c["ink"]}"><span>{esc(rep)}</span><span>{esc(rep)}</span></div>'
+    r2 = f'<div class="rep" style="bottom:2.4cqw;color:{c["ink"]}"><span>{esc(rep)}</span><span>{esc(rep)}</span></div>'
+    s1 = f'<div class="star" style="--sc:{c["acc"]};width:20cqw;height:20cqw;right:2cqw;top:12cqw">{star()}</div>'
+    s2 = f'<div class="star" style="--sc:{c["acc"]};width:16cqw;height:16cqw;left:3cqw;top:44cqw">{star(10, .55)}</div>'
+    s3 = f'<div class="star" style="--sc:{c["acc"]};width:22cqw;height:22cqw;left:-5cqw;bottom:14cqw">{star(12, .6)}</div>'
+    return art(r1 + r2 + t + popout(k, L, T, W, shape, shift, scale_h) + b + s1 + s2 + s3 +
+               lockup(c['ink'], 3.4, 'right:5cqw;top:43cqw;'), pal, ratio, label=label or ' '.join(top_lines + bot_lines))
+
+
+# ---------- recipe 6 · type walls, blobs, loops (Fluffy) ----------
+def fl_wall(word, label_text, small, pal='fl-pink', rows=11):
+    c = P[pal]
+    w = '<div class="wall g-cond" style="color:{0}">{1}</div>'.format(
+        c['bg'] if False else '#FF4FA0', ''.join(f'<span style="font-size:9.6cqw">{esc((word + " ") * 3)}</span>' for _ in range(rows)))
+    b = blobshape('#FFF04D', 46, 30, 'left:27cqw;top:35cqw;', label_text, 'g-cond', 8, '#6B3A2E', seed=.4)
+    s = blobshape('#6B3A2E', 40, 12, 'left:50cqw;top:58cqw;padding:0 3cqw', small, 'g-light', 2.4, '#FFF04D', kind='pill')
+    return art(w + b + s, 'fl-sky', label=word, extra='--bg:#A9E3F5')
+
+
+def fl_stack(a, amp, b, pal='fl-sky'):
+    c = P[pal]
+    x = (blobshape('#FFF04D', 84, 30, 'left:8cqw;top:9cqw;', a, 'g-cond', 9.5, c['ink'], seed=0) +
+         blobshape('#F47FB5', 74, 26, 'left:14cqw;top:38cqw;', b, 'g-cond', 9.5, c['ink'], kind='ellipse') +
+         blobshape('#A9E3F5', 13, 13, 'left:44cqw;top:31cqw;z-index:3', amp, 'g-cond', 7, c['ink'], kind='ellipse') +
+         f'<div style="position:absolute;left:10cqw;right:10cqw;top:66cqw;height:24cqw;border-radius:3cqw;background:#6B3A2E;'
+         f'background-image:radial-gradient(#F9A8CF 18%,transparent 20%);background-size:3cqw 3cqw;display:grid;place-items:center" '
+         f'class="g-cond"><span style="color:#FFF04D;font-size:9cqw">LA SOGA</span></div>' +
+         lockup(c['ink'], 3, 'left:5cqw;bottom:3.4cqw;'))
+    return art(x, pal, label=f'{a} {amp} {b}', extra='--bg:#A9E3F5')
+
+
+def fl_question(lines, foot, pal='fl-brown'):
+    c = P[pal]
+    t = big(lines, cls='g-cond', top=16, fit=74, color=c['ink'], uniform=True)
+    q = f'<div class="g-cond" style="position:absolute;left:0;right:0;top:66cqw;text-align:center;font-size:30cqw;color:{c["acc"]}">?</div>'
+    f = f'<p style="position:absolute;left:20cqw;right:20cqw;bottom:9cqw;text-align:center;font:400 2.8cqw/1.35 Poppins;color:{c["ink"]}">{esc(foot)}</p>'
+    return art(t + q + f + lockup(c['ink'], 3, 'left:5cqw;top:4cqw;'), pal, label=' '.join(lines))
+
+
+LOOP = ('<svg class="dash" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M8 30 C30 20 40 50 28 62 '
+        'S10 40 30 38 S70 60 58 80 S40 96 60 100 S90 90 94 118" fill="none" stroke="{0}" stroke-width=".9" stroke-dasharray="3 2.2"/></svg>')
+
+
+def fl_split(top, bottom, bubble1, bubble2, pal='fl-yellow'):
+    c = P[pal]
+    t = f'<div class="g-cond" style="position:absolute;left:6cqw;top:6cqw;z-index:2;font-size:30cqw;line-height:.84;color:{c["ink"]}">{"<br>".join(esc(x) for x in top)}</div>'
+    b = f'<div class="g-cond" style="position:absolute;right:6cqw;bottom:6cqw;z-index:2;text-align:right;font-size:30cqw;line-height:.84;color:{c["ink"]}">{"<br>".join(esc(x) for x in bottom)}</div>'
+    return art(LOOP.format(c['acc']) + t + b +
+               blobshape('#A9E3F5', 30, 20, 'right:8cqw;top:12cqw;', bubble1, 'g-light', 2.5, c['ink'], kind='ellipse') +
+               blobshape(c['acc'], 34, 22, 'left:8cqw;bottom:32cqw;', bubble2, 'g-light', 2.5, c['ink'], kind='ellipse'),
+               pal, label=' '.join(top + bottom))
+
+
+def photo_tile(k, pal='fl-sky', pos='50% 40%', zoom=1.0):
+    return art(f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos};transform:scale({zoom})">',
+               pal, label='foto')
+
+
+# ---------- recipe 7 · stories with a diagonal colour cut (pawhome) ----------
+def paw_cut(k, lines, cta, pal='paw-pink', pos='50% 30%'):
+    c = P[pal]
+    panel = (f'<div style="position:absolute;left:0;right:0;bottom:0;height:52%;z-index:2;background:{c["bg"]};'
+             f'clip-path:polygon(0 18%,48% 0,100% 22%,100% 100%,0 100%)"></div>')
+    t = big(lines, cls='g-cond', bottom=24, fit=78, color=c['ink'], extra='z-index:3')
+    return art(story_top(color='#fff') + f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos}">' +
+               panel + t + f'<span class="cta out" style="bottom:10cqw;color:{c["ink"]}">{esc(cta)}</span>', pal, 'r916 round',
+               label=' '.join(lines))
+
+
+def paw_over(k, lines, small, pal='paw', pos='50% 35%', color='#F7B526'):
+    sh = 'z-index:3;text-shadow:0 .4cqw 2.4cqw rgba(0,0,0,.35)'
+    t = big(lines[:2], cls='g-cond', top=86, fit=62, color=color, extra=sh, uniform=True)
+    m = f'<div style="position:absolute;left:0;right:0;top:122cqw;z-index:3;text-align:center;font:600 8cqw/1 Poppins;color:{color};text-shadow:0 .4cqw 2.4cqw rgba(0,0,0,.35)">{esc(small)}</div>'
+    t2 = big(lines[2:], cls='g-cond', top=131, fit=62, color=color, extra=sh, uniform=True)
+    return art(story_top(color='#fff') + f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos}">' +
+               t + m + t2, pal, 'r916 round', label=' '.join(lines))
+
+
+def paw_photo_cta(k, line, cta, pal='paw', pos='50% 40%'):
+    c = P[pal]
+    t = f'<div style="position:absolute;left:0;right:0;bottom:24cqw;z-index:3;text-align:center;font:500 4.6cqw/1.2 Poppins;color:{c["ink"]}">{esc(line)}</div>'
+    grad = '<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 55%,rgba(253,239,199,.95) 82%)"></div>'
+    return art(story_top(color='#fff') + f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos}">' + grad + t +
+               f'<span class="cta fill" style="bottom:10cqw;--cb:{c["bg"]};--ct:{c["ink"]};border:.4cqw solid {c["ink"]}">{esc(cta)}</span>',
+               pal, 'r916 round', label=line)
+
+
+def board(pieces, color, cls=''):
+    return f'<div class="board {cls}" style="--fb:{color}">{"".join(pieces)}</div>'

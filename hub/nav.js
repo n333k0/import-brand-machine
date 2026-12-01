@@ -202,7 +202,7 @@
     }
 
     // "Logo: sí / no" on pages that put the lockup over photos
-    if (document.querySelector('[data-logo-overlay], .tile .lock, figure > .lock, .bs-photo .lock, .tile.ph .lk, .ph .lk')) load('script', { src: ROOT + 'hub/logo-toggle.js' });
+    if (document.querySelector('[data-logo-overlay], .tile .lock, figure > .lock, .bs-photo .lock, .tile.ph .lk, .ph .lk')) { load('script', { src: ROOT + 'hub/logo-toggle.js' }); load('script', { src: ROOT + 'hub/logo-contrast.js' }); }
     if (document.querySelector('.lock .ik, .lk .ik, .lock u, [data-ikon]')) load('script', { src: ROOT + 'hub/ikon-inline.js' });
 
     // keyboard and outside clicks

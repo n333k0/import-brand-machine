@@ -1,0 +1,356 @@
+"""Builds the Gráfica v4 pages for INU by ikon from g4/g4.py.
+Run: python3 brands/inu-by-ikon/g4/build_g4.py   (writes the pages into brands/inu-by-ikon/)
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import g4
+from g4 import *  # noqa
+
+BRAND = g4.BRAND
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bagel+Fat+One&'
+         'family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">')
+
+PAGE_CSS = """
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F3F3F5;color:#111;font-family:Poppins,system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+h1,h2,h3,p{margin:0}a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.pg-top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:.8rem;gap:16px}
+.pg-top .v{opacity:.6}
+.intro{padding:clamp(28px,6vw,80px) 0 clamp(24px,4vw,48px);display:grid;gap:18px;max-width:880px}
+.intro h1{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(3rem,9vw,7.5rem);line-height:.86;letter-spacing:-.005em}
+.intro p{font-size:1.02rem;max-width:64ch;color:#333}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{font-size:.75rem;text-decoration:none;border:1px solid #111;border-radius:99px;padding:.35em .9em}
+.sec{padding:clamp(36px,6vw,80px) 0;border-top:1px solid #ddd}
+.sec-h{display:grid;gap:8px;margin-bottom:28px;max-width:760px}
+.sec-h .n{font:600 .75rem/1 Poppins;letter-spacing:.08em;text-transform:uppercase;color:#777}
+.sec-h h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(2rem,5vw,3.6rem);line-height:.9}
+.sec-h p{color:#444;max-width:62ch}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));align-items:start}
+@media (max-width:900px){.grid{--c:2!important}}
+@media (max-width:560px){.grid{--c:1!important}}
+.cap{font-size:.78rem;color:#555;margin-top:8px}
+.cap b{color:#111}
+footer{padding:48px 0 120px;font-size:.8rem;color:#666}
+"""
+
+
+def page(fname, title, h1, lead, body, chips=()):
+    g4.PRE = ''
+    ch = ''.join(f'<a href="{h}">{t}</a>' for t, h in chips)
+    doc = f"""<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INU by ikon · {title}</title><meta name="robots" content="noindex">{FONTS}
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="g4/g4.css"><style>{PAGE_CSS}</style></head>
+<body>{blob_defs()}<div class="wrap"><div class="pg-top">{lockup('#111', 1.6, 'position:static;font-size:1.6rem')}<span class="v">{title}</span></div>
+<header class="intro"><h1>{h1}</h1><p>{lead}</p><div class="chips">{ch}</div></header>
+{body}
+<footer>Borradores para presentar · diciembre 2026. Las fotos son generadas con IA; los perros recortados en la compu con el recorte de macOS. Tipografía, colores y logo en código, con el archivo real de ikon.</footer></div>
+<script src="g4/fit.js" defer></script><script src="../../hub/nav.js" data-pos="bottom" defer></script></body></html>"""
+    open(os.path.join(BRAND, fname), 'w').write(doc)
+    print('wrote', fname, len(doc) // 1024, 'KB')
+
+
+def sec(n, h, p, inner, id_=''):
+    return (f'<section class="sec" id="{id_}"><div class="sec-h"><span class="n">{n}</span><h2>{h}</h2><p>{p}</p></div>{inner}</section>')
+
+
+def grid(items, c=3):
+    return f'<div class="grid" style="--c:{c}">' + ''.join(f'<figure style="margin:0">{a}{f"<p class=cap>{t}</p>" if t else ""}</figure>' for a, t in items) + '</div>'
+
+
+def test():
+    body = grid([
+        (company('59-byn-dalmatas-rojo', ['Linda', 'juntada'], side=['misma', 'onda,', 'paseos', 'más', 'largos'], mid=['13 / 12', 'Palermo'], ch=96), 'company'),(company('60-byn-gran-danes-cobalto', ['Salimos', 'juntos'], pal='cobalt-pink', ch=112), 'company 2'),
+        (awaw('z1-doberman-rosa', 'guau'), 'awaw'),
+        (card_text('14-frenchie-red', 'si yo fuera vos', 'me llevaba una soga'), 'card text'),
+        (card_word('z3-schnauzer-lima', 'guau'), 'card word'),
+        (card_badges('71-bull-terriers-mirror-emerald', 'guau'), 'card badges'),
+        (st_type(['donde ser', 'el mimado', 'de la clase', 'está bien']), 'story type'),
+        (st_photo('62-byn-bulldog-naranja'), 'story photo'),
+        (st_stamp(['trucos', 'nuevos', 'para perros', 'viejos', 'y nuevos']), 'story stamp'),
+        (petiscos('67-vizsla-catch-lilac', ['sogas que', 'tu perro'], ['va a', 'amar!!']), 'petiscos'),
+        (fl_wall('mitos de la soga', 'mitos', 'lo que te dijeron y no es así'), 'wall'),
+        (fl_stack('razas', '&', 'paseos'), 'stack'),
+        (fl_question(['¿por qué', 'una soga de', 'escalada?'], 'Aguanta 300 kilos, no corta la mano y se lava en el lavarropas.'), 'question'),
+        (fl_split(['pa-', 'seo'], ['lar-', 'go'], '¿cuánto camina tu perro por día?', 'la regla: una hora, en dos vueltas'), 'split'),
+        (paw_cut('80-mujer-bernes-emerald' if False else '36-color-vizsla-celeste', ['encontrá', 'tu color'], 'Armá tu kit'), 'paw cut'),
+        (paw_over('z1-doberman-rosa', ['conocé', 'a tu', 'nueva', 'soga'], 'mejor'), 'paw over'),
+    ], 3)
+    page('g4-test.html', 'test', 'test', 'test', body)
+
+
+
+import mockups as M
+
+CHIPS = [('Gráfica v4', 'grafica-v004.html'), ('Stories v2', 'stories-v002.html'), ('Feeds v3', 'feeds-v003.html'),
+         ('Brand kit v2', 'brand-kit-v002.html'), ('Contraste del logo', 'grafica-v004.html#reglas')]
+
+
+def grafica():
+    s1 = grid([
+        (company('59-byn-dalmatas-rojo', ['Linda', 'juntada'], side=['misma', 'onda,', 'paseos', 'más', 'largos'], mid=['13 / 12', 'Palermo'], ch=104), '<b>Linda juntada.</b> Paseo comunitario, blanco y negro con el collar a color.'),
+        (company('60-byn-gran-danes-cobalto', ['Salimos', 'juntos'], pal='cobalt-pink', ch=112, corners=['Sogas de escalada', 'Diez colores', 'Hechas para tironear', 'Aguantan 300 kilos']), '<b>Salimos juntos.</b> Cobalto y rosa: el par disonante.'),
+        (company('62-byn-bulldog-naranja', ['Manos', 'libres'], pal='plum-lime', ch=100, corners=['Correa cruzada', 'Manos libres', 'Para el mate', 'Para la bolsa']), '<b>Manos libres.</b> Ciruela con lima.'),
+        (company('61-byn-pug-galgo', ['Altos', 'y bajos'], pal='red-cream', ch=104, corners=['Talles S a XL', 'Del pug al galgo', 'Una soga', 'Todos los perros']), '<b>Altos y bajos.</b> Rojo con crema.'),
+        (company('37-wolfhound-yorkie-emerald', ['Paseo', 'largo'], pal='company', ch=120, corners=['Domingo', 'Plaza', 'Vuelta larga', 'Vuelta corta']), '<b>Paseo largo.</b> A color también funciona.'),
+        (company('66-saint-bernard-hat-cobalt', ['Otra', 'vuelta'], pal='tan-lilac', ch=116, corners=['Una más', 'Dale', 'La última', 'Mentira']), '<b>Otra vuelta.</b> Mandarina con lila.'),
+    ], 3)
+    s2 = grid([
+        (awaw('z1-doberman-rosa', 'guau'), '<b>guau.</b> Crema y rosa, como la referencia.'),
+        (awaw('z2-basset-cobalto', 'olééé', pal='awaw-green', bc='#FF3EA5', bt='#FBEAD0'), '<b>olééé.</b> Verde y crema.'),
+        (awaw('z3-schnauzer-lima', '¿¿y??', pal='awaw-pink', bc='#0E9F57', bt='#FBEAD0'), '<b>¿¿y??</b> Rosa y verde.'),
+        (awaw('72-boxer-closeup-plum', 'uhhh', pal='cobalt-pink', bc='#FF8FC0', bt='#07399C', ch=62), '<b>uhhh.</b> Cobalto y rosa.'),
+    ], 2)
+    s3 = (board([card_text('14-frenchie-red', 'si yo fuera vos', 'me llevaba una soga'), card_word('z3-schnauzer-lima', 'guau'),
+                 card_badges('71-bull-terriers-mirror-emerald', 'guau')], '#FBEAD0') + '<div style="height:18px"></div>' +
+          board([card_text('33-pug-pink', 'si salís,', 'salí lindo', pal='awaw-green'), card_word('z1-doberman-rosa', 'ey!', pal='cobalt-pink'),
+                 card_badges('32-three-dachshunds-lilac', 'olé', pal='tan-lilac')], '#D7F264'))
+    s4 = board([st_type(['donde ser', 'el mimado', 'de la clase', 'está bien']), st_photo('62-byn-bulldog-naranja'),
+                st_stamp(['trucos nuevos', 'para perros', 'viejos', 'y nuevos'])], '#E6489A', 'stagger')
+    s5 = grid([
+        (petiscos('67-vizsla-catch-lilac', ['sogas que', 'tu perro'], ['va a', 'amar!!'], rep='soga de escalada para perros'), '<b>Petiscos.</b> El perro se sale de la forma.'),
+        (petiscos('72-boxer-closeup-plum', ['¿quién', 'tironea?'], ['ni', 'idea!!'], pal='pet-cobalt', W=78, L=11, T=18, shape='bean', shift=(2, 14), scale_h=.7, rep='hecha para tironear'), '<b>Cobalto con amarillo.</b>'),
+        (petiscos('36-shiba-highfive-plum', ['chocala,', 'salimos'], ['en', '5 min!!'], pal='pet-lime', W=74, L=13, T=20, shape='rock', shift=(0, 14), scale_h=.7, rep='la soga que choca los cinco'), '<b>Lima con rosa.</b>'),
+    ], 3)
+    s6 = grid([
+        (fl_wall('mitos de la soga', 'mitos', 'lo que te dijeron y no es así'), ''),
+        (photo_tile('z2-basset-cobalto', pos='50% 30%', zoom=1.25), ''),
+        (fl_stack('razas', '&', 'paseos'), ''),
+        (fl_question(['¿por qué', 'una soga de', 'escalada?'], 'Es la misma cuerda que se usa para escalar: no se corta, no lastima la mano y se lava.'), ''),
+        (photo_tile('59-byn-dalmatas-rojo', pos='50% 20%'), ''),
+        (fl_split(['pa-', 'seo'], ['lar-', 'go'], '¿cuánto camina tu perro por día?', 'dos vueltas, una larga'), ''),
+    ], 3)
+    s7 = board([paw_photo_cta('80-mujer-bernes-emerald' if False else '36-color-vizsla-celeste', 'Dale a tu perro una soga nueva', 'Armá tu kit'),
+                paw_over('z1-doberman-rosa', ['conocé', 'a tu', 'nueva', 'soga'], 'mejor'),
+                paw_cut('35-samoyed-tangled-sky', ['encontrá', 'tu color'], 'Elegí tu barrio', pos='50% 25%')], '#FDEFC7', 'stagger')
+    pal = ''.join(f'<div style="flex:1;min-width:120px;border-radius:12px;overflow:hidden"><div style="height:70px;background:{P[k]["bg"]}"></div>'
+                  f'<div style="height:34px;background:{P[k]["ink"]}"></div><p class="cap" style="padding:0 4px">{k}</p></div>'
+                  for k in ['company', 'awaw', 'awaw-green', 'bow-lime', 'fl-sky', 'fl-brown', 'pet', 'pet-cobalt', 'paw-pink', 'cobalt-pink', 'plum-lime', 'tan-lilac'])
+    rules = ('<div class="grid" style="--c:3">'
+             '<div><h3 style="font-family:Anton;font-weight:400;text-transform:uppercase;font-size:1.6rem">Sin cajas negras</h3><p class="cap">Se terminó el texto blanco en caja negra arriba de la foto. El texto va directo: atrás del perro, sobre un color plano o dentro de una forma.</p></div>'
+             '<div><h3 style="font-family:Anton;font-weight:400;text-transform:uppercase;font-size:1.6rem">El logo siempre se lee</h3><p class="cap">Sobre fotos, un script mide los píxeles debajo del logo y elige blanco o negro; si el blanco no alcanza, oscurece solo la franja del logo. Corre en todas las páginas del sitio.</p></div>'
+             '<div><h3 style="font-family:Anton;font-weight:400;text-transform:uppercase;font-size:1.6rem">Colores en par</h3><p class="cap">Cada pieza usa dos colores que chocan un poco: crema y rosa, cobalto y rosa, ciruela y lima, marrón y amarillo. Nunca el mismo color de fondo y de letra.</p></div>'
+             '</div>')
+    body = (sec('01 · Atrás del perro', 'Tipografía atrás, perro adelante', 'Letra condensada gigante y el perro recortado tapándola. Etiquetas chicas en las cuatro esquinas. Funciona en blanco y negro con el collar a color, y a color con fondos planos.', s1, 'atras')
+            + sec('02 · Zoom con badge', 'El perro que se acerca a la cámara', 'Hocico enorme, fondo crema, una palabra en redondita gigante y un badge que gira con el texto de la marca.', s2, 'zoom')
+            + sec('03 · Tríos de tarjetas', 'Tres tarjetas, tres colores', 'Para carruseles y para presentar una idea de a tres. Frase finita con itálica, palabra cortada por los bordes, badges sueltos.', s3, 'trios')
+            + sec('04 · Stories en trío', 'Tres stories sobre un color', 'Cuenta de ikon arriba, texto grande, dibujitos de línea (collar, hidrante, lámpara) y una foto en el medio. Hay 12 tríos más en Stories v2.', s4, 'stories')
+            + sec('05 · La forma corrida', 'El perro se sale de la máscara', 'La foto va recortada en una forma orgánica corrida y el perro se escapa por arriba. Estrellas, letra pesada y una frase chiquita repetida arriba y abajo.', s5, 'mascara')
+            + sec('06 · Muros y nubes', 'Posts que enseñan', 'Muros de tipografía, nubes de color con palabras, preguntas grandes y una línea punteada que pasea. Intercalados con fotos de cerca.', s6, 'muros')
+            + sec('07 · El corte en diagonal', 'Stories que venden', 'Foto arriba, un plano de color cortado en diagonal y un botón finito. O letra amarilla gigante sobre el perro.', s7, 'corte')
+            + sec('08 · Paleta', 'Doce pares', 'Fondo arriba, letra abajo.', f'<div style="display:flex;flex-wrap:wrap;gap:12px">{pal}</div>', 'paleta')
+            + sec('09 · Reglas', 'Tres reglas', 'Lo que cambia para todo el sitio desde esta versión.', rules, 'reglas'))
+    page('grafica-v004.html', 'Gráfica v4', 'Gráfica v4', 'El sistema gráfico nuevo de INU, sacado de las referencias: tipografía atrás del perro, perros que se acercan a la cámara, badges que giran, máscaras corridas y colores que chocan. Todo armado con los perros recortados y el logo real. Se aplica a stories, feeds, campañas y brand kit.', body, CHIPS)
+
+
+def stories():
+    B = []
+    B.append(('Bow wow · el mimado', board([st_type(['donde ser', 'el mimado', 'de la clase', 'está bien']), st_photo('62-byn-bulldog-naranja'),
+                                             st_stamp(['trucos nuevos', 'para perros', 'viejos', 'y nuevos'])], '#E6489A', 'stagger')))
+    B.append(('Bow wow · la lámpara', board([st_type(['de ikon', 'para la', 'vereda'], pal='bow-green', dood='lamp'), st_photo('14-frenchie-red', pal='bow-green'),
+                                              st_stamp(['la misma', 'gente que', 'te ilumina', 'la casa'], pal='bow-cream', dood='leash')], '#A6C83A', 'stagger')))
+    B.append(('Bow wow · la plaza', board([st_type(['una hora', 'de plaza', 'vale', 'por dos'], pal='fl-brown', dood='ball'), st_photo('86-golden-bandana-cobalt', pal='fl-brown'),
+                                            st_stamp(['traé', 'la pelota,', 'nosotros', 'la soga'], pal='fl-yellow', dood='ball')], '#F47FB5', 'stagger')))
+    B.append(('Linda juntada', board([company('59-byn-dalmatas-rojo', ['Linda', 'juntada'], mid=['13 / 12', 'Palermo'], ch=104),
+                                       company('60-byn-gran-danes-cobalto', ['Traé', 'al tuyo'], pal='cobalt-pink', ch=112),
+                                       company('61-byn-pug-galgo', ['Todos', 'invitados'], pal='red-cream', ch=104)], '#ECEAE6')))
+    B.append(('Zoom · guau', board([st_photo('z1-doberman-rosa', pal='awaw', word='guau'), st_photo('z2-basset-cobalto', pal='awaw-green', word='olé'),
+                                     st_photo('z3-schnauzer-lima', pal='awaw-pink', word='¿y?')], '#FBEAD0')))
+    B.append(('Pawhome · tu color', board([paw_photo_cta('36-color-vizsla-celeste', 'Dale a tu perro una soga nueva', 'Armá tu kit'),
+                                            paw_over('z1-doberman-rosa', ['conocé', 'a tu', 'nueva', 'soga'], 'mejor'),
+                                            paw_cut('35-samoyed-tangled-sky', ['encontrá', 'tu color'], 'Elegí tu barrio', pos='50% 25%')], '#FDEFC7', 'stagger')))
+    B.append(('Pawhome · regalo', board([paw_cut('86-golden-bandana-cobalt', ['regalá', 'un paseo'], 'Ver kits', pal='paw', pos='50% 20%'),
+                                          paw_photo_cta('14-frenchie-red', 'Viene en caja, con moño y tarjeta', 'Regalar', pal='paw-pink'),
+                                          paw_over('72-boxer-closeup-plum', ['el mejor', 'regalo', 'es una', 'vuelta'], 'más', color='#FFD43B')], '#F79BC0', 'stagger')))
+    B.append(('Muros · mitos', board([st_type(['mito 1:', 'la soga', 'se corta'], pal='fl-sky', dood='leash'), st_type(['es soga', 'de escalada.', 'aguanta', '300 kilos'], pal='fl-yellow', dood='heart'),
+                                       st_type(['mito 2:', 'no se', 'puede', 'lavar'], pal='fl-brown', dood='bowl')], '#A9E3F5')))
+    B.append(('Petiscos · tironeo', board([art(story_top(color='#111') + popout('67-vizsla-catch-lilac', 6, 40, 88, 'oval', (3, 12), .72) +
+                                               big(['sogas que', 'tu perro'], cls='g-heavy', top=18, fit=84, uniform=True) +
+                                               big(['va a', 'amar!!'], cls='g-heavy', bottom=14, fit=84, uniform=True, extra='z-index:3') +
+                                               f'<div class="star" style="--sc:#FFD43B;width:22cqw;height:22cqw;right:3cqw;top:40cqw">{star()}</div>', 'pet', 'r916 round', label='sogas'),
+                                           st_photo('36-shiba-highfive-plum', pal='pet'),
+                                           st_stamp(['chocala', 'y salimos'], pal='pet-lime', dood='heart')], '#FF8FC0', 'stagger')))
+    B.append(('Tarjetas · si yo fuera vos', board([card_text('14-frenchie-red', 'si yo fuera vos', 'me llevaba una soga'), card_word('z3-schnauzer-lima', 'guau'),
+                                                    card_badges('71-bull-terriers-mirror-emerald', 'guau')], '#FBEAD0')))
+    B.append(('Blanco y negro · collar a color', board([st_photo('59-byn-dalmatas-rojo', pal='company'), st_photo('60-byn-gran-danes-cobalto', pal='company'),
+                                                         st_photo('61-byn-pug-galgo', pal='company')], '#E1001A')))
+    B.append(('Manos libres', board([company('62-byn-bulldog-naranja', ['Manos', 'libres'], pal='plum-lime', ch=100),
+                                      st_type(['cruzada', 'al pecho', 'y el mate', 'en la mano'], pal='plum-lime', dood='leash'),
+                                      st_stamp(['dos manos', 'libres', 'para todo', 'lo demás'], pal='tan-lilac', dood='heart')], '#D7F264', 'stagger')))
+    body = ''.join(sec(f'{i + 1:02d} · Trío', t, '', b) for i, (t, b) in enumerate(B))
+    page('stories-v002.html', 'Stories v2', 'Stories v2', 'Doce tríos de stories para la cuenta de ikon, mostrados como en las referencias: tres pantallas sobre un color. Sin cajas negras: texto grande directo, perros recortados delante de la letra, dibujitos de línea, badges y cortes en diagonal.', body, CHIPS)
+
+
+PROFILE_CSS = """
+.fd{background:#fff;border-radius:18px;padding:clamp(14px,2.4vw,28px);max-width:980px;margin:0 auto}
+.fd-h{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,40px);align-items:center;margin-bottom:22px}
+.fd-h img{width:clamp(70px,12vw,140px);border-radius:50%}
+.fd-h .nm{font-weight:600;font-size:1.1rem}.fd-h .st{display:flex;gap:18px;font-size:.88rem;margin:6px 0}
+.fd-h .bio{font-size:.86rem;line-height:1.45}
+.fd-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.fd-g .art{border-radius:0}
+"""
+
+
+def profile():
+    return (f'<div class="fd-h"><img src="logo/ikon-ig-avatar.jpg" alt="ikon"><div><div class="nm">ikonlamps</div>'
+            f'<div class="st"><span><b>—</b> publicaciones</span><span><b>48,7 mil</b> seguidores</span></div>'
+            f'<div class="bio"><b>IKON LAMPS</b><br>Diseñamos y fabricamos lámparas. Ahora también <b>INU</b>: sogas de escalada para perros.</div></div></div>')
+
+
+def feed(tiles):
+    return f'<div class="fd">{profile()}<div class="fd-g">{"".join(tiles)}</div></div>'
+
+
+def feeds():
+    F = []
+    F.append(('Feed 1 · Atrás del perro', 'Blanco y negro con collar a color, alternado con piezas de letra gigante. Rojo, cobalto y ciruela.', [
+        company('59-byn-dalmatas-rojo', ['Linda', 'juntada'], ratio='', ch=66, top=8), photo_tile('60-byn-gran-danes-cobalto'),
+        company('62-byn-bulldog-naranja', ['Manos', 'libres'], pal='plum-lime', ratio='', ch=66, top=8),
+        photo_tile('61-byn-pug-galgo'), company('37-wolfhound-yorkie-emerald', ['Paseo', 'largo'], ratio='', ch=66, top=8), photo_tile('62-byn-bulldog-naranja'),
+        company('60-byn-gran-danes-cobalto', ['Salimos'], pal='cobalt-pink', ratio='', ch=66, top=8), photo_tile('59-byn-dalmatas-rojo'),
+        company('61-byn-pug-galgo', ['Altos', 'y bajos'], pal='red-cream', ratio='', ch=66, top=8)]))
+    F.append(('Feed 2 · Zoom', 'Crema, rosa y verde. Hocicos cerca, palabras redondas, badges que giran.', [
+        awaw('z1-doberman-rosa', 'guau', ratio='', ch=70), card_word('z3-schnauzer-lima', 'guau'), awaw('z2-basset-cobalto', 'olééé', pal='awaw-green', ratio='', ch=70, bc='#FF3EA5'),
+        card_text('14-frenchie-red', 'si yo fuera vos', 'me llevaba una soga'), awaw('z3-schnauzer-lima', '¿¿y??', pal='awaw-pink', ratio='', ch=70, bc='#0E9F57'), photo_tile('z1-doberman-rosa'),
+        card_badges('71-bull-terriers-mirror-emerald', 'guau'), photo_tile('z2-basset-cobalto'), awaw('72-boxer-closeup-plum', 'uhhh', pal='cobalt-pink', ratio='', ch=70, bc='#FF8FC0', bt='#07399C')]))
+    F.append(('Feed 3 · Muros y nubes', 'El feed que enseña: mitos, preguntas, cuánto pasear. Celeste, amarillo, marrón y rosa.', [
+        photo_tile('z2-basset-cobalto', zoom=1.3), fl_wall('mitos de la soga', 'mitos', 'lo que te dijeron y no es así'), photo_tile('09-cielo-basset-orejas'),
+        fl_stack('razas', '&', 'paseos'), fl_question(['¿por qué', 'una soga de', 'escalada?'], 'Es la misma cuerda que se usa para escalar: no se corta, no lastima la mano y se lava.'), fl_split(['pa-', 'seo'], ['lar-', 'go'], '¿cuánto camina tu perro por día?', 'dos vueltas, una larga'),
+        photo_tile('59-byn-dalmatas-rojo', pos='50% 15%'), fl_wall('lavala lavala', 'lavarropas', 'agua fría, sin secarropas'), photo_tile('38-rescue-shake-butter')]))
+    F.append(('Feed 4 · La forma corrida', 'Petiscos: el perro se sale de la máscara. Rosa, cobalto y lima con estrellas.', [
+        petiscos('67-vizsla-catch-lilac', ['sogas que', 'tu perro'], ['va a', 'amar!!'], rep='soga de escalada para perros'), photo_tile('36-shiba-highfive-plum'),
+        petiscos('72-boxer-closeup-plum', ['¿quién', 'tironea?'], ['ni', 'idea!!'], pal='pet-cobalt', W=78, L=11, T=18, shape='bean', shift=(2, 14), scale_h=.7, rep='hecha para tironear'),
+        photo_tile('67-vizsla-catch-lilac'), petiscos('36-shiba-highfive-plum', ['chocala,', 'salimos'], ['en', '5 min!!'], pal='pet-lime', W=74, L=13, T=20, shape='rock', shift=(0, 14), scale_h=.7, rep='la soga que choca los cinco'), photo_tile('85-tres-patas-salto-pink'),
+        petiscos('14-frenchie-red', ['ni un', 'tirón'], ['de', 'más!!'], pal='pet', W=84, L=8, T=10, shape='squircle', shift=(0, 22), scale_h=.6, rep='hecha para tironear'), photo_tile('33-pug-pink'),
+        petiscos('85-tres-patas-salto-pink', ['tres', 'patas'], ['cero', 'drama!!'], pal='pet-cobalt', W=80, L=10, T=12, shape='oval', shift=(0, 14), scale_h=.7, rep='todos los perros salen')]))
+    F.append(('Feed 5 · Stories fijadas y lámpara', 'Verde, lima y crema: el universo Bow Wow con un guiño a la lámpara de ikon.', [
+        art(big(['de ikon', 'para la', 'vereda'], top=20, fit=80, color='#F3EBD3', uniform=True) + doodle('lamp', 20, 'position:absolute;left:40cqw;top:3cqw;', '#2F5E2E') +
+            lockup('#2F5E2E', 4, 'left:50%;transform:translateX(-50%);bottom:7cqw;'), 'bow-lime', label='de ikon para la vereda'),
+        photo_tile('14-frenchie-red'), art(big(['trucos', 'nuevos'], top=26, fit=80, color='#D2468F', uniform=True) + doodle('hydrant', 18, 'position:absolute;left:8cqw;bottom:6cqw;', '#2F5E2E'), 'bow-cream', label='trucos nuevos'),
+        photo_tile('86-golden-bandana-cobalt'), art(big(['una hora', 'de plaza'], top=26, fit=80, color='#FFF04D', uniform=True) + doodle('ball', 18, 'position:absolute;right:8cqw;bottom:6cqw;', '#F47FB5'), 'fl-brown', label='una hora de plaza'),
+        photo_tile('17-poodle-sky'), art(big(['el mimado', 'de la clase'], top=30, fit=80, color='#F3EBD3', uniform=True) + doodle('collar', 18, 'position:absolute;left:8cqw;top:6cqw;', '#D2468F'), 'bow-green', label='el mimado'),
+        photo_tile('63-sheepdog-stack-pink'), art(big(['salí', 'lindo'], top=26, fit=70, color='#2F5E2E', uniform=True) + doodle('heart', 18, 'position:absolute;right:8cqw;top:8cqw;', '#D2468F'), 'bow-lime', label='salí lindo')]))
+    F.append(('Feed 6 · Mezcla de lanzamiento', 'Cómo se vería la grilla de ikon la semana del lanzamiento, mezclando los siete recursos.', [
+        company('60-byn-gran-danes-cobalto', ['Salimos'], pal='cobalt-pink', ratio='', ch=66, top=8), awaw('z1-doberman-rosa', 'guau', ratio='', ch=70),
+        petiscos('67-vizsla-catch-lilac', ['sogas que', 'tu perro'], ['va a', 'amar!!'], rep='soga de escalada para perros'),
+        fl_question(['¿por qué', 'una soga de', 'escalada?'], 'Es la misma cuerda que se usa para escalar.'), photo_tile('35-samoyed-tangled-sky'), card_word('z3-schnauzer-lima', 'ey!', pal='cobalt-pink'),
+        photo_tile('65-corgi-behind-pink'), company('59-byn-dalmatas-rojo', ['Linda', 'juntada'], ratio='', ch=66, top=8), fl_stack('razas', '&', 'paseos')]))
+    body = ''.join(sec(f'{i + 1:02d}', t, d, feed(x)) for i, (t, d, x) in enumerate(F))
+    page('feeds-v003.html', 'Feeds v3', 'Feeds v3', 'Seis grillas de la cuenta de ikon, una por cada referencia: atrás del perro, zoom, muros y nubes, la forma corrida, stories fijadas y una mezcla de lanzamiento.', f'<style>{PROFILE_CSS}</style>' + body, CHIPS)
+
+
+WE = """<div class="grid" style="--c:3;margin-top:8px">
+<div><h3 style="font-family:Anton;font-weight:400;text-transform:uppercase;font-size:1.5rem">Sale a la calle</h3><p class="cap">Cada producto se usa afuera: en la vereda, la plaza, el parque, el asado. Lo que sale a la calle se ve, se pregunta y se fotografía: el producto hace de aviso.</p></div>
+<div><h3 style="font-family:Anton;font-weight:400;text-transform:uppercase;font-size:1.5rem">Un ritual de todos los días</h3><p class="cap">El paseo del perro, el mate en la plaza, el asado del domingo. Rituales que se repiten, así que se gasta, se repone y se regala.</p></div>
+<div><h3 style="font-family:Anton;font-weight:400;text-transform:uppercase;font-size:1.5rem">Diseño en lo de siempre</h3><p class="cap">Objetos que hoy se venden feos o sin marca. Les ponemos color, nombre de barrio y una marca que se puede contar. La fábrica está en China; la marca, acá.</p></div>
+</div>"""
+
+
+def brandkit():
+    M.g4.PRE = ''
+    we_art = company('37-wolfhound-yorkie-emerald', ['Walking', 'economy'], pal='company', ratio='r34', ch=88, top=12,
+                     corners=['La espina de todo', 'Todas las marcas', 'Lo que sale a la calle', 'Se ve, se vende'], lk=False)
+    we = (f'<div class="grid" style="--c:2;align-items:center"><div>{we_art}</div><div>'
+          f'<p style="font-size:1.1rem;max-width:52ch">Walking economy es la idea que sostiene a todas las marcas que queremos traer: '
+          f'la economía de salir a caminar. INU es el paseo del perro; el bolso matero es la plaza; Aguante es el asado afuera. '
+          f'Las que se quedan en casa, como Baldosa o NEKO, cuelgan de una que sí sale.</p>{WE}</div></div>')
+    wall = M.wall([(company('59-byn-dalmatas-rojo', ['Linda', 'juntada'], ratio='', ch=86, top=10), -1.2),
+                   (petiscos('67-vizsla-catch-lilac', ['sogas que', 'tu perro'], ['va a', 'amar!!']), .8),
+                   (company('60-byn-gran-danes-cobalto', ['Salimos'], pal='cobalt-pink', ratio='', ch=92, top=10), -.4),
+                   (awaw('z1-doberman-rosa', 'guau', ratio='', ch=70), 1.1),
+                   (company('62-byn-bulldog-naranja', ['Manos', 'libres'], pal='plum-lime', ratio='', ch=86, top=10), -.9)])
+    b1 = grid([(M.shelter(company('60-byn-gran-danes-cobalto', ['Salimos', 'juntos'], pal='cobalt-pink', ratio='', ch=96, top=9)), '<b>Refugio de colectivo.</b> Afiche iluminado, 1,20 × 1,76 m.'),
+               (M.billboard(art(big(['guau'], cls='g-round', top=3, fit=54, color='#FF3EA5', align='left', extra='left:5cqw;right:auto') + cut('z1-doberman-rosa', 62, 0, height=43) + badge(bc='#FF3EA5', bt='#FBEAD0', size=10, pos='left:6cqw;bottom:4cqw;') + lockup('#FF3EA5', 2.6, 'left:20cqw;bottom:6cqw;'), 'awaw', label='guau')), '<b>Cartel en ruta.</b> Sobre el cielo, la palabra redonda.')], 2)
+    b2 = grid([(M.laptop(), '<b>Stickers en la compu.</b> Perros recortados con borde blanco, badge, lockup y palabras.'),
+               (M.sheet(), '<b>Plancha de stickers.</b> Va en cada caja.')], 2)
+    tees = grid([(M.tee('#FBEAD0', f'<div style="color:#FF3EA5">{lockup("#FF3EA5", 13, "position:static")}</div>', 34, 34), '<b>Remera crema.</b> Lockup rosa al pecho.'),
+                 (M.tee('#111', art(big(["guau"], cls="g-round", top=0, fit=100, color="#FF3EA5") + cut("z1-doberman-rosa", "c", 0, height=100), "company", "r34", extra="--bg:transparent"), 30, 34), '<b>Remera negra.</b> El doberman delante de la palabra.'),
+                 (M.tee('#0E9F57', f'<div style="position:relative;aspect-ratio:1;container-type:inline-size">{badge(bc="#FF3EA5", bt="#FBEAD0", size=100, pos="left:0;top:0;")}</div>', 30, 22), '<b>Remera verde.</b> El badge chico, como bordado.')], 3)
+    caps = grid([(M.cap('#FF3EA5', '#E0338F', lockup('#FBEAD0', 4.4, 'position:static')), '<b>Gorra rosa.</b> Lockup bordado crema.'),
+                 (M.cap('#111', '#1d1d1d', f'<div style="width:14cqw;color:#D7F264">{PAW}</div>'), '<b>Gorra negra.</b> La patita lima.'),
+                 (M.cap('#07399C', '#062f80', f'<div class="g-round" style="font-size:7cqw;color:#FF8FC0">guau</div>'), '<b>Gorra cobalto.</b> Palabra redonda.')], 3)
+    more = grid([(M.tote('#F1E9D2', f'<div style="aspect-ratio:4/5;container-type:inline-size">{petiscos("67-vizsla-catch-lilac", ["sogas que", "tu perro"], ["va a", "amar!!"], ratio="")}</div>'), '<b>Tote.</b> La forma corrida.'),
+                 (M.bandana('#FF3EA5', '#FBEAD0'), '<b>Bandana.</b> Patitas y lockup.'),
+                 (M.box(), '<b>Caja de envío.</b> Cinta rosa que se repite.'),
+                 (M.cards(), '<b>Tarjetas.</b> Frente y dorso.'),
+                 (M.phone(company('59-byn-dalmatas-rojo', ['Linda', 'juntada'], ratio='', ch=100, top=12, lk=False)), '<b>Funda de celular.</b> Linda juntada.'),
+                 (M.phone(awaw('z2-basset-cobalto', 'olééé', pal='awaw-green', ratio='', ch=80, bc='#FF3EA5', top=10)), '<b>Funda verde.</b> El basset.')], 3)
+    body = (f'<style>{M.CSS}</style>'
+            + sec('00 · La idea madre', 'Walking economy', 'Antes que la marca, la espina: todo lo que hacemos sale a la calle con vos.', we, 'walking-economy')
+            + sec('01 · Calle', 'Muro de afiches', 'Pegatina en la calle con cinco piezas de la gráfica nueva.', wall, 'calle')
+            + sec('02 · Vía pública', 'Refugio y cartel', '', b1, 'via-publica')
+            + sec('03 · Stickers', 'En la compu y en la caja', '', b2, 'stickers')
+            + sec('04 · Remeras', 'Tres remeras', '', tees, 'remeras')
+            + sec('05 · Gorras', 'Tres gorras', '', caps, 'gorras')
+            + sec('06 · Y más', 'Tote, bandana, caja, tarjetas, fundas', '', more, 'mas'))
+    page('brand-kit-v002.html', 'Brand kit v2', 'Brand kit v2', 'La marca puesta en el mundo: calle, vía pública, stickers, remeras, gorras, tote, bandana, caja, tarjetas y fundas. Todo dibujado en código con la gráfica v4, los perros recortados y el logo real. Arriba, la idea que sostiene todo: walking economy.', body, CHIPS)
+
+
+
+def hub_inject():
+    """Writes the Gráfica v4 blocks into the hub (index.html) between <!-- g4:NAME --> markers."""
+    import re
+    g4.PRE = 'brands/inu-by-ikon/'
+    B = 'brands/inu-by-ikon/'
+    G = 'display:grid;gap:clamp(12px,1.6vw,22px);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start'
+    btn = 'display:inline-block;margin:4px 8px 0 0;padding:.55em 1.1em;border-radius:99px;background:#111;color:#fff;text-decoration:none;font-size:.85rem'
+    we_art = company('37-wolfhound-yorkie-emerald', ['Walking', 'economy'], pal='company', ratio='r34', ch=88, top=12,
+                     corners=['La espina de todo', 'Todas las marcas'], lk=False)
+    brands = ''.join(f'<li style="padding:14px 0;border-top:1px solid #ddd"><b>{a}</b> · {b}</li>' for a, b in [
+        ('INU by ikon', 'el paseo del perro, dos veces por día'), ('Bolso matero', 'la plaza y el mate afuera'),
+        ('Aguante', 'el asado, el parque, la ruta'), ('Baldosa, NEKO', 'se quedan en casa, cuelgan de INU')])
+    we = f"""<section class="sec" id="walking" data-group="marca">
+  <div class="plate"><div class="top"><span class="idx">00 · La idea madre</span><span class="label">Borrador para discutir</span></div>
+  <h2>Walking economy</h2>
+  <p>La economía de salir a caminar. Es la espina de la máquina: todas las marcas que queremos traer son cosas que salen a la calle con vos. Lo que sale a la calle se ve, se pregunta y se fotografía, y así el producto hace de aviso.</p></div>
+  <div style="{G};margin-top:var(--gap,24px)"><div>{we_art}</div>
+  <div><p style="font-size:1.05rem;max-width:52ch;margin:0 0 10px">Tres reglas para elegir una marca nueva: <b>sale a la calle</b> (se usa afuera y se ve), <b>es un ritual</b> (se usa todos los días o todas las semanas, así que se gasta, se repone y se regala) y <b>hoy se vende sin diseño</b> (un objeto de fábrica al que le falta color, nombre y una marca que se pueda contar).</p>
+  <ul style="list-style:none;padding:0;margin:0 0 14px">{brands}</ul>
+  <a style="{btn}" href="{B}brand-kit-v002.html#walking-economy">Walking economy en el brand kit</a><a style="{btn};background:#E1001A" href="company/proximas-marcas-v001.html">Próximas marcas</a></div></div>
+</section>"""
+    marca = f"""<div class="g4band" style="margin-top:var(--gap,24px)">
+  <div class="plate inu-plate on-light" style="--pc:#FBEAD0"><div class="top"><span class="idx">01 · Marca · Gráfica v4</span><span class="label">Nuevo · diciembre</span></div>
+  <h2>La gráfica nueva</h2><p>Tipografía atrás del perro, perros que se acercan a la cámara, badges que giran, la forma corrida y colores que chocan. Sin cajas negras, y el logo siempre legible.</p>
+  <p><a style="{btn}" href="{B}grafica-v004.html">Gráfica v4</a><a style="{btn}" href="{B}brand-kit-v002.html">Brand kit v2 · mockups</a><a style="{btn}" href="{B}stories-v002.html">Stories v2</a><a style="{btn}" href="{B}feeds-v003.html">Feeds v3</a></p></div>
+  <div style="{G};margin-top:14px">{awaw('z1-doberman-rosa', 'guau', ratio='r34', ch=88, top=10, cutx='c')}{company('60-byn-gran-danes-cobalto', ['Salimos', 'juntos'], pal='cobalt-pink', ratio='r34', ch=80, top=10)}{petiscos('67-vizsla-catch-lilac', ['sogas que', 'tu perro'], ['va a', 'amar!!'], ratio='r34', rep='soga de escalada para perros', T=24)}</div>
+</div>"""
+    cont = f"""<div class="g4band" style="margin:var(--gap,24px) 0">
+  <div class="ghead"><h3>Stories en trío</h3><a class="lnk more" href="{B}stories-v002.html">Los 12 tríos: stories-v002</a></div>
+  {board([st_type(['donde ser', 'el mimado', 'de la clase', 'está bien']), st_photo('62-byn-bulldog-naranja'), st_stamp(['trucos nuevos', 'para perros', 'viejos', 'y nuevos'])], '#E6489A', 'stagger')}
+  <div style="height:14px"></div>
+  {board([st_photo('z1-doberman-rosa', pal='awaw', word='guau'), st_photo('z2-basset-cobalto', pal='awaw-green', word='olé'), st_photo('z3-schnauzer-lima', pal='awaw-pink', word='¿y?')], '#FBEAD0')}
+</div>"""
+    idx = os.path.join(os.path.dirname(os.path.dirname(BRAND)), 'index.html')
+    h = open(idx).read()
+
+    def put(h, name, html_, anchor, before=True):
+        blk = f'<!-- g4:{name} -->\n{html_}\n<!-- /g4:{name} -->'
+        if f'<!-- g4:{name} -->' in h:
+            return re.sub(rf'<!-- g4:{name} -->.*?<!-- /g4:{name} -->', lambda m: blk, h, flags=re.S)
+        i = h.index(anchor)
+        return h[:i] + blk + '\n' + h[i:] if before else h[:i + len(anchor)] + '\n' + blk + h[i + len(anchor):]
+
+    h = put(h, 'walking', we, '<section class="block" id="recorrido"')
+    i = h.index('<ul class="barrios"'); j = h.index('</ul>', i) + len('</ul>')
+    h = put(h, 'marca', marca, h[i:j], before=False)
+    h = put(h, 'contenido', cont, '<div class="ghead" id="gh-shoots">')
+    head = ('<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bagel+Fat+One&family=Poppins:ital,wght@0,300;0,600;1,300;1,400&display=swap" rel="stylesheet">'
+            '<link rel="stylesheet" href="brands/inu-by-ikon/store/lockup.css"><link rel="stylesheet" href="brands/inu-by-ikon/g4/g4.css">')
+    if 'g4/g4.css' not in h:
+        h = h.replace('<link rel="stylesheet" href="hub/hub.css">', '<link rel="stylesheet" href="hub/hub.css">' + head, 1)
+    if 'g4/fit.js' not in h:
+        h = h.replace('<script src="hub/logo-contrast.js" defer></script>', '<script src="hub/logo-contrast.js" defer></script>\n<script src="brands/inu-by-ikon/g4/fit.js" defer></script>', 1)
+    if 'id="g4-oval"' not in h:
+        h = h.replace('<body>', '<body>' + blob_defs(), 1)
+    open(idx, 'w').write(h)
+    print('hub updated')
+
+
+if __name__ == '__main__':
+    if 'test' in sys.argv:
+        test()
+    else:
+        grafica(); stories(); feeds(); brandkit(); hub_inject()

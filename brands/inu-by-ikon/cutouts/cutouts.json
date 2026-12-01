@@ -1,0 +1,617 @@
+{
+"01-borzoi-butter": {
+"w": 721,
+"h": 1014,
+"bottom": true,
+"left": true,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+0,
+86,
+722,
+1100
+]
+},
+"01-cielo-borzoi": {
+"w": 674,
+"h": 565,
+"bottom": true,
+"left": true,
+"right": false,
+"W": 1100,
+"H": 616,
+"bb": [
+0,
+50,
+675,
+616
+]
+},
+"02-cielo-salchicha-arriba": {
+"w": 553,
+"h": 588,
+"bottom": true,
+"left": false,
+"right": false,
+"W": 1100,
+"H": 616,
+"bb": [
+520,
+27,
+1075,
+616
+]
+},
+"06-afghan-emerald": {
+"w": 842,
+"h": 1087,
+"bottom": true,
+"left": true,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+0,
+12,
+843,
+1100
+]
+},
+"09-cielo-basset-orejas": {
+"w": 880,
+"h": 930,
+"bottom": true,
+"left": true,
+"right": true,
+"W": 880,
+"H": 1100,
+"bb": [
+0,
+169,
+880,
+1100
+]
+},
+"11-cielo-frenchie-nene": {
+"w": 880,
+"h": 900,
+"bottom": true,
+"left": true,
+"right": true,
+"W": 880,
+"H": 1100,
+"bb": [
+0,
+199,
+880,
+1100
+]
+},
+"14-cielo-samoyedo-nubes": {
+"w": 740,
+"h": 764,
+"bottom": true,
+"left": true,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+0,
+335,
+741,
+1100
+]
+},
+"14-frenchie-red": {
+"w": 706,
+"h": 1097,
+"bottom": true,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+50,
+2,
+758,
+1100
+]
+},
+"15-greyhound-lilac": {
+"w": 767,
+"h": 834,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+68,
+161,
+837,
+997
+]
+},
+"17-poodle-sky": {
+"w": 735,
+"h": 1089,
+"bottom": true,
+"left": true,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+0,
+10,
+736,
+1100
+]
+},
+"18-dane-chihuahua-plum": {
+"w": 723,
+"h": 1037,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+39,
+21,
+763,
+1060
+]
+},
+"31-dalmatian-jump-cobalt": {
+"w": 820,
+"h": 782,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+43,
+19,
+865,
+804
+]
+},
+"32-three-dachshunds-lilac": {
+"w": 822,
+"h": 841,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+13,
+126,
+837,
+969
+]
+},
+"33-pug-pink": {
+"w": 830,
+"h": 1082,
+"bottom": true,
+"left": true,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+0,
+17,
+831,
+1100
+]
+},
+"35-samoyed-tangled-sky": {
+"w": 835,
+"h": 1075,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+9,
+8,
+846,
+1085
+]
+},
+"36-color-vizsla-celeste": {
+"w": 662,
+"h": 1078,
+"bottom": true,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+51,
+21,
+715,
+1100
+]
+},
+"36-shiba-highfive-plum": {
+"w": 769,
+"h": 1014,
+"bottom": true,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+34,
+85,
+806,
+1100
+]
+},
+"37-cel-flash-pug": {
+"w": 449,
+"h": 605,
+"bottom": false,
+"left": true,
+"right": false,
+"W": 616,
+"H": 1100,
+"bb": [
+0,
+229,
+450,
+836
+]
+},
+"37-wolfhound-yorkie-emerald": {
+"w": 857,
+"h": 1002,
+"bottom": false,
+"left": true,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+0,
+30,
+858,
+1034
+]
+},
+"38-rescue-shake-butter": {
+"w": 783,
+"h": 1055,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+20,
+19,
+805,
+1077
+]
+},
+"47-cielo-story-cabeza": {
+"w": 460,
+"h": 399,
+"bottom": true,
+"left": false,
+"right": false,
+"W": 616,
+"H": 1100,
+"bb": [
+17,
+700,
+479,
+1100
+]
+},
+"59-byn-dalmatas-rojo": {
+"w": 787,
+"h": 494,
+"bottom": true,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+60,
+605,
+849,
+1100
+]
+},
+"60-byn-gran-danes-cobalto": {
+"w": 751,
+"h": 547,
+"bottom": true,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+35,
+552,
+788,
+1100
+]
+},
+"61-byn-pug-galgo": {
+"w": 592,
+"h": 603,
+"bottom": true,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+106,
+496,
+700,
+1100
+]
+},
+"62-byn-bulldog-naranja": {
+"w": 701,
+"h": 999,
+"bottom": true,
+"left": false,
+"right": true,
+"W": 880,
+"H": 1100,
+"bb": [
+178,
+101,
+880,
+1100
+]
+},
+"63-sheepdog-stack-pink": {
+"w": 643,
+"h": 1058,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+103,
+23,
+748,
+1083
+]
+},
+"65-corgi-behind-pink": {
+"w": 663,
+"h": 901,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+86,
+75,
+750,
+978
+]
+},
+"66-saint-bernard-hat-cobalt": {
+"w": 651,
+"h": 1078,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+28,
+6,
+681,
+1087
+]
+},
+"67-vizsla-catch-lilac": {
+"w": 861,
+"h": 782,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+5,
+73,
+868,
+856
+]
+},
+"69-basset-ears-sky": {
+"w": 851,
+"h": 807,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+15,
+206,
+868,
+1014
+]
+},
+"71-bull-terriers-mirror-emerald": {
+"w": 842,
+"h": 690,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+19,
+275,
+861,
+967
+]
+},
+"72-boxer-closeup-plum": {
+"w": 872,
+"h": 1100,
+"bottom": true,
+"left": true,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+0,
+0,
+873,
+1100
+]
+},
+"73-schnauzer-standing-cobalt": {
+"w": 668,
+"h": 1062,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+56,
+15,
+726,
+1079
+]
+},
+"74-dachshund-speed-sky": {
+"w": 814,
+"h": 392,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+35,
+300,
+851,
+694
+]
+},
+"76-chihuahua-throne-pink": {
+"w": 508,
+"h": 1088,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+168,
+4,
+678,
+1094
+]
+},
+"82-xolo-red": {
+"w": 401,
+"h": 1080,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+180,
+8,
+583,
+1090
+]
+},
+"85-tres-patas-salto-pink": {
+"w": 755,
+"h": 909,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+110,
+28,
+867,
+939
+]
+},
+"86-golden-bandana-cobalt": {
+"w": 823,
+"h": 1078,
+"bottom": true,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+22,
+21,
+847,
+1100
+]
+},
+"z1-doberman-rosa": {
+"w": 851,
+"h": 1100,
+"bottom": true,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+3,
+0,
+856,
+1100
+]
+},
+"z2-basset-cobalto": {
+"w": 836,
+"h": 1094,
+"bottom": false,
+"left": false,
+"right": false,
+"W": 880,
+"H": 1100,
+"bb": [
+31,
+0,
+868,
+1095
+]
+},
+"z3-schnauzer-lima": {
+"w": 867,
+"h": 1100,
+"bottom": true,
+"left": false,
+"right": true,
+"W": 880,
+"H": 1100,
+"bb": [
+12,
+0,
+880,
+1100
+]
+}
+}

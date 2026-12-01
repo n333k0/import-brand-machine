@@ -1,0 +1,68 @@
+/* INU by ikon · Gráfica v4. Shared pieces for the new graphic system (2026-12-01).
+   Seven recipes taken from the owner's references: type behind the dog, funny zoom on cream
+   with a round badge, card trios, story trios on a colour field, blob masks with starbursts,
+   type walls with blobs, and stories with a diagonal colour cut.
+   Every piece is a container (.art) so sizes scale with its width (cqw). */
+.art{--bg:#F1EEE8;--ink:#111;--acc:#E1001A;container-type:inline-size;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);isolation:isolate;
+  font-family:Poppins,system-ui,sans-serif;line-height:1;aspect-ratio:4/5}
+.art.r916{aspect-ratio:9/16}.art.r11{aspect-ratio:1}.art.r43{aspect-ratio:4/3}.art.r34{aspect-ratio:3/4}.art.r169{aspect-ratio:16/9}.art.r32{aspect-ratio:3/2}
+.art.round{border-radius:4.5cqw}
+.art img{display:block;max-width:none}
+.cut{position:absolute;z-index:2;pointer-events:none}
+.cut img{display:block;width:100%;height:auto;max-width:none}
+.art .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* type */
+.g-cond{font-family:Anton,'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.005em;line-height:.86}
+.g-round{font-family:'Bagel Fat One',Poppins,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.9}
+.g-heavy{font-family:'Archivo Black',Poppins,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.02em;line-height:.88}
+.g-light{font-family:Poppins,sans-serif;font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.g-light i{font-style:italic;font-weight:400}
+.art .big{position:absolute;left:0;right:0;z-index:1;text-align:center;white-space:nowrap}
+.art .big span{display:block}
+/* micro labels in the corners (Good Company) */
+.mc{position:absolute;z-index:3;font:500 2.2cqw/1.15 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.02em;max-width:30cqw}
+.mc::after{content:"";display:block;width:6cqw;height:.25cqw;background:currentColor;margin-top:1.6cqw}
+.mc.tl{left:5cqw;top:4.5cqw}.mc.tr{right:5cqw;top:4.5cqw;text-align:left}
+.mc.bl{left:5cqw;bottom:4.5cqw}.mc.br{right:5cqw;bottom:4.5cqw}
+.side{position:absolute;z-index:1;font-family:Anton,Impact,sans-serif;text-transform:uppercase;color:var(--acc);font-size:6cqw;line-height:.95}
+.mid{position:absolute;z-index:3;left:50%;transform:translateX(-50%);text-align:center;color:var(--acc);font-family:Anton,Impact,sans-serif;font-size:6.2cqw;line-height:1}
+.mid small{display:block;font:600 2.6cqw/1.4 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+/* round badge with text on a circle */
+.badge{position:absolute;z-index:4;width:24cqw;aspect-ratio:1;border-radius:50%;background:var(--bc,#FF3EA5);color:var(--bt,#fff);display:grid;place-items:center}
+.badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:g4spin 22s linear infinite}
+.badge svg.ring text{font:600 9.5px Poppins,sans-serif;letter-spacing:2.2px;text-transform:uppercase;fill:currentColor}
+.badge .core{width:34%;height:34%;color:currentColor}
+.badge .core svg{width:100%;height:100%}
+@keyframes g4spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.badge svg.ring{animation:none}}
+/* lockup placement */
+.art .lk{position:absolute;z-index:5}
+/* blob mask (petiscos) */
+.blobwrap{position:absolute;z-index:1}
+.blobwrap .ph{clip-path:var(--clip)}
+.star{position:absolute;z-index:3;color:var(--sc,#FFD43B)}
+.star svg{width:100%;height:100%}
+.rep{position:absolute;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:0 3cqw;font:300 3cqw/1 Poppins,sans-serif;white-space:nowrap;overflow:hidden}
+/* type wall */
+.wall{position:absolute;inset:-2cqw -4cqw;display:flex;flex-direction:column;justify-content:space-between;z-index:0}
+.wall span{display:block;white-space:nowrap}
+.blob{position:absolute;z-index:2;display:grid;place-items:center;text-align:center}
+.blob svg{position:absolute;inset:0;width:100%;height:100%}
+.blob b{position:relative;font-weight:400}
+.dash{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+/* story chrome */
+.sc-top{position:absolute;left:0;right:0;top:0;z-index:6;padding:3.2cqw 4cqw 0}
+.sc-bars{display:flex;gap:1.4cqw}.sc-bars i{flex:1;height:.7cqw;border-radius:9px;background:currentColor;opacity:.45}.sc-bars i.on{opacity:1}
+.sc-who{display:flex;align-items:center;gap:2.4cqw;margin-top:3cqw;font:600 3.6cqw/1 Poppins,sans-serif}
+.sc-who img{width:8.6cqw;height:8.6cqw;border-radius:50%;object-fit:cover}
+.sc-who em{font-style:normal;font-weight:400;opacity:.75}
+.doodle{position:absolute;z-index:3;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cta{position:absolute;z-index:5;left:50%;transform:translateX(-50%);padding:2.4cqw 6cqw;border-radius:99px;font:600 3.6cqw/1 Poppins,sans-serif;white-space:nowrap}
+.cta.out{border:.45cqw solid currentColor}
+.cta.fill{background:var(--cb,#FBEAD0);color:var(--ct,#111)}
+/* boards: several pieces on a colour field (story trios, card trios) */
+.board{container-type:inline-size;background:var(--fb,#E6489A);border-radius:18px;padding:6cqw 5cqw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.2cqw;align-items:center}
+.board.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.board.stagger>:nth-child(2){transform:translateY(-4cqw)}
+.board.stagger>:nth-child(3){transform:translateY(4cqw)}
+@media (max-width:640px){.board{grid-template-columns:1fr;gap:5cqw}.board.two{grid-template-columns:1fr}.board.stagger>*{transform:none!important}}
