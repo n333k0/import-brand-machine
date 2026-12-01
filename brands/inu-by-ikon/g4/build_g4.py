@@ -652,11 +652,11 @@ def hub_inject():
     camp = ''.join(f'<div><a href="{B}campanas-surreales-v001.html#c{i + 1}" style="text-decoration:none;color:inherit">{keys[0]}<p class="cap"><b>{t}</b></p></a></div>' for i, (t, p, keys, sts, hero, col) in enumerate(SL))
     camp_st = board(SL[0][3], SL[0][5]) + sp + board(SL[2][3], SL[2][5])
     cont = f"""<div class="g4band" style="margin:var(--gap,24px) 0">
-  <div class="ghead"><h3>Campañas surreales · seis líneas</h3><a class="lnk more" href="{B}campanas-surreales-v001.html">Página propia: campanas-surreales-v001</a></div>
+  <div class="ghead" data-group="campanas"><h3>Campañas surreales · seis líneas</h3><a class="lnk more" href="{B}campanas-surreales-v001.html">Página propia: campanas-surreales-v001</a></div>
   <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">{camp}</div>
   <div style="height:14px"></div>{camp_st}
 </div>
-<div class="g4band" style="margin:var(--gap,24px) 0">
+<div class="g4band" id="redes" data-group="redes" style="margin:var(--gap,24px) 0">
   <div class="ghead"><h3>Stories animadas, zooms y tríos</h3><a class="lnk more" href="{B}stories-v003.html">Página propia: stories-v003</a></div>
   {st}
   <div class="ghead" style="margin-top:34px"><h3>Heroes con video</h3><a class="lnk more" href="{B}heroes-v004.html">Página propia: heroes-v004</a></div>

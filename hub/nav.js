@@ -126,7 +126,7 @@
       nav.classList.add('bm-open');
     };
     var list = function (g, into) {
-      pages.filter(function (p) { return p.group === g.id; }).forEach(function (p) {
+      pages.filter(function (p) { return p.group === g.id && p.menu !== false; }).forEach(function (p) {
         var a;
         if (p.exists) { a = el('a', 'bm-item', p.label); a.href = ROOT + p.href; }
         else { a = el('span', 'bm-item bm-wait', p.label); a.appendChild(el('em', null, 'en construcción')); }

@@ -19,10 +19,17 @@ read it first, apply it while building, and validate before saying done.
 - Galleries in two columns, four per block.
 - Don't spend Higgsfield credits without asking; new photos need the owner's go-ahead.
 
+## Navigation: eight themes, one list
+Marca · Campañas · Redes · Fotos y videos · Web y tienda · Negocio · Herramientas · Otras marcas.
+`hub/build_sections.py` (THEMES) is the single list: it writes `secciones/<tema>.html` (newest version with a live
+preview, older ones as archive), the home's top menu and theme strip, and feeds the sub-page pill via
+`hub/build_hub_data.py`. A new page is added to THEMES in its theme/category (newest first) — never as a new menu
+link. Then run `python3 hub/build_sections.py && python3 hub/build_hub_data.py`.
+
 ## Build and validate
 ```
 python3 brands/inu-by-ikon/g4/build_g4.py      # all g4 pages + home blocks
-python3 hub/build_hub_data.py && python3 hub/check_links.py
+python3 hub/build_sections.py && python3 hub/build_hub_data.py && python3 hub/check_links.py
 ```
 Then in the browser pane (1500×1100) on each changed page:
 `eval(await (await fetch('/tools/balance-check.js?'+Date.now())).text())` and look at screenshots after videos load.

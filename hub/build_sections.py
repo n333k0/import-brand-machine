@@ -1,0 +1,233 @@
+"""Brand Machine · the eight theme pages (secciones/*.html) and the one site map both menus use.
+
+The owner asked (2026-12-01) to stop having ~64 links: everything is grouped into eight themes. Each theme page has
+its categories; in each category the newest version is shown first with a live preview, older versions follow as an
+archive. No page is deleted: every earlier page is still reached from its theme page.
+THEMES below is the single source: hub/build_hub_data.py reads it for the sub-page pill (hub/nav.js) and the
+link checker; index.html's top menu is written from it by write_home_menu().
+Run: python3 hub/build_sections.py   (then python3 hub/build_hub_data.py)
+"""
+import html, os, re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'secciones'
+B = 'brands/inu-by-ikon/'
+
+# (theme id, menu label, page title, one line, home anchor, [ (category id, category title, [ (title, href, line) newest first ]) ])
+THEMES = [
+    ('marca', 'Marca', 'Marca', 'La idea, el logo, las narrativas, la gráfica y el brand kit de INU by ikon.', 'marca', [
+        ('idea', 'La idea', [
+            ('Walking economy, la idea madre', 'index.html#walking', 'La economía de salir a caminar: la espina de todas las marcas.'),
+            ('INU by ikon en una pantalla', 'index.html#inu', 'La marca, el producto y el precio de un vistazo.')]),
+        ('logo', 'Logo y manual', [
+            ('Logos · 114 opciones', B + 'logos-v002.html', 'Todas las variantes para aprobar o descartar.'),
+            ('Logos v001 · seis opciones', B + 'launch-kit-v001.html#logo', 'La primera ronda.'),
+            ('Manual de marca', B + 'launch-kit-v001.html#manual', 'Usos, colores y tipografías.')]),
+        ('narrativas', 'Narrativas', [
+            ('Narrativas en modo campaña', B + 'narrativas-campana-v001.html', 'Manifiestos y guiones.'),
+            ('Más narrativas', B + 'narrativas-v002.html', 'Segunda ronda de historias.'),
+            ('Narrativas', B + 'narrativas-v001.html', 'De qué habla INU.')]),
+        ('grafica', 'Gráfica', [
+            ('Gráfica v4', B + 'grafica-v004.html', 'Tipografía atrás del perro, zoom con badge, forma corrida, muros.')]),
+        ('brand-kit', 'Brand kit', [
+            ('Brand kit v3 · case', B + 'brand-kit-v003.html', 'Identidad como case: logo, color, tipografía y mockups fotográficos.'),
+            ('Brand kit v2', B + 'brand-kit-v002.html', 'Calle, refugio, stickers y walking economy.'),
+            ('Brand kit v1', B + 'brand-kit-v001.html', 'Logos, chapitas, papelería, packaging.')]),
+    ]),
+    ('campanas', 'Campañas', 'Campañas', 'Todas las líneas de campaña, de la más nueva a la primera.', 'campanas', [
+        ('surreales', 'Surreales', [
+            ('Campañas surreales · seis líneas', B + 'campanas-surreales-v001.html', 'Llueven sogas, nubes, hocicos, la pila, detalles chicos y flash.')]),
+        ('lineas', 'Líneas de campaña', [
+            ('Campañas v3', B + 'campanas-v003.html', 'Mirá para arriba, blanco y negro, desde la correa, gente que hace.'),
+            ('Campañas gráficas', B + 'campanas-graficas-v001.html', 'Stories, perros que hablan, afiches.'),
+            ('Diseño gráfico v2', B + 'diseno-grafico-v002.html', 'Perros que hablan, cintas, reseñas.'),
+            ('Campañas v1', B + 'campanas-v001.html', 'Las primeras campañas.')]),
+        ('manos-libres', 'Manos libres', [
+            ('Campaña Manos libres', B + 'store/campania.html', 'La campaña de la correa cruzada.'),
+            ('Manos libres · versión Futura', B + 'store/campania-futura.html', 'La misma campaña con tipografía geométrica.')]),
+        ('referencias', 'Referencias', [
+            ('Referencias de campañas', B + 'referencias-campanas-v001.html', 'Lo que inspiró cada línea.')]),
+    ]),
+    ('redes', 'Redes', 'Redes', 'Stories, feeds e Instagram de ikon.', 'redes', [
+        ('stories', 'Stories', [
+            ('Stories v3 · animadas y zooms', B + 'stories-v003.html', 'Clips en loop, tipografía futura, zooms y el iPhone.'),
+            ('Stories v2', B + 'stories-v002.html', 'Doce tríos sobre color.'),
+            ('Stories y reels v1', B + 'stories-v001.html', 'Stories y reels de a tres.')]),
+        ('feeds', 'Feeds', [
+            ('Feeds v3', B + 'feeds-v003.html', 'Seis grillas con la gráfica nueva.'),
+            ('Feeds v2', B + 'feeds-v002.html', 'Feeds grandes de Instagram.'),
+            ('Feeds v1 · doce perfiles', B + 'feeds-v001.html', 'Doce perfiles posibles.')]),
+        ('instagram', 'Instagram', [
+            ('Instagram del día uno', B + 'instagram-v002.html', 'El perfil cuando arranca INU.'),
+            ('Instagram · versión A', B + 'instagram-v002-a.html', 'Variante A.'),
+            ('Instagram · versión B Futura', B + 'instagram-v002-b-futura.html', 'Variante B con tipografía geométrica.')]),
+    ]),
+    ('fotos', 'Fotos y videos', 'Fotos y videos', 'Las fotos de estudio, los cielos, los clips animados y la exploración del tablero.', 'contenido', [
+        ('fotos', 'Fotos', [
+            ('Fotos v3 · 84 fotos', B + 'fotos-v3.html', 'Cielo, gente que hace, color, producto.'),
+            ('Galería completa v3', B + 'directions-v003.html', 'Todas las direcciones de foto.'),
+            ('Galería v2', B + 'directions-v002.html', 'Segunda ronda.'),
+            ('Galería v1', B + 'directions-v001.html', 'Primera ronda.'),
+            ('Imágenes en la home', 'index.html#images', 'Sesiones, producto y situaciones.')]),
+        ('videos', 'Videos', [
+            ('Videos en la home', 'index.html#videos', 'Reels, influencers y clips animados.')]),
+        ('exploracion', 'Exploración', [
+            ('Exploración del tablero', B + 'exploracion-v004.html', 'Afiches, mockups y producto a partir del Pinterest.')]),
+    ]),
+    ('web', 'Web y tienda', 'Web y tienda', 'La tienda navegable, los heroes, las landings y las capturas.', 'tienda', [
+        ('heroes', 'Heroes', [
+            ('Heroes v4 · video', B + 'heroes-v004.html', 'Clips en loop: palabra a cada lado, apilado, dos bloques.'),
+            ('Heroes v3', B + 'heroes-v003.html', 'Cielo animado, blanco y negro, desde la correa.'),
+            ('Heroes v2', B + 'heroes-v002.html', 'Splits de dos colores, video, stickers.'),
+            ('Heroes v1', B + 'heroes-v001.html', 'Dieciocho heroes, escritorio y celular.')]),
+        ('tiendas', 'Tiendas', [
+            ('Tienda · inicio', B + 'store/index.html', 'Prototipo navegable.'),
+            ('Tienda · producto', B + 'store/producto.html', 'Ficha de producto.'),
+            ('Tienda · armá tu kit', B + 'store/kit.html', 'El armador de kit.'),
+            ('Tiendas v3 · siete formatos', B + 'store-v3/index.html', 'Siete formatos nuevos con video.'),
+            ('Tiendas v2', B + 'store-v2/index.html', 'Más tiendas con video.')]),
+        ('landings', 'Landings y capturas', [
+            ('Landing pages de campaña', B + 'landing-pages-v001.html', 'Una landing por campaña.'),
+            ('Conceptos web v001', B + 'launch-kit-v001.html#web', 'Los primeros conceptos.'),
+            ('Capturas', B + 'captures.html', 'Capturas de la tienda.')]),
+    ]),
+    ('negocio', 'Negocio', 'Negocio', 'El plan, el mercado, la competencia y cómo se importa.', 'negocio', [
+        ('plan', 'Plan', [
+            ('Plan del dueño', 'company/plan-ceo-v001.html', 'El plan para el dueño.'),
+            ('Roadmap y go-to-market', B + 'gtm-v001.html', 'Salida al mercado, precio y margen.'),
+            ('Checklist de lanzamiento', B + 'launch-kit-v001.html#checklist', 'Lo que falta para salir.'),
+            ('Preguntas del socio', 'company/preguntas-socio-v001.html', 'Las preguntas y sus respuestas.')]),
+        ('mercado', 'Mercado', [
+            ('Competencia', B + 'competencia-v001.html', '35 marcas comparadas.')]),
+        ('importacion', 'Importación', [
+            ('Reglas de importación', 'index.html#import', 'Cómo se importa, paso a paso.')]),
+    ]),
+    ('herramientas', 'Herramientas', 'Herramientas', 'Las calculadoras y simuladores para decidir con números.', 'negocio', [
+        ('todas', 'Herramientas', [
+            ('Todas las herramientas', 'tools/index.html', 'El tablero de herramientas.'),
+            ('Validación de precio', 'tools/validacion-precio.html', 'Cuánto cobrar.'),
+            ('Calculadora de margen', 'tools/calculadora.html', 'Margen por producto.'),
+            ('Puntaje de producto', 'tools/puntaje-producto.html', 'Qué producto traer.'),
+            ('Stock y reposición', 'tools/stock-reposicion.html', 'Cuándo reponer.'),
+            ('Plan de contenido', 'tools/plan-contenido.html', 'Qué publicar y cuándo.'),
+            ('Simulador de campaña', 'tools/simulador-campana.html', 'Cuánto rinde una campaña.'),
+            ('Costo por creatividad', 'tools/costo-creativo.html', 'Cuánto cuesta cada pieza.')]),
+    ]),
+    ('otras', 'Otras marcas', 'Otras marcas', 'La marca #2, las próximas y el research de productos.', 'otras', [
+        ('asado', 'Asado · marca #2', [
+            ('Asado · caso completo', 'brands/asado-kit/caso-asado-v001.html', 'Marca #2 desde cero.')]),
+        ('proximas', 'Próximas marcas', [
+            ('Próximas marcas', 'company/proximas-marcas-v001.html', 'Las que vienen.'),
+            ('Primer vistazo', 'company/primer-vistazo-v001.html', 'El primer vistazo a cada una.'),
+            ('Research de productos', 'index.html#products', 'El research en la home.')]),
+    ]),
+]
+
+CSS = """
+*{box-sizing:border-box}body{margin:0;background:#F3F3F5;color:#111;font-family:Poppins,system-ui,sans-serif;line-height:1.5}
+a{color:inherit}.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:.8rem}
+.top a{text-decoration:none}.top .v{opacity:.6}
+.themes{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.themes a{font-size:.78rem;text-decoration:none;border:1px solid #111;border-radius:99px;padding:.3em .9em}
+.themes a.on{background:#111;color:#fff}
+header.intro{padding:clamp(24px,5vw,64px) 0 18px;display:grid;gap:14px;max-width:900px}
+header.intro h1{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(3rem,9vw,7rem);line-height:.86;margin:0}
+header.intro p{margin:0;max-width:62ch;color:#333}
+.cats{position:sticky;top:0;z-index:5;background:#F3F3F5;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid #ddd}
+.cats a{font-size:.8rem;text-decoration:none;background:#fff;border-radius:99px;padding:.4em 1em}
+.cat{padding:clamp(28px,5vw,64px) 0;border-bottom:1px solid #ddd}
+.cat h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(2rem,5vw,3.4rem);line-height:.9;margin:0 0 18px}
+.lead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:900px){.lead{grid-template-columns:1fr}}
+.prev{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.08)}
+.prev .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#ececec;font-size:.72rem;color:#666}
+.prev .bar i{width:9px;height:9px;border-radius:50%;background:#d0d0d0}
+.prev .vp{position:relative;aspect-ratio:16/10;overflow:hidden;background:#f6f6f6}
+.prev iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.prev .wait{position:absolute;inset:0;display:grid;place-items:center;font-size:.8rem;color:#888}
+.info h3{margin:0 0 6px;font-size:1.25rem}.info p{margin:0 0 14px;color:#444}
+.btn{display:inline-block;padding:.6em 1.2em;border-radius:99px;background:#111;color:#fff;text-decoration:none;font-size:.85rem}
+.arch{margin-top:22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.arch a{display:block;background:#fff;border-radius:10px;padding:14px 16px;text-decoration:none}
+.arch b{display:block;font-size:.95rem}.arch span{font-size:.8rem;color:#666}
+.arch .n{font:600 .66rem/1 Poppins;letter-spacing:.08em;text-transform:uppercase;color:#999;display:block;margin-bottom:6px}
+footer{padding:40px 0 120px;font-size:.8rem;color:#666}
+"""
+
+JS = """
+(function(){
+  function fit(){document.querySelectorAll('.prev .vp').forEach(function(v){var f=v.querySelector('iframe');if(f)f.style.transform='scale('+(v.clientWidth/1440)+')';});}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;
+    if(v.querySelector('iframe'))return;var f=document.createElement('iframe');f.loading='lazy';f.src=v.getAttribute('data-src');f.title=v.getAttribute('data-title')||'';
+    f.setAttribute('tabindex','-1');v.appendChild(f);fit();io.unobserve(v);});},{rootMargin:'300px'}):null;
+  document.querySelectorAll('.prev .vp').forEach(function(v){if(io)io.observe(v);});
+  window.addEventListener('resize',fit);
+})();
+"""
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def theme_page(t):
+    tid, label, title, line, anchor, cats = t
+    up = '../'
+    themes = ''.join(f'<a href="{x[0]}.html"{" class=on" if x[0] == tid else ""}>{esc(x[1])}</a>' for x in THEMES)
+    chips = ''.join(f'<a href="#{c[0]}">{esc(c[1])}</a>' for c in cats)
+    body = ''
+    for cid, ctitle, items in cats:
+        h0, href0, l0 = items[0]
+        prev = (f'<div class="prev"><div class="bar"><i></i><i></i><i></i><span>{esc(href0)}</span></div>'
+                f'<div class="vp" data-src="{up}{href0}" data-title="Vista previa: {esc(h0)}"><div class="wait">Cargando vista previa…</div></div></div>')
+        info = (f'<div class="info"><span class="n">Lo más nuevo</span><h3>{esc(h0)}</h3><p>{esc(l0)}</p>'
+                f'<a class="btn" href="{up}{href0}">Abrir</a></div>')
+        arch = ''
+        if len(items) > 1:
+            arch = '<div class="arch">' + ''.join(
+                f'<a href="{up}{h}"><span class="n">{"También" if i < 2 else "Archivo"}</span><b>{esc(n)}</b><span>{esc(l)}</span></a>'
+                for i, (n, h, l) in enumerate(items[1:])) + '</div>'
+        body += f'<section class="cat" id="{cid}"><h2>{esc(ctitle)}</h2><div class="lead">{prev}{info}</div>{arch}</section>'
+    doc = f"""<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand Machine · {esc(title)}</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>{CSS}</style></head>
+<body><div class="wrap">
+<div class="top"><a href="{up}index.html">← Brand Machine</a><span class="v">{esc(title)}</span></div>
+<nav class="themes" aria-label="Temas">{themes}</nav>
+<header class="intro"><h1>{esc(title)}</h1><p>{esc(line)} Lo más nuevo arriba con vista previa; las versiones anteriores, debajo, como archivo.</p></header>
+<nav class="cats" aria-label="Categorías">{chips}</nav>
+{body}
+<footer>Cada tema junta sus páginas: nada se borró, solo se ordenó. Las páginas viejas siguen abiertas desde acá.</footer>
+</div>
+<script>{JS}</script><script src="{up}hub/nav.js" data-pos="bottom" defer></script></body></html>"""
+    (OUT / f'{tid}.html').write_text(doc, encoding='utf-8')
+    return f'secciones/{tid}.html'
+
+
+def write_home_menu():
+    """index.html top menu: the same eight themes; each opens its home section, the dropdown has the theme page and its categories."""
+    idx = ROOT / 'index.html'
+    h = idx.read_text(encoding='utf-8')
+    groups = ''
+    for tid, label, title, line, anchor, cats in THEMES:
+        sub = f'<a href="secciones/{tid}.html"><b>Ver todo</b></a>' + ''.join(f'<a href="secciones/{tid}.html#{c[0]}">{esc(c[1])}</a>' for c in cats)
+        groups += f'<div class="mg"><a href="#{anchor}" data-theme="{tid}">{esc(label)}</a><div class="sub"><div>{sub}</div></div></div>'
+    new = f'<nav id="nav" aria-label="Secciones">{groups}</nav>'
+    h = re.sub(r'<nav id="nav" aria-label="Secciones">.*?</nav>', lambda m: new, h, count=1, flags=re.S)
+    toc = '<nav class="toc block" aria-label="Grupos">\n' + ''.join(
+        f'  <a href="secciones/{tid}.html"><span class="label">Tema</span><b>{esc(label)}</b></a>\n' for tid, label, *_ in THEMES) + '</nav>'
+    h = re.sub(r'<nav class="toc block" aria-label="Grupos">.*?</nav>', lambda m: toc, h, count=1, flags=re.S)
+    idx.write_text(h, encoding='utf-8')
+
+
+if __name__ == '__main__':
+    OUT.mkdir(exist_ok=True)
+    for t in THEMES:
+        print('wrote', theme_page(t))
+    write_home_menu()
+    print('home menu updated')

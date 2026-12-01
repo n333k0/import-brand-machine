@@ -270,82 +270,21 @@ def scan_other() -> dict:
 # One list for the hub menu, the sub-page pill (hub/nav.js) and the link checker.
 # (id, path from the project root, menu label, group, stop on the presentation route)
 B = "brands/inu-by-ikon/"
-GROUPS = [
-    ("marca", "Marca"), ("contenido", "Contenido"), ("negocio", "Negocio"),
-    ("tienda", "Tienda"), ("otras", "Otras marcas"), ("importacion", "Importación"),
-]
-PAGES = [
-    # Marca
-    ("inu", "index.html#inu", "INU by ikon", "marca", 2),
-    ("logos-v002", B + "logos-v002.html", "Logos · 114 opciones", "marca", 2),
-    ("logos-v001", B + "launch-kit-v001.html#logo", "Logos v001 · seis opciones", "marca", 2),
-    ("manual", B + "launch-kit-v001.html#manual", "Manual de marca", "marca", 2),
-    ("narrativas", B + "narrativas-v001.html", "Narrativas", "marca", 3),
-    ("narrativas-v002", B + "narrativas-v002.html", "Más narrativas", "marca", 3),
-    # Contenido
-    ("imagenes", "index.html#images", "Imágenes", "contenido", 4),
-    ("galeria", B + "directions-v003.html", "Galería completa", "contenido", 4),
-    ("videos", "index.html#videos", "Videos", "contenido", 4),
-    ("feeds", B + "feeds-v001.html", "Feeds de Instagram (12 perfiles)", "contenido", 5),
-    ("campanas", B + "campanas-v001.html", "Campañas", "contenido", 5),
-    ("tiendas-v2", B + "store-v2/index.html", "Más tiendas (con video)", "tienda", 6),
-    ("heroes-v2", B + "heroes-v002.html", "Heroes v2", "tienda", 6),
-    ("heroes-v3", B + "heroes-v003.html", "Heroes v3: cielo animado, blanco y negro, desde la correa", "tienda", 6),
-    ("tiendas-v3", B + "store-v3/index.html", "Tiendas v3: siete formatos nuevos con video", "tienda", 6),
-    ("fotos-v3", B + "fotos-v3.html", "Fotos v3: cielo, gente que hace, color, producto (84)", "contenido", 4),
-    ("stories-v1", B + "stories-v001.html", "Stories y reels de a tres", "contenido", 5),
-    ("campanas-v3", B + "campanas-v003.html", "Campañas v3: Mirá para arriba, Blanco y negro, Desde la correa, Gente que hace", "contenido", 5),
-    ("feeds-v2", B + "feeds-v002.html", "Feeds grandes de Instagram v2", "contenido", 5),
-    ("brand-kit", B + "brand-kit-v001.html", "Brand kit: logos, chapitas, papelería, packaging", "marca", 2),
-    ("walking-economy", "index.html#walking", "Walking economy: la idea madre de todas las marcas", "marca", 1),
-    ("grafica-v4", B + "grafica-v004.html", "Gráfica v4: tipografía atrás del perro, zoom con badge, forma corrida", "marca", 2),
-    ("brand-kit-v2", B + "brand-kit-v002.html", "Brand kit v2: calle, refugio, stickers, remeras, gorras, tote", "marca", 2),
-    ("stories-v2", B + "stories-v002.html", "Stories v2: doce tríos sobre color", "contenido", 5),
-    ("feeds-v3", B + "feeds-v003.html", "Feeds v3: seis grillas con la gráfica nueva", "contenido", 5),
-    ("stories-v3", B + "stories-v003.html", "Stories v3: animadas, tipografía futura y zooms", "contenido", 5),
-    ("brand-kit-v3", B + "brand-kit-v003.html", "Brand kit v3: case con mockups fotográficos", "marca", 2),
-    ("campanas-surreales", B + "campanas-surreales-v001.html", "Campañas surreales: seis líneas", "contenido", 5),
-    ("heroes-v4", B + "heroes-v004.html", "Heroes v4: web con video en loop", "tienda", 3),
-    ("narrativas-campana", B + "narrativas-campana-v001.html", "Narrativas en modo campaña: manifiestos y guiones", "marca", 3),
-    ("diseno-grafico-v2", B + "diseno-grafico-v002.html", "Diseño gráfico v2: perros que hablan, cintas, reseñas", "contenido", 5),
-    ("heroes", B + "heroes-v001.html", "Heroes y headers web", "tienda", 6),
-    ("campanas-graficas", B + "campanas-graficas-v001.html", "Campañas gráficas: stories, perros que hablan, afiches", "contenido", 5),
-    ("referencias-campanas", B + "referencias-campanas-v001.html", "Referencias de campañas", "contenido", 5),
-    ("exploracion", B + "exploracion-v004.html", "Exploración del tablero (afiches, mockups, producto)", "contenido", 5),
-    ("campania", B + "store/campania.html", "Campaña Manos libres", "contenido", 5),
-    ("campania-futura", B + "store/campania-futura.html", "Campaña · versión Futura", "contenido", 5),
-    ("instagram", B + "instagram-v002.html", "Instagram", "contenido", 5),
-    ("instagram-a", B + "instagram-v002-a.html", "Instagram · versión A", "contenido", 5),
-    ("instagram-b", B + "instagram-v002-b-futura.html", "Instagram · versión B Futura", "contenido", 5),
-    # Negocio
-    ("plan-ceo", "company/plan-ceo-v001.html", "Plan del dueño", "negocio", 7),
-    ("gtm", B + "gtm-v001.html", "Roadmap y go-to-market", "negocio", 7),
-    ("competencia", B + "competencia-v001.html", "Competencia", "negocio", 7),
-    ("herramientas", "tools/index.html", "Herramientas", "negocio", 7),
-    ("validacion-precio", "tools/validacion-precio.html", "Validación de precio", "negocio", 7),
-    ("calculadora", "tools/calculadora.html", "Calculadora de margen", "negocio", 7),
-    ("puntaje-producto", "tools/puntaje-producto.html", "Puntaje de producto", "negocio", 7),
-    ("stock-reposicion", "tools/stock-reposicion.html", "Stock y reposición", "negocio", 7),
-    ("plan-contenido", "tools/plan-contenido.html", "Plan de contenido", "negocio", 7),
-    ("simulador-campana", "tools/simulador-campana.html", "Simulador de campaña", "negocio", 7),
-    ("costo-creativo", "tools/costo-creativo.html", "Costo por creatividad", "negocio", 7),
-    ("preguntas-socio", "company/preguntas-socio-v001.html", "Preguntas del socio", "negocio", 7),
-    ("checklist", B + "launch-kit-v001.html#checklist", "Checklist de lanzamiento", "negocio", 7),
-    # Tienda
-    ("store", B + "store/index.html", "Tienda · inicio", "tienda", 6),
-    ("store-producto", B + "store/producto.html", "Tienda · producto", "tienda", 6),
-    ("store-kit", B + "store/kit.html", "Tienda · armá tu kit", "tienda", 6),
-    ("landing-pages", B + "landing-pages-v001.html", "Landing pages de campaña", "tienda", 6),
-    ("captures", B + "captures.html", "Capturas", "tienda", 6),
-    ("web-v001", B + "launch-kit-v001.html#web", "Conceptos web v001", "tienda", 6),
-    # Otras marcas
-    ("primer-vistazo", "company/primer-vistazo-v001.html", "Primer vistazo a las próximas marcas", "otras", 8),
-    ("asado", "brands/asado-kit/caso-asado-v001.html", "Asado · marca #2", "otras", 8),
-    ("proximas-marcas", "company/proximas-marcas-v001.html", "Próximas marcas", "otras", 8),
-    ("research", "index.html#products", "Research de productos", "otras", 8),
-    # Importación
-    ("importacion", "index.html#import", "Reglas de importación", "importacion", 8),
-]
+# The eight themes come from hub/build_sections.py (THEMES), the single source for both menus.
+# Menu entries: each theme page ("Ver todo") and its categories. Every other page is listed with menu=False so the
+# pill still knows which theme a page belongs to, without making the menu long.
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_sections import THEMES  # noqa: E402
+
+GROUPS = [(t[0], t[1]) for t in THEMES]
+PAGES = []
+for _tid, _label, _title, _line, _anchor, _cats in THEMES:
+    PAGES.append((f"tema-{_tid}", f"secciones/{_tid}.html", f"{_label} · ver todo", _tid, 0, True))
+    for _cid, _ctitle, _items in _cats:
+        PAGES.append((f"tema-{_tid}-{_cid}", f"secciones/{_tid}.html#{_cid}", _ctitle, _tid, 0, True))
+        for _n, (_t, _h, _l) in enumerate(_items):
+            PAGES.append((f"{_tid}-{_cid}-{_n}", _h, _t, _tid, 0, False))
 # The route to walk someone through the project: 8 stops, one line each.
 JOURNEY = [
     ("La máquina", "index.html#cover", "El loop de siete pasos: encontrar, validar, importar, marcar, vender."),
@@ -368,8 +307,8 @@ def site_map() -> dict:
         "generated": date.today().isoformat(),
         "groups": [{"id": g, "label": label} for g, label in GROUPS],
         "pages": [
-            {"id": i, "href": href, "label": label, "group": group, "stop": stop, "exists": exists(href)}
-            for i, href, label, group, stop in PAGES
+            {"id": i, "href": href, "label": label, "group": group, "stop": stop, "exists": exists(href), "menu": menu}
+            for i, href, label, group, stop, menu in PAGES
         ],
         "journey": [
             {"n": n + 1, "title": t, "href": href, "line": line, "exists": exists(href)}
