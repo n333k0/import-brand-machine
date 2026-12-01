@@ -248,7 +248,7 @@ h2{font-family:Futura,Jost,sans-serif;font-size:clamp(1.5rem,3vw,2.6rem);letter-
  .sbar .bt{display:block;width:1.6em;height:.78em;border:.12em solid currentColor;border-radius:.25em;position:relative}
  .sbar .bt::after{content:"";position:absolute;inset:.1em;right:.35em;background:currentColor;border-radius:.1em}
  .sp~.sbar,.fr2~.sbar{color:var(--pc)!important}
- .hn{padding:3.9em 1.6em 1em}.hn .hl,.hn .cart{display:none}.hn .burger{display:flex}
+ .hn{padding:5.4em 2.8em 1em}.hn .hl,.hn .cart{display:none}.hn .burger{display:flex}
  .hx h1{font-size:min(12.5cqw,7.2cqh)}.hx h1.big{font-size:min(13cqw,7.6cqh)}.hx h1.xl{font-size:min(14cqw,8cqh)}.hx h1.fx{font-size:min(15cqw,8.6cqh)}
  .hx .sb{font-size:1em}
  .sp~.hn,.fr2~.hn{color:var(--pc)!important}
@@ -524,7 +524,11 @@ def build_heroes():
         ('A', 'La actual: Futura (Jost) + BY + la marca ikon.'), ('B', 'INU en Bagel Fat One, la más simpática.'),
         ('C', 'Trazo redondo parejo, como una soga.'), ('D', 'La U lleva la chapita colgando.')])
     page = f"""<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INU by ikon · Heroes web v003</title><meta name="robots" content="noindex">{FONTS}<style>{HERO_CSS}{LOGO_CSS}</style></head><body>
+<title>INU by ikon · Heroes web v003</title><meta name="robots" content="noindex">{FONTS}<style>{HERO_CSS}{LOGO_CSS}/* owner's note 2026-12-01: split panel text centred and much bigger; centred in mobile too */
+.sp .pl{{align-items:center!important;text-align:center}}
+.sp .pl h1{{font-size:min(9.2cqw,17cqh)!important}}
+@container (max-width:700px){{.sp .pl h1{{font-size:min(13cqw,8.5cqh)!important}}.sp .pl{{align-items:center!important;text-align:center}}}}
+</style></head><body>
 <header class="top"><p class="k2" style="color:#5b5b63">INU BY IKON · 30-11-2026 · V003</p><h1 class="t">heroes web, <em>cielo y soga</em></h1>
 <p class="lead">Tercera tanda, con las fotos nuevas de película: {len(H)} heroes, {nv} con video en loop (cielo animado y estudio). Fotos de cielo a sangre con letra blanca, splits de dos colores (la placa nunca repite el color de la foto), blanco y negro con el collar como único color, la vista desde la correa, gente que hace, chapita de metal, tickers y sellos. Cada uno en un navegador de escritorio (1440×900) y un celular (390×844) con barra de estado: el menú arranca debajo de la hora. El botón queda siempre a más de 96 px del borde de abajo.</p>
 <p class="mut">Cuatro logos rotan entre las piezas; cada una dice cuál usa. Precios borrador en ARS. Volver a <a href="heroes-v002.html">los heroes v002</a> · <a href="store-v3/index.html">tiendas v3</a> · <a href="feeds-v002.html">feeds v002</a>.</p>

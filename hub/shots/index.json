@@ -1,0 +1,1314 @@
+{
+ "brands/inu-by-ikon/logos-v002.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-logos-v002-0.jpg",
+   "w": 432,
+   "h": 711,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-logos-v002-1.jpg",
+   "w": 432,
+   "h": 711,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-logos-v002-2.jpg",
+   "w": 432,
+   "h": 711,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-logos-v002-3.jpg",
+   "w": 432,
+   "h": 711,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-logos-v002-4.jpg",
+   "w": 432,
+   "h": 711,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-logos-v002-5.jpg",
+   "w": 432,
+   "h": 711,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-logos-v002-6.jpg",
+   "w": 432,
+   "h": 695,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-logos-v002-7.jpg",
+   "w": 432,
+   "h": 695,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/launch-kit-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-launch-kit-v001-0.jpg",
+   "w": 432,
+   "h": 606,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-launch-kit-v001-1.jpg",
+   "w": 432,
+   "h": 606,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-launch-kit-v001-2.jpg",
+   "w": 432,
+   "h": 606,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-launch-kit-v001-3.jpg",
+   "w": 432,
+   "h": 606,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-launch-kit-v001-4.jpg",
+   "w": 432,
+   "h": 606,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-launch-kit-v001-5.jpg",
+   "w": 432,
+   "h": 606,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-launch-kit-v001-6.jpg",
+   "w": 655,
+   "h": 264,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-launch-kit-v001-7.jpg",
+   "w": 655,
+   "h": 264,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/narrativas-campana-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-narrativas-campana-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/narrativas-v002.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-narrativas-v002-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/narrativas-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-narrativas-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/grafica-v004.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-grafica-v004-0.jpg",
+   "w": 404,
+   "h": 764,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-grafica-v004-1.jpg",
+   "w": 404,
+   "h": 745,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-grafica-v004-2.jpg",
+   "w": 404,
+   "h": 745,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-grafica-v004-3.jpg",
+   "w": 404,
+   "h": 745,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-grafica-v004-4.jpg",
+   "w": 404,
+   "h": 745,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-grafica-v004-5.jpg",
+   "w": 404,
+   "h": 745,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-grafica-v004-6.jpg",
+   "w": 615,
+   "h": 488,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-grafica-v004-7.jpg",
+   "w": 615,
+   "h": 488,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/brand-kit-v003.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v003-0.jpg",
+   "w": 598,
+   "h": 747,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v003-1.jpg",
+   "w": 615,
+   "h": 769,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v003-2.jpg",
+   "w": 615,
+   "h": 769,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v003-3.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v003-4.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v003-5.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v003-6.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v003-7.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/brand-kit-v002.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v002-0.jpg",
+   "w": 615,
+   "h": 820,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v002-1.jpg",
+   "w": 615,
+   "h": 411,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v002-2.jpg",
+   "w": 615,
+   "h": 373,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v002-3.jpg",
+   "w": 615,
+   "h": 411,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v002-4.jpg",
+   "w": 615,
+   "h": 795,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v002-5.jpg",
+   "w": 404,
+   "h": 431,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v002-6.jpg",
+   "w": 404,
+   "h": 431,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v002-7.jpg",
+   "w": 404,
+   "h": 431,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/brand-kit-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-brand-kit-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/campanas-surreales-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-surreales-v001-0.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-surreales-v001-1.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-surreales-v001-2.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-surreales-v001-3.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-surreales-v001-4.jpg",
+   "w": 820,
+   "h": 501,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-surreales-v001-5.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-surreales-v001-6.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-surreales-v001-7.jpg",
+   "w": 404,
+   "h": 505,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/campanas-v003.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v003-0.jpg",
+   "w": 783,
+   "h": 758,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v003-1.jpg",
+   "w": 522,
+   "h": 758,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v003-2.jpg",
+   "w": 736,
+   "h": 464,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v003-3.jpg",
+   "w": 783,
+   "h": 758,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v003-4.jpg",
+   "w": 522,
+   "h": 758,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v003-5.jpg",
+   "w": 736,
+   "h": 464,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v003-6.jpg",
+   "w": 783,
+   "h": 758,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v003-7.jpg",
+   "w": 522,
+   "h": 758,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/campanas-graficas-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-graficas-v001-0.jpg",
+   "w": 413,
+   "h": 740,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-graficas-v001-1.jpg",
+   "w": 413,
+   "h": 740,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-graficas-v001-2.jpg",
+   "w": 413,
+   "h": 740,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-graficas-v001-3.jpg",
+   "w": 413,
+   "h": 740,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-graficas-v001-4.jpg",
+   "w": 413,
+   "h": 760,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-graficas-v001-5.jpg",
+   "w": 413,
+   "h": 740,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-graficas-v001-6.jpg",
+   "w": 413,
+   "h": 720,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-graficas-v001-7.jpg",
+   "w": 413,
+   "h": 740,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/diseno-grafico-v002.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-diseno-grafico-v002-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/campanas-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v001-0.jpg",
+   "w": 409,
+   "h": 841,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v001-1.jpg",
+   "w": 409,
+   "h": 755,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v001-2.jpg",
+   "w": 409,
+   "h": 753,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v001-3.jpg",
+   "w": 900,
+   "h": 247,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v001-4.jpg",
+   "w": 409,
+   "h": 637,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v001-5.jpg",
+   "w": 409,
+   "h": 617,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v001-6.jpg",
+   "w": 409,
+   "h": 387,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-campanas-v001-7.jpg",
+   "w": 409,
+   "h": 818,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/store/campania.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-0.jpg",
+   "w": 612,
+   "h": 776,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-1.jpg",
+   "w": 655,
+   "h": 792,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-2.jpg",
+   "w": 655,
+   "h": 819,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-3.jpg",
+   "w": 655,
+   "h": 819,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-4.jpg",
+   "w": 432,
+   "h": 540,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-5.jpg",
+   "w": 432,
+   "h": 540,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-6.jpg",
+   "w": 432,
+   "h": 540,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-7.jpg",
+   "w": 506,
+   "h": 900,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/store/campania-futura.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-futura-0.jpg",
+   "w": 612,
+   "h": 776,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-futura-1.jpg",
+   "w": 655,
+   "h": 792,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-futura-2.jpg",
+   "w": 655,
+   "h": 819,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-futura-3.jpg",
+   "w": 655,
+   "h": 819,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-futura-4.jpg",
+   "w": 432,
+   "h": 540,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-futura-5.jpg",
+   "w": 432,
+   "h": 540,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-futura-6.jpg",
+   "w": 432,
+   "h": 540,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-campania-futura-7.jpg",
+   "w": 506,
+   "h": 900,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/referencias-campanas-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-referencias-campanas-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/stories-v003.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v003-0.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v003-1.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v003-2.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v003-3.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v003-4.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v003-5.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v003-6.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v003-7.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/stories-v002.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v002-0.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v002-1.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v002-2.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v002-3.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v002-4.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v002-5.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v002-6.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v002-7.jpg",
+   "w": 900,
+   "h": 557,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/stories-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-stories-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/feeds-v003.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-feeds-v003-0.jpg",
+   "w": 398,
+   "h": 497,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/feeds-v002.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-feeds-v002-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/feeds-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-feeds-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/instagram-v002.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-instagram-v002-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/instagram-v002-a.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-instagram-v002-a-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/instagram-v002-b-futura.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-instagram-v002-b-futura-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/fotos-v3.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-fotos-v3-0.jpg",
+   "w": 428,
+   "h": 282,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-fotos-v3-1.jpg",
+   "w": 428,
+   "h": 578,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-fotos-v3-2.jpg",
+   "w": 428,
+   "h": 808,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-fotos-v3-3.jpg",
+   "w": 428,
+   "h": 282,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-fotos-v3-4.jpg",
+   "w": 428,
+   "h": 578,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-fotos-v3-5.jpg",
+   "w": 428,
+   "h": 282,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-fotos-v3-6.jpg",
+   "w": 428,
+   "h": 808,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-fotos-v3-7.jpg",
+   "w": 428,
+   "h": 282,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/directions-v003.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-directions-v003-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/directions-v002.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-directions-v002-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/directions-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-directions-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/exploracion-v004.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-exploracion-v004-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/heroes-v004.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v004-0.jpg",
+   "w": 614,
+   "h": 385,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v004-1.jpg",
+   "w": 614,
+   "h": 385,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v004-2.jpg",
+   "w": 614,
+   "h": 385,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v004-3.jpg",
+   "w": 614,
+   "h": 385,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v004-4.jpg",
+   "w": 614,
+   "h": 385,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v004-5.jpg",
+   "w": 614,
+   "h": 385,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v004-6.jpg",
+   "w": 614,
+   "h": 385,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v004-7.jpg",
+   "w": 614,
+   "h": 385,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/heroes-v003.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v003-0.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v003-1.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v003-2.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v003-3.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v003-4.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v003-5.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v003-6.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v003-7.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/heroes-v002.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v002-0.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v002-1.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v002-2.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v002-3.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v002-4.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v002-5.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v002-6.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v002-7.jpg",
+   "w": 900,
+   "h": 597,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/heroes-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v001-0.jpg",
+   "w": 900,
+   "h": 542,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v001-1.jpg",
+   "w": 900,
+   "h": 542,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v001-2.jpg",
+   "w": 900,
+   "h": 542,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v001-3.jpg",
+   "w": 900,
+   "h": 542,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v001-4.jpg",
+   "w": 900,
+   "h": 542,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v001-5.jpg",
+   "w": 900,
+   "h": 542,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v001-6.jpg",
+   "w": 900,
+   "h": 542,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-heroes-v001-7.jpg",
+   "w": 900,
+   "h": 542,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/store/index.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-index-0.jpg",
+   "w": 612,
+   "h": 776,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-index-1.jpg",
+   "w": 655,
+   "h": 792,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-index-2.jpg",
+   "w": 432,
+   "h": 672,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-index-3.jpg",
+   "w": 432,
+   "h": 672,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-index-4.jpg",
+   "w": 432,
+   "h": 672,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-index-5.jpg",
+   "w": 655,
+   "h": 792,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-index-6.jpg",
+   "w": 432,
+   "h": 540,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-index-7.jpg",
+   "w": 432,
+   "h": 540,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/store/producto.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-producto-0.jpg",
+   "w": 432,
+   "h": 650,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-producto-1.jpg",
+   "w": 432,
+   "h": 650,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-producto-2.jpg",
+   "w": 432,
+   "h": 650,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-producto-3.jpg",
+   "w": 655,
+   "h": 792,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-producto-4.jpg",
+   "w": 432,
+   "h": 258,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-producto-5.jpg",
+   "w": 432,
+   "h": 258,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-producto-6.jpg",
+   "w": 432,
+   "h": 258,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/store/kit.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-kit-0.jpg",
+   "w": 655,
+   "h": 792,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-kit-1.jpg",
+   "w": 655,
+   "h": 792,
+   "fallback": false
+  }
+ ],
+ "brands/inu-by-ikon/store-v3/index.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-v3-index-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/store-v2/index.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-store-v2-index-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/landing-pages-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-landing-pages-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/captures.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-captures-0.jpg",
+   "w": 900,
+   "h": 592,
+   "fallback": false
+  }
+ ],
+ "company/plan-ceo-v001.html": [
+  {
+   "src": "hub/shots/company-plan-ceo-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/gtm-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-gtm-v001-0.jpg",
+   "w": 485,
+   "h": 607,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-gtm-v001-1.jpg",
+   "w": 385,
+   "h": 482,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-gtm-v001-2.jpg",
+   "w": 385,
+   "h": 482,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-gtm-v001-3.jpg",
+   "w": 385,
+   "h": 482,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-gtm-v001-4.jpg",
+   "w": 385,
+   "h": 482,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/brands-inu-by-ikon-gtm-v001-5.jpg",
+   "w": 385,
+   "h": 482,
+   "fallback": false
+  }
+ ],
+ "company/preguntas-socio-v001.html": [
+  {
+   "src": "hub/shots/company-preguntas-socio-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/inu-by-ikon/competencia-v001.html": [
+  {
+   "src": "hub/shots/brands-inu-by-ikon-competencia-v001-0.jpg",
+   "w": 900,
+   "h": 840,
+   "fallback": false
+  }
+ ],
+ "tools/index.html": [
+  {
+   "src": "hub/shots/tools-index-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "brands/asado-kit/caso-asado-v001.html": [
+  {
+   "src": "hub/shots/brands-asado-kit-caso-asado-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "company/proximas-marcas-v001.html": [
+  {
+   "src": "hub/shots/company-proximas-marcas-v001-0.jpg",
+   "w": 900,
+   "h": 563,
+   "fallback": true
+  }
+ ],
+ "company/primer-vistazo-v001.html": [
+  {
+   "src": "hub/shots/company-primer-vistazo-v001-0.jpg",
+   "w": 383,
+   "h": 479,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/company-primer-vistazo-v001-1.jpg",
+   "w": 383,
+   "h": 479,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/company-primer-vistazo-v001-2.jpg",
+   "w": 383,
+   "h": 479,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/company-primer-vistazo-v001-3.jpg",
+   "w": 383,
+   "h": 479,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/company-primer-vistazo-v001-4.jpg",
+   "w": 383,
+   "h": 479,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/company-primer-vistazo-v001-5.jpg",
+   "w": 383,
+   "h": 479,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/company-primer-vistazo-v001-6.jpg",
+   "w": 442,
+   "h": 586,
+   "fallback": false
+  },
+  {
+   "src": "hub/shots/company-primer-vistazo-v001-7.jpg",
+   "w": 442,
+   "h": 586,
+   "fallback": false
+  }
+ ]
+}

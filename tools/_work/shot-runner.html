@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>shot runner</title><meta name="robots" content="noindex"></head>
+<body style="margin:0">
+<!-- Measures where the visual pieces are on each page (document coordinates at 1440 px wide), so tools/shots.py can
+     crop them out of a headless Chrome screenshot. Open it in the browser pane and read window.SHOTS when done.
+     Pages come from ?p=a.html,b.html (paths from the site root). -->
+<iframe id="f" style="width:1440px;height:900px;border:0"></iframe>
+<script>
+(async function () {
+  var pages = (new URLSearchParams(location.search).get('p') || '').split(',').filter(Boolean);
+  var out = {};
+  var f = document.getElementById('f');
+  for (var i = 0; i < pages.length; i++) {
+    var p = pages[i];
+    await new Promise(function (r) { f.onload = r; f.src = '../../' + p; setTimeout(r, 8000); });
+    await new Promise(function (r) { setTimeout(r, 1800); });
+    try {
+      var d = f.contentDocument, W = d.documentElement.scrollWidth;
+      var cand = Array.prototype.slice.call(d.querySelectorAll('.bw, .board, .web, .art, .phone, figure, .poster, .tile, .card, article, .grid > div, img, video'));
+      var picked = [];
+      cand.forEach(function (e) {
+        var r = e.getBoundingClientRect();
+        if (r.width < 380 || r.height < 200 || r.width > W * 0.98) return;
+        if (!e.querySelector || !(e.matches('img,video') || e.querySelector('img,video,.art,svg'))) return;
+        if (picked.some(function (q) { return q.el.contains(e) || e.contains(q.el); })) return;
+        picked.push({ el: e, box: [Math.round(r.left), Math.round(r.top + f.contentWindow.scrollY), Math.round(r.width), Math.round(r.height)] });
+      });
+      picked.sort(function (a, b) { return a.box[1] - b.box[1] || a.box[0] - b.box[0]; });
+      out[p] = { h: Math.min(d.documentElement.scrollHeight, 16000), boxes: picked.slice(0, 8).map(function (q) { return q.box; }).filter(function (b) { return b[1] + b[3] < 16000; }) };
+    } catch (e) { out[p] = { err: String(e) }; }
+  }
+  window.SHOTS = out;
+  document.title = 'done';
+})();
+</script>
+</body></html>

@@ -151,6 +151,7 @@ header.intro p{margin:0;max-width:62ch;color:#333}
 .btn{display:inline-block;padding:.6em 1.2em;border-radius:99px;background:#111;color:#fff;text-decoration:none;font-size:.85rem}
 .arch{margin-top:22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .arch a{display:block;background:#fff;border-radius:10px;padding:14px 16px;text-decoration:none}
+.arch img{display:block;width:calc(100% + 32px);margin:-14px -16px 12px;aspect-ratio:16/10;object-fit:cover;border-radius:10px 10px 0 0}
 .arch b{display:block;font-size:.95rem}.arch span{font-size:.8rem;color:#666}
 .arch .n{font:600 .66rem/1 Poppins;letter-spacing:.08em;text-transform:uppercase;color:#999;display:block;margin-bottom:6px}
 footer{padding:40px 0 120px;font-size:.8rem;color:#666}
@@ -186,8 +187,12 @@ def theme_page(t):
                 f'<a class="btn" href="{up}{href0}">Abrir</a></div>')
         arch = ''
         if len(items) > 1:
+            idx = shots_index()
+            def thumb(h):
+                f = idx.get(h.split('#')[0]) or []
+                return f'<img src="{up}{f[0]["src"]}" alt="" loading="lazy">' if f else ''
             arch = '<div class="arch">' + ''.join(
-                f'<a href="{up}{h}"><span class="n">{"También" if i < 2 else "Archivo"}</span><b>{esc(n)}</b><span>{esc(l)}</span></a>'
+                f'<a href="{up}{h}">{thumb(h)}<span class="n">{"También" if i < 2 else "Archivo"}</span><b>{esc(n)}</b><span>{esc(l)}</span></a>'
                 for i, (n, h, l) in enumerate(items[1:])) + '</div>'
         body += f'<section class="cat" id="{cid}"><h2>{esc(ctitle)}</h2><div class="lead">{prev}{info}</div>{arch}</section>'
     doc = f"""<!doctype html>
@@ -225,9 +230,73 @@ def write_home_menu():
     idx.write_text(h, encoding='utf-8')
 
 
+GALLERY_CSS = (".xg{margin:var(--gap,24px) 0}.xg h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.4rem);margin:0}"
+               ".xg .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 4px}"
+               "@media (max-width:760px){.xg .row{grid-template-columns:repeat(2,minmax(0,1fr))}}"
+               ".xg .row a{display:block;text-decoration:none;color:inherit}.xg .row img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#e9e7e2}"
+               ".xg .row span{display:block;font-size:.78rem;margin-top:6px;color:#444}"
+               ".xg .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:28px}"
+               ".xg .hd a{font-size:.85rem;white-space:nowrap}")
+
+
+def shots_index():
+    f = ROOT / 'hub' / 'shots' / 'index.json'
+    import json
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def pick_shots(theme, n=4, idx=None):
+    """one crop per page (newest first, across the categories), then second crops, until n"""
+    idx = idx if idx is not None else shots_index()
+    pages = []
+    for cid, ctitle, items in theme[5]:
+        for (t, h, l) in items:
+            f = h.split('#')[0]
+            if f in idx and idx[f] and not idx[f][0].get('fallback') and (f, t) not in pages:  # only real pieces, no text headers
+                pages.append((f, t))
+    out = []
+    for k in range(8):
+        for f, t in pages:
+            if len(out) >= n:
+                return out
+            if len(idx[f]) > k and not any(o[1] == idx[f][k]['src'] for o in out):
+                out.append((t, idx[f][k]['src'], f))
+    return out
+
+
+def write_home_gallery():
+    """the home shows a slice of every theme (four crops, eight for web), each row with a button to the whole theme"""
+    idx = shots_index()
+    if not idx:
+        return
+    rows = ''
+    for t in THEMES:
+        n = 8 if t[0] in ('web', 'campanas', 'redes') else 4
+        cards = pick_shots(t, n, idx)
+        if not cards:
+            continue
+        grid = ''.join(f'<a href="{f}"><img src="{src}" alt="{esc(title)}" loading="lazy"><span>{esc(title)}</span></a>' for title, src, f in cards)
+        rows += (f'<div class="hd"><h3>{esc(t[1])}</h3><a class="lnk more" href="secciones/{t[0]}.html">Ver todo · {esc(t[1])} →</a></div>'
+                 f'<div class="row">{grid}</div>')
+    block = (f'<!-- sec:gallery -->\n<section class="sec xg" id="explora"><style>{GALLERY_CSS}</style>'
+             f'<div class="plate"><div class="top"><span class="idx">Todo lo que exploramos</span><span class="label">Un poco de cada camino</span></div>'
+             f'<h2>Todo lo que exploramos</h2><p>Una muestra de cada tema: heroes, tiendas, campañas, stories, feeds, fotos, marca y negocio. '
+             f'Cada fila abre su página con todas las versiones.</p></div>{rows}</section>\n<!-- /sec:gallery -->')
+    idxf = ROOT / 'index.html'
+    h = idxf.read_text(encoding='utf-8')
+    if '<!-- sec:gallery -->' in h:
+        h = re.sub(r'<!-- sec:gallery -->.*?<!-- /sec:gallery -->', lambda m: block, h, flags=re.S)
+    else:
+        a = h.index('<nav class="toc block" aria-label="Grupos">')
+        b = h.index('</nav>', a) + len('</nav>')
+        h = h[:b] + '\n' + block + h[b:]
+    idxf.write_text(h, encoding='utf-8')
+
+
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
     for t in THEMES:
         print('wrote', theme_page(t))
     write_home_menu()
-    print('home menu updated')
+    write_home_gallery()
+    print('home menu and gallery updated')

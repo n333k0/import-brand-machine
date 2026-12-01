@@ -75,7 +75,7 @@ h2{font-family:Futura,Jost,sans-serif;font-size:clamp(1.5rem,3vw,2.6rem);letter-
 /* phone */
 @container (max-width:700px){
  .hx{font-size:14px}
- .hn{padding:3.6em 1.6em 1.2em}.hn .hl,.hn .cart{display:none}.hn .burger{display:flex}
+ .hn{padding:5.4em 2.8em 1.2em}.hn .hl,.hn .cart{display:none}.hn .burger{display:flex}
  .hx h1{font-size:min(12.5cqw,7.2cqh)}.hx h1.big{font-size:min(13cqw,7.6cqh)}.hx h1.xl{font-size:min(14cqw,8cqh)}.hx h1.xxl{font-size:min(17cqw,9cqh);white-space:normal}
  .hx .sb{font-size:1em}
  .sp~.hn{color:var(--pc)!important}
@@ -93,6 +93,10 @@ h2{font-family:Futura,Jost,sans-serif;font-size:clamp(1.5rem,3vw,2.6rem);letter-
 }
 
 .stage{container-type:inline-size} /* frames render the same at every window width */
+/* owner's note 2026-12-01: split panel text centred and much bigger; centred in mobile too */
+.sp .pl{align-items:center!important;text-align:center}
+.sp .pl h1{font-size:min(9.2cqw,17cqh)!important}
+@container (max-width:700px){.sp .pl h1{font-size:min(13cqw,8.5cqh)!important}.sp .pl{align-items:center!important;text-align:center}}
 </style></head><body>
 <header><p class="k2" style="color:#5b5b63">INU BY IKON · 30-11-2026 · V002</p><h1 class="t">heroes web, <em>24 más</em></h1>
 <p class="lead">Segunda tanda, más jugada: splits de dos colores (la placa nunca repite el fondo de la foto), fotos a sangre con tipografía blanca enorme, videos en loop, collage de stickers, perros que hablan, producto en macro y campañas. Cada uno en un navegador de escritorio (1440×900) y un celular (390×844), escalados enteros, sin recortes. El botón queda siempre a más de 96 px del borde de abajo.</p>
