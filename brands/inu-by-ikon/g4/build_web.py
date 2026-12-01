@@ -73,6 +73,11 @@ TINT = {'Rosa chicle': 'hue-rotate(230deg) saturate(1.5)', 'Cobalto': 'hue-rotat
         'Ciruela': 'hue-rotate(225deg) saturate(1.1) brightness(.5)', 'Cielo': 'hue-rotate(95deg) saturate(1.3) brightness(1.3)', 'Manteca': 'hue-rotate(-52deg) saturate(1.5) brightness(1.5)',
         'Mandarina': 'hue-rotate(-78deg) saturate(2) brightness(1.15)', 'Esmeralda': 'hue-rotate(45deg) saturate(1.6) brightness(.9)', 'Lila': 'hue-rotate(170deg) saturate(.8) brightness(1.4)',
         'Rojo': 'hue-rotate(-105deg) saturate(2.2) brightness(.95)'}
+# the same for the blue leash cut-out, so some versions show leashes (the first thing INU sells)
+TINT_L = {'Rosa chicle': 'hue-rotate(105deg) saturate(1.3) brightness(1.25)', 'Cobalto': 'none', 'Lima': 'hue-rotate(-155deg) saturate(1.2) brightness(1.9)',
+          'Ciruela': 'hue-rotate(100deg) saturate(.9) brightness(.6)', 'Cielo': 'hue-rotate(-28deg) saturate(.9) brightness(1.9)', 'Manteca': 'hue-rotate(-180deg) saturate(1.1) brightness(2.2)',
+          'Mandarina': 'hue-rotate(-205deg) saturate(1.6) brightness(1.7)', 'Esmeralda': 'hue-rotate(-75deg) saturate(1.2) brightness(1.2)', 'Lila': 'hue-rotate(45deg) saturate(.7) brightness(1.9)',
+          'Rojo': 'hue-rotate(130deg) saturate(1.7) brightness(1.2)'}
 PRODUCTS = [('Correa de soga 1,8 m', 'Soga de escalada trenzada', '$54.000', 'images/_thumbs/42-product-coil-butter.jpg', 'Más vendida', ['#07399C', '#FF3EA5', '#D7F264', '#E1001A']),
             ('Collar trenzado', 'Hebilla de metal', '$24.000', 'images/_thumbs/44-product-collar-macro.jpg', '', ['#0E9F57', '#FF3EA5', '#07399C', '#C3A6E6']),
             ('Correa manos libres', 'Cruzada al pecho', '$55.000', 'images/_thumbs/46-product-crossbody-hook.jpg', '', ['#FF3EA5', '#07399C', '#D7F264']),
@@ -106,8 +111,13 @@ def story(p):
                    + (f'<span class="tag">{esc(tag)}</span>' if tag else '') + f'<span class="add">Agregar</span></div>'
                    f'<div class="row"><span>{esc(n)}</span><span>{pr}</span></div><div class="sub">{esc(d)}</div>'
                    f'<div class="dots">{"".join(f"<i style=background:{c}></i>" for c in dots)}</div></a>' for n, d, pr, im, tag, dots in PRODUCTS)
-    bands = ''.join(f'<div style="background:{c};color:{t}"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar {esc(n.lower())}" loading="lazy" style="filter:{TINT[n]}">'
-                    f'<span>{esc(n)}</span><em>Collar {esc(n.lower())} · $24.000</em></div>' for n, c, t in COLORS)
+    leash = p['n'] % 2 == 1  # odd versions show leashes, even ones collars
+    if leash:
+        bands = ''.join(f'<div style="background:{c};color:{t}"><img class="leash" src="cutouts/products/42-product-coil-butter.webp" alt="Correa {esc(n.lower())}" loading="lazy" style="filter:{TINT_L[n]}">'
+                        f'<span>{esc(n)}</span><em>Correa {esc(n.lower())} · $54.000</em></div>' for n, c, t in COLORS)
+    else:
+        bands = ''.join(f'<div style="background:{c};color:{t}"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar {esc(n.lower())}" loading="lazy" style="filter:{TINT[n]}">'
+                        f'<span>{esc(n)}</span><em>Collar {esc(n.lower())} · $24.000</em></div>' for n, c, t in COLORS)
     if p['n'] % 4 == 0:
         stack = f'<section class="stack"><h2 class="anton">Los cuatro que más salen</h2>{cards}</section>'
     elif p['n'] % 4 == 2:
@@ -140,7 +150,7 @@ def story(p):
 <section class="gal" aria-label="Galería de fotos"><div class="lab"><span>Galería</span><span>Arrastrá →</span></div><div class="track">{imgs}</div></section>
 {stack}
 {fb['revs']}
-<section class="cols" id="colores"><h2 class="bagel split" style="color:#FF3EA5">{lines(['diez colores'])}</h2><p>Tocá un color para ver el collar.</p><div class="bands">{bands}</div></section>
+<section class="cols" id="colores"><h2 class="bagel split" style="color:#FF3EA5">{lines(['diez colores'])}</h2><p>Tocá un color para ver {'la correa' if leash else 'el collar'}.</p><div class="bands">{bands}</div></section>
 {fb['each']}
 <section class="steps" style="--bg:{p['steps'][0]};--fg:{p['steps'][1]}"><h2 class="anton split">{lines(['Así llega'])}</h2><div class="row">
   <div><span class="n bagel">1</span><h3>Elegís color y talle</h3><p>Del XS al XL, en diez colores. Te ayudamos con el talle por WhatsApp.</p></div>
@@ -319,7 +329,7 @@ def build():
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=12"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=14"></head>
 <body class="{'full' if p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>

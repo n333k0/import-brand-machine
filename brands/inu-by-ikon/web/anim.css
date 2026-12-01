@@ -238,3 +238,11 @@ body.full .hd{top:46px}
 .ft a{display:block;text-decoration:none}.ft small{grid-column:1/-1;opacity:.5;margin-top:4vh}
 @media (max-width:760px){.ft{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.ann div{animation:none}}
+
+/* tight lines: adjacent negative margins collapse, so the whole compensation goes on the bottom */
+.split .ln{margin:0 -.06em -.56em}
+.hero.splitp .panel h1.futura{line-height:.86}
+.bands img.leash{width:min(15vw,190px);top:42%}
+@media (max-width:760px){.bands img.leash{width:30vw}}
+
+.cols h2{margin-bottom:.38em}.hero.bleed.mid .tb,.hero.bleed.left .tb{margin-bottom:.34em}.hero.bleed.mid.big .tb{margin-bottom:.22em}
