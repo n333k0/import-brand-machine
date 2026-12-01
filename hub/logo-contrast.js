@@ -17,7 +17,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.bm-tone-w,.bm-tone-w *{color:#fff!important}' +
+    '.bm-tone-w,.bm-tone-w *{color:#FBEAD0!important}' +
     '.bm-tone-k,.bm-tone-k *{color:#111!important}' +
     '.bm-scrim{position:absolute;inset:0;pointer-events:none;z-index:0}' +
     'html.bm-nologo .bm-scrim{display:none}';

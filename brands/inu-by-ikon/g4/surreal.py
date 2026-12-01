@@ -74,7 +74,7 @@ def rain(k, lines, ink, line, ratio='', seed=1, ch=None, story=False, cls='g-con
 
 
 # ---------- line 2 · con la cabeza en las nubes (sky photos + flat white clouds) ----------
-def clouds(n, H, seed, color='#fff', base=None):
+def clouds(n, H, seed, color='#FBEAD0', base=None):
     r = random.Random(seed)
     out = ''
     for i in range(n):
@@ -88,7 +88,7 @@ def clouds(n, H, seed, color='#fff', base=None):
 SKYBB = json.load(open(os.path.join(g4.BRAND, 'cutouts', 'sky-bb.json')))
 
 
-def sky(k, lines, line, ink='#fff', ratio='', pos=None, title_top=30, story=False, cls='g-round', ccolor='#fff', nclouds=5):
+def sky(k, lines, line, ink='#FBEAD0', ratio='', pos=None, title_top=30, story=False, cls='g-round', ccolor='#FBEAD0', nclouds=5):
     """sky photo + flat white clouds. Where the dog is in the photo is known (sky-bb.json), so the photo is placed to leave
     the most sky above the head and the title is centred in that free sky, sized to fit: never on the head."""
     rk = ratio.split()[0] if ratio else ''
@@ -115,7 +115,7 @@ def sky(k, lines, line, ink='#fff', ratio='', pos=None, title_top=30, story=Fals
         t = big(lines, cls=cls, top=title_top, fit=80, color=ink, uniform=True, extra='line-height:.84;z-index:3')
         pos = pos or '50% 50%'
     img = f'<img class="ph" src="{g4.PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos};filter:saturate(1.12) contrast(1.04)">'
-    top = story_top(color='#fff') if story else ''
+    top = story_top(color='#FBEAD0') if story else ''
     lk = lockup(ink, 3.6 if rk != 'r169' else 1.8, 'left:50%;transform:translateX(-50%);top:' + ('15cqw;' if story else '5cqw;' if rk != 'r169' else '2.4cqw;'))
     s = (f'<div style="position:absolute;left:0;right:0;bottom:{3 if rk == "r169" else 6}cqw;z-index:5;text-align:center;'
          f'font:600 {1.5 if rk == "r169" else 3.2}cqw/1.3 Poppins;color:#07399C">{esc(line)}</div>')
@@ -132,7 +132,7 @@ def split_words(a, b, ink, cls, side=28):
 
 
 # ---------- line 3 · hocicos (type wall, the dog in a window) ----------
-def snoots(k, word, wall='#111', bg='#fff', win='#FFD43B', ratio='', rows=None, photo=False, pos='50% 40%', story=False, line=''):
+def snoots(k, word, wall='#111', bg='#FBEAD0', win='#FFD43B', ratio='', rows=None, photo=False, pos='50% 40%', story=False, line=''):
     H = {'': 125, 'r916': 177.8, 'r169': 56.25}[ratio.split()[0] if ratio else '']
     rows = rows or int(H / 13.5)
     fs = 15.5 if ratio != 'r169' else 7.6
@@ -198,7 +198,7 @@ def editorial(k, top_line, bottom_line, line, ink='#FBEAD0', ratio='', pos='50% 
 
 
 # ---------- line 6 · flash (night flash clips and photos, big title at the bottom, under the dog) ----------
-def flash(kind, name, lines, ink='#fff', line='', ratio='', pos='50% 40%', story=False, cls='g-round', acc='#FF3EA5', at='bottom'):
+def flash(kind, name, lines, ink='#FBEAD0', line='', ratio='', pos='50% 40%', story=False, cls='g-round', acc='#FF3EA5', at='bottom'):
     """night flash clip or photo. Everything sits at the foot, stacked and spaced: title, then the small line, then a
     bigger lockup at the very bottom (owner's note: logo a bit bigger and down in these stories)."""
     rk = ratio.split()[0] if ratio else ''
@@ -207,10 +207,10 @@ def flash(kind, name, lines, ink='#fff', line='', ratio='', pos='50% 40%', story
     if wide:
         t = split_words(lines[0], lines[1], ink, cls)
         s = (f'<div style="position:absolute;left:0;right:0;bottom:3cqw;z-index:4;text-align:center;font:600 1.4cqw/1.3 Poppins;color:{acc}">{esc(line)}</div>')
-        lk = lockup('#fff', 1.8, 'left:50%;transform:translateX(-50%);top:2.4cqw;')
+        lk = lockup('#FBEAD0', 1.8, 'left:50%;transform:translateX(-50%);top:2.4cqw;')
     else:
         t = big(lines, cls=cls, bottom=24, fit=84, color=ink, uniform=True, extra='line-height:.82;z-index:3')
         s = (f'<div style="position:absolute;left:0;right:0;bottom:16cqw;z-index:4;text-align:center;font:600 3cqw/1.3 Poppins;color:{acc}">{esc(line)}</div>')
-        lk = lockup('#fff', 6, 'left:50%;transform:translateX(-50%);bottom:6cqw;')
-    top = story_top(color='#fff') if story else ''
+        lk = lockup('#FBEAD0', 6, 'left:50%;transform:translateX(-50%);bottom:6cqw;')
+    top = story_top(color='#FBEAD0') if story else ''
     return art(m + top + t + s + lk, 'company', ratio, label=' '.join(lines), extra='--bg:#111')

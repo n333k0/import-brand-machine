@@ -180,7 +180,7 @@ def art(inner, pal, ratio='', cls='', label='', extra=''):
     return f'<div class="art{r} {cls}" style="{style(pal, extra)}" role="img" aria-label="{esc(label)}">{inner}</div>'
 
 
-def story_top(bars=3, on=1, color='#fff', who='ikonlamps', t='2 h'):
+def story_top(bars=3, on=1, color='#FBEAD0', who='ikonlamps', t='2 h'):
     b = ''.join(f'<i class="{"on" if j < on else ""}"></i>' for j in range(bars))
     return (f'<div class="sc-top" style="color:{color}"><div class="sc-bars">{b}</div>'
             f'<div class="sc-who"><img src="{PRE}logo/ikon-ig-avatar.jpg" alt="">{who} <em>{t}</em></div></div>')
@@ -253,7 +253,7 @@ def st_type(lines, pal='bow-lime', dood='collar', dpos='left:10cqw;top:24cqw;', 
 def st_photo(k, pal='bow-green', lk=True, word=None, word_top=19, dog_h=132, ink=None, acc=None, maxs=62):
     src = src_of(k)
     c = P[pal]
-    l = lockup('#fff', 8.5, 'left:50%;transform:translateX(-50%);bottom:30cqw;', cls='') if lk else ''
+    l = lockup('#FBEAD0', 8.5, 'left:50%;transform:translateX(-50%);bottom:30cqw;', cls='') if lk else ''
     w = big([word], cls='g-cond', top=30, fit=92, color=c['ink']) if word else ''
     if word:
         pal = own(k, ink, acc)
@@ -261,7 +261,7 @@ def st_photo(k, pal='bow-green', lk=True, word=None, word_top=19, dog_h=132, ink
         w = big([word], cls='g-round', top=word_top, fit=84, color=c['ink'], maxs=maxs)
         lk = lockup(c['ink'], 6, 'left:50%;transform:translateX(-50%);bottom:7cqw;')
         return art(story_top(color=c['ink']) + w + cut(k, 'c', 0, height=dog_h) + lk, pal, 'r916 round', label=word)
-    return art(story_top(color='#fff', on=2) + f'<img class="ph" src="{PRE}{src}" alt="" loading="lazy">' +
+    return art(story_top(color='#FBEAD0', on=2) + f'<img class="ph" src="{PRE}{src}" alt="" loading="lazy">' +
                f'<div data-logo-host style="position:absolute;inset:0;z-index:4">{l}</div>', pal, 'r916 round', label='foto')
 
 
@@ -382,7 +382,7 @@ def paw_cut(k, lines, cta, pal='paw-pink', pos='50% 30%'):
     panel = (f'<div style="position:absolute;left:0;right:0;bottom:0;height:52%;z-index:2;background:{c["bg"]};'
              f'clip-path:polygon(0 18%,48% 0,100% 22%,100% 100%,0 100%)"></div>')
     t = big(lines, cls='g-cond', bottom=24, fit=78, color=c['ink'], extra='z-index:3')
-    return art(story_top(color='#fff') + f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos}">' +
+    return art(story_top(color='#FBEAD0') + f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos}">' +
                panel + t + f'<span class="cta out" style="bottom:10cqw;color:{c["ink"]}">{esc(cta)}</span>', pal, 'r916 round',
                label=' '.join(lines))
 
@@ -392,7 +392,7 @@ def paw_over(k, lines, small, pal='paw', pos='50% 35%', color='#F7B526'):
     t = big(lines[:2], cls='g-cond', top=86, fit=62, color=color, extra=sh, uniform=True)
     m = f'<div style="position:absolute;left:0;right:0;top:122cqw;z-index:3;text-align:center;font:600 8cqw/1 Poppins;color:{color};text-shadow:none">{esc(small)}</div>'
     t2 = big(lines[2:], cls='g-cond', top=131, fit=62, color=color, extra=sh, uniform=True)
-    return art(story_top(color='#fff') + f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos}">' +
+    return art(story_top(color='#FBEAD0') + f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos}">' +
                t + m + t2, pal, 'r916 round', label=' '.join(lines))
 
 
@@ -400,7 +400,7 @@ def paw_photo_cta(k, line, cta, pal='paw', pos='50% 40%'):
     c = P[pal]
     t = f'<div style="position:absolute;left:0;right:0;bottom:24cqw;z-index:3;text-align:center;font:500 4.6cqw/1.2 Poppins;color:{c["ink"]}">{esc(line)}</div>'
     grad = '<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 55%,rgba(253,239,199,.95) 82%)"></div>'
-    return art(story_top(color='#fff') + f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos}">' + grad + t +
+    return art(story_top(color='#FBEAD0') + f'<img class="ph" src="{PRE}{src_of(k)}" alt="" loading="lazy" style="object-position:{pos}">' + grad + t +
                f'<span class="cta fill" style="bottom:10cqw;--cb:{c["bg"]};--ct:{c["ink"]};border:.4cqw solid {c["ink"]}">{esc(cta)}</span>',
                pal, 'r916 round', label=line)
 

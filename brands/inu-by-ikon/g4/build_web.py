@@ -1,7 +1,7 @@
 """INU by ikon · web animada, versions 2+ (2026-12-01). One story site, several covers.
 Shared: web/anim.css + web/anim.js (GSAP). Each version = a hero + the same story blocks with its own palette and copy.
 Run: python3 brands/inu-by-ikon/g4/build_web.py"""
-import html, json, os
+import html, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); BRAND = os.path.dirname(HERE)
 VBG = json.load(open(os.path.join(BRAND, 'videos', 'bg.json')))
 CBG = json.load(open(os.path.join(BRAND, 'cutouts', 'bg.json')))  # each cut-out's own photo colour
@@ -45,7 +45,7 @@ def hero(h):
                    f'<h2 class="t2 {ff}" style="color:{col}">{lines(t)}</h2></div>')
         dots = '<i><b></b></i>' * len(h['slides'])
         return (f'<section class="hero slider" style="--fg:{fg};--bg:#111" aria-label="Portadas: clic para pasar">{sl}<div class="dots">{dots}</div>'
-                f'<span class="hint">Clic para pasar</span><div class="foot" style="bottom:10vh;color:#fff"><a class="btn" style="background:#fff;color:#111" href="#linea">{esc(h["cta"])}</a></div></section>')
+                f'<span class="hint">Clic para pasar</span><div class="foot" style="bottom:10vh;color:#FBEAD0"><a class="btn" style="background:#FBEAD0;color:#111" href="#linea">{esc(h["cta"])}</a></div></section>')
     if k == 'bleed':
         m = (f'<video class="media" src="{h["video"]}" poster="{h["poster"]}" muted loop playsinline autoplay preload="metadata" style="object-position:{h.get("pos", "50% 50%")}"></video>'
              if h.get('video') else '' if h.get('seq') else f'<img class="media" src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")}">')
@@ -86,8 +86,8 @@ PRODUCTS = [('Correa de soga 1,8 m', 'Soga de escalada trenzada', '$54.000', 'im
             ('Chapita grabada', 'Con su nombre y tu teléfono', '$15.000', 'fotos-v3/_thumbs/57-tag-metal-inu.jpg', '', ['#C9C9C9', '#C8A24A']),
             ('Set completo', 'Correa, collar, arnés y bolsita', '$119.000', 'images/_thumbs/43-product-set-grid.jpg', '', ['#FC6A21', '#0E9F57', '#07399C']),
             ('Juguete de soga', 'Nudo para tironear', '$12.000', 'fotos-v3/_thumbs/71-soga-juguete.jpg', '', ['#FED968', '#FF3EA5'])]
-COLORS = [('Rosa chicle', '#FF3EA5', '#fff'), ('Cobalto', '#07399C', '#fff'), ('Lima', '#D7F264', '#111'), ('Ciruela', '#4A1332', '#fff'), ('Cielo', '#70D0F8', '#111'),
-          ('Manteca', '#FED968', '#111'), ('Mandarina', '#FC6A21', '#fff'), ('Esmeralda', '#0E9F57', '#fff'), ('Lila', '#C3A6E6', '#111'), ('Rojo', '#E1001A', '#fff')]
+COLORS = [('Rosa chicle', '#FF3EA5', '#FBEAD0'), ('Cobalto', '#07399C', '#FBEAD0'), ('Lima', '#D7F264', '#111'), ('Ciruela', '#4A1332', '#FBEAD0'), ('Cielo', '#70D0F8', '#111'),
+          ('Manteca', '#FED968', '#111'), ('Mandarina', '#FC6A21', '#FBEAD0'), ('Esmeralda', '#0E9F57', '#FBEAD0'), ('Lila', '#C3A6E6', '#111'), ('Rojo', '#E1001A', '#FBEAD0')]
 STUDIO = ['17-poodle-sky', '63-sheepdog-stack-pink', '31-dalmatian-jump-cobalt', '69-basset-ears-sky', '65-corgi-behind-pink', '66-saint-bernard-hat-cobalt',
           '38-rescue-shake-butter', '74-dachshund-speed-sky', '82-xolo-red', '15-greyhound-lilac']
 SKY = ['01-cielo-borzoi', '02-cielo-salchicha-arriba', '09-cielo-basset-orejas', '10-cielo-bullterrier-muro', '14-cielo-samoyedo-nubes', '15-cielo-weimaraner-pelota',
@@ -220,26 +220,26 @@ PAGES = [
          mani='Cuando ve la soga, ya está en la puerta. Hacemos las cosas que hacen que ese momento pase todos los días.',
          big=None, steps=('#FF3EA5', '#FBEAD0'), stream=('#D7F264', '#4A1332'), end=(['¿Salimos?', 'Salimos.'], 'Elegí tu soga y avisale. Aunque ya lo sabe.', '#07399C', '#FF8FC0', 'bagel', '31-dalmatian-jump-cobalt')),
     dict(n=2, name='Sale volando', note='Historia completa, portada con clip de estudio.',
-         hero=dict(kind='bleed', lay='mid big', title=['Sale volando'], fg='#fff', btn='#fff', btnfg='#111', dim=.1,
+         hero=dict(kind='bleed', lay='mid big', title=['Sale volando'], fg='#FBEAD0', btn='#FBEAD0', btnfg='#111', dim=.1,
                    seq=[('20-salchicha-corre', '50% 40%'), ('12-basset-ears', '50% 30%'), ('08-dalmatian-jump', '50% 35%'), ('10-corgi-wiggle', '50% 45%'), ('09-shiba-wave', '50% 30%')],
                    sub='Sogas de escalada para perros, diseñadas por ikon.', cta='Armá tu kit'),
          mani='Salir a caminar es lo mejor del día, para los dos. Hacemos sogas de escalada para que ese rato dure más y se vea mejor.',
          big=('13-puppy-rope-nest', ['primera soga'], 'El kit cachorro: correa, collar y caja de regalo.', '#6A3FA0', 'bagel'),
          steps=('#07399C', '#FBEAD0'), stream=('#FF3EA5', '#FBEAD0'), end=(['La soga ya está', 'en la puerta.'], 'Falta que elijas el color. El resto lo hacemos nosotros.', '#D7F264', '#4A1332', 'anton', '36-shiba-highfive-plum')),
     dict(n=3, name='Orejas al viento', note='Portada con cuatro clips que se abren en círculo.',
-         hero=dict(kind='slider', fg='#fff', cta='Ver la línea', slides=[('12-basset-ears', ['orejas', 'al viento'], '#FFD43B', 'anton'), ('10-corgi-wiggle', ['meneo', 'incluido'], '#FBEAD0', 'bagel'),
+         hero=dict(kind='slider', fg='#FBEAD0', cta='Ver la línea', slides=[('12-basset-ears', ['orejas', 'al viento'], '#FFD43B', 'anton'), ('10-corgi-wiggle', ['meneo', 'incluido'], '#FBEAD0', 'bagel'),
                                                                           ('13-puppy-rope-nest', ['primera', 'soga'], '#6A3FA0', 'bagel'), ('09-shiba-wave', ['chau,', 'me voy'], '#D7F264', 'anton')]),
          mani='Cada perro sale distinto: uno vuela, otro menea, otro se enreda. La soga es la misma para todos.',
          big=('03-samoyed-tangled', ['me enredé'], 'Se desenreda y va al lavarropas.', '#07399C', 'bagel'),
          steps=('#FF3EA5', '#FBEAD0'), stream=('#07399C', '#FBEAD0'), end=(['¿Quién saca', 'a quién?'], 'Elegí la soga y avisale que hoy la vuelta es larga.', '#FBEAD0', '#FF3EA5', 'bagel', '33-pug-pink')),
     dict(n=4, name='El cielo también se pasea', note='Portada con video de cielo a pantalla completa.', gallery='sky',
-         hero=dict(kind='bleed', video='videos/cielo-01-borzoi.mp4', poster='fotos-v3/_thumbs/poster-cielo-01-borzoi.jpg', title=['el cielo', 'también se pasea.'], font='serif', fg='#fff', lay='mid',
+         hero=dict(kind='bleed', video='videos/cielo-01-borzoi.mp4', poster='fotos-v3/_thumbs/poster-cielo-01-borzoi.jpg', title=['el cielo', 'también se pasea.'], font='serif', fg='#FBEAD0', lay='mid',
                    sub='Correa trenzada de soga de escalada, en diez colores.', cta='Ver correas'),
          mani='Los perros viven a cuarenta centímetros del piso. Por una vez miramos desde abajo: perro, soga y cielo.',
          big=('20-salchicha-corre', ['sale volando'], 'Liviana, firme y lavable.', '#07399C', 'anton'),
          steps=('#70D0F8', '#07399C'), stream=('#FBEAD0', '#07399C'), end=(['Mirá para arriba.'], 'Y después salí. La soga ya la tenés elegida.', '#07399C', '#FBEAD0', 'serif', '15-greyhound-lilac')),
     dict(n=5, name='Capota baja, correa corta', note='Portada con foto a pantalla completa.',
-         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 32%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#fff', dim=.12, lay='left',
+         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 32%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#FBEAD0', dim=.12, lay='left',
                    sub='Sogas para salir en serio, aunque sea a la vuelta.', cta='Ver la línea'),
          mani='Hay paseos de cinco cuadras y paseos de ruta. Para los dos, la misma soga: corta cuando hay que cruzar, larga cuando hay plaza.',
          big=('12-basset-ears', ['orejas al viento'], 'Paseos más largos, con una soga que no se corta.', '#FFD43B', 'anton'),
@@ -286,7 +286,7 @@ PAGES = [
          mani='Mide veinte centímetros y manda en toda la cuadra. Para él, una soga de cada color: una por día y tres de repuesto.',
          big=None, steps=('#FD107A', '#FFD43B'), stream=('#FBEAD0', '#FD107A'), end=(['Larga vida', 'al rey.'], 'Diez colores para elegir. Él ya eligió todos.', '#FFD43B', '#B0145E', 'anton', '33-pug-pink')),
     dict(n=14, name='La vereda es la pasarela', note='Foto a pantalla completa, texto abajo a la izquierda.',
-         hero=dict(kind='bleed', lay='left', img='pinterest/_thumbs/61-pasarela-borzoi.jpg', pos='50% 30%', title=['La vereda', 'es la pasarela.'], font='serif', fg='#fff', dim=.14,
+         hero=dict(kind='bleed', lay='left', img='pinterest/_thumbs/61-pasarela-borzoi.jpg', pos='50% 30%', title=['La vereda', 'es la pasarela.'], font='serif', fg='#FBEAD0', dim=.14,
                    sub='Sogas que combinan con todo, hasta con el perro.', cta='Ver la línea'),
          mani='Hay perros que caminan y perros que desfilan. Para los dos, una soga que se vea tan bien como ellos.',
          big=None, steps=('#111111', '#FBEAD0'), stream=('#FF3EA5', '#FBEAD0'), end=(['Próxima salida:', 'tu cuadra.'], 'Elegí la soga y armá el look del paseo.', '#C3A6E6', '#4A1332', 'serif', '15-greyhound-lilac')),
@@ -296,13 +296,13 @@ PAGES = [
          mani='Ocho horas de reuniones y una sola que importa: la de las seis, en la plaza, sin cámara y sin micrófono.',
          big=None, steps=('#4A1332', '#D7F264'), stream=('#07399C', '#FBEAD0'), end=(['Fin de la', 'jornada.'], 'Cerrá la compu. Él ya está en la puerta.', '#C00615', '#FBEAD0', 'futura', '14-frenchie-red')),
     dict(n=16, name='Tienda completa · Sale volando', note='Home de tienda completa con secuencia de clips.', full=True,
-         hero=dict(kind='bleed', lay='mid big', title=['Sale volando'], fg='#fff', btn='#fff', btnfg='#111', dim=.1,
+         hero=dict(kind='bleed', lay='mid big', title=['Sale volando'], fg='#FBEAD0', btn='#FBEAD0', btnfg='#111', dim=.1,
                    seq=[('20-salchicha-corre', '50% 40%'), ('12-basset-ears', '50% 30%'), ('08-dalmatian-jump', '50% 35%'), ('10-corgi-wiggle', '50% 45%')],
                    sub='Sogas de escalada para perros, diseñadas por ikon.', cta='Comprar ahora'),
          mani='Salir a caminar es lo mejor del día, para los dos. Hacemos sogas de escalada para que ese rato dure más y se vea mejor.',
          big=None, steps=('#07399C', '#FBEAD0'), stream=('#FF3EA5', '#FBEAD0'), end=(['La soga ya está', 'en la puerta.'], 'Falta que elijas el color.', '#D7F264', '#4A1332', 'anton', '36-shiba-highfive-plum')),
     dict(n=17, name='Tienda completa · Capota baja', note='Home de tienda completa con foto a pantalla completa.', full=True,
-         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 32%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#fff', dim=.12, lay='left',
+         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 32%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#FBEAD0', dim=.12, lay='left',
                    sub='Sogas para salir en serio, aunque sea a la vuelta.', cta='Comprar ahora'),
          mani='Hay paseos de cinco cuadras y paseos de ruta. Para los dos, la misma soga.',
          big=None, steps=('#E1001A', '#FBEAD0'), stream=('#4A1332', '#D7F264'), end=(['Subite,', 'que salimos.'], 'Elegí color, nosotros llevamos la soga.', '#FED968', '#E1001A', 'anton', '86-golden-bandana-cobalt')),
@@ -319,6 +319,17 @@ def check():
         assert q['steps'][0].lower() != q['stream'][0].lower(), f"v{q['n']}: neighbouring blocks share a colour"
 
 
+WHITE = re.compile(r'#fff(?:fff)?\b|\bwhite\b', re.I)
+
+
+def no_white(doc, name):
+    """owner's rule: the brand never uses pure white; text and buttons are the menu's cream (#FBEAD0)"""
+    body = doc.split('</head>', 1)[1].split('<script', 1)[0]
+    body = re.sub(r'<svg.*?</svg>', '', body, flags=re.S).replace('white-space', '')
+    m = WHITE.search(body)
+    assert not m, f'{name}: pure white found near: ' + body[max(0, m.start() - 60):m.end() + 20]
+
+
 def build():
     check()
     vers = lambda cur: ('<nav class="vers" aria-label="Versiones de la web animada">' + ''.join(
@@ -329,7 +340,7 @@ def build():
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=14"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=15"></head>
 <body class="{'full' if p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>
@@ -343,6 +354,7 @@ def build():
 <script src="../../hub/nav.js" data-pos="bottom" defer></script>
 </body></html>"""
         f = f'web-animada-v{p["n"]:03d}.html'
+        no_white(doc, f)
         open(os.path.join(BRAND, f), 'w').write(doc); print('wrote', f)
 
 

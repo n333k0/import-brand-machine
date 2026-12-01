@@ -485,8 +485,8 @@ def brandkit3():
     logo = (bk_row([plate('#FBEAD0', '#FF3EA5', 'Crema · rosa'), plate('#07399C', '#FBEAD0', 'Cobalto · crema'), plate('#111', '#D7F264', 'Negro · lima')], 'bk-3')
             + bk_row([plate('#FF3EA5', '#FBEAD0', 'Rosa · crema', 11), plate('#D7F264', '#4A1332', 'Lima · ciruela', 11), plate('#4A1332', '#FF8FC0', 'Ciruela · rosa', 11), plate('#FFD43B', '#07399C', 'Amarillo · cobalto', 11)], 'bk-4'))
     sw = ''.join(f'<div class="bk-sw" style="background:{c};color:{t}"><b>{n}</b>{c}</div>' for n, c, t in [
-        ('Crema', '#FBEAD0', '#111'), ('Rosa', '#FF3EA5', '#fff'), ('Cobalto', '#07399C', '#fff'), ('Lima', '#D7F264', '#111'),
-        ('Ciruela', '#4A1332', '#fff'), ('Amarillo', '#FFD43B', '#111'), ('Cielo', '#66CCF6', '#111'), ('Negro', '#111111', '#fff')])
+        ('Crema', '#FBEAD0', '#111'), ('Rosa', '#FF3EA5', '#FBEAD0'), ('Cobalto', '#07399C', '#FBEAD0'), ('Lima', '#D7F264', '#111'),
+        ('Ciruela', '#4A1332', '#FBEAD0'), ('Amarillo', '#FFD43B', '#111'), ('Cielo', '#66CCF6', '#111'), ('Negro', '#111111', '#FBEAD0')])
     colors = f'<div class="bk-row bk-4">{sw}</div>'
     type_ = ''.join(f'<div class="bk-type"><span class="n">{n}</span><div style="{st}">{t}</div></div>' for n, st, t in [
         ('Anton · titulares', 'font-family:Anton;font-size:clamp(3rem,8vw,7rem);line-height:.86;text-transform:uppercase', 'Salimos juntos'),
@@ -544,22 +544,22 @@ def surreal_lines():
               SU.rain('33-pug-pink', ['llueven sogas'], '#FBEAD0', 'Sogas de escalada para perros, diseñadas por ikon.', ratio='r169', seed=9, ch=46), '#FFD43B'))
     # 2 · cabeza en las nubes
     L.append(('Con la cabeza en las nubes', 'Las fotos de cielo con nubes blancas planas, como de dibujo: el perro flota. El título va en el cielo libre, nunca sobre la cara.',
-              [SU.sky('48-cielo-story-salto', ['paseo', 'celestial'], 'Sogas que no se cortan, ni acá arriba.', '#fff', title_top=14, pos='50% 60%'),
-               SU.sky('15-cielo-weimaraner-pelota', ['¡arriba!'], 'Salto, pelota y soga que no se corta.', '#fff', title_top=14),
-               SU.sky('47-cielo-story-cabeza', ['la cabeza en', 'las nubes'], 'Y los pies en la vereda.', '#fff', cls='g-cond')],
-              [SU.sky('48-cielo-story-salto', ['paseo', 'celestial'], 'Ni acá arriba se corta.', '#fff', ratio='r916 round', title_top=30, story=True),
-               SU.sky('83-cielo-patas-arriba', ['bajá,', 'que salimos'], 'La soga ya está en la puerta.', '#fff', ratio='r916 round', title_top=30, story=True, pos='50% 80%', cls='g-cond'),
-               SU.sky('47-cielo-story-cabeza', ['en las', 'nubes'], 'Paseo de domingo.', '#fff', ratio='r916 round', title_top=30, story=True)],
-              SU.sky('48-cielo-story-salto', ['paseo', 'celestial'], 'Paseos más largos, con una soga que no se corta.', '#fff', ratio='r169', pos='50% 55%', cls='g-round', nclouds=9), '#A9E3F5'))
+              [SU.sky('48-cielo-story-salto', ['paseo', 'celestial'], 'Sogas que no se cortan, ni acá arriba.', '#FBEAD0', title_top=14, pos='50% 60%'),
+               SU.sky('15-cielo-weimaraner-pelota', ['¡arriba!'], 'Salto, pelota y soga que no se corta.', '#FBEAD0', title_top=14),
+               SU.sky('47-cielo-story-cabeza', ['la cabeza en', 'las nubes'], 'Y los pies en la vereda.', '#FBEAD0', cls='g-cond')],
+              [SU.sky('48-cielo-story-salto', ['paseo', 'celestial'], 'Ni acá arriba se corta.', '#FBEAD0', ratio='r916 round', title_top=30, story=True),
+               SU.sky('83-cielo-patas-arriba', ['bajá,', 'que salimos'], 'La soga ya está en la puerta.', '#FBEAD0', ratio='r916 round', title_top=30, story=True, pos='50% 80%', cls='g-cond'),
+               SU.sky('47-cielo-story-cabeza', ['en las', 'nubes'], 'Paseo de domingo.', '#FBEAD0', ratio='r916 round', title_top=30, story=True)],
+              SU.sky('48-cielo-story-salto', ['paseo', 'celestial'], 'Paseos más largos, con una soga que no se corta.', '#FBEAD0', ratio='r169', pos='50% 55%', cls='g-round', nclouds=9), '#A9E3F5'))
     # 3 · hocicos
     L.append(('Hocicos', 'Un muro de palabra repetida y el perro en una ventana amarilla en el centro, como el afiche de la referencia. Todo centrado.',
-              [SU.snoots('z1-doberman-rosa', 'HOCICOS', '#111', '#fff', '#FFD43B', line='Para los que huelen todo'),
+              [SU.snoots('z1-doberman-rosa', 'HOCICOS', '#111', '#FBEAD0', '#FFD43B', line='Para los que huelen todo'),
                SU.snoots('z2-basset-cobalto', 'TRUFAS', '#07399C', '#FBEAD0', '#FF8FC0', line='Olfato fino, soga fina'),
                SU.snoots('72-boxer-closeup-plum', 'NARICES', '#4A1332', '#D7F264', '#FF8FC0', photo=True, pos='50% 35%', line='Huele a paseo')],
-              [SU.snoots('z3-schnauzer-lima', 'HOCICOS', '#111', '#fff', '#FFD43B', ratio='r916 round', story=True, line='Para los que huelen todo'),
+              [SU.snoots('z3-schnauzer-lima', 'HOCICOS', '#111', '#FBEAD0', '#FFD43B', ratio='r916 round', story=True, line='Para los que huelen todo'),
                SU.snoots('33-pug-pink', 'NARICES', '#FF3EA5', '#FBEAD0', '#07399C', ratio='r916 round', story=True, photo=True, pos='50% 30%', line='Una para cada nariz'),
                SU.snoots('z2-basset-cobalto', 'TRUFAS', '#07399C', '#FBEAD0', '#FF8FC0', ratio='r916 round', story=True, line='Olfato fino, soga fina')],
-              SU.snoots('z1-doberman-rosa', 'HOCICOS', '#111', '#fff', '#FFD43B', ratio='r169', line='Ver sogas'), '#FFD43B'))
+              SU.snoots('z1-doberman-rosa', 'HOCICOS', '#111', '#FBEAD0', '#FFD43B', ratio='r169', line='Ver sogas'), '#FFD43B'))
     # 4 · la pila
     L.append(('La pila', 'Como la princesa y el guisante: pilas de sogas y collares. El perro arriba de la pila y el título detrás, en el centro.',
               [SU.pila('76-chihuahua-throne-pink', 'la princesa', 'y la soga', '#FBEAD0', 'Una de cada color, para cada día.'),
@@ -573,21 +573,21 @@ def surreal_lines():
     # 5 · detalles chicos
     L.append(('Detalles chicos', 'Del board nuevo: serif elegante, logo chiquito que respira y el color cálido de las fotos de referencia. El titular en dos partes, arriba a la izquierda y abajo a la derecha.',
               [SU.editorial('44-product-collar-macro', 'Detalles chicos,', 'paseos grandes.', 'Collar de soga trenzada. Hebilla de metal.', pos='50% 50%', ink='#4A1332'),
-               SU.editorial('57-tag-metal-inu', 'Chapita', 'con nombre.', 'Grabada a mano, en Buenos Aires.', ink='#fff'),
-               SU.editorial('48-product-harness-basenji', 'Calce perfecto.', 'Estilo perfecto.', 'El arnés de soga, del XS al XL.', ink='#fff')],
-              [SU.editorial('58-tag-pata-cielo', 'Detalles', 'que se ven.', 'Chapita pata, celeste cielo.', ratio='r916 round', story=True, ink='#fff'),
+               SU.editorial('57-tag-metal-inu', 'Chapita', 'con nombre.', 'Grabada a mano, en Buenos Aires.', ink='#FBEAD0'),
+               SU.editorial('48-product-harness-basenji', 'Calce perfecto.', 'Estilo perfecto.', 'El arnés de soga, del XS al XL.', ink='#FBEAD0')],
+              [SU.editorial('58-tag-pata-cielo', 'Detalles', 'que se ven.', 'Chapita pata, celeste cielo.', ratio='r916 round', story=True, ink='#FBEAD0'),
                SU.editorial('44-product-collar-macro', 'Hecho', 'para durar.', 'Soga de escalada trenzada.', ratio='r916 round', story=True, ink='#4A1332'),
-               SU.editorial('56-logo-chapita-cielo', 'Una chapita,', 'mil paseos.', 'Link en bio.', ratio='r916 round', story=True, ink='#fff', pos='50% 70%')],
+               SU.editorial('56-logo-chapita-cielo', 'Una chapita,', 'mil paseos.', 'Link en bio.', ratio='r916 round', story=True, ink='#FBEAD0', pos='50% 70%')],
               SU.editorial('45-product-collar-tower', 'Detalles chicos,', 'paseos grandes.', 'Collares de soga en diez colores. Ver la gama →', ratio='r169', centred=True, ink='#FBEAD0', pos='50% 50%'), '#E9DDCB'))
     # 6 · flash
     L.append(('Flash', 'Fotos y clips con flash, de noche: el perro bien iluminado, colores saturados y el título abajo, debajo de la cara.',
-              [SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#fff', 'La soga brilla con el flash.'),
-               SU.flash('photo', '37-cel-flash-pug', ['¡flash!'], '#fff', 'Foto de las 2 a.m.', pos='50% 30%'),
-               SU.flash('video', '24-flash-disco', ['noche', 'de gala'], '#fff', 'Collar rosa, pista llena.', acc='#FFD43B')],
-              [SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#fff', 'La soga brilla con el flash.', ratio='r916 round', story=True),
-               SU.flash('photo', '41-flash-asado-amigos', ['asado', 'con amigos'], '#fff', 'Y el perro, invitado.', ratio='r916 round', story=True, cls='g-cond'),
-               SU.flash('video', '24-flash-disco', ['noche', 'de gala'], '#fff', 'Collar rosa, pista llena.', ratio='r916 round', story=True, acc='#FFD43B')],
-              SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#fff', 'Sogas reflectivas para el paseo nocturno.', ratio='r169', pos='50% 45%'), '#111'))
+              [SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#FBEAD0', 'La soga brilla con el flash.'),
+               SU.flash('photo', '37-cel-flash-pug', ['¡flash!'], '#FBEAD0', 'Foto de las 2 a.m.', pos='50% 30%'),
+               SU.flash('video', '24-flash-disco', ['noche', 'de gala'], '#FBEAD0', 'Collar rosa, pista llena.', acc='#FFD43B')],
+              [SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#FBEAD0', 'La soga brilla con el flash.', ratio='r916 round', story=True),
+               SU.flash('photo', '41-flash-asado-amigos', ['asado', 'con amigos'], '#FBEAD0', 'Y el perro, invitado.', ratio='r916 round', story=True, cls='g-cond'),
+               SU.flash('video', '24-flash-disco', ['noche', 'de gala'], '#FBEAD0', 'Collar rosa, pista llena.', ratio='r916 round', story=True, acc='#FFD43B')],
+              SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#FBEAD0', 'Sogas reflectivas para el paseo nocturno.', ratio='r169', pos='50% 45%'), '#111'))
     return L
 
 
