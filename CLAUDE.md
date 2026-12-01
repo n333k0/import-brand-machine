@@ -37,8 +37,11 @@ Bump the `?v=` on `g4/g4.css` and `g4/fit.js` when they change (browsers cache t
 
 ## Web animada (GSAP)
 `brands/inu-by-ikon/web/anim.css` + `web/anim.js` are the shared styles and motion; `g4/build_web.py` (PAGES) writes
-`web-animada-v001…v015.html`: one story site (preloader, hero, manifesto, big clip, photo-only gallery, product stack,
+`web-animada-v001…v019.html` (v16–v19 are full shops, v19 focused on leashes): one story site (preloader, hero, manifesto, big clip, photo-only gallery, product stack,
 ten colour bands, steps, word stream, closing) with a different cover each. `web-animada-v000-borrador.html` is the first draft, kept as archive.
+Inner pages (`g4/build_web_shop.py`, run by build_web.py): `web-tienda.html`, `web-producto-<slug>.html` (CATALOG), `web-carrito.html`
+(cart in localStorage, demo, nothing charged), `web-ayuda.html`. Every header link, card, button and footer link of every version must land on
+one of them (link check in the build notes); inner pages carry the versions menu (`vers`, lilac, never the colour of the block above).
 Add a version = add a dict to PAGES, add it to THEMES (`web` → `webs`), rebuild. Check a section without the
 preloader with `?at=.selector&dy=px`. The browser pane throttles animation when hidden: reveals can look half-done there.
 Installed for web work (user scope): Taste (`design-taste-frontend`), Impeccable, Emil Kowalski's skills (`animate`,

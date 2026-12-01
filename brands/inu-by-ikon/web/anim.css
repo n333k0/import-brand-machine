@@ -256,3 +256,37 @@ body.full .hero{height:calc(100svh - 34px);min-height:600px}
 /* on the web mockups the presentation pill shrinks to its back button and sits in the corner, so it never covers the product */
 .bm-nav .bm-groups,.bm-nav .bm-step,.bm-nav .bm-all{display:none!important}
 .bm-nav{left:16px!important;right:auto!important;transform:none!important}
+
+/* versions menu: its own colour, apart from the black footer */
+.vers{background:#C3A6E6;color:#4A1332;padding:30px 6vw 110px}
+.vers::before{content:"Otras versiones de la web";flex-basis:100%;text-align:center;font:600 .78rem/1 Poppins;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.vers a{border-color:#4A1332}.vers a.on{background:#4A1332;color:#FBEAD0}
+/* product spotlight: one landing block per leash */
+.spot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:92vh;background:var(--bg);color:var(--fg)}
+.spot.rv .ph{order:2}
+.spot .ph{position:relative;overflow:hidden}.spot .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spot .tx{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:10vh 6vw}
+.spot h2{font-size:clamp(2.6rem,6vw,5.6rem);margin-bottom:.25em}
+.spot .pr{font:600 1.5rem/1 Poppins;margin-bottom:1em}
+.spot ul{list-style:none;padding:0;margin:0 0 1.6em;font:400 1.05rem/1.9 Poppins}
+.spot li::before{content:"·";margin-right:.6em;font-weight:700}
+.spot .sw{display:flex;gap:8px;margin-bottom:1.8em}.spot .sw i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.12)}
+@media (max-width:760px){.spot{grid-template-columns:1fr}.spot .ph{aspect-ratio:4/5;order:0!important}}
+
+/* header: cart button with count, logo as a link on inner pages */
+.hd .hdr-r{display:flex;align-items:center;gap:8px}
+.cartb{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ink);text-decoration:none}
+.cartb:hover{background:rgba(0,0,0,.06)}
+.cartb b{position:absolute;top:0;right:-2px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#FF3EA5;color:#FBEAD0;font:600 .66rem/18px Poppins;text-align:center}
+.hd a.home{color:inherit;text-decoration:none}
+/* colour bands: the leash twice as big when the band opens; the line under it is a link */
+.bands img.leash{width:min(30vw,380px);top:44%}
+@media (max-width:760px){.bands img.leash{width:60vw}}
+.bands em a{color:inherit;text-decoration:none;pointer-events:auto}
+/* #INUfam photos are vertical, like the photos themselves */
+.fam .ig img{aspect-ratio:4/5}
+
+/* text on the right: the dog on the left stays clear, collar included (capota baja) */
+.hero.bleed.left.right .box{left:auto;right:5vw;text-align:right;max-width:52vw}
+.hero.bleed.left.right .tb{text-align:right}
+@media (max-width:760px){.hero.bleed.left.right .media{object-position:22% 50%!important}.hero.bleed.left.right .box{left:6vw;right:6vw;bottom:4vh;max-width:none}.hero.bleed.left.right .tb{font-size:10.5vw}}

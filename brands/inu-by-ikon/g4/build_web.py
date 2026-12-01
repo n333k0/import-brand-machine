@@ -11,6 +11,17 @@ def ink_on(c):
     r, g, b = (int(c[i:i + 2], 16) for i in (1, 3, 5))
     return '#111111' if (r * 299 + g * 587 + b * 114) / 1000 > 150 else '#FBEAD0'
 esc = lambda s: html.escape(s, quote=True)
+
+
+def _S():
+    """the inner pages builder (imported late: it imports this module)"""
+    import build_web_shop
+    return build_web_shop
+
+
+def cta_href(t):
+    """hero buttons go where their words say"""
+    return {'Ver correas': 'web-tienda.html#sogas', 'Armá tu kit': 'web-tienda.html#kits', 'Comprar ahora': 'web-tienda.html'}.get(t, '#linea')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Instrument+Serif:ital@0;1&family=Jost:wght@500;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">')
 LK = '<span class="lk" aria-label="INU by ikon"><span class="inu">INU</span><span class="lk-by"><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></span>'
@@ -31,7 +42,7 @@ def lines(ls):
 
 def hero(h):
     k = h['kind']; f = h.get('font', 'anton'); fg = h['fg']
-    foot = f'<div class="foot"><p>{esc(h.get("sub", ""))}</p><a class="btn" href="#linea">{esc(h["cta"])}</a></div>'
+    foot = f'<div class="foot"><p>{esc(h.get("sub", ""))}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div>'
     if k == 'clip':
         c = h['clip']
         sc = f' style="height:{h["scale"] * 100:.0f}%"' if h.get('scale') else ''
@@ -45,7 +56,7 @@ def hero(h):
                    f'<h2 class="t2 {ff}" style="color:{col}">{lines(t)}</h2></div>')
         dots = '<i><b></b></i>' * len(h['slides'])
         return (f'<section class="hero slider" style="--fg:{fg};--bg:#111" aria-label="Portadas: clic para pasar">{sl}<div class="dots">{dots}</div>'
-                f'<span class="hint">Clic para pasar</span><div class="foot" style="bottom:10vh;color:#FBEAD0"><a class="btn" style="background:#FBEAD0;color:#111" href="#linea">{esc(h["cta"])}</a></div></section>')
+                f'<span class="hint">Clic para pasar</span><div class="foot" style="bottom:10vh;color:#FBEAD0"><a class="btn" style="background:#FBEAD0;color:#111" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div></section>')
     if k == 'bleed':
         m = (f'<video class="media" src="{h["video"]}" poster="{h["poster"]}" muted loop playsinline autoplay preload="metadata" style="object-position:{h.get("pos", "50% 50%")}"></video>'
              if h.get('video') else '' if h.get('seq') else f'<img class="media" src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")}">')
@@ -54,7 +65,7 @@ def hero(h):
                         + (' autoplay' if i == 0 else '') + ' preload="metadata" style="object-position:' + pos + '"></video>' for i, (c, pos) in enumerate(h['seq']))
         dim = f'<div style="position:absolute;inset:0;background:rgba(0,0,0,{h.get("dim", 0)})"></div>' if h.get('dim') else ''
         lay = h.get('lay', '')
-        btn = f'<a class="btn" style="background:{h.get("btn", fg)};color:{h.get("btnfg", "#111")}" href="#linea">{esc(h["cta"])}</a>'
+        btn = f'<a class="btn" style="background:{h.get("btn", fg)};color:{h.get("btnfg", "#111")}" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a>'
         if 'mid' in lay.split() or 'left' in lay.split():  # one block: title, line and button together (centred in the frame, or bottom left)
             return (f'<section class="hero bleed {lay}" style="--bg:#111;--fg:{fg}">{m}{dim}<div class="box"><h1 class="tb {f} split">{lines(h["title"])}</h1>'
                     f'<p>{esc(h["sub"])}</p>{btn}</div></section>')
@@ -64,7 +75,7 @@ def hero(h):
         m = (f'<video src="{h["video"]}" poster="{h.get("poster", "")}" muted loop playsinline autoplay preload="metadata" style="object-position:{h.get("pos", "50% 50%")}"></video>'
              if h.get('video') else f'<img src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")};transform:scale({h.get("zoom", 1)});transform-origin:{h.get("origin", "50% 100%")}">')
         return (f'<section class="hero splitp" style="--bg:{h["bg"]};--fg:{fg};--pw:{h.get("pw", "46vw")}"><div class="panel"><h1 class="{f} split">{lines(h["title"])}</h1>'
-                f'<p>{esc(h["sub"])}</p><a class="btn" href="#linea">{esc(h["cta"])}</a></div><div class="ph">{m}</div></section>')
+                f'<p>{esc(h["sub"])}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div><div class="ph">{m}</div></section>')
     raise ValueError(k)
 
 
@@ -103,26 +114,26 @@ def story(p):
     gdir = 'fotos-v3/_thumbs/' if p.get('gallery') == 'sky' else 'images/_thumbs/'
     imgs = ''.join(f'<img src="{gdir}{g}.jpg" alt="" loading="lazy">' for g in gal)
     cards = ''.join(f'<article class="card" style="background:{bg};color:{fg}"><div class="tx"><h3 class="anton">{esc(t)}</h3><p>{esc(d)}</p>'
-                    f'<a class="btn" style="background:{fg};color:{bg}" href="#fin">{pr}</a></div><div class="ph"><img src="{im}" alt="{esc(t)}" loading="lazy"></div></article>'
+                    f'<a class="btn" style="background:{fg};color:{bg}" href="{_S().plink(t)}">{pr}</a></div><div class="ph"><img src="{im}" alt="{esc(t)}" loading="lazy"></div></article>'
                     for t, d, pr, im, bg, fg in CARDS)
     stream = ''.join(f'<img src="images/_thumbs/{w}.jpg" alt="" loading="lazy">' if '-' in w and w[0].isdigit() else f'<span>{esc(w)}</span>'
                      for w in ['soga de escalada', '33-pug-pink', 'diez colores', '14-frenchie-red', 'hecho por ikon', '36-shiba-highfive-plum', 'salimos', '86-golden-bandana-cobalt'])
-    shop = ''.join(f'<a class="prod" href="store/producto.html"><div class="im"><img src="{im}" alt="{esc(n)}" loading="lazy">'
+    shop = ''.join(f'<a class="prod" href="{_S().plink(n)}"><div class="im"><img src="{im}" alt="{esc(n)}" loading="lazy">'
                    + (f'<span class="tag">{esc(tag)}</span>' if tag else '') + f'<span class="add">Agregar</span></div>'
                    f'<div class="row"><span>{esc(n)}</span><span>{pr}</span></div><div class="sub">{esc(d)}</div>'
                    f'<div class="dots">{"".join(f"<i style=background:{c}></i>" for c in dots)}</div></a>' for n, d, pr, im, tag, dots in PRODUCTS)
-    leash = p['n'] % 2 == 1  # odd versions show leashes, even ones collars
+    leash = p['n'] % 2 == 1 or p.get('focus') == 'correas'  # odd versions and the leash version show leashes
     if leash:
         bands = ''.join(f'<div style="background:{c};color:{t}"><img class="leash" src="cutouts/products/42-product-coil-butter.webp" alt="Correa {esc(n.lower())}" loading="lazy" style="filter:{TINT_L[n]}">'
-                        f'<span>{esc(n)}</span><em>Correa {esc(n.lower())} · $54.000</em></div>' for n, c, t in COLORS)
+                        f'<span>{esc(n)}</span><em><a href="web-producto-correa-soga.html?c={esc(n)}">Correa {esc(n.lower())} · $54.000 →</a></em></div>' for n, c, t in COLORS)
     else:
         bands = ''.join(f'<div style="background:{c};color:{t}"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar {esc(n.lower())}" loading="lazy" style="filter:{TINT[n]}">'
-                        f'<span>{esc(n)}</span><em>Collar {esc(n.lower())} · $24.000</em></div>' for n, c, t in COLORS)
+                        f'<span>{esc(n)}</span><em><a href="web-producto-collar-trenzado.html?c={esc(n)}">Collar {esc(n.lower())} · $24.000 →</a></em></div>' for n, c, t in COLORS)
     if p['n'] % 4 == 0:
         stack = f'<section class="stack"><h2 class="anton">Los cuatro que más salen</h2>{cards}</section>'
     elif p['n'] % 4 == 2:
         stack = ('<section class="top4"><h2 class="anton">Los cuatro que más salen</h2><div class="row">' + ''.join(
-            f'<a href="store/producto.html" style="background:{bg};color:{fg}"><img src="{im}" alt="{esc(t)}" loading="lazy"><div><h3 class="anton">{esc(t)}</h3><span>{pr}</span></div></a>'
+            f'<a href="{_S().plink(t)}" style="background:{bg};color:{fg}"><img src="{im}" alt="{esc(t)}" loading="lazy"><div><h3 class="anton">{esc(t)}</h3><span>{pr}</span></div></a>'
             for t, d, pr, im, bg, fg in CARDS) + '</div></section>')
     else:
         stack = ''
@@ -135,10 +146,10 @@ def story(p):
     foot = '<footer>INU by ikon · borrador para presentar · precios de ejemplo</footer>'
     if p['n'] % 2:  # text on the left, big dog on the right
         end = (f'<section class="end side" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><div class="txt"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{esc(e[1])}</p>'
-               f'<a class="btn" href="store/index.html">Ir a la tienda</a></div>{dog}{foot}</section>')
+               f'<a class="btn" href="web-tienda.html">Ir a la tienda</a></div>{dog}{foot}</section>')
     else:
         end = (f'<section class="end" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{esc(e[1])}</p>'
-               f'<a class="btn" href="store/index.html">Ir a la tienda</a>{dog}{foot}</section>')
+               f'<a class="btn" href="web-tienda.html">Ir a la tienda</a>{dog}{foot}</section>')
     fb = full_blocks(p) if p.get('full') else dict(behind='', best='', revs='', each='', faq='', fam='', ft='')
     if p.get('full'):
         stack = ''
@@ -146,6 +157,7 @@ def story(p):
 <section class="mani"><p class="serif">{esc(p['mani'])}</p><small>INU by ikon · sogas de escalada para perros · Buenos Aires</small></section>
 {fb['behind']}
 {fb['best']}
+{spots() if p.get('focus') == 'correas' else ''}
 <section class="shop" id="linea"><div class="hdr"><h2 class="anton">La línea</h2><p>Todo se arma en caja y sale a todo el país. Precios de ejemplo.</p></div><div class="grid">{shop}</div></section>
 <section class="gal" aria-label="Galería de fotos"><div class="lab"><span>Galería</span><span>Arrastrá →</span></div><div class="track">{imgs}</div></section>
 {stack}
@@ -184,34 +196,46 @@ FAQ = [('¿De qué material es la soga?', 'Soga de escalada trenzada, con herraj
        ('¿Hay cuotas?', 'Sí, hasta 6 cuotas sin interés con tarjeta.')]
 
 
+SPOTS = [('Correa de soga 1,8 m', '$54.000', 'images/_thumbs/42-product-coil-butter.jpg', ['Soga de escalada trenzada de 10 mm', 'Mosquetón de metal macizo', 'Manija acolchada: no lastima la mano', 'Se lava en el lavarropas'], '#FED968', '#07399C'),
+         ('Correa manos libres', '$55.000', 'images/_thumbs/46-product-crossbody-hook.jpg', ['Va cruzada al pecho o a la cintura', 'Largo regulable de 1,2 a 2 m', 'Dos mosquetones: perro y bolsita', 'Para el mate, el café o correr'], '#70D0F8', '#B0145E'),
+         ('Correa corta de ciudad', '$42.000', 'images/_thumbs/47-product-hand-knot.jpg', ['80 cm: para cruzar y para el subte', 'Nudo de agarre firme', 'Liviana, entra en un bolsillo', 'En los diez colores'], '#0E9F57', '#FBEAD0')]
+
+
+def spots():
+    """one landing block per leash: photo, name, price, four facts, colours and the button"""
+    out = ''
+    for i, (n, pr, im, facts, bg, fg) in enumerate(SPOTS):
+        sw = ''.join(f'<i style="background:{c}"></i>' for _, c, _ in COLORS[:8])
+        out += (f'<section class="spot{" rv" if i % 2 else ""}" style="--bg:{bg};--fg:{fg}"><div class="ph"><img src="{im}" alt="{esc(n)}" loading="lazy"></div>'
+                f'<div class="tx"><h2 class="anton">{esc(n)}</h2><div class="pr">{pr} · 6 cuotas sin interés</div><ul>{"".join(f"<li>{esc(x)}</li>" for x in facts)}</ul>'
+                f'<div class="sw">{sw}</div><a class="btn" href="{_S().plink(n)}">Agregar al carrito</a></div></section>')
+    return out
+
+
 def full_blocks(p):
     """extra blocks for a complete shop home: trust points, best sellers, reviews, product by product, FAQ, community"""
     a, b = p['steps']
     behind = ''.join(f'<div><i style="background:{a};color:{b}">{n}</i><b>{esc(t)}</b><p>{esc(d)}</p></div>' for n, t, d in BEHIND)
-    best = ''.join(f'<a class="prod" href="store/producto.html"><div class="im"><img src="{im}" alt="{esc(n)}" loading="lazy">'
+    best = ''.join(f'<a class="prod" href="{_S().plink(n)}"><div class="im"><img src="{im}" alt="{esc(n)}" loading="lazy">'
                    + (f'<span class="tag">{esc(tag)}</span>' if tag else '') + '</div><div class="row2">'
                    f'<div class="row"><span>{esc(n)}</span><span>{pr}</span></div><div class="stars">★★★★★<small>{rv} reseñas</small></div></div>'
                    f'<span class="buy">Agregar al carrito</span></a>'
                    for (n, d, pr, im, tag, dots), rv in zip(PRODUCTS[:4], (128, 96, 74, 41)))
     revs = ''.join(f'<article class="rev"><div class="stars">★★★★★</div><p>{esc(t)}</p><div class="who"><img src="images/_thumbs/{im}.jpg" alt="" loading="lazy">'
                    f'<span>{esc(w)}<small>{esc(d)}</small></span></div></article>' for t, w, d, im in REVIEWS)
-    each = ''.join(f'<a href="store/producto.html"><img src="{im}" alt="{esc(n)}" loading="lazy"><div><b>{esc(n)}</b><span>{esc(d)}</span></div><em>{pr} →</em></a>'
+    each = ''.join(f'<a href="{_S().plink(n)}"><img src="{im}" alt="{esc(n)}" loading="lazy"><div><b>{esc(n)}</b><span>{esc(d)}</span></div><em>{pr} →</em></a>'
                    for n, d, pr, im, tag, dots in PRODUCTS)
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>' for q, r in FAQ)
     ig = ''.join(f'<img src="images/_thumbs/{g}.jpg" alt="" loading="lazy">' for g in STUDIO[:6])
     return dict(
         behind=f'<section class="behind"><h2 class="anton split">{lines(["Lo que hay detrás", "de cada soga"])}</h2><div class="g">{behind}</div></section>',
-        best=f'<section class="best" style="--bg:{a};--fg:{b}"><div class="hdr"><h2 class="anton">Los más elegidos</h2><a class="btn" href="store/index.html">Ver todo</a></div><div class="row">{best}</div></section>',
+        best=f'<section class="best" style="--bg:{a};--fg:{b}"><div class="hdr"><h2 class="anton">Los más elegidos</h2><a class="btn" href="web-tienda.html">Ver todo</a></div><div class="row">{best}</div></section>',
         revs=f'<section class="revs"><h2 class="bagel" style="color:#FF3EA5">la #INUfam</h2><p>Lo que cuentan los que ya salen con INU.</p><div class="track">{revs}</div><span class="ex">Reseñas de ejemplo para el diseño · todavía no hay ventas</span></section>',
         each=f'<section class="each" style="--bg:{p["stream"][0]};--fg:{p["stream"][1]}"><h2 class="anton">Producto por producto</h2><div class="l">{each}</div></section>',
         faq=f'<section class="faq"><h2 class="anton">Las preguntas de todos los días</h2><div class="l">{faq}</div></section>',
-        fam=f'<section class="fam" style="--bg:{a};--fg:{b}"><h2 class="bagel">sumate a la #INUfam</h2><p>Novedades, colores nuevos y un 10% en tu primera compra.</p>'
+        fam=f'<section class="fam" id="fam" style="--bg:{a};--fg:{b}"><h2 class="bagel">sumate a la #INUfam</h2><p>Novedades, colores nuevos y un 10% en tu primera compra.</p>'
             f'<form onsubmit="return false"><input type="email" placeholder="tu@email.com" aria-label="Tu email"><button class="btn" style="background:{b};color:{a}">Quiero mi 10%</button></form><div class="ig">{ig}</div></section>',
-        ft=f'<footer class="ft"><div>{LK}<p style="max-width:30ch;margin-top:14px">Sogas de escalada para perros, diseñadas por ikon en Buenos Aires.</p></div>'
-           '<div><b>Tienda</b><a href="#linea">Sogas</a><a href="#linea">Collares</a><a href="#linea">Kits</a><a href="#colores">Colores</a></div>'
-           '<div><b>Ayuda</b><a href="#fin">Guía de talles</a><a href="#fin">Envíos</a><a href="#fin">Cambios</a><a href="#fin">Preguntas</a></div>'
-           '<div><b>INU</b><a href="#fin">La historia</a><a href="#fin">Instagram</a><a href="#fin">WhatsApp</a><a href="#fin">ikon</a></div>'
-           '<small>Borrador para presentar · precios, reseñas y condiciones de ejemplo.</small></footer>')
+        ft=_S().FOOT)
 
 
 PAGES = [
@@ -239,7 +263,7 @@ PAGES = [
          big=('20-salchicha-corre', ['sale volando'], 'Liviana, firme y lavable.', '#07399C', 'anton'),
          steps=('#70D0F8', '#07399C'), stream=('#FBEAD0', '#07399C'), end=(['Mirá para arriba.'], 'Y después salí. La soga ya la tenés elegida.', '#07399C', '#FBEAD0', 'serif', '15-greyhound-lilac')),
     dict(n=5, name='Capota baja, correa corta', note='Portada con foto a pantalla completa.',
-         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 32%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#FBEAD0', dim=.12, lay='left',
+         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 62%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#FBEAD0', dim=.12, lay='left right',
                    sub='Sogas para salir en serio, aunque sea a la vuelta.', cta='Ver la línea'),
          mani='Hay paseos de cinco cuadras y paseos de ruta. Para los dos, la misma soga: corta cuando hay que cruzar, larga cuando hay plaza.',
          big=('12-basset-ears', ['orejas al viento'], 'Paseos más largos, con una soga que no se corta.', '#FFD43B', 'anton'),
@@ -302,7 +326,7 @@ PAGES = [
          mani='Salir a caminar es lo mejor del día, para los dos. Hacemos sogas de escalada para que ese rato dure más y se vea mejor.',
          big=None, steps=('#07399C', '#FBEAD0'), stream=('#FF3EA5', '#FBEAD0'), end=(['La soga ya está', 'en la puerta.'], 'Falta que elijas el color.', '#D7F264', '#4A1332', 'anton', '36-shiba-highfive-plum')),
     dict(n=17, name='Tienda completa · Capota baja', note='Home de tienda completa con foto a pantalla completa.', full=True,
-         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 32%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#FBEAD0', dim=.12, lay='left',
+         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 62%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#FBEAD0', dim=.12, lay='left right',
                    sub='Sogas para salir en serio, aunque sea a la vuelta.', cta='Comprar ahora'),
          mani='Hay paseos de cinco cuadras y paseos de ruta. Para los dos, la misma soga.',
          big=None, steps=('#E1001A', '#FBEAD0'), stream=('#4A1332', '#D7F264'), end=(['Subite,', 'que salimos.'], 'Elegí color, nosotros llevamos la soga.', '#FED968', '#E1001A', 'anton', '86-golden-bandana-cobalt')),
@@ -311,6 +335,10 @@ PAGES = [
                    sub='Correa cruzada: las dos manos libres para el café y la medialuna.', cta='Comprar ahora'),
          mani='El paseo de la mañana tiene sus rituales: el café, la medialuna, la vuelta a la manzana.',
          big=None, steps=('#C00615', '#FED968'), stream=('#07399C', '#FED968'), end=(['El café', 'se enfría.'], 'Agarrá la soga y andá.', '#07399C', '#FED968', 'anton', '14-frenchie-red')),
+    dict(n=19, name='Tienda completa · Correas', note='La versión enfocada en las correas, con una landing por correa.', full=True, focus='correas',
+         hero=dict(kind='clip', clip='20-salchicha-corre', title=['correas', 'de soga'], font='anton', fg='#07399C', sub='Soga de escalada trenzada, en diez colores. Desde $42.000.', cta='Ver correas'),
+         mani='Una buena correa se nota en la mano: no pesa, no raspa, no se corta. Las hacemos con soga de escalada, la misma que aguanta a una persona colgada.',
+         big=None, steps=('#FF3EA5', '#FBEAD0'), stream=('#07399C', '#FBEAD0'), end=(['Agarrá', 'la correa.'], 'Elegí largo y color. Sale a pasear esta semana.', '#D7F264', '#4A1332', 'anton', '86-golden-bandana-cobalt')),
 ]
 
 
@@ -326,36 +354,46 @@ def no_white(doc, name):
     """owner's rule: the brand never uses pure white; text and buttons are the menu's cream (#FBEAD0)"""
     body = doc.split('</head>', 1)[1].split('<script', 1)[0]
     body = re.sub(r'<svg.*?</svg>', '', body, flags=re.S).replace('white-space', '')
+    body = re.sub(r'(?:src|href|data-src|data-img)="[^"]*"', '', body)
     m = WHITE.search(body)
     assert not m, f'{name}: pure white found near: ' + body[max(0, m.start() - 60):m.end() + 20]
 
 
+def vers_colour(p):
+    """lilac, unless the block above (black footer or the closing colour) is too close to it"""
+    above = '#111111' if p.get('full') else CBG[p['end'][5]]
+    d = lambda a, b: sum(abs(int(a[i:i + 2], 16) - int(b[i:i + 2], 16)) for i in (1, 3, 5))
+    for bg in ('#C3A6E6', '#FED968', '#D7F264'):
+        if d(bg, above) > 150:
+            return bg, '#4A1332'
+    return '#FBEAD0', '#4A1332'
+
+
 def build():
     check()
-    vers = lambda cur: ('<nav class="vers" aria-label="Versiones de la web animada">' + ''.join(
-        f'<a href="web-animada-v{q["n"]:03d}.html"{" class=on" if q["n"] == cur else ""}>v{q["n"]} · {esc(q["name"])}</a>' for q in PAGES) + '</nav>')
     for p in PAGES:
         msg = '<span>Envío gratis desde $60.000</span><span>6 cuotas sin interés</span><span>Cambio de talle sin vueltas</span><span>10% en tu primera compra</span>'
         ann = f'<div class="ann" aria-label="Avisos"><div>{msg * 4}</div></div>' if p.get('full') else ''
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=18"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=21"></head>
 <body class="{'full' if p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>
-<header class="hd">{LK}<nav><a href="#linea">Sogas</a><a href="#linea">Collares</a><a href="#linea">Kits</a><a href="#colores">Colores</a><a href="#fin">Regalos</a></nav><a class="btn" href="store/index.html">Tienda</a></header>
+{_S().header(home=True)}
 {hero(p['hero'])}
 {story(p)}
-{vers(p['n'])}
+{_S().vers(p['n'], *vers_colour(p))}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="store/lockup.js" defer></script><script src="web/anim.js?v=12"></script>
+<script src="store/lockup.js" defer></script><script src="web/anim.js?v=12"></script><script src="web/shop.js?v=1"></script>
 <script src="../../hub/nav.js" data-pos="bottom" defer></script>
 </body></html>"""
         f = f'web-animada-v{p["n"]:03d}.html'
         no_white(doc, f)
         open(os.path.join(BRAND, f), 'w').write(doc); print('wrote', f)
+    _S().build_shop()
 
 
 if __name__ == '__main__':
