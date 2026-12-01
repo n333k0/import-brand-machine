@@ -331,8 +331,8 @@ def anim():
 
 def futura():
   return [
-    m_story('video', '10-corgi-wiggle', ['meneo', '<i>con estilo</i>'.replace('<i>', '').replace('</i>', '')], '#FBEAD0', '#07399C', cls='g-futura', fit=76),
-    m_story('video', '11-saint-bernard-hat', ['dos', 'pisos'], '#FFD43B', '#FF3EA5', cls='g-futura', fit=70, width=86),
+    m_story('video', '10-corgi-wiggle', ['meneo', 'con estilo'], '#FBEAD0', '#07399C', cls='g-futura', fit=76, width=86),
+    m_story('video', '11-saint-bernard-hat', ['dos', 'pisos'], '#FFD43B', '#FF3EA5', cls='g-futura', fit=70, width=78, fade=0),
     m_story('video', '06-sheepdog-stack', ['todos', 'los', 'colores'], '#07399C', '#FF3EA5', cls='g-futura', fit=66, lead=.86, width=86),
 ]
 

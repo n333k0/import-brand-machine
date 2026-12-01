@@ -469,7 +469,7 @@ LK_TOP = 28  # lockup below the Instagram top safe zone (about 250 px of 1920 = 
 
 
 def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=None, word2=None, copy=None,
-            bg=None, width=100, on=1, badge_on=True, lk_color=None, maxs=None, lead=None, pos='50% 50%', zoom=1.0, drop=None, at='top', head=0):
+            bg=None, width=100, on=1, badge_on=True, lk_color=None, maxs=None, lead=None, pos='50% 50%', zoom=1.0, drop=None, at='top', head=0, fade=None):
     """9:16 story: lockup just below the IG safe zone, the title right under it, the clip below the title.
     The title is sized to the space that is left above the clip, so it never sits on the dog's head."""
     bg = bg or (VBG[name].get('edge_top', VBG[name]['bg']) if kind == 'video' else photo_bg(name))
@@ -497,7 +497,8 @@ def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=No
                     extra=f'transform:translateY(-50%);line-height:{lead};z-index:3')
         else:
             t = big(lines, cls=cls, top=t0, fit=fit, color=ink, uniform=True, maxs=round(mx, 1), extra=f'line-height:{lead};z-index:3')
-    m = media(kind, name, -drop, width, pos=pos if kind == 'photo' else None, zoom=zoom, fade=0 if kind == 'photo' else 12)  # wall plate above matches the clip's top edge
+    fd = fade if fade is not None else (0 if kind == 'photo' else 12)  # no fade when a head reaches the top edge of the clip
+    m = media(kind, name, -drop, width, pos=pos if kind == 'photo' else None, zoom=zoom, fade=fd)  # wall plate above matches the clip's top edge
     cp = (f'<span class="cta" style="bottom:7cqw;z-index:4;background:{ink};color:{bg};font-size:3.4cqw;padding:2.2cqw 4.6cqw">'
           f'{esc(copy)}</span>') if copy else ''
     # the badge sits at the right where the dog starts, so title, dog and badge read as one block
