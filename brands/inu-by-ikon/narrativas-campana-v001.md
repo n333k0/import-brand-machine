@@ -39,10 +39,10 @@
 
 ### Storyboard
 
-- `graficas/narrativas-campana/c1-1.png` · 1080×1920 · foto `images/05-whippet-lamp.png` · «del techo a la vereda.»
-- `graficas/narrativas-campana/c1-2.png` · 1080×1350 · foto `images/44-product-collar-macro.png` · «fotografiada como una lámpara.»
-- `graficas/narrativas-campana/c1-3.png` · 1080×1920 · foto `images/75-labrador-spiral-tangerine.png` · «lo demás sale a pasear con vos.»
-- `graficas/narrativas-campana/c1-4.png` · 1080×1350 · foto `images/42-product-coil-butter.png` · «la casa sale a pasear.»
+- `graficas/narrativas-campana/c1-1.jpg` · 1080×1920 · foto `images/05-whippet-lamp.png` · «del techo a la vereda.»
+- `graficas/narrativas-campana/c1-2.jpg` · 1080×1350 · foto `images/44-product-collar-macro.png` · «fotografiada como una lámpara.»
+- `graficas/narrativas-campana/c1-3.jpg` · 1080×1920 · foto `images/75-labrador-spiral-tangerine.png` · «lo demás sale a pasear con vos.»
+- `graficas/narrativas-campana/c1-4.jpg` · 1080×1350 · foto `images/42-product-coil-butter.png` · «la casa sale a pasear.»
 
 ### Campaña: «Del techo a la vereda»
 
@@ -100,10 +100,10 @@ Plan de cuatro semanas:
 
 ### Storyboard
 
-- `graficas/narrativas-campana/c2-1.png` · 1080×1920 · foto `images/32-three-dachshunds-lilac.png` · «a 40&nbsp;cm, el barrio es otro.»
-- `graficas/narrativas-campana/c2-2.png` · 1080×1350 · foto `images/74-dachshund-speed-sky.png` · «él sabe dónde vive el gato.»
-- `graficas/narrativas-campana/c2-3.png` · 1080×1920 · foto `pinterest/71-colectivo.png` · «una soga con nombre de barrio.»
-- `graficas/narrativas-campana/c2-4.png` · 1080×1350 · foto `images/69-basset-ears-sky.png` · «la ciudad a 40&nbsp;cm.»
+- `graficas/narrativas-campana/c2-1.jpg` · 1080×1920 · foto `images/32-three-dachshunds-lilac.png` · «a 40&nbsp;cm, el barrio es otro.»
+- `graficas/narrativas-campana/c2-2.jpg` · 1080×1350 · foto `images/74-dachshund-speed-sky.png` · «él sabe dónde vive el gato.»
+- `graficas/narrativas-campana/c2-3.jpg` · 1080×1920 · foto `pinterest/71-colectivo.png` · «una soga con nombre de barrio.»
+- `graficas/narrativas-campana/c2-4.jpg` · 1080×1350 · foto `images/69-basset-ears-sky.png` · «la ciudad a 40&nbsp;cm.»
 
 ### Campaña: «Vecinos de 40 cm»
 
@@ -161,10 +161,10 @@ Plan de cuatro semanas:
 
 ### Storyboard
 
-- `graficas/narrativas-campana/c3-1.png` · 1080×1920 · foto `images/15-greyhound-lilac.png` · «nos tocó un cliente nuevo.»
-- `graficas/narrativas-campana/c3-2.png` · 1080×1350 · foto `images/62-tug-of-war-tangerine.png` · «brief: que aguante.»
-- `graficas/narrativas-campana/c3-3.png` · 1080×1920 · foto `images/70-puppy-rope-nest-butter.png` · «versión 12. aprobada.»
-- `graficas/narrativas-campana/c3-4.png` · 1080×1350 · foto `pinterest/19-macro-grabado.png` · «lo aprobó con los dientes.»
+- `graficas/narrativas-campana/c3-1.jpg` · 1080×1920 · foto `images/15-greyhound-lilac.png` · «nos tocó un cliente nuevo.»
+- `graficas/narrativas-campana/c3-2.jpg` · 1080×1350 · foto `images/62-tug-of-war-tangerine.png` · «brief: que aguante.»
+- `graficas/narrativas-campana/c3-3.jpg` · 1080×1920 · foto `images/70-puppy-rope-nest-butter.png` · «versión 12. aprobada.»
+- `graficas/narrativas-campana/c3-4.jpg` · 1080×1350 · foto `pinterest/19-macro-grabado.png` · «lo aprobó con los dientes.»
 
 ### Campaña: «Brief de un perro»
 
@@ -222,10 +222,10 @@ Plan de cuatro semanas:
 
 ### Storyboard
 
-- `graficas/narrativas-campana/c4-1.png` · 1080×1920 · foto `images/91-paseador-ocho-perros.png` · «ocho correas por mano.»
-- `graficas/narrativas-campana/c4-2.png` · 1080×1350 · foto `pinterest/48-flash-ramo-correas.png` · «treinta días delante de la cámara.»
-- `graficas/narrativas-campana/c4-3.png` · 1080×1920 · foto `images/71-bull-terriers-mirror-emerald.png` · «el paseador tiene la última palabra.»
-- `graficas/narrativas-campana/c4-4.png` · 1080×1350 · foto `images/68-six-dogs-behind-red.png` · «lo publicamos tal cual.»
+- `graficas/narrativas-campana/c4-1.jpg` · 1080×1920 · foto `images/91-paseador-ocho-perros.png` · «ocho correas por mano.»
+- `graficas/narrativas-campana/c4-2.jpg` · 1080×1350 · foto `pinterest/48-flash-ramo-correas.png` · «treinta días delante de la cámara.»
+- `graficas/narrativas-campana/c4-3.jpg` · 1080×1920 · foto `images/71-bull-terriers-mirror-emerald.png` · «el paseador tiene la última palabra.»
+- `graficas/narrativas-campana/c4-4.jpg` · 1080×1350 · foto `images/68-six-dogs-behind-red.png` · «lo publicamos tal cual.»
 
 ### Campaña: «Paseadores»
 
@@ -283,10 +283,10 @@ Plan de cuatro semanas:
 
 ### Storyboard
 
-- `graficas/narrativas-campana/c5-1.png` · 1080×1920 · foto `images/57-manos-ocupadas-cafe-cobalt.png` · «hacé la cuenta.»
-- `graficas/narrativas-campana/c5-2.png` · 1080×1350 · foto `images/08-crossbody-blue.png` · «cruzala al cuerpo.»
-- `graficas/narrativas-campana/c5-3.png` · 1080×1920 · foto `images/58-manos-ocupadas-mate-sage.png` · «el mate no se queda en casa.»
-- `graficas/narrativas-campana/c5-4.png` · 1080×1350 · foto `images/36-shiba-highfive-plum.png` · «las dos manos, de vuelta.»
+- `graficas/narrativas-campana/c5-1.jpg` · 1080×1920 · foto `images/57-manos-ocupadas-cafe-cobalt.png` · «hacé la cuenta.»
+- `graficas/narrativas-campana/c5-2.jpg` · 1080×1350 · foto `images/08-crossbody-blue.png` · «cruzala al cuerpo.»
+- `graficas/narrativas-campana/c5-3.jpg` · 1080×1920 · foto `images/58-manos-ocupadas-mate-sage.png` · «el mate no se queda en casa.»
+- `graficas/narrativas-campana/c5-4.jpg` · 1080×1350 · foto `images/36-shiba-highfive-plum.png` · «las dos manos, de vuelta.»
 
 ### Campaña: «Manos libres»
 
@@ -344,10 +344,10 @@ Plan de cuatro semanas:
 
 ### Storyboard
 
-- `graficas/narrativas-campana/c6-1.png` · 1080×1920 · foto `pinterest/50-habla-beagle-sky.png` · «esta cuenta la escribo yo.»
-- `graficas/narrativas-campana/c6-2.png` · 1080×1350 · foto `pinterest/52-habla-pug-red.png` · «yo elegí la correa. él pagó.»
-- `graficas/narrativas-campana/c6-3.png` · 1080×1920 · foto `images/66-saint-bernard-hat-cobalt.png` · «si ven una lámpara, se coló.»
-- `graficas/narrativas-campana/c6-4.png` · 1080×1350 · foto `images/33-pug-pink.png` · «firmado: el perro.»
+- `graficas/narrativas-campana/c6-1.jpg` · 1080×1920 · foto `pinterest/50-habla-beagle-sky.png` · «esta cuenta la escribo yo.»
+- `graficas/narrativas-campana/c6-2.jpg` · 1080×1350 · foto `pinterest/52-habla-pug-red.png` · «yo elegí la correa. él pagó.»
+- `graficas/narrativas-campana/c6-3.jpg` · 1080×1920 · foto `images/66-saint-bernard-hat-cobalt.png` · «si ven una lámpara, se coló.»
+- `graficas/narrativas-campana/c6-4.jpg` · 1080×1350 · foto `images/33-pug-pink.png` · «firmado: el perro.»
 
 ### Campaña: «El diario de Rocco»
 

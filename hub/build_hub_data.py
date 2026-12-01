@@ -219,6 +219,8 @@ def scan_videos() -> dict:
             key, kind, label = "reels", "Reel con música", label_of(stem[5:])
         elif stem.startswith("anim-"):
             key, kind, label = "animated", "Animated still", label_of(stem[5:])
+        elif stem.startswith("cielo-"):
+            key, kind, label = "animated", "Cielo animado", label_of(stem[6:])
         elif stem.startswith("voice-"):
             key, kind, label = "influencer", "Voice retest", label_of(stem[6:])
         else:
@@ -288,6 +290,13 @@ PAGES = [
     ("campanas", B + "campanas-v001.html", "Campañas", "contenido", 5),
     ("tiendas-v2", B + "store-v2/index.html", "Más tiendas (con video)", "tienda", 6),
     ("heroes-v2", B + "heroes-v002.html", "Heroes v2", "tienda", 6),
+    ("heroes-v3", B + "heroes-v003.html", "Heroes v3: cielo animado, blanco y negro, desde la correa", "tienda", 6),
+    ("tiendas-v3", B + "store-v3/index.html", "Tiendas v3: siete formatos nuevos con video", "tienda", 6),
+    ("fotos-v3", B + "fotos-v3.html", "Fotos v3: cielo, gente que hace, color, producto (84)", "contenido", 4),
+    ("stories-v1", B + "stories-v001.html", "Stories y reels de a tres", "contenido", 5),
+    ("campanas-v3", B + "campanas-v003.html", "Campañas v3: Mirá para arriba, Blanco y negro, Desde la correa, Gente que hace", "contenido", 5),
+    ("feeds-v2", B + "feeds-v002.html", "Feeds grandes de Instagram v2", "contenido", 5),
+    ("brand-kit", B + "brand-kit-v001.html", "Brand kit: logos, chapitas, papelería, packaging", "marca", 2),
     ("narrativas-campana", B + "narrativas-campana-v001.html", "Narrativas en modo campaña: manifiestos y guiones", "marca", 3),
     ("diseno-grafico-v2", B + "diseno-grafico-v002.html", "Diseño gráfico v2: perros que hablan, cintas, reseñas", "contenido", 5),
     ("heroes", B + "heroes-v001.html", "Heroes y headers web", "tienda", 6),
@@ -333,7 +342,7 @@ JOURNEY = [
     ("La máquina", "index.html#cover", "El loop de siete pasos: encontrar, validar, importar, marcar, vender."),
     ("La marca", "index.html#inu", "INU by ikon en una pantalla, y 114 logos para aprobar o descartar."),
     ("La historia", B + "narrativas-v001.html", "De qué habla INU: las narrativas y sus creatividades."),
-    ("El contenido", "index.html#contenido", "Fotos, clips animados, tests de influencer y dos reels con música. Todo IA."),
+    ("El contenido", "index.html#contenido", "Fotos, cielos animados, reels con música, stories y campañas."),
     ("Instagram y campaña", B + "instagram-v002.html", "El perfil del día uno y la campaña Manos libres."),
     ("La tienda", B + "store/index.html", "Prototipo navegable: inicio, producto y armá tu kit."),
     ("El negocio", B + "gtm-v001.html", "Roadmap, salida al mercado, precio y margen."),

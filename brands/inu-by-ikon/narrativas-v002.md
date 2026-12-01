@@ -26,9 +26,9 @@
 
 ### Key visuals
 
-- `graficas/narrativas-v002/n01-1-top.png` · foto `pinterest/50-habla-beagle-sky` · «desde ahora esta cuenta la escribo yo.»
-- `graficas/narrativas-v002/n01-2-split.png` · foto `images/17-poodle-sky` · «Querido diario: hoy la correa la traje yo.»
-- `graficas/narrativas-v002/n01-3-frame.png` · foto `pinterest/52-habla-pug-red` · «firmado:»
+- `graficas/narrativas-v002/n01-1-top.jpg` · foto `pinterest/50-habla-beagle-sky` · «desde ahora esta cuenta la escribo yo.»
+- `graficas/narrativas-v002/n01-2-split.jpg` · foto `images/17-poodle-sky` · «Querido diario: hoy la correa la traje yo.»
+- `graficas/narrativas-v002/n01-3-frame.jpg` · foto `pinterest/52-habla-pug-red` · «firmado:»
 
 ## 02 · Correa de mi vida
 
@@ -54,9 +54,9 @@
 
 ### Key visuals
 
-- `graficas/narrativas-v002/n02-1-top.png` · foto `pinterest/14-cena` · «capítulo uno: la correa vieja.»
-- `graficas/narrativas-v002/n02-2-frame.png` · foto `images/83-mujer-terranova-plum` · «Lo dejó todo»
-- `graficas/narrativas-v002/n02-3-split.png` · foto `images/72-boxer-closeup-plum` · «Continuará, después del paseo.»
+- `graficas/narrativas-v002/n02-1-top.jpg` · foto `pinterest/14-cena` · «capítulo uno: la correa vieja.»
+- `graficas/narrativas-v002/n02-2-frame.jpg` · foto `images/83-mujer-terranova-plum` · «Lo dejó todo»
+- `graficas/narrativas-v002/n02-3-split.jpg` · foto `images/72-boxer-closeup-plum` · «Continuará, después del paseo.»
 
 ## 03 · El cliente más exigente
 
@@ -82,9 +82,9 @@
 
 ### Key visuals
 
-- `graficas/narrativas-v002/n03-1-top.png` · foto `pinterest/56-cama-boucle` · «diseñado para el cliente más exigente.»
-- `graficas/narrativas-v002/n03-2-split.png` · foto `images/44-product-collar-macro` · «Brief: que aguante.»
-- `graficas/narrativas-v002/n03-3-frame.png` · foto `pinterest/19-macro-grabado` · «Lo aprobó»
+- `graficas/narrativas-v002/n03-1-top.jpg` · foto `pinterest/56-cama-boucle` · «diseñado para el cliente más exigente.»
+- `graficas/narrativas-v002/n03-2-split.jpg` · foto `images/44-product-collar-macro` · «Brief: que aguante.»
+- `graficas/narrativas-v002/n03-3-frame.jpg` · foto `pinterest/19-macro-grabado` · «Lo aprobó»
 
 ## 04 · La primera vuelta a la manzana
 
@@ -110,9 +110,9 @@
 
 ### Key visuals
 
-- `graficas/narrativas-v002/n04-1-top.png` · foto `pinterest/05-cielo-nudo` · «la primera vuelta a la manzana.»
-- `graficas/narrativas-v002/n04-2-frame.png` · foto `images/90-adopcion-primer-paseo` · «Diez metros»
-- `graficas/narrativas-v002/n04-3-split.png` · foto `images/85-tres-patas-salto-pink` · «Sin apuro.»
+- `graficas/narrativas-v002/n04-1-top.jpg` · foto `pinterest/05-cielo-nudo` · «la primera vuelta a la manzana.»
+- `graficas/narrativas-v002/n04-2-frame.jpg` · foto `images/90-adopcion-primer-paseo` · «Diez metros»
+- `graficas/narrativas-v002/n04-3-split.jpg` · foto `images/85-tres-patas-salto-pink` · «Sin apuro.»
 
 ## 05 · Pretemporada
 
@@ -138,9 +138,9 @@
 
 ### Key visuals
 
-- `graficas/narrativas-v002/n05-1-top.png` · foto `images/62-tug-of-war-tangerine` · «tu preparador físico tiene cuatro patas.»
-- `graficas/narrativas-v002/n05-2-split.png` · foto `images/67-vizsla-catch-lilac` · «Calentamiento: buscar la correa.»
-- `graficas/narrativas-v002/n05-3-frame.png` · foto `images/74-dachshund-speed-sky` · «Pretemporada»
+- `graficas/narrativas-v002/n05-1-top.jpg` · foto `images/62-tug-of-war-tangerine` · «tu preparador físico tiene cuatro patas.»
+- `graficas/narrativas-v002/n05-2-split.jpg` · foto `images/67-vizsla-catch-lilac` · «Calentamiento: buscar la correa.»
+- `graficas/narrativas-v002/n05-3-frame.jpg` · foto `images/74-dachshund-speed-sky` · «Pretemporada»
 
 ## 06 · Afuera del desfile
 
@@ -166,9 +166,9 @@
 
 ### Key visuals
 
-- `graficas/narrativas-v002/n06-1-top.png` · foto `pinterest/61-pasarela-borzoi` · «lo mejor del desfile pasó afuera.»
-- `graficas/narrativas-v002/n06-2-frame.png` · foto `images/06-afghan-emerald` · «Primera fila:»
-- `graficas/narrativas-v002/n06-3-split.png` · foto `images/78-mujer-weimaraner-sky` · «Ella eligió el saco. Él, el color.»
+- `graficas/narrativas-v002/n06-1-top.jpg` · foto `pinterest/61-pasarela-borzoi` · «lo mejor del desfile pasó afuera.»
+- `graficas/narrativas-v002/n06-2-frame.jpg` · foto `images/06-afghan-emerald` · «Primera fila:»
+- `graficas/narrativas-v002/n06-3-split.jpg` · foto `images/78-mujer-weimaraner-sky` · «Ella eligió el saco. Él, el color.»
 
 ## 07 · Ocho correas por mano
 
@@ -194,9 +194,9 @@
 
 ### Key visuals
 
-- `graficas/narrativas-v002/n07-1-top.png` · foto `images/91-paseador-ocho-perros` · «ocho correas por mano.»
-- `graficas/narrativas-v002/n07-2-frame.png` · foto `pinterest/48-flash-ramo-correas` · «Probado por»
-- `graficas/narrativas-v002/n07-3-split.png` · foto `pinterest/47-flash-cinco-perros` · «El paseador tiene la última palabra.»
+- `graficas/narrativas-v002/n07-1-top.jpg` · foto `images/91-paseador-ocho-perros` · «ocho correas por mano.»
+- `graficas/narrativas-v002/n07-2-frame.jpg` · foto `pinterest/48-flash-ramo-correas` · «Probado por»
+- `graficas/narrativas-v002/n07-3-split.jpg` · foto `pinterest/47-flash-cinco-perros` · «El paseador tiene la última palabra.»
 
 ## 08 · Recortes
 
@@ -222,9 +222,9 @@
 
 ### Key visuals
 
-- `graficas/narrativas-v002/n08-1-top.png` · foto `pinterest/58-diorama-papel` · «cada barrio, a mano.»
-- `graficas/narrativas-v002/n08-2-frame.png` · foto `pinterest/53-collage-crayon` · «El paseo,»
-- `graficas/narrativas-v002/n08-3-split.png` · foto `pinterest/59-linea-soga-galgo` · «Un mapa en cada caja.»
+- `graficas/narrativas-v002/n08-1-top.jpg` · foto `pinterest/58-diorama-papel` · «cada barrio, a mano.»
+- `graficas/narrativas-v002/n08-2-frame.jpg` · foto `pinterest/53-collage-crayon` · «El paseo,»
+- `graficas/narrativas-v002/n08-3-split.jpg` · foto `pinterest/59-linea-soga-galgo` · «Un mapa en cada caja.»
 
 ## Comparación
 

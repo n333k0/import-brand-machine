@@ -133,6 +133,62 @@ window.HUB_SITE = {
    "exists": true
   },
   {
+   "id": "heroes-v3",
+   "href": "brands/inu-by-ikon/heroes-v003.html",
+   "label": "Heroes v3: cielo animado, blanco y negro, desde la correa",
+   "group": "tienda",
+   "stop": 6,
+   "exists": true
+  },
+  {
+   "id": "tiendas-v3",
+   "href": "brands/inu-by-ikon/store-v3/index.html",
+   "label": "Tiendas v3: siete formatos nuevos con video",
+   "group": "tienda",
+   "stop": 6,
+   "exists": true
+  },
+  {
+   "id": "fotos-v3",
+   "href": "brands/inu-by-ikon/fotos-v3.html",
+   "label": "Fotos v3: cielo, gente que hace, color, producto (84)",
+   "group": "contenido",
+   "stop": 4,
+   "exists": true
+  },
+  {
+   "id": "stories-v1",
+   "href": "brands/inu-by-ikon/stories-v001.html",
+   "label": "Stories y reels de a tres",
+   "group": "contenido",
+   "stop": 5,
+   "exists": true
+  },
+  {
+   "id": "campanas-v3",
+   "href": "brands/inu-by-ikon/campanas-v003.html",
+   "label": "Campañas v3: Mirá para arriba, Blanco y negro, Desde la correa, Gente que hace",
+   "group": "contenido",
+   "stop": 5,
+   "exists": true
+  },
+  {
+   "id": "feeds-v2",
+   "href": "brands/inu-by-ikon/feeds-v002.html",
+   "label": "Feeds grandes de Instagram v2",
+   "group": "contenido",
+   "stop": 5,
+   "exists": true
+  },
+  {
+   "id": "brand-kit",
+   "href": "brands/inu-by-ikon/brand-kit-v001.html",
+   "label": "Brand kit: logos, chapitas, papelería, packaging",
+   "group": "marca",
+   "stop": 2,
+   "exists": true
+  },
+  {
    "id": "narrativas-campana",
    "href": "brands/inu-by-ikon/narrativas-campana-v001.html",
    "label": "Narrativas en modo campaña: manifiestos y guiones",
@@ -439,7 +495,7 @@ window.HUB_SITE = {
    "n": 4,
    "title": "El contenido",
    "href": "index.html#contenido",
-   "line": "Fotos, clips animados, tests de influencer y dos reels con música. Todo IA.",
+   "line": "Fotos, cielos animados, reels con música, stories y campañas.",
    "exists": true
   },
   {

@@ -698,6 +698,16 @@ window.HUB = {
     "h": 1920,
     "aspect": 0.5625,
     "duration": 18.0
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/reel-05-mira-para-arriba.mp4",
+    "label": "mira para arriba",
+    "kind": "Reel con música",
+    "n": "05",
+    "w": 1080,
+    "h": 1350,
+    "aspect": 0.8,
+    "duration": 15.6
    }
   ],
   "influencer": [
@@ -1202,6 +1212,72 @@ window.HUB = {
     "duration": 5.2,
     "start": 0.1,
     "poster": "hub/posters/anim-32-pasarela.jpg"
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/cielo-01-borzoi.mp4",
+    "label": "borzoi",
+    "kind": "Cielo animado",
+    "w": 1920,
+    "h": 1080,
+    "aspect": 1.7778,
+    "duration": 5.2
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/cielo-02-salchicha.mp4",
+    "label": "salchicha",
+    "kind": "Cielo animado",
+    "w": 1920,
+    "h": 1080,
+    "aspect": 1.7778,
+    "duration": 5.2
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/cielo-03-tres-asoman.mp4",
+    "label": "tres asoman",
+    "kind": "Cielo animado",
+    "w": 1920,
+    "h": 1080,
+    "aspect": 1.7778,
+    "duration": 5.2
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/cielo-04-shiba-avion.mp4",
+    "label": "shiba avion",
+    "kind": "Cielo animado",
+    "w": 1920,
+    "h": 1080,
+    "aspect": 1.7778,
+    "duration": 5.2
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/cielo-05-samoyedo.mp4",
+    "label": "samoyedo",
+    "kind": "Cielo animado",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8031,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1554,
+     "x": 0,
+     "y": 56
+    }
+   },
+   {
+    "src": "brands/inu-by-ikon/videos/cielo-06-pov-loma.mp4",
+    "label": "pov loma",
+    "kind": "Cielo animado",
+    "w": 1248,
+    "h": 1664,
+    "aspect": 0.8136,
+    "duration": 5.2,
+    "crop": {
+     "w": 1248,
+     "h": 1534,
+     "x": 0,
+     "y": 54
+    }
    }
   ]
  },
