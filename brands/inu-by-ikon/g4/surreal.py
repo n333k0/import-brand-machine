@@ -193,18 +193,18 @@ def editorial(k, top_line, bottom_line, line, ink='#FBEAD0', ratio='', pos='50% 
 
 # ---------- line 6 · flash (night flash clips and photos, big title at the bottom, under the dog) ----------
 def flash(kind, name, lines, ink='#fff', line='', ratio='', pos='50% 40%', story=False, cls='g-round', acc='#FF3EA5', at='bottom'):
+    """night flash clip or photo. Everything sits at the foot, stacked and spaced: title, then the small line, then a
+    bigger lockup at the very bottom (owner's note: logo a bit bigger and down in these stories)."""
     rk = ratio.split()[0] if ratio else ''
     wide = rk == 'r169'
     m = g4.full(kind, name, pos)
     if wide:
         t = split_words(lines[0], lines[1], ink, cls)
-    elif at == 'top':  # the dog's face is low in the frame: the title goes up, under the lockup
-        t = big(lines, cls=cls, top=(28 if story else 14), fit=84, color=ink, uniform=True, extra='line-height:.82;z-index:3')
+        s = (f'<div style="position:absolute;left:0;right:0;bottom:3cqw;z-index:4;text-align:center;font:600 1.4cqw/1.3 Poppins;color:{acc}">{esc(line)}</div>')
+        lk = lockup('#fff', 1.8, 'left:50%;transform:translateX(-50%);top:2.4cqw;')
     else:
-        t = big(lines, cls=cls, bottom=(14 if not wide else 7), fit=(84 if not wide else 50), color=ink, uniform=True,
-                maxs=(None if not wide else 9), extra='line-height:.82;z-index:3')
+        t = big(lines, cls=cls, bottom=24, fit=84, color=ink, uniform=True, extra='line-height:.82;z-index:3')
+        s = (f'<div style="position:absolute;left:0;right:0;bottom:16cqw;z-index:4;text-align:center;font:600 3cqw/1.3 Poppins;color:{acc}">{esc(line)}</div>')
+        lk = lockup('#fff', 6, 'left:50%;transform:translateX(-50%);bottom:6cqw;')
     top = story_top(color='#fff') if story else ''
-    lk = lockup('#fff', 3.6 if not wide else 1.8, 'left:50%;transform:translateX(-50%);top:' + ('15cqw;' if story else '5cqw;' if not wide else '2.4cqw;'))
-    s = (f'<div style="position:absolute;left:0;right:0;bottom:{6 if not wide else 3}cqw;z-index:4;text-align:center;'
-         f'font:600 {3 if not wide else 1.4}cqw/1.3 Poppins;color:{acc}">{esc(line)}</div>')
     return art(m + top + t + s + lk, 'company', ratio, label=' '.join(lines), extra='--bg:#111')

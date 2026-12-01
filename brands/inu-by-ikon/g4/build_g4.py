@@ -564,7 +564,7 @@ def surreal_lines():
                SU.flash('photo', '37-cel-flash-pug', ['¡flash!'], '#fff', 'Foto de las 2 a.m.', pos='50% 30%'),
                SU.flash('video', '24-flash-disco', ['noche', 'de gala'], '#fff', 'Collar rosa, pista llena.', acc='#FFD43B')],
               [SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#fff', 'La soga brilla con el flash.', ratio='r916 round', story=True),
-               SU.flash('photo', '41-flash-asado-amigos', ['asado', 'con amigos'], '#fff', 'Y el perro, invitado.', ratio='r916 round', story=True, cls='g-cond', at='top'),
+               SU.flash('photo', '41-flash-asado-amigos', ['asado', 'con amigos'], '#fff', 'Y el perro, invitado.', ratio='r916 round', story=True, cls='g-cond'),
                SU.flash('video', '24-flash-disco', ['noche', 'de gala'], '#fff', 'Collar rosa, pista llena.', ratio='r916 round', story=True, acc='#FFD43B')],
               SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#fff', 'Sogas reflectivas para el paseo nocturno.', ratio='r169', pos='50% 45%'), '#111'))
     return L
@@ -580,7 +580,7 @@ def surreales():
                     + '<h4 class="cap" style="margin:26px 0 8px;text-transform:uppercase;letter-spacing:.08em">Web y celular</h4>'
                     + f'<div class="grid" style="--c:3;grid-template-columns:2fr 1fr;align-items:center"><div>{web_frame(hero)}</div><div style="max-width:260px;margin:0 auto">{phone(sts[0])}</div></div>',
                     f'c{i + 1}')
-    page('campanas-surreales-v001.html', 'Campañas surreales v1', 'Campañas surreales', 'Cuatro líneas sacadas del board nuevo de Pinterest: cosas que caen del cielo, perros en las nubes, el muro de palabras con el perro en una ventana y las pilas. Cada una con la imagen, stories, web y celular. Armadas solo con lo que ya teníamos: perros recortados sobre su color, las fotos de cielo y los productos recortados.', body, CHIPS)
+    page('campanas-surreales-v001.html', 'Campañas surreales v1', 'Campañas surreales', 'Seis líneas sacadas del board nuevo de Pinterest: cosas que caen del cielo, perros en las nubes, el muro de palabras con el perro en una ventana, las pilas, detalles chicos en serif y flash de noche. Cada una con la imagen, stories, web y celular. Armadas solo con lo que ya teníamos: perros recortados sobre su color, las fotos de cielo y los productos recortados.', body, CHIPS)
     return L
 
 
