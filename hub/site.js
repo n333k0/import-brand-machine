@@ -668,15 +668,6 @@ window.HUB_SITE = {
   },
   {
    "id": "web-webs-13",
-   "href": "brands/inu-by-ikon/web-animada-v000-borrador.html",
-   "label": "Borrador viejo",
-   "group": "web",
-   "stop": 0,
-   "exists": true,
-   "menu": false
-  },
-  {
-   "id": "web-webs-14",
    "href": "brands/inu-by-ikon/store/index.html",
    "label": "Tienda · inicio",
    "group": "web",
@@ -685,7 +676,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-15",
+   "id": "web-webs-14",
    "href": "brands/inu-by-ikon/store/producto.html",
    "label": "Tienda · producto",
    "group": "web",
@@ -694,7 +685,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-16",
+   "id": "web-webs-15",
    "href": "brands/inu-by-ikon/store/kit.html",
    "label": "Tienda · armá tu kit",
    "group": "web",
@@ -703,7 +694,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-17",
+   "id": "web-webs-16",
    "href": "brands/inu-by-ikon/store-v3/index.html",
    "label": "Tiendas v3 · siete formatos",
    "group": "web",
@@ -712,7 +703,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-18",
+   "id": "web-webs-17",
    "href": "brands/inu-by-ikon/store-v2/index.html",
    "label": "Tiendas v2",
    "group": "web",
@@ -721,7 +712,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-19",
+   "id": "web-webs-18",
    "href": "brands/inu-by-ikon/landing-pages-v001.html",
    "label": "Landing pages de campaña",
    "group": "web",
@@ -730,7 +721,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-20",
+   "id": "web-webs-19",
    "href": "brands/inu-by-ikon/launch-kit-v001.html#web",
    "label": "Conceptos web v001",
    "group": "web",
@@ -739,7 +730,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "web-webs-21",
+   "id": "web-webs-20",
    "href": "brands/inu-by-ikon/captures.html",
    "label": "Capturas",
    "group": "web",

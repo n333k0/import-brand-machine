@@ -195,13 +195,13 @@ def check():
 
 def build():
     check()
-    vers = lambda cur: ('<nav class="vers" aria-label="Versiones de la web animada"><a href="web-animada-v000-borrador.html">borrador viejo</a>' + ''.join(
+    vers = lambda cur: ('<nav class="vers" aria-label="Versiones de la web animada">' + ''.join(
         f'<a href="web-animada-v{q["n"]:03d}.html"{" class=on" if q["n"] == cur else ""}>v{q["n"]} · {esc(q["name"])}</a>' for q in PAGES) + '</nav>')
     for p in PAGES:
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=5"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=6"></head>
 <body>
 <div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>
@@ -211,7 +211,7 @@ def build():
 {vers(p['n'])}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="store/lockup.js" defer></script><script src="web/anim.js?v=4"></script>
+<script src="store/lockup.js" defer></script><script src="web/anim.js?v=6"></script>
 <script src="../../hub/nav.js" data-pos="bottom" defer></script>
 </body></html>"""
         f = f'web-animada-v{p["n"]:03d}.html'

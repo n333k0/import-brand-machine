@@ -90,7 +90,6 @@ THEMES = [
             ('v12 · Chau, me voy', B + 'web-animada-v012.html', 'El shiba que saluda.'),
             ('v13 · Rey de la vereda', B + 'web-animada-v013.html', 'El chihuahua en su trono.'),
             ('v1 · Salimos ya', B + 'web-animada-v001.html', 'La v1 rehecha con el sistema nuevo.'),
-            ('Borrador viejo', B + 'web-animada-v000-borrador.html', 'El primer intento, queda como archivo.'),
             ('Tienda · inicio', B + 'store/index.html', 'Prototipo navegable.'),
             ('Tienda · producto', B + 'store/producto.html', 'Ficha de producto.'),
             ('Tienda · armá tu kit', B + 'store/kit.html', 'El armador de kit.'),
