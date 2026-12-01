@@ -358,3 +358,16 @@ body.full .hero{height:calc(100svh - 34px);min-height:600px}
 @media (max-width:760px){.bands div.on{padding:66vw 0 3.4vh}.bands div.on em{position:static}.bands img,.bands img.leash{width:52vw;top:35vw}}
 @media (max-width:760px){.bands div.on span{display:none}}
 @media (max-width:760px){.bands div.on{padding-top:80vw}.bands img,.bands img.leash{top:39vw}}
+/* floating WhatsApp button on every version and inner page */
+.wa{position:fixed;z-index:96;right:24px;bottom:24px;width:60px;height:60px;border-radius:50%;background:#25D366;color:#FBEAD0;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.wa:hover{transform:scale(1.08)}
+@media (max-width:860px){.wa{right:16px;bottom:84px}}
+/* v19 hero: "Ver correas" bigger */
+.hero.cbox .foot .btn{font-size:1.3rem;padding:1.05em 2.3em}
+/* "Así llega": the number stands apart from its text */
+.steps .n{line-height:.9;margin-bottom:.22em}
+/* every button: the box 25% bigger, same text size (owner 2026-12-01) */
+.btn{padding:1.15em 2.3em}
+.hd .btn{padding:.7em 1.3em}
+.hero .foot.up .btn{padding:1.35em 3.2em}
+.hero.cbox .foot .btn{font-size:.95rem;padding:1.35em 3em}

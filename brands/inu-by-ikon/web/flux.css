@@ -203,3 +203,16 @@ body.onhero .vlogo{background:transparent;box-shadow:none}
 /* the Instagram button is an <a> inside .ig2: keep the photo box rules off it */
 .ig2 .row .pill{aspect-ratio:auto;border-radius:99px;overflow:visible}
 @media (max-width:860px){body.flux .ff{padding-left:6vw;padding-right:6vw}}
+/* v21: photo slider, trios of studio photos that cross-fade with a slow push in */
+.fh .sl{position:absolute;inset:0}
+.fh .sd{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));opacity:0;transition:opacity 1s ease-out}
+.fh .sd.on{opacity:1}
+.fh .sd img{position:static;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.06);transition:transform 6s cubic-bezier(.22,1,.36,1)}
+.fh .sd.on img{transform:scale(1)}
+.fh .dots{position:absolute;z-index:2;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:8px}
+.fh .dots button{width:34px;height:4px;border:0;border-radius:2px;background:rgba(251,234,208,.45);cursor:pointer;padding:0}
+.fh .dots button.on{background:#FBEAD0}
+@media (max-width:860px){.fh .sd{grid-template-columns:1fr}.fh .sd img:not(:nth-child(2)){display:none}.fh .dots{bottom:30px}}
+.steps2 i{display:block;font-size:1.6rem;margin-bottom:6px}.steps2 b{margin-top:22px}
+.pill{padding:1.05em 1.95em}
+.revs2 .track{cursor:grab}

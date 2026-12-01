@@ -90,5 +90,13 @@
     });
     draw();
   }
+  // review rows (#INUfam): drag with the mouse to scroll sideways (touch already swipes)
+  document.querySelectorAll('.revs .track, .revs2 .track').forEach(function (t) {
+    var down = false, x0 = 0, s0 = 0, moved = false;
+    t.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft; t.style.scrollSnapType = 'none'; t.style.cursor = 'grabbing'; e.preventDefault(); });
+    addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 4) moved = true; t.scrollLeft = s0 - dx; });
+    addEventListener('pointerup', function () { if (!down) return; down = false; t.style.cursor = ''; t.style.scrollSnapType = ''; });
+    t.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+  });
   count();
 })();

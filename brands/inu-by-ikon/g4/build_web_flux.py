@@ -6,12 +6,11 @@ plus a floating WhatsApp button bottom right.
 Shared: web/flux.css + web/shop.js (cart count, home memory). Run through build_web.py, or alone."""
 import os
 from build_web import BRAND, LK, COLORS, BEHIND, FAQ, esc, no_white
-from build_web_shop import CATALOG, BY_SLUG, money, vers, CART_ICON
+from build_web_shop import CATALOG, BY_SLUG, money, vers, CART_ICON, WA
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Jost:wght@300;400;500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">')
-WA = ('<a class="wa" href="https://wa.me/?text=Hola%20INU%2C%20quiero%20consultar%20por%20una%20correa" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">'
-      '<svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>')
+
 WA_ICON = WA[WA.index('<svg'):WA.index('</svg>') + 6].replace('width="30" height="30"', 'width="20" height="20"')
 IG_ICON = ('<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
            '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>')
@@ -37,7 +36,19 @@ IG = ['images/_thumbs/17-poodle-sky.jpg', 'images/_thumbs/39-palermo-amigas.jpg'
       'images/_thumbs/53-park-mate-friends.jpg', 'images/_thumbs/65-corgi-behind-pink.jpg', 'images/_thumbs/60-costanera-running-lime.jpg', 'images/_thumbs/86-golden-bandana-cobalt.jpg']
 
 
+IMG = {'33-pug-pink': 'images/_thumbs/33-pug-pink.jpg', '31-dalmatian-jump-cobalt': 'images/_thumbs/31-dalmatian-jump-cobalt.jpg', '36-shiba-highfive-plum': 'images/_thumbs/36-shiba-highfive-plum.jpg', '66-saint-bernard-hat-cobalt': 'images/_thumbs/66-saint-bernard-hat-cobalt.jpg', '65-corgi-behind-pink': 'images/_thumbs/65-corgi-behind-pink.jpg', '83-mujer-terranova-plum': 'images/_thumbs/83-mujer-terranova-plum.jpg', '18-dane-chihuahua-plum': 'images/_thumbs/18-dane-chihuahua-plum.jpg', '85-tres-patas-salto-pink': 'images/_thumbs/85-tres-patas-salto-pink.jpg', '86-golden-bandana-cobalt': 'images/_thumbs/86-golden-bandana-cobalt.jpg'}
+SLIDES = [  # v21: trios of studio photos, a new trio every few seconds
+    ['33-pug-pink', '31-dalmatian-jump-cobalt', '36-shiba-highfive-plum'],
+    ['66-saint-bernard-hat-cobalt', '65-corgi-behind-pink', '83-mujer-terranova-plum'],
+    ['18-dane-chihuahua-plum', '85-tres-patas-salto-pink', '86-golden-bandana-cobalt']]
+
+
 def build():
+    for n in (20, 21):
+        build_one(n)
+
+
+def build_one(n):
     menu = ''.join(f'<a href="{h}">{esc(t)}</a>' for t, h in [('Sogas y correas', 'web-tienda.html#sogas'), ('Collares y arneses', 'web-tienda.html#collares'),
                    ('Kits', 'web-tienda.html#kits'), ('Colores', '#colores'), ('Regalos', 'web-tienda.html#regalos'), ('Ayuda', 'web-ayuda.html'), ('Carrito', 'web-carrito.html')])
     grid = ''.join(f'<a class="pc" href="web-producto-{c[0]}.html"><div class="im"><img src="{c[4][0]}" alt="{esc(c[1])}" loading="lazy">'
@@ -59,19 +70,24 @@ def build():
         m = bg.get(k, dict(h=1664, top=56, bot=56)); vis = m['h'] - m['top'] - m['bot']  # the clip without its black bars
         return (f'<video class="{"on" if i == 0 else ""}" muted playsinline loop preload="{"auto" if i == 0 else "none"}" poster="videos/_posters/anim-{k}.jpg"{" autoplay" if i == 0 else ""}'
                 f' style="height:{m["h"] / vis * 100 + 1:.2f}%;top:{-m["top"] / vis * 100 - .5:.2f}%"><source src="videos/anim-{k}.mp4" type="video/mp4"></video>')
-    hero = '<div class="cl">' + ''.join('<div class="slot">' + ''.join(vid(k, i) for i, k in enumerate(col)) + '</div>' for col in HERO) + '</div>'
+    if n == 21:
+        hero = '<div class="sl">' + ''.join(f'<div class="sd{" on" if i == 0 else ""}">' + ''.join(
+            f'<img src="{IMG[k]}" alt="" {"" if i == 0 else "loading=lazy "}>' for k in trio) + '</div>' for i, trio in enumerate(SLIDES)) + '</div>'
+        hero += '<div class="dots">' + ''.join(f'<button type="button" aria-label="Foto {i + 1}"{" class=on" if i == 0 else ""}></button>' for i in range(len(SLIDES))) + '</div>'
+    else:
+        hero = '<div class="cl">' + ''.join('<div class="slot">' + ''.join(vid(k, i) for i, k in enumerate(col)) + '</div>' for col in HERO) + '</div>'
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>' for q, r in FAQ)
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INU by ikon · Web animada v20 · Tienda calma · Correas</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=42"><link rel="stylesheet" href="web/flux.css?v=19"></head>
+<title>INU by ikon · Web animada v{n} · Tienda calma · Correas{' · fotos' if n == 21 else ''}</title><meta name="robots" content="noindex">{FONTS}
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=44"><link rel="stylesheet" href="web/flux.css?v=23"></head>
 <body class="flux">
 <aside class="rail"><button class="burger" type="button" aria-label="Abrir el menú" aria-expanded="false"><i></i><i></i></button><a class="vlogo" href="#top" aria-label="INU by ikon">{LK}</a></aside>
 <a class="shopnow pill" href="web-tienda.html">Comprar</a>
 <div class="tr">{CART_ICON}</div>
 <nav class="menu" aria-label="Menú" hidden><div>{menu}</div></nav>
 <main id="top">
-<section class="fh">{hero}<h1>Sogas de escalada<br>para perros</h1><span class="bl">Hecho en Buenos Aires</span><span class="br">Diseño de ikon</span></section>
+<section class="fh{' photos' if n == 21 else ''}">{hero}<h1>Sogas de escalada<br>para perros</h1><span class="bl">Hecho en Buenos Aires</span><span class="br">Diseño de ikon</span></section>
 <section class="intro rise"><h2>Correas de soga de escalada, hechas en Buenos Aires</h2>
 <p>Una buena correa se nota en la mano: no pesa, no raspa, no se corta. Las hacemos con soga de escalada, la misma que aguanta a una persona colgada, y herrajes de metal macizo.</p>
 <p>Cada pieza se arma a mano y sale en caja. Correas, collares, arneses y kits en diez colores que combinan entre sí, con cambio de talle sin vueltas y envío a todo el país. Precios de ejemplo para el diseño.</p>
@@ -92,7 +108,7 @@ def build():
 <footer class="ff"><div class="top"><h2>Sogas de escalada<br>hechas en Buenos Aires</h2><div class="soc"><a href="web-ayuda.html#contacto" aria-label="Instagram">{IG_ICON}</a><a href="https://wa.me/?text=Hola%20INU%2C%20quiero%20consultar%20por%20una%20correa" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_ICON}</a></div></div>
 <nav class="links"><a href="web-tienda.html">Tienda</a><a href="web-ayuda.html#talles">Guía de talles</a><a href="web-ayuda.html#envios">Envíos</a><a href="web-ayuda.html#cambios">Cambios</a><a href="web-ayuda.html#preguntas">Preguntas</a><a href="web-ayuda.html#historia">La historia</a></nav>
 <div class="word" aria-hidden="true">{LK}</div><small>Borrador para presentar · precios, reseñas y condiciones de ejemplo.</small></footer>
-{vers(20)}
+{vers(n)}
 {WA}
 <script>
 (function(){{var b=document.querySelector('.burger'),m=document.querySelector('.menu');
@@ -100,6 +116,9 @@ b.addEventListener('click',function(){{var o=m.hidden;m.hidden=!o;b.setAttribute
 m.addEventListener('click',function(e){{if(e.target.tagName==='A'||e.target===m){{m.hidden=true;b.setAttribute('aria-expanded',false);document.body.classList.remove('open');}}}});
 var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target);}}}});}},{{rootMargin:'0px 0px -8% 0px'}});
 document.querySelectorAll('.rise').forEach(function(el){{io.observe(el);}});}})();
+(function(){{var d=[].slice.call(document.querySelectorAll('.fh .sd')),b=[].slice.call(document.querySelectorAll('.fh .dots button')),i=0,t;if(!d.length)return;
+function go(n){{d[i].classList.remove('on');b[i].classList.remove('on');i=n;d[i].classList.add('on');b[i].classList.add('on');clearTimeout(t);t=setTimeout(function(){{go((i+1)%d.length);}},4800);}}
+b.forEach(function(x,k){{x.addEventListener('click',function(){{go(k);}});}});t=setTimeout(function(){{go(1);}},4800);}})();
 (function(){{var sl=[].slice.call(document.querySelectorAll('.fh .slot')),k=0;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 sl.forEach(function(s){{s.i=0;var v=s.querySelectorAll('video');v[1]&&(v[1].preload='auto');}});
 setInterval(function(){{var s=sl[k];k=(k+1)%sl.length;if(getComputedStyle(s).display==='none')return;var v=s.querySelectorAll('video'),n=(s.i+1)%v.length;
@@ -112,10 +131,10 @@ on();addEventListener('scroll',on,{{passive:true}});addEventListener('resize',on
 function fit(){{w.style.fontSize='100px';var r=l.getBoundingClientRect().width;w.style.fontSize=(100*w.clientWidth/r)+'px';}}
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);setTimeout(fit,800);}})();
 </script>
-<script src="store/lockup.js" defer></script><script src="web/shop.js?v=1"></script>
+<script src="store/lockup.js" defer></script><script src="web/shop.js?v=2"></script>
 <script src="../../hub/nav.js" data-pos="bottom" defer></script>
 </body></html>"""
-    f = 'web-animada-v020.html'
+    f = f'web-animada-v{n:03d}.html'
     no_white(doc, f)
     open(os.path.join(BRAND, f), 'w').write(doc)
     print('wrote', f)
