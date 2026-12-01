@@ -308,14 +308,12 @@ def popout(k, L, T, W, shape='oval', shift=(0, 0), scale_h=1.0):
 
 
 def petiscos(k, top_lines, bot_lines, pal='pet', rep='qualidade que seu pet ama!', W=78, L=11, T=17, shape='oval',
-             shift=(3, 10), scale_h=.72, ratio='', label='', title_cls='g-round'):
+             shift=(3, 10), scale_h=.72, ratio='', label='', title_cls='g-round', title_y=20):
     c = P[pal]
     solo = not bot_lines  # all the copy on top: stars and lockup move out of the way
     if solo:  # title centred in the pink space between the repeated line and the dog's head, in the rounded face
-        m = CUTS[k]
-        head = T + m['bb'][1] / m['H'] * (W * m['H'] / m['W'])
-        free = head - 7
-        t = big(top_lines, cls=title_cls, top=7 + free / 2, fit=84, color=c['ink'], uniform=True, maxs=round(free * 1.08 / len(top_lines), 1),
+        # the title keeps its size and place; the dog and the circle can rise until the ears tuck over the last line
+        t = big(top_lines, cls=title_cls, top=title_y, fit=84, color=c['ink'], uniform=True, maxs=11,
                 extra='transform:translateY(-50%);line-height:.86')
     else:
         t = big(top_lines, cls='g-heavy', top=8, fit=80, color=c['ink'], uniform=True)
