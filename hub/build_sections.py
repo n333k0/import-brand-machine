@@ -77,7 +77,15 @@ THEMES = [
     ]),
     ('web', 'Web y tienda', 'Web y tienda', 'La tienda navegable, los heroes, las landings y las capturas.', 'tienda', [
         ('animada', 'Web animada', [
-            ('Web animada v1', B + 'web-animada-v001.html', 'Sitio con movimiento: preloader, heroes con video, rueda de perros, tarjetas que se apilan, colores que cambian.')]),
+            ('Web animada v2 · Sale volando', B + 'web-animada-v002.html', 'La historia completa: portada, manifiesto, video grande, galería, línea, colores, cómo llega y cierre.'),
+            ('v3 · Orejas al viento', B + 'web-animada-v003.html', 'Portada con cuatro clips que se abren en círculo.'),
+            ('v4 · El cielo también se pasea', B + 'web-animada-v004.html', 'Portada con video de cielo a pantalla completa.'),
+            ('v5 · Capota baja, correa corta', B + 'web-animada-v005.html', 'Portada con foto a pantalla completa.'),
+            ('v6 · La medialuna espera', B + 'web-animada-v006.html', 'Portada en dos mitades.'),
+            ('v7 · Perro boca abajo', B + 'web-animada-v007.html', 'Portada en dos mitades.'),
+            ('v8 · Ellas pasean, ellos posan', B + 'web-animada-v008.html', 'Portada en dos mitades con video.'),
+            ('v9 · Manos libres', B + 'web-animada-v009.html', 'Portada en dos mitades, la ronda de mate.'),
+            ('Web animada v1 · primer borrador', B + 'web-animada-v001.html', 'El primer intento, queda como archivo.')]),
         ('heroes', 'Heroes', [
             ('Heroes v4 · video', B + 'heroes-v004.html', 'Clips en loop: palabra a cada lado, apilado, dos bloques.'),
             ('Heroes v3', B + 'heroes-v003.html', 'Cielo animado, blanco y negro, desde la correa.'),
@@ -235,10 +243,10 @@ def write_home_menu():
 GALLERY_CSS = (".xg{margin:var(--gap,24px) 0}.xg h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.4rem);margin:0}"
                ".xg .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 4px}"
                "@media (max-width:760px){.xg .row{grid-template-columns:repeat(2,minmax(0,1fr))}}"
-               ".xg .row a{display:block;text-decoration:none;color:inherit}.xg .row img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#e9e7e2}"
+               ".xg .row a{display:block;text-decoration:none;color:inherit}.xg .row img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 0;border-radius:10px;background:#e9e7e2}"
                ".xg .row span{display:block;font-size:.78rem;margin-top:6px;color:#444}"
-               ".xg .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:28px}"
-               ".xg .hd a{font-size:.85rem;white-space:nowrap}")
+               ".xg .xh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:28px}"
+               ".xg .xh a{font-size:.85rem;white-space:nowrap}")
 
 
 def shots_index():
@@ -273,12 +281,12 @@ def write_home_gallery():
         return
     rows = ''
     for t in THEMES:
-        n = 8 if t[0] in ('web', 'campanas', 'redes') else 4
+        n = 8 if t[0] == 'web' else 4
         cards = pick_shots(t, n, idx)
         if not cards:
             continue
         grid = ''.join(f'<a href="{f}"><img src="{src}" alt="{esc(title)}" loading="lazy"><span>{esc(title)}</span></a>' for title, src, f in cards)
-        rows += (f'<div class="hd"><h3>{esc(t[1])}</h3><a class="lnk more" href="secciones/{t[0]}.html">Ver todo · {esc(t[1])} →</a></div>'
+        rows += (f'<div class="xh"><h3>{esc(t[1])}</h3><a class="lnk more" href="secciones/{t[0]}.html">Ver todo · {esc(t[1])} →</a></div>'
                  f'<div class="row">{grid}</div>')
     block = (f'<!-- sec:gallery -->\n<section class="sec xg" id="explora"><style>{GALLERY_CSS}</style>'
              f'<div class="plate"><div class="top"><span class="idx">Todo lo que exploramos</span><span class="label">Un poco de cada camino</span></div>'

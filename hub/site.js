@@ -551,8 +551,80 @@ window.HUB_SITE = {
   },
   {
    "id": "web-animada-0",
+   "href": "brands/inu-by-ikon/web-animada-v002.html",
+   "label": "Web animada v2 · Sale volando",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-animada-1",
+   "href": "brands/inu-by-ikon/web-animada-v003.html",
+   "label": "v3 · Orejas al viento",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-animada-2",
+   "href": "brands/inu-by-ikon/web-animada-v004.html",
+   "label": "v4 · El cielo también se pasea",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-animada-3",
+   "href": "brands/inu-by-ikon/web-animada-v005.html",
+   "label": "v5 · Capota baja, correa corta",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-animada-4",
+   "href": "brands/inu-by-ikon/web-animada-v006.html",
+   "label": "v6 · La medialuna espera",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-animada-5",
+   "href": "brands/inu-by-ikon/web-animada-v007.html",
+   "label": "v7 · Perro boca abajo",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-animada-6",
+   "href": "brands/inu-by-ikon/web-animada-v008.html",
+   "label": "v8 · Ellas pasean, ellos posan",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-animada-7",
+   "href": "brands/inu-by-ikon/web-animada-v009.html",
+   "label": "v9 · Manos libres",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "web-animada-8",
    "href": "brands/inu-by-ikon/web-animada-v001.html",
-   "label": "Web animada v1",
+   "label": "Web animada v1 · primer borrador",
    "group": "web",
    "stop": 0,
    "exists": true,

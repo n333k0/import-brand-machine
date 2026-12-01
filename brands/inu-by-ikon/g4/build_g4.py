@@ -654,7 +654,7 @@ def hub_inject():
     cont = f"""<div class="g4band" style="margin:var(--gap,24px) 0">
   <div class="ghead" data-group="campanas"><h3>Campañas surreales · seis líneas</h3><a class="lnk more" href="{B}campanas-surreales-v001.html">Página propia: campanas-surreales-v001</a></div>
   <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">{camp}</div>
-  <div style="height:14px"></div>{camp_st}
+
 </div>
 <div class="g4band" id="redes" data-group="redes" style="margin:var(--gap,24px) 0">
   <div class="ghead"><h3>Stories animadas, zooms y tríos</h3><a class="lnk more" href="{B}stories-v003.html">Página propia: stories-v003</a></div>

@@ -35,6 +35,32 @@ Then in the browser pane (1500×1100) on each changed page:
 `eval(await (await fetch('/tools/balance-check.js?'+Date.now())).text())` and look at screenshots after videos load.
 Bump the `?v=` on `g4/g4.css` and `g4/fit.js` when they change (browsers cache them).
 
+## Web animada (GSAP)
+`brands/inu-by-ikon/web/anim.css` + `web/anim.js` are the shared styles and motion; `g4/build_web.py` (PAGES) writes
+`web-animada-v002…v009.html`: one story site (preloader, hero, manifesto, big clip, photo-only gallery, product stack,
+ten colour bands, steps, word stream, closing) with a different cover each. v001 is the first draft, kept as archive.
+Add a version = add a dict to PAGES, add it to THEMES (`web` → `animada`), rebuild. Check a section without the
+preloader with `?at=.selector&dy=px`. The browser pane throttles animation when hidden: reveals can look half-done there.
+Installed for web work (user scope): Taste (`design-taste-frontend`), Impeccable, Emil Kowalski's skills (`animate`,
+`review-animations`, `improve-animations`, `emil-design-eng`, `break-ui`), Figma MCP, Playwright MCP, annnimate MCP
+(needs the owner's sign-in; only one free component is public, the 21-pack needs an email — ask first).
+
+## Open items (as of 2026-12-01, end of the long session)
+Owner's notes not done yet — start here in a new conversation:
+1. `campanas-v003.html` (built by `v3_build.py` / `fotos-v3/build_v3.py`) has many errors: a different/misaligned logo in
+   places, the street/bus-stop mockup looks bad, the poster wall repeats the same poster, some text unreadable, dogs out
+   of frame in some video crops. Review the whole page with the skill; make a new version rather than patching blindly.
+2. Home "Todo lo que exploramos" (`hub/build_sections.py write_home_gallery`, crops in `hub/shots/`): covers are cropped
+   carelessly. Pick better crops per page (hand-pick boxes or re-shoot with `tools/_work/shot-runner.html` + `tools/shots.py`).
+3. Web animada: owner disliked v001 (pug wheel, text-over-photo slider, "diez colores"). v002–v009 answer that but were
+   only spot-checked on desktop (heroes of v2, v4, v6; big clip; colours mid-animation). Check every version top to
+   bottom on desktop and 375 px, run `review-animations`, add more annnimate-style pieces, keep the logo pill visible.
+4. Heroes v1–v3: split-panel titles were enlarged and centred globally; check every hero for overflow; "Capota baja"
+   should be two lines on mobile.
+5. Stationery / tissue-paper mockups and street mockups need regenerating in the pastel palette with a tight lockup:
+   needs Higgsfield credits (0.68 left) and the owner's go-ahead.
+6. "orejas al viento" mobile hero in `heroes-v004.html`: lockup close to the title, not checked by eye.
+
 ## History
 The long design session of 2026-11-30 → 2026-12-01 (all corrections that became these rules) is exported as a zip
 in the owner's Downloads folder; the rules are already distilled into the skill and into GBrain

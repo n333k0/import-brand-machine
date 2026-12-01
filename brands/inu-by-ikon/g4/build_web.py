@@ -1,0 +1,171 @@
+"""INU by ikon · web animada, versions 2+ (2026-12-01). One story site, several covers.
+Shared: web/anim.css + web/anim.js (GSAP). Each version = a hero + the same story blocks with its own palette and copy.
+Run: python3 brands/inu-by-ikon/g4/build_web.py"""
+import html, json, os
+HERE = os.path.dirname(os.path.abspath(__file__)); BRAND = os.path.dirname(HERE)
+VBG = json.load(open(os.path.join(BRAND, 'videos', 'bg.json')))
+esc = lambda s: html.escape(s, quote=True)
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Instrument+Serif:ital@0;1&family=Jost:wght@500;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">')
+LK = '<span class="lk" aria-label="INU by ikon"><span class="inu">INU</span><span class="lk-by"><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></span>'
+
+
+def wall(clip):
+    return f"background:url('plates/{clip}-h.png') 0 0/100% 100% no-repeat,{VBG[clip]['edge_side']}"
+
+
+def vw(clip, auto=True):
+    a = ' autoplay' if auto else ''
+    return (f'<div class="vw"><video src="videos/anim-{clip}.mp4" poster="fotos-v3/_thumbs/poster-anim-{clip}.jpg" muted loop playsinline{a} preload="metadata"></video></div>')
+
+
+def lines(ls):
+    return ''.join(f'<span class="ln">{esc(l)}</span>' for l in ls)
+
+
+def hero(h):
+    k = h['kind']; f = h.get('font', 'anton'); fg = h['fg']
+    foot = f'<div class="foot"><p>{esc(h.get("sub", ""))}</p><a class="btn" href="#linea">{esc(h["cta"])}</a></div>'
+    if k == 'clip':
+        c = h['clip']
+        return (f'<section class="hero" style="--bg:{VBG[c]["edge_side"]};--fg:{fg}"><div class="wall" style="{wall(c)}">{vw(c)}</div>'
+                f'<h1 class="t2 {f} split">{lines(h["title"])}</h1>{foot}</section>')
+    if k == 'slider':
+        sl = ''
+        for i, (c, t, col, ff) in enumerate(h['slides']):
+            sl += (f'<div class="slide{" on" if i == 0 else ""}" style="{wall(c)}">{vw(c, i == 0)}'
+                   f'<h2 class="t2 {ff}" style="color:{col}">{lines(t)}</h2></div>')
+        dots = '<i><b></b></i>' * len(h['slides'])
+        return (f'<section class="hero slider" style="--fg:{fg};--bg:#111" aria-label="Portadas: clic para pasar">{sl}<div class="dots">{dots}</div>'
+                f'<span class="hint">Clic para pasar</span><div class="foot" style="bottom:10vh;color:#fff"><a class="btn" style="background:#fff;color:#111" href="#linea">{esc(h["cta"])}</a></div></section>')
+    if k == 'bleed':
+        m = (f'<video class="media" src="{h["video"]}" poster="{h["poster"]}" muted loop playsinline autoplay preload="metadata" style="object-position:{h.get("pos", "50% 50%")}"></video>'
+             if h.get('video') else f'<img class="media" src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")}">')
+        dim = f'<div style="position:absolute;inset:0;background:rgba(0,0,0,{h.get("dim", 0)})"></div>' if h.get('dim') else ''
+        return (f'<section class="hero bleed" style="--bg:#111;--fg:{fg}">{m}{dim}<h1 class="tb {f} split {h.get("at", "")}">{lines(h["title"])}</h1>'
+                f'<div class="foot"><p>{esc(h["sub"])}</p><a class="btn" style="background:{fg};color:#111" href="#linea">{esc(h["cta"])}</a></div></section>')
+    if k == 'splitp':
+        m = (f'<video src="{h["video"]}" poster="{h.get("poster", "")}" muted loop playsinline autoplay preload="metadata" style="object-position:{h.get("pos", "50% 50%")}"></video>'
+             if h.get('video') else f'<img src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")}">')
+        return (f'<section class="hero splitp" style="--bg:{h["bg"]};--fg:{fg};--pw:{h.get("pw", "46vw")}"><div class="panel"><h1 class="{f} split">{lines(h["title"])}</h1>'
+                f'<p>{esc(h["sub"])}</p><a class="btn" href="#linea">{esc(h["cta"])}</a></div><div class="ph">{m}</div></section>')
+    raise ValueError(k)
+
+
+COLORS = [('Rosa chicle', '#FF3EA5', '#fff'), ('Cobalto', '#07399C', '#fff'), ('Lima', '#D7F264', '#111'), ('Ciruela', '#4A1332', '#fff'), ('Cielo', '#70D0F8', '#111'),
+          ('Manteca', '#FED968', '#111'), ('Mandarina', '#FC6A21', '#fff'), ('Esmeralda', '#0E9F57', '#fff'), ('Lila', '#C3A6E6', '#111'), ('Rojo', '#E1001A', '#fff')]
+STUDIO = ['17-poodle-sky', '63-sheepdog-stack-pink', '31-dalmatian-jump-cobalt', '69-basset-ears-sky', '65-corgi-behind-pink', '66-saint-bernard-hat-cobalt',
+          '38-rescue-shake-butter', '74-dachshund-speed-sky', '82-xolo-red', '15-greyhound-lilac']
+SKY = ['01-cielo-borzoi', '02-cielo-salchicha-arriba', '09-cielo-basset-orejas', '10-cielo-bullterrier-muro', '14-cielo-samoyedo-nubes', '15-cielo-weimaraner-pelota',
+       '48-cielo-story-salto', '66-cielo-danes-chihuahua', '83-cielo-patas-arriba']
+CARDS = [('Correa de soga', 'Soga de escalada trenzada, 1,8 m. No se corta, no lastima la mano y se lava.', '$54.000', 'images/_thumbs/42-product-coil-butter.jpg', '#07399C', '#FBEAD0'),
+         ('Collar trenzado', 'Diez colores, hebilla de metal y chapita grabada con su nombre.', '$24.000', 'images/_thumbs/45-product-collar-tower.jpg', '#FF3EA5', '#FBEAD0'),
+         ('Manos libres', 'Correa cruzada al pecho: dos manos para el mate y la bolsita.', '$55.000', 'images/_thumbs/46-product-crossbody-hook.jpg', '#D7F264', '#4A1332'),
+         ('Kit regalo', 'Correa, collar y bolsita, en su caja con moño y tarjeta.', '$74.900', 'images/_thumbs/50-product-gift-box.jpg', '#FBE3EC', '#B0145E')]
+
+
+def story(p):
+    gal = SKY if p.get('gallery') == 'sky' else STUDIO
+    gdir = 'fotos-v3/_thumbs/' if p.get('gallery') == 'sky' else 'images/_thumbs/'
+    imgs = ''.join(f'<img src="{gdir}{g}.jpg" alt="" loading="lazy">' for g in gal)
+    bc = p['big']
+    cards = ''.join(f'<article class="card" style="background:{bg};color:{fg}"><div class="tx"><h3 class="anton">{esc(t)}</h3><p>{esc(d)}</p>'
+                    f'<a class="btn" style="background:{fg};color:{bg}" href="#fin">{pr}</a></div><div class="ph"><img src="{im}" alt="{esc(t)}" loading="lazy"></div></article>'
+                    for t, d, pr, im, bg, fg in CARDS)
+    bands = ''.join(f'<div style="background:{c};color:{t}"><span>{esc(n)}</span></div>' for n, c, t in COLORS)
+    stream = ''.join(f'<img src="cutouts/{w}.webp" alt="" loading="lazy">' if '-' in w and w[0].isdigit() else f'<span>{esc(w)}</span>'
+                     for w in ['soga de escalada', '33-pug-pink', 'diez colores', '14-frenchie-red', 'hecho por ikon', '36-shiba-highfive-plum', 'salimos', '86-golden-bandana-cobalt'])
+    return f"""
+<section class="mani"><p class="serif">{esc(p['mani'])}</p><small>INU by ikon · sogas de escalada para perros · Buenos Aires</small></section>
+<section class="bigv" style="--bg:{VBG[bc[0]]['edge_top']};--fg:{bc[3]}"><h2 class="{bc[4]} split">{lines(bc[1])}</h2><p>{esc(bc[2])}</p>
+  <div class="frame" style="{wall(bc[0])}">{vw(bc[0])}</div></section>
+<section class="gal" aria-label="Galería de fotos"><span class="lab">Galería</span><div class="pin"><div class="track">{imgs}</div></div></section>
+<section class="stack" id="linea"><h2 class="anton">La línea</h2>{cards}</section>
+<section class="cols"><h2 class="bagel split" style="color:#FF3EA5">{lines(['diez colores'])}</h2><p>Uno para cada barrio, cada campera y cada perro.</p><div class="bands">{bands}</div></section>
+<section class="steps" style="--bg:{p['steps'][0]};--fg:{p['steps'][1]}"><h2 class="anton split">{lines(['Así llega'])}</h2><div class="row">
+  <div><span class="n bagel">1</span><h3>Elegís color y talle</h3><p>Del XS al XL, en diez colores. Te ayudamos con el talle por WhatsApp.</p></div>
+  <div><span class="n bagel">2</span><h3>Lo armamos en caja</h3><p>Correa, collar y bolsita, con moño y tarjeta si es regalo.</p></div>
+  <div><span class="n bagel">3</span><h3>Sale a pasear</h3><p>Envío a todo el país. Si no le queda, lo cambiamos.</p></div></div></section>
+<section class="stream" style="--fg:{p['stream'][0]};--bg:{p['stream'][1]}" aria-hidden="true"><div class="row bagel">{stream}</div></section>
+<section class="end" id="fin" style="--bg:{p['end'][2]};--fg:{p['end'][3]}"><h2 class="{p['end'][4]} split">{lines(p['end'][0])}</h2><p>{esc(p['end'][1])}</p>
+  <a class="btn" href="store/index.html">Ir a la tienda</a><div class="dog"><img src="cutouts/{p['end'][5]}.webp" alt="" loading="lazy"></div>
+  <footer>INU by ikon · borrador para presentar · precios de ejemplo</footer></section>"""
+
+
+PAGES = [
+    dict(n=2, name='Sale volando', note='Historia completa, portada con clip de estudio.',
+         hero=dict(kind='clip', clip='20-salchicha-corre', title=['Sale', 'volando'], fg='#07399C', sub='Sogas de escalada para perros, diseñadas por ikon.', cta='Armá tu kit'),
+         mani='Salir a caminar es lo mejor del día, para los dos. Hacemos sogas de escalada para que ese rato dure más y se vea mejor.',
+         big=('13-puppy-rope-nest', ['primera soga'], 'El kit cachorro: correa, collar y caja de regalo.', '#6A3FA0', 'bagel'),
+         steps=('#07399C', '#FBEAD0'), stream=('#FF3EA5', '#FBEAD0'), end=(['La soga ya está', 'en la puerta.'], 'Falta que elijas el color. El resto lo hacemos nosotros.', '#D7F264', '#4A1332', 'anton', '36-shiba-highfive-plum')),
+    dict(n=3, name='Orejas al viento', note='Portada con cuatro clips que se abren en círculo.',
+         hero=dict(kind='slider', fg='#fff', cta='Ver la línea', slides=[('12-basset-ears', ['orejas', 'al viento'], '#FFD43B', 'anton'), ('10-corgi-wiggle', ['meneo', 'incluido'], '#FBEAD0', 'bagel'),
+                                                                          ('13-puppy-rope-nest', ['primera', 'soga'], '#6A3FA0', 'bagel'), ('09-shiba-wave', ['chau,', 'me voy'], '#D7F264', 'anton')]),
+         mani='Cada perro sale distinto: uno vuela, otro menea, otro se enreda. La soga es la misma para todos.',
+         big=('03-samoyed-tangled', ['me enredé'], 'Se desenreda y va al lavarropas.', '#07399C', 'bagel'),
+         steps=('#FF3EA5', '#FBEAD0'), stream=('#07399C', '#FBEAD0'), end=(['¿Quién saca', 'a quién?'], 'Elegí la soga y avisale que hoy la vuelta es larga.', '#FBEAD0', '#FF3EA5', 'bagel', '33-pug-pink')),
+    dict(n=4, name='El cielo también se pasea', note='Portada con video de cielo a pantalla completa.', gallery='sky',
+         hero=dict(kind='bleed', video='videos/cielo-01-borzoi.mp4', poster='fotos-v3/_thumbs/poster-cielo-01-borzoi.jpg', title=['el cielo', 'también se pasea.'], font='serif', fg='#fff',
+                   sub='Correa trenzada de soga de escalada, en diez colores.', cta='Ver correas'),
+         mani='Los perros viven a cuarenta centímetros del piso. Por una vez miramos desde abajo: perro, soga y cielo.',
+         big=('20-salchicha-corre', ['sale volando'], 'Liviana, firme y lavable.', '#07399C', 'anton'),
+         steps=('#70D0F8', '#07399C'), stream=('#07399C', '#FBEAD0'), end=(['Mirá para', 'arriba.'], 'Y después salí. La soga ya la tenés elegida.', '#07399C', '#FBEAD0', 'serif', '15-greyhound-lilac')),
+    dict(n=5, name='Capota baja, correa corta', note='Portada con foto a pantalla completa.',
+         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 32%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#fff', dim=.12,
+                   sub='Sogas para salir en serio, aunque sea a la vuelta.', cta='Ver la línea'),
+         mani='Hay paseos de cinco cuadras y paseos de ruta. Para los dos, la misma soga: corta cuando hay que cruzar, larga cuando hay plaza.',
+         big=('12-basset-ears', ['orejas al viento'], 'Paseos más largos, con una soga que no se corta.', '#FFD43B', 'anton'),
+         steps=('#E1001A', '#FBEAD0'), stream=('#4A1332', '#D7F264'), end=(['Subite,', 'que salimos.'], 'Elegí color, nosotros llevamos la soga.', '#FED968', '#E1001A', 'anton', '86-golden-bandana-cobalt')),
+    dict(n=6, name='La medialuna espera', note='Portada en dos mitades, foto entera.',
+         hero=dict(kind='splitp', img='pinterest/_thumbs/80-collie-medialuna.jpg', bg='#FED968', fg='#C00615', pw='52vw', title=['La medialuna', 'espera.', 'Vos también.'], font='anton',
+                   sub='Correa cruzada: las dos manos libres para el café y la medialuna.', cta='Ver manos libres'),
+         mani='El paseo de la mañana tiene sus rituales: el café, la medialuna, la vuelta a la manzana. La soga cruzada deja las manos para lo importante.',
+         big=('09-shiba-wave', ['chau, me voy'], 'Correa cruzada al pecho.', '#D7F264', 'anton'),
+         steps=('#C00615', '#FED968'), stream=('#07399C', '#FED968'), end=(['El café', 'se enfría.'], 'Agarrá la soga y andá. La medialuna se come caminando.', '#07399C', '#FED968', 'anton', '14-frenchie-red')),
+    dict(n=7, name='Perro boca abajo', note='Portada en dos mitades, foto entera.',
+         hero=dict(kind='splitp', img='pinterest/_thumbs/77-yoga-beagle.jpg', bg='#C3A6E6', fg='#4A1332', pw='52vw', title=['perro', 'boca abajo.'], font='bagel',
+                   sub='Después de la clase, la vuelta larga. Sogas que acompañan.', cta='Ver sogas'),
+         mani='Estirar, respirar, salir. El perro ya sabe la rutina de memoria y espera al lado de la puerta, con la soga en la boca.',
+         big=('05-collie-upside-down', ['patas arriba'], 'Diez colores para elegir con calma.', '#FBEAD0', 'bagel'),
+         steps=('#4A1332', '#C3A6E6'), stream=('#D7F264', '#4A1332'), end=(['Namasté.', 'Ahora salimos.'], 'Elegí tu color y respirá hondo: toca vuelta larga.', '#D7F264', '#4A1332', 'bagel', '38-rescue-shake-butter')),
+    dict(n=8, name='Ellas pasean, ellos posan', note='Portada en dos mitades con video.',
+         hero=dict(kind='splitp', video='videos/reel-02-mujeres-y-perros.mp4', poster='images/_thumbs/79-mujer-pomerania-butter.jpg', bg='#FBE3EC', fg='#B0145E', pw='50vw', title=['ellas pasean.', 'ellos posan.'], font='serif',
+                   sub='Sogas que combinan con todo, hasta con el perro.', cta='Ver la línea'),
+         mani='La vereda es la pasarela más larga del barrio. Ellas eligen el recorrido; ellos, dónde frenar para la foto.',
+         big=('10-corgi-wiggle', ['meneo incluido'], 'Diez colores, una soga para cada barrio.', '#FBEAD0', 'futura'),
+         steps=('#B0145E', '#FBE3EC'), stream=('#FF3EA5', '#FBEAD0'), end=(['La vereda', 'es tuya.'], 'Elegí la soga que va con tu campera. O con tu perro.', '#FF3EA5', '#FBEAD0', 'serif', '63-sheepdog-stack-pink')),
+    dict(n=9, name='Manos libres', note='Portada en dos mitades, la ronda de mate.',
+         hero=dict(kind='splitp', img='pinterest/_thumbs/81-ronda-de-mate.jpg', bg='#0E9F57', fg='#FBEAD0', pw='50vw', title=['manos', 'libres'], font='anton',
+                   sub='Correa cruzada al pecho: el mate en una mano, el termo en la otra.', cta='Ver manos libres'),
+         mani='El mate no se suelta. El termo tampoco. Por eso la soga va cruzada al pecho y el perro camina al lado, sin tirones.',
+         big=('19-chihuahua-trono', ['rey de la vereda'], 'Una soga de cada color, para cada día.', '#FFD43B', 'anton'),
+         steps=('#FBEAD0', '#0E9F57'), stream=('#0E9F57', '#FBEAD0'), end=(['Cebá uno', 'y salimos.'], 'Con las manos libres, la ronda sigue caminando.', '#FBEAD0', '#0E9F57', 'anton', '86-golden-bandana-cobalt')),
+]
+
+
+def build():
+    vers = lambda cur: ('<nav class="vers" aria-label="Versiones de la web animada"><a href="web-animada-v001.html">v1 · primer borrador</a>' + ''.join(
+        f'<a href="web-animada-v{q["n"]:03d}.html"{" class=on" if q["n"] == cur else ""}>v{q["n"]} · {esc(q["name"])}</a>' for q in PAGES) + '</nav>')
+    for p in PAGES:
+        doc = f"""<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=2"></head>
+<body>
+<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
+<g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>
+<header class="hd">{LK}<nav><a href="#linea">La línea</a><a href="#fin">Comprar</a></nav><a class="btn" href="store/index.html">Tienda</a></header>
+{hero(p['hero'])}
+{story(p)}
+{vers(p['n'])}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="store/lockup.js" defer></script><script src="web/anim.js?v=2"></script>
+<script src="../../hub/nav.js" data-pos="bottom" defer></script>
+</body></html>"""
+        f = f'web-animada-v{p["n"]:03d}.html'
+        open(os.path.join(BRAND, f), 'w').write(doc); print('wrote', f)
+
+
+if __name__ == '__main__':
+    build()
