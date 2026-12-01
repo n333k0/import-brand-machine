@@ -1,0 +1,38 @@
+{
+ "15-cielo-weimaraner-pelota": [
+  0.3,
+  0.173,
+  0.922,
+  0.939
+ ],
+ "09-cielo-basset-orejas": [
+  0.0,
+  0.156,
+  1.0,
+  1.0
+ ],
+ "83-cielo-patas-arriba": [
+  0.0,
+  0.341,
+  0.966,
+  1.0
+ ],
+ "47-cielo-story-cabeza": [
+  0.028,
+  0.638,
+  0.776,
+  1.0
+ ],
+ "48-cielo-story-salto": [
+  0.04,
+  0.376,
+  0.843,
+  0.93
+ ],
+ "10-cielo-bullterrier-muro": [
+  0.281,
+  0.231,
+  0.719,
+  0.819
+ ]
+}

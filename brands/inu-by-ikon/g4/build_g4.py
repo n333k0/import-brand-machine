@@ -9,7 +9,7 @@ from g4 import *  # noqa
 BRAND = g4.BRAND
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bagel+Fat+One&'
-         'family=Jost:ital,wght@0,500;0,800;1,500;1,800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">')
+         'family=Instrument+Serif:ital@0;1&family=Jost:ital,wght@0,500;0,800;1,500;1,800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">')
 
 PAGE_CSS = """
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -84,7 +84,7 @@ def test():
 
 import mockups as M
 
-CHIPS = [('Gráfica v4', 'grafica-v004.html'), ('Stories v3 · animadas', 'stories-v003.html'), ('Heroes v4 · video', 'heroes-v004.html'), ('Stories v2', 'stories-v002.html'), ('Feeds v3', 'feeds-v003.html'),
+CHIPS = [('Campañas surreales', 'campanas-surreales-v001.html'), ('Gráfica v4', 'grafica-v004.html'), ('Stories v3 · animadas', 'stories-v003.html'), ('Heroes v4 · video', 'heroes-v004.html'), ('Stories v2', 'stories-v002.html'), ('Feeds v3', 'feeds-v003.html'),
          ('Brand kit v3', 'brand-kit-v003.html'), ('Brand kit v2', 'brand-kit-v002.html'), ('Contraste del logo', 'grafica-v004.html#reglas')]
 
 
@@ -502,6 +502,88 @@ def brandkit3():
     page('brand-kit-v003.html', 'Brand kit v3', 'Brand kit v3', 'La identidad de INU armada como un case de estudio: logo, color, tipografía y la marca puesta en packaging, papelería, merch, chapitas, producto y digital, con las fotos de producto que ya generamos. El brand kit anterior sigue en v2.', body, CHIPS)
 
 
+# ---------- Campañas surreales v1 (from the second Pinterest board) ----------
+import surreal as SU
+
+
+def web_frame(inner, url='inu.ikon.com.ar'):
+    return f'<div class="web"><div class="wb-bar"><i></i><i></i><i></i><span>{url}</span></div>{inner}</div>'
+
+
+def surreal_lines():
+    L = []
+    # 1 · llueven sogas
+    L.append(('Llueven sogas', 'Como las referencias de cosas que caen del cielo: el perro quieto sobre su color y las sogas lloviendo alrededor, algunas por delante y otras por detrás del título.',
+              [SU.rain('33-pug-pink', ['llueven', 'sogas'], '#FBEAD0', 'Pronóstico para el paseo: 100% de sogas.', seed=3),
+               SU.rain('86-golden-bandana-cobalt', ['se cayó', 'del cielo'], '#FF8FC0', 'Y es tuya.', seed=7),
+               SU.rain('36-shiba-highfive-plum', ['¡atajala!'], '#D7F264', 'Diez colores cayendo.', seed=11, cls='g-round')],
+              [SU.rain('33-pug-pink', ['llueven', 'sogas'], '#FBEAD0', 'Pronóstico: 100% de paseo.', ratio='r916 round', seed=3, story=True),
+               SU.rain('14-frenchie-red', ['traé', 'paraguas'], '#FBEAD0', '…o mejor una correa.', ratio='r916 round', seed=5, story=True),
+               SU.rain('86-golden-bandana-cobalt', ['se cayó', 'del cielo'], '#FF8FC0', 'Y es tuya. Link en bio.', ratio='r916 round', seed=7, story=True)],
+              SU.rain('33-pug-pink', ['llueven sogas'], '#FBEAD0', 'Sogas de escalada para perros, diseñadas por ikon.', ratio='r169', seed=9, ch=46), '#FFD43B'))
+    # 2 · cabeza en las nubes
+    L.append(('Con la cabeza en las nubes', 'Las fotos de cielo con nubes blancas planas, como de dibujo: el perro flota. El título va en el cielo libre, nunca sobre la cara.',
+              [SU.sky('48-cielo-story-salto', ['paseo', 'celestial'], 'Sogas que no se cortan, ni acá arriba.', '#fff', title_top=14, pos='50% 60%'),
+               SU.sky('15-cielo-weimaraner-pelota', ['¡arriba!'], 'Salto, pelota y soga que no se corta.', '#fff', title_top=14),
+               SU.sky('47-cielo-story-cabeza', ['la cabeza en', 'las nubes'], 'Y los pies en la vereda.', '#fff', cls='g-cond')],
+              [SU.sky('48-cielo-story-salto', ['paseo', 'celestial'], 'Ni acá arriba se corta.', '#fff', ratio='r916 round', title_top=30, story=True),
+               SU.sky('83-cielo-patas-arriba', ['bajá,', 'que salimos'], 'La soga ya está en la puerta.', '#fff', ratio='r916 round', title_top=30, story=True, pos='50% 80%', cls='g-cond'),
+               SU.sky('47-cielo-story-cabeza', ['en las', 'nubes'], 'Paseo de domingo.', '#fff', ratio='r916 round', title_top=30, story=True)],
+              SU.sky('48-cielo-story-salto', ['paseo', 'celestial'], 'Paseos más largos, con una soga que no se corta.', '#fff', ratio='r169', pos='50% 55%', cls='g-round', nclouds=9), '#A9E3F5'))
+    # 3 · hocicos
+    L.append(('Hocicos', 'Un muro de palabra repetida y el perro en una ventana amarilla en el centro, como el afiche de la referencia. Todo centrado.',
+              [SU.snoots('z1-doberman-rosa', 'HOCICOS', '#111', '#fff', '#FFD43B', line='Para los que huelen todo'),
+               SU.snoots('z2-basset-cobalto', 'TRUFAS', '#07399C', '#FBEAD0', '#FF8FC0', line='Olfato fino, soga fina'),
+               SU.snoots('72-boxer-closeup-plum', 'NARICES', '#4A1332', '#D7F264', '#FF8FC0', photo=True, pos='50% 35%', line='Huele a paseo')],
+              [SU.snoots('z3-schnauzer-lima', 'HOCICOS', '#111', '#fff', '#FFD43B', ratio='r916 round', story=True, line='Para los que huelen todo'),
+               SU.snoots('33-pug-pink', 'NARICES', '#FF3EA5', '#FBEAD0', '#07399C', ratio='r916 round', story=True, photo=True, pos='50% 30%', line='Una para cada nariz'),
+               SU.snoots('z2-basset-cobalto', 'TRUFAS', '#07399C', '#FBEAD0', '#FF8FC0', ratio='r916 round', story=True, line='Olfato fino, soga fina')],
+              SU.snoots('z1-doberman-rosa', 'HOCICOS', '#111', '#fff', '#FFD43B', ratio='r169', line='Ver sogas'), '#FFD43B'))
+    # 4 · la pila
+    L.append(('La pila', 'Como la princesa y el guisante: pilas de sogas y collares. El perro arriba de la pila y el título detrás, en el centro.',
+              [SU.pila('76-chihuahua-throne-pink', 'la princesa', 'y la soga', '#FBEAD0', 'Una de cada color, para cada día.'),
+               SU.pila('63-sheepdog-stack-pink', 'uno', 'más', '#FBEAD0', 'Siempre entra uno más.', cls='g-round', ch=70),
+               SU.pila('32-three-dachshunds-lilac', 'torre', 'de paseos', '#4A1332', 'Tres salchichas, tres colores.', ch=62)],
+              [SU.pila('76-chihuahua-throne-pink', 'la princesa', 'y la soga', '#FBEAD0', 'Una de cada color.', ratio='r916 round', story=True),
+               SU.pila('63-sheepdog-stack-pink', 'apilá', 'colores', '#FBEAD0', 'La gama completa.', ratio='r916 round', story=True, cls='g-round'),
+               SU.pila('76-chihuahua-throne-pink', 'uno', 'más', '#FBEAD0', 'Siempre entra uno más.', ratio='r916 round', story=True, cls='g-round')],
+              SU.pila('76-chihuahua-throne-pink', 'la princesa', 'y la soga', '#FBEAD0', 'Una soga de cada color, para cada día.', ratio='r169'), '#D7F264'))
+    I = 'images/_thumbs/'
+    # 5 · detalles chicos
+    L.append(('Detalles chicos', 'Del board nuevo: serif elegante, logo chiquito que respira y el color cálido de las fotos de referencia. El titular en dos partes, arriba a la izquierda y abajo a la derecha.',
+              [SU.editorial('44-product-collar-macro', 'Detalles chicos,', 'paseos grandes.', 'Collar de soga trenzada. Hebilla de metal.', pos='50% 50%', ink='#4A1332'),
+               SU.editorial('57-tag-metal-inu', 'Chapita', 'con nombre.', 'Grabada a mano, en Buenos Aires.', ink='#fff'),
+               SU.editorial('48-product-harness-basenji', 'Calce perfecto.', 'Estilo perfecto.', 'El arnés de soga, del XS al XL.', ink='#fff')],
+              [SU.editorial('58-tag-pata-cielo', 'Detalles', 'que se ven.', 'Chapita pata, celeste cielo.', ratio='r916 round', story=True, ink='#fff'),
+               SU.editorial('44-product-collar-macro', 'Hecho', 'para durar.', 'Soga de escalada trenzada.', ratio='r916 round', story=True, ink='#4A1332'),
+               SU.editorial('56-logo-chapita-cielo', 'Una chapita,', 'mil paseos.', 'Link en bio.', ratio='r916 round', story=True, ink='#fff', pos='50% 70%')],
+              SU.editorial('45-product-collar-tower', 'Detalles chicos,', 'paseos grandes.', 'Collares de soga en diez colores. Ver la gama →', ratio='r169', centred=True, ink='#FBEAD0', pos='50% 50%'), '#E9DDCB'))
+    # 6 · flash
+    L.append(('Flash', 'Fotos y clips con flash, de noche: el perro bien iluminado, colores saturados y el título abajo, debajo de la cara.',
+              [SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#fff', 'La soga brilla con el flash.'),
+               SU.flash('photo', '37-cel-flash-pug', ['¡flash!'], '#fff', 'Foto de las 2 a.m.', pos='50% 30%'),
+               SU.flash('video', '24-flash-disco', ['noche', 'de gala'], '#fff', 'Collar rosa, pista llena.', acc='#FFD43B')],
+              [SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#fff', 'La soga brilla con el flash.', ratio='r916 round', story=True),
+               SU.flash('photo', '41-flash-asado-amigos', ['asado', 'con amigos'], '#fff', 'Y el perro, invitado.', ratio='r916 round', story=True, cls='g-cond', at='top'),
+               SU.flash('video', '24-flash-disco', ['noche', 'de gala'], '#fff', 'Collar rosa, pista llena.', ratio='r916 round', story=True, acc='#FFD43B')],
+              SU.flash('video', '23-flash-pasto', ['salida', 'de noche'], '#fff', 'Sogas reflectivas para el paseo nocturno.', ratio='r169', pos='50% 45%'), '#111'))
+    return L
+
+
+def surreales():
+    L = surreal_lines()
+    body = ''
+    for i, (t, p, keys, sts, hero, col) in enumerate(L):
+        body += sec(f'{i + 1:02d} · Campaña', t, p,
+                    '<h4 class="cap" style="margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em">La imagen</h4>' + grid([(k, '') for k in keys], 3)
+                    + '<h4 class="cap" style="margin:26px 0 8px;text-transform:uppercase;letter-spacing:.08em">Stories</h4>' + board(sts, col)
+                    + '<h4 class="cap" style="margin:26px 0 8px;text-transform:uppercase;letter-spacing:.08em">Web y celular</h4>'
+                    + f'<div class="grid" style="--c:3;grid-template-columns:2fr 1fr;align-items:center"><div>{web_frame(hero)}</div><div style="max-width:260px;margin:0 auto">{phone(sts[0])}</div></div>',
+                    f'c{i + 1}')
+    page('campanas-surreales-v001.html', 'Campañas surreales v1', 'Campañas surreales', 'Cuatro líneas sacadas del board nuevo de Pinterest: cosas que caen del cielo, perros en las nubes, el muro de palabras con el perro en una ventana y las pilas. Cada una con la imagen, stories, web y celular. Armadas solo con lo que ya teníamos: perros recortados sobre su color, las fotos de cielo y los productos recortados.', body, CHIPS)
+    return L
+
+
 def hub_inject():
     """Writes the Gráfica v4 blocks into the hub (index.html) between <!-- g4:NAME --> markers."""
     import re
@@ -526,8 +608,8 @@ def hub_inject():
     marca = f"""<div class="g4band" style="margin-top:var(--gap,24px)">
   <div class="plate inu-plate on-light" style="--pc:#FBEAD0"><div class="top"><span class="idx">01 · Marca · Gráfica v4</span><span class="label">Nuevo · diciembre</span></div>
   <h2>La gráfica nueva</h2><p>Tipografía atrás del perro, perros que se acercan a la cámara, badges que giran, la forma corrida y colores que chocan. Sin cajas negras, y el logo siempre legible.</p>
-  <p><a style="{btn}" href="{B}grafica-v004.html">Gráfica v4</a><a style="{btn}" href="{B}brand-kit-v003.html">Brand kit v3 · case</a><a style="{btn}" href="{B}brand-kit-v002.html">Brand kit v2</a><a style="{btn}" href="{B}stories-v003.html">Stories v3 · animadas</a><a style="{btn}" href="{B}heroes-v004.html">Heroes v4 · video</a><a style="{btn}" href="{B}stories-v002.html">Stories v2</a><a style="{btn}" href="{B}feeds-v003.html">Feeds v3</a></p></div>
-  <div class="bk" style="margin-top:14px"><style>{BK_CSS}</style>{bk_row([bk_img(B + 'fotos-v3/_thumbs/75-mockup-papeleria.jpg', 'Papelería'), bk_img(B + 'fotos-v3/_thumbs/76-mockup-papel-seda.jpg', 'Packaging'), bk_img(B + 'fotos-v3/_thumbs/80-buzo-humano.jpg', 'Merch'), bk_img(B + 'images/_thumbs/92-product-gama-completa.jpg', 'La gama')], 'bk-4')}</div>
+  <p><a style="{btn}" href="{B}grafica-v004.html">Gráfica v4</a><a style="{btn}" href="{B}brand-kit-v003.html">Brand kit v3 · case</a><a style="{btn};background:#FF3EA5" href="{B}campanas-surreales-v001.html">Campañas surreales</a><a style="{btn}" href="{B}brand-kit-v002.html">Brand kit v2</a><a style="{btn}" href="{B}stories-v003.html">Stories v3 · animadas</a><a style="{btn}" href="{B}heroes-v004.html">Heroes v4 · video</a><a style="{btn}" href="{B}stories-v002.html">Stories v2</a><a style="{btn}" href="{B}feeds-v003.html">Feeds v3</a></p></div>
+  <div class="bk" style="margin-top:14px"><style>{BK_CSS}</style>{bk_row([bk_img(B + 'fotos-v3/_thumbs/75-mockup-papeleria.jpg', 'Papelería'), bk_img(B + 'fotos-v3/_thumbs/76-mockup-papel-seda.jpg', 'Packaging'), bk_img(B + 'fotos-v3/_thumbs/80-buzo-humano.jpg', 'Merch'), bk_img(B + 'images/_thumbs/92-product-gama-completa.jpg', 'La gama')], 'bk-4')}{bk_row([bk_img(B + 'fotos-v3/_thumbs/77-mockup-pins.jpg', 'Pins'), bk_img(B + 'fotos-v3/_thumbs/81-gorro-tejido.jpg', 'Gorro'), bk_img(B + 'fotos-v3/_thumbs/57-tag-metal-inu.jpg', 'Chapita'), bk_img(B + 'fotos-v3/_thumbs/53-logo-caja-felpudo.jpg', 'Caja')], 'bk-4')}</div>
   <div style="{G};margin-top:14px">{awaw('z1-doberman-rosa', 'guau', ratio='r34', ch=100, top=4, cutx='c', badge_pos='left:5cqw;bottom:6cqw;', fit=84)}{company('60-byn-gran-danes-cobalto', ['Salimos', 'juntos'], pal='cobalt-pink', ratio='r34', ch=80, top=15)}{petiscos('67-vizsla-catch-lilac', ['sogas que', 'tu perro', 'va a amar!!'], [], ratio='r34', rep='soga de escalada para perros', T=40)}</div>
 </div>"""
     sp = '<div style="height:14px"></div>'
@@ -540,7 +622,15 @@ def hub_inject():
     st += sub('El mimado de la clase') + mimado()
     st += sub('En el teléfono') + f'<div class="board" style="--fb:#FBEAD0">{phone(anim()[0][2][0])}{phone(futura()[2])}{phone(zoomsets()[0][2][0])}</div>'
     hs = ''.join(f'<div style="margin-bottom:18px">{web_hero(kind, n, a, b, su, cta, ink, cls=cls or "g-cond", layout=lay)}</div>' for kind, n, a, b, su, cta, ink, cls, lay in heroes_list() + heroes_more())
+    SL = surreal_lines()
+    camp = ''.join(f'<div><a href="{B}campanas-surreales-v001.html#c{i + 1}" style="text-decoration:none;color:inherit">{keys[0]}<p class="cap"><b>{t}</b></p></a></div>' for i, (t, p, keys, sts, hero, col) in enumerate(SL))
+    camp_st = board(SL[0][3], SL[0][5]) + sp + board(SL[2][3], SL[2][5])
     cont = f"""<div class="g4band" style="margin:var(--gap,24px) 0">
+  <div class="ghead"><h3>Campañas surreales · seis líneas</h3><a class="lnk more" href="{B}campanas-surreales-v001.html">Página propia: campanas-surreales-v001</a></div>
+  <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">{camp}</div>
+  <div style="height:14px"></div>{camp_st}
+</div>
+<div class="g4band" style="margin:var(--gap,24px) 0">
   <div class="ghead"><h3>Stories animadas, zooms y tríos</h3><a class="lnk more" href="{B}stories-v003.html">Página propia: stories-v003</a></div>
   {st}
   <div class="ghead" style="margin-top:34px"><h3>Heroes con video</h3><a class="lnk more" href="{B}heroes-v004.html">Página propia: heroes-v004</a></div>
@@ -570,9 +660,11 @@ def hub_inject():
     else:
         i = h.index('id="tienda"'); j = h.index('</section>', i)
         h = h[:j] + f'<!-- g4:tienda -->\n{tienda}\n<!-- /g4:tienda -->\n' + h[j:]
-    head = ('<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bagel+Fat+One&family=Jost:ital,wght@0,800;1,500&family=Poppins:ital,wght@0,300;0,600;1,300;1,400&display=swap" rel="stylesheet">'
+    head = ('<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bagel+Fat+One&family=Instrument+Serif:ital@0;1&family=Jost:ital,wght@0,800;1,500&family=Poppins:ital,wght@0,300;0,600;1,300;1,400&display=swap" rel="stylesheet">'
             '<link rel="stylesheet" href="brands/inu-by-ikon/store/lockup.css"><link rel="stylesheet" href="brands/inu-by-ikon/g4/g4.css">')
     h = h.replace('family=Bagel+Fat+One&family=Poppins', 'family=Bagel+Fat+One&family=Jost:ital,wght@0,800;1,500&family=Poppins')
+    if 'Instrument+Serif' not in h:
+        h = h.replace('family=Bagel+Fat+One&family=Jost', 'family=Bagel+Fat+One&family=Instrument+Serif:ital@0;1&family=Jost', 1)
     if 'g4/g4.css' not in h:
         h = h.replace('<link rel="stylesheet" href="hub/hub.css">', '<link rel="stylesheet" href="hub/hub.css">' + head, 1)
     if 'g4/fit.js' not in h:
@@ -587,4 +679,4 @@ if __name__ == '__main__':
     if 'test' in sys.argv:
         test()
     else:
-        grafica(); stories(); feeds(); brandkit(); brandkit3(); stories3(); heroes4(); hub_inject()
+        grafica(); stories(); feeds(); brandkit(); brandkit3(); stories3(); heroes4(); surreales(); hub_inject()

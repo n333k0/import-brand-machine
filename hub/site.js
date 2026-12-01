@@ -245,6 +245,14 @@ window.HUB_SITE = {
    "exists": true
   },
   {
+   "id": "campanas-surreales",
+   "href": "brands/inu-by-ikon/campanas-surreales-v001.html",
+   "label": "Campañas surreales: seis líneas",
+   "group": "contenido",
+   "stop": 5,
+   "exists": true
+  },
+  {
    "id": "heroes-v4",
    "href": "brands/inu-by-ikon/heroes-v004.html",
    "label": "Heroes v4: web con video en loop",
