@@ -165,3 +165,19 @@ a{color:inherit}img,video{display:block;max-width:100%}h1,h2,h3,p{margin:0}
 .hero .t2{font-size:min(6.4vw,15vh)}
 .hero.bleed.full .media{object-position:50% 33%}
 .hero.bleed.full .tb{top:13vh;font-size:min(6.6vw,11vh)}
+
+/* clip sequence behind one title */
+.hero.bleed .seq{opacity:0;transition:opacity .7s ease-out}.hero.bleed .seq.on{opacity:1}
+.hero.bleed.mid.big .tb{font-size:min(13vw,24vh);margin-bottom:.08em}.hero.bleed.mid.big .tb .ln{white-space:nowrap}
+.hero.bleed.mid.big .box p{font-size:1.15rem;margin-bottom:1em}
+@media (max-width:760px){.hero.bleed.mid.big .tb{font-size:17vw}.hero.bleed.mid.big .tb .ln{white-space:normal}}
+
+/* closing: the dog always sits on the bottom edge, never floating with a visible cut */
+.end{padding-bottom:0}.end .dog{align-self:end;margin-bottom:0;line-height:0}.end .dog img{display:block}
+.end footer{position:absolute;left:6vw;bottom:10px;width:auto;padding:0;z-index:2}
+.end.side{padding-bottom:0}.end.side .dog{align-self:end}
+.vers{padding-top:26px}
+
+/* a one-line closing title can be bigger */
+.end h2:has(.ln:only-child){font-size:min(9.6vw,16vh)}.end.side h2:has(.ln:only-child){font-size:min(5.4vw,13vh)}
+@media (max-width:760px){.end h2:has(.ln:only-child) .ln{white-space:normal}.end h2:has(.ln:only-child){font-size:12vw}}

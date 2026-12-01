@@ -42,6 +42,16 @@
       clearTimeout(timer); dots.forEach(function (d, i) { gsap.killTweensOf(d); gsap.set(d, { scaleX: i < cur ? 1 : 0 }); });
       // colour bands: tap or click opens one (hover does it on desktop)
   $$('.bands > div').forEach(function (d) { d.addEventListener('click', function () { var on = d.classList.contains('on'); $$('.bands > div').forEach(function (x) { x.classList.remove('on'); }); if (!on) d.classList.add('on'); }); });
+  // clip sequence in a hero: cross-fade to the next clip every few seconds
+  (function () {
+    var seq = $$('.hero .seq'); if (seq.length < 2 || reduce) return;
+    var i = 0;
+    setInterval(function () {
+      var n = (i + 1) % seq.length; seq[n].currentTime = 0; seq[n].play().catch(function () {});
+      seq[n].classList.add('on'); seq[i].classList.remove('on');
+      var old = seq[i]; setTimeout(function () { old.pause(); }, 800); i = n;
+    }, 4200);
+  })();
   if (reduce) return;
       gsap.to(dots[cur], { scaleX: 1, duration: 4.5, ease: 'none' });
       timer = setTimeout(function () { go((cur + 1) % slides.length); }, 4500);

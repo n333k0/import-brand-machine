@@ -48,11 +48,14 @@ def hero(h):
                 f'<span class="hint">Clic para pasar</span><div class="foot" style="bottom:10vh;color:#fff"><a class="btn" style="background:#fff;color:#111" href="#linea">{esc(h["cta"])}</a></div></section>')
     if k == 'bleed':
         m = (f'<video class="media" src="{h["video"]}" poster="{h["poster"]}" muted loop playsinline autoplay preload="metadata" style="object-position:{h.get("pos", "50% 50%")}"></video>'
-             if h.get('video') else f'<img class="media" src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")}">')
+             if h.get('video') else '' if h.get('seq') else f'<img class="media" src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")}">')
+        if h.get('seq'):  # a sequence of full-width clips that cross-fade behind the same title
+            m = ''.join('<video class="media seq' + (' on' if i == 0 else '') + '" src="videos/anim-' + c + '.mp4" poster="fotos-v3/_thumbs/poster-anim-' + c + '.jpg" muted loop playsinline'
+                        + (' autoplay' if i == 0 else '') + ' preload="metadata" style="object-position:' + pos + '"></video>' for i, (c, pos) in enumerate(h['seq']))
         dim = f'<div style="position:absolute;inset:0;background:rgba(0,0,0,{h.get("dim", 0)})"></div>' if h.get('dim') else ''
         lay = h.get('lay', '')
         btn = f'<a class="btn" style="background:{h.get("btn", fg)};color:{h.get("btnfg", "#111")}" href="#linea">{esc(h["cta"])}</a>'
-        if lay in ('mid', 'left'):  # one block: title, line and button together (centred in the frame, or bottom left)
+        if 'mid' in lay.split() or 'left' in lay.split():  # one block: title, line and button together (centred in the frame, or bottom left)
             return (f'<section class="hero bleed {lay}" style="--bg:#111;--fg:{fg}">{m}{dim}<div class="box"><h1 class="tb {f} split">{lines(h["title"])}</h1>'
                     f'<p>{esc(h["sub"])}</p>{btn}</div></section>')
         return (f'<section class="hero bleed {lay}" style="--bg:#111;--fg:{fg}">{m}{dim}<h1 class="tb {f} split {h.get("at", "")}">{lines(h["title"])}</h1>'
@@ -146,7 +149,9 @@ PAGES = [
          mani='Cuando ve la soga, ya está en la puerta. Hacemos las cosas que hacen que ese momento pase todos los días.',
          big=None, steps=('#FF3EA5', '#FBEAD0'), stream=('#D7F264', '#4A1332'), end=(['¿Salimos?', 'Salimos.'], 'Elegí tu soga y avisale. Aunque ya lo sabe.', '#07399C', '#FF8FC0', 'bagel', '31-dalmatian-jump-cobalt')),
     dict(n=2, name='Sale volando', note='Historia completa, portada con clip de estudio.',
-         hero=dict(kind='bleed', lay='full', video='videos/anim-20-salchicha-corre.mp4', poster='fotos-v3/_thumbs/poster-anim-20-salchicha-corre.jpg', title=['Sale', 'volando'], fg='#07399C', btn='#07399C', btnfg='#FBEAD0', sub='Sogas de escalada para perros, diseñadas por ikon.', cta='Armá tu kit'),
+         hero=dict(kind='bleed', lay='mid big', title=['Sale volando'], fg='#fff', btn='#fff', btnfg='#111', dim=.1,
+                   seq=[('20-salchicha-corre', '50% 40%'), ('12-basset-ears', '50% 30%'), ('08-dalmatian-jump', '50% 35%'), ('10-corgi-wiggle', '50% 45%'), ('09-shiba-wave', '50% 30%')],
+                   sub='Sogas de escalada para perros, diseñadas por ikon.', cta='Armá tu kit'),
          mani='Salir a caminar es lo mejor del día, para los dos. Hacemos sogas de escalada para que ese rato dure más y se vea mejor.',
          big=('13-puppy-rope-nest', ['primera soga'], 'El kit cachorro: correa, collar y caja de regalo.', '#6A3FA0', 'bagel'),
          steps=('#07399C', '#FBEAD0'), stream=('#FF3EA5', '#FBEAD0'), end=(['La soga ya está', 'en la puerta.'], 'Falta que elijas el color. El resto lo hacemos nosotros.', '#D7F264', '#4A1332', 'anton', '36-shiba-highfive-plum')),
@@ -161,7 +166,7 @@ PAGES = [
                    sub='Correa trenzada de soga de escalada, en diez colores.', cta='Ver correas'),
          mani='Los perros viven a cuarenta centímetros del piso. Por una vez miramos desde abajo: perro, soga y cielo.',
          big=('20-salchicha-corre', ['sale volando'], 'Liviana, firme y lavable.', '#07399C', 'anton'),
-         steps=('#70D0F8', '#07399C'), stream=('#FBEAD0', '#07399C'), end=(['Mirá para', 'arriba.'], 'Y después salí. La soga ya la tenés elegida.', '#07399C', '#FBEAD0', 'serif', '15-greyhound-lilac')),
+         steps=('#70D0F8', '#07399C'), stream=('#FBEAD0', '#07399C'), end=(['Mirá para arriba.'], 'Y después salí. La soga ya la tenés elegida.', '#07399C', '#FBEAD0', 'serif', '15-greyhound-lilac')),
     dict(n=5, name='Capota baja, correa corta', note='Portada con foto a pantalla completa.',
          hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 32%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#fff', dim=.12, lay='left',
                    sub='Sogas para salir en serio, aunque sea a la vuelta.', cta='Ver la línea'),
@@ -235,7 +240,7 @@ def build():
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=8"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=11"></head>
 <body>
 <div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>
@@ -245,7 +250,7 @@ def build():
 {vers(p['n'])}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="store/lockup.js" defer></script><script src="web/anim.js?v=6"></script>
+<script src="store/lockup.js" defer></script><script src="web/anim.js?v=9"></script>
 <script src="../../hub/nav.js" data-pos="bottom" defer></script>
 </body></html>"""
         f = f'web-animada-v{p["n"]:03d}.html'
