@@ -127,3 +127,8 @@ body.open .vlogo .lk{color:var(--ink)}
 .ff .word .lk{color:#4A1332;display:inline-flex}
 @media (max-width:860px){.fh img{object-position:42% 60%}}
 .ff .word{margin-right:calc(24px - 6vw);margin-left:24px}
+/* footer lockup: the same space on both sides and the same above and below */
+.ff{padding-right:84px}
+.ff .word{margin:5vh 0 5vh}
+@media (max-width:860px){.ff{padding-right:6vw;padding-left:6vw}.ff .top,.ff .links,.ff small{padding-left:0}}
+.ff .word{margin:5vh 0 calc(5vh - 28px)}

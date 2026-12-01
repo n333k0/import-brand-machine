@@ -349,3 +349,6 @@ body.full .hero{height:calc(100svh - 34px);min-height:600px}
 /* v19: "correas de soga" 15% bigger */
 .hero.cbox .t2{font-size:min(7.36vw,17.25vh)}
 @media (max-width:760px){.hero.cbox .t2{font-size:17.25vw}}
+/* v19: the clip box a little bigger (the space allows it) */
+.hero.cbox .vw{height:68vh;transform:translate(-50%,-53%)}
+.hero.cbox .vw{height:64vh;transform:translate(-50%,-54%)}
