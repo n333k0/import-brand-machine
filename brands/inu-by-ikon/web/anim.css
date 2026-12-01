@@ -346,3 +346,6 @@ body.full .hero{height:calc(100svh - 34px);min-height:600px}
 .top4 a{aspect-ratio:auto;display:flex;flex-direction:column}
 .top4 a img{position:relative;inset:auto;height:auto;aspect-ratio:4/5;flex:none}
 .top4 a div{position:relative;height:auto;padding:26px 8% 30px}
+/* v19: "correas de soga" 15% bigger */
+.hero.cbox .t2{font-size:min(7.36vw,17.25vh)}
+@media (max-width:760px){.hero.cbox .t2{font-size:17.25vw}}
