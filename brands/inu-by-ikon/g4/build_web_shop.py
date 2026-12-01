@@ -114,7 +114,7 @@ def page(title, body, desc=''):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · {esc(title)}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=21"><link rel="stylesheet" href="web/shop.css?v=2"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=22"><link rel="stylesheet" href="web/shop.css?v=2"></head>
 <body class="inner">
 {header()}
 <main>{body}</main>

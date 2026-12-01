@@ -254,8 +254,13 @@ body.full .hd{top:46px}
 body.full .hero{height:calc(100svh - 34px);min-height:600px}
 
 /* on the web mockups the presentation pill shrinks to its back button and sits in the corner, so it never covers the product */
-.bm-nav .bm-groups,.bm-nav .bm-step,.bm-nav .bm-all{display:none!important}
-.bm-nav{left:16px!important;right:auto!important;transform:none!important}
+@media (hover:hover) and (min-width:901px){
+  /* small and centred; on rollover it opens to the full pill, growing from the centre */
+  .bm-nav .bm-groups,.bm-nav .bm-step{max-width:0;opacity:0;overflow:hidden;margin-left:0;padding-left:0;
+    transition:max-width .4s cubic-bezier(.2,.8,.2,1),opacity .2s ease-out,overflow 0s;transition-behavior:allow-discrete}
+  .bm-nav:hover .bm-groups,.bm-nav:focus-within .bm-groups{max-width:1400px;opacity:1;overflow:visible;transition-delay:0s,.08s,.4s}
+  .bm-nav:hover .bm-step,.bm-nav:focus-within .bm-step{max-width:160px;opacity:1;margin-left:2px;padding-left:4px;transition-delay:0s,.08s,.4s}
+}
 
 /* versions menu: its own colour, apart from the black footer */
 .vers{background:#C3A6E6;color:#4A1332;padding:30px 6vw 110px}
