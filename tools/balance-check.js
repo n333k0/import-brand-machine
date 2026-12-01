@@ -25,7 +25,7 @@
     });
     var u = art.querySelector('[data-uniform]');
     var fits = u ? Array.prototype.slice.call(u.querySelectorAll('[data-fit]')) : [];
-    if (art.classList.contains('r169') && fits.length) {
+    if (art.classList.contains('r169') && fits.length && !u.hasAttribute('data-stack')) {
       var top = Math.min.apply(null, fits.map(function (e) { return box(e).top; }));
       var bot = Math.max.apply(null, fits.map(function (e) { return box(e).bottom; }));
       var c = ((top + bot) / 2 - a.top) / a.height;

@@ -308,10 +308,17 @@ def popout(k, L, T, W, shape='oval', shift=(0, 0), scale_h=1.0):
 
 
 def petiscos(k, top_lines, bot_lines, pal='pet', rep='qualidade que seu pet ama!', W=78, L=11, T=17, shape='oval',
-             shift=(3, 10), scale_h=.72, ratio='', label=''):
+             shift=(3, 10), scale_h=.72, ratio='', label='', title_cls='g-round'):
     c = P[pal]
-    solo = not bot_lines  # all the copy on top: smaller lines, stars and lockup move out of the way
-    t = big(top_lines, cls='g-heavy', top=8, fit=64 if solo else 80, color=c['ink'], uniform=True)
+    solo = not bot_lines  # all the copy on top: stars and lockup move out of the way
+    if solo:  # title centred in the pink space between the repeated line and the dog's head, in the rounded face
+        m = CUTS[k]
+        head = T + m['bb'][1] / m['H'] * (W * m['H'] / m['W'])
+        free = head - 7
+        t = big(top_lines, cls=title_cls, top=7 + free / 2, fit=84, color=c['ink'], uniform=True, maxs=round(free * 1.08 / len(top_lines), 1),
+                extra='transform:translateY(-50%);line-height:.86')
+    else:
+        t = big(top_lines, cls='g-heavy', top=8, fit=80, color=c['ink'], uniform=True)
     b = big(bot_lines, cls='g-heavy', bottom=8, fit=80, color=c['ink'], extra='z-index:3', uniform=True)
     r1 = f'<div class="rep" style="top:2.4cqw;color:{c["ink"]}"><span>{esc(rep)}</span><span>{esc(rep)}</span></div>'
     r2 = f'<div class="rep" style="bottom:2.4cqw;color:{c["ink"]}"><span>{esc(rep)}</span><span>{esc(rep)}</span></div>'
@@ -463,15 +470,21 @@ def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=28
     lead = lead or (.8 if cls == 'g-round' else .84)
     if cls == 'g-round':
         top += 4  # the rounded face has a tall line box: more room under the lockup
-    if at == 'bottom':  # dog's head high in the frame: the title goes under it, never on the face
+    if kind == 'photo' and at == 'top':  # the photo sits whole on its wall colour; the title is centred in the space above it
+        ptop = 177.8 - width * 1.25 + (drop or 0)
+        free = ptop - 23
+        t = big(lines, cls=cls, top=23 + free / 2, fit=fit, color=ink, uniform=True, maxs=round(free * .95 / len(lines), 1),
+                extra=f'transform:translateY(-50%);line-height:{lead};z-index:3')
+        drop = drop or 0
+    elif at == 'bottom':  # dog's head high in the frame: the title goes under it, never on the face
         t = big(lines, cls=cls, bottom=10, fit=fit, color=ink, uniform=True, maxs=maxs, extra=f'line-height:{lead};z-index:3')
         drop = 0 if drop is None else drop
     else:
         t = big(lines, cls=cls, top=top, fit=fit, color=ink, uniform=True, maxs=maxs, extra=f'line-height:{lead};z-index:3')
     if drop is None:  # push the clip down so the title never sits on the dog's head
         n = len(lines)
-        drop = ({1: 0, 2: 14, 3: 26} if cls == 'g-round' else {1: 0, 2: 5, 3: 18}).get(n, 26) + (8 if kind == 'photo' and n > 1 else 0)
-    m = media(kind, name, -drop, width, pos=pos if kind == 'photo' else None, zoom=zoom, fade=12)  # wall plate above matches the clip's top edge, so the short fade disappears
+        drop = 0 if kind == 'photo' else ({1: 0, 2: 14, 3: 26} if cls == 'g-round' else {1: 0, 2: 5, 3: 18}).get(n, 26)
+    m = media(kind, name, -drop, width, pos=pos if kind == 'photo' else None, zoom=zoom, fade=0 if kind == 'photo' else 12)  # wall plate above matches the clip's top edge, so the short fade disappears
     cp = (f'<span class="cta" style="bottom:7cqw;z-index:4;background:{ink};color:{bg};font-size:3.4cqw;padding:2.2cqw 4.6cqw">'
           f'{esc(copy)}</span>') if copy else ''
     b = badge(bc=acc, bt=bg, size=19, pos='right:5cqw;bottom:24cqw;' if at == 'top' else 'right:5cqw;top:30cqw;') if badge_on else ''
@@ -552,3 +565,53 @@ def phone(inner, notch=True):
     """phone frame around a 9:16 piece (keeps the dynamic island visible on desktop too)"""
     n = '<i class="ph-isl"></i>' if notch else ''
     return f'<div class="phone">{n}{inner}</div>'
+
+
+def web_blocks(kind, name, w1, w2, sub, cta, ink, block_bg, page_bg='#FBEAD0', cls='g-cond', layout='blocks', url='inu.ikon.com.ar', flip=False):
+    """web hero made of rounded blocks: the clip shows whole in its own block (no blending), the title sits in a block of
+    another colour. layout 'blocks' = two halves; 'bento' = big clip block + title block + small block with line and button."""
+    vb = VBG.get(name, {}).get('edge_side', '#ddd')
+    g = 1.2  # gap and padding, cqw
+    nav = (f'<div style="position:absolute;left:4cqw;right:4cqw;top:2.2cqw;z-index:5;display:flex;justify-content:space-between;'
+           f'align-items:center;font:500 1.2cqw/1 Poppins;color:{ink}">{lockup(ink, 2, "position:static;")}'
+           f'<span style="display:flex;gap:2.4cqw"><span>Sogas</span><span>Kits</span><span>Barrios</span></span><span>Carrito (0)</span></div>')
+    top, H = 6.4, 56.25
+    bh = H - top - g
+    def title(width):
+        return (f'<div data-uniform data-stack class="{cls}" style="text-align:center;color:{ink};line-height:.84;width:100%">'
+                f'<span data-fit="{width * .9:.1f}" data-max="10" style="display:block;white-space:nowrap">{esc(w1)}</span>'
+                f'<span data-fit="{width * .9:.1f}" data-max="10" style="display:block;white-space:nowrap">{esc(w2)}</span></div>')
+    def foot():
+        return (f'<p style="margin:1.4cqw 0 0;font:500 1.3cqw/1.3 Poppins;color:{ink};text-align:center">{esc(sub)}</p>'
+                f'<span style="display:inline-block;margin-top:1.2cqw;padding:.9cqw 2.4cqw;border-radius:99px;background:{ink};color:{block_bg};font:600 1.3cqw/1 Poppins">{esc(cta)}</span>')
+    clip = lambda l, t, w, h: (f'<div style="position:absolute;left:{l}cqw;top:{t}cqw;width:{w}cqw;height:{h}cqw;border-radius:1.6cqw;overflow:hidden;background:{vb}">{full(kind, name)}</div>')
+    if layout == 'equal':
+        bw = (100 - 3 * g) / 2
+        tl, cl = (g, 2 * g + bw) if not flip else (2 * g + bw, g)
+        v = VBG.get(name, {'w': 3, 'h': 4, 'top': 0, 'bot': 0})
+        cw = bh * v['w'] / (v['h'] - v['top'] - v['bot'] - 12)
+        mk = 'linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)'
+        body = (f'<div style="position:absolute;left:{tl}cqw;top:{top}cqw;width:{bw}cqw;height:{bh}cqw;border-radius:1.6cqw;background:{block_bg};'
+                f'display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4cqw">{title(bw - 10)}{foot()}</div>'
+                f'<div style="position:absolute;left:{cl}cqw;top:{top}cqw;width:{bw}cqw;height:{bh}cqw;border-radius:1.6cqw;overflow:hidden;'
+                f'background:url(\'{PRE}plates/{name}-h.png\') 0 0/100% 100% no-repeat,{vb}">'
+                f'<div style="position:absolute;left:{(bw - cw) / 2:.2f}cqw;top:0;width:{cw:.2f}cqw;height:100%;-webkit-mask-image:{mk};mask-image:{mk}">{full(kind, name)}</div></div>')
+    elif layout == 'blocks':
+        v = VBG.get(name, {'w': 3, 'h': 4, 'top': 0, 'bot': 0})
+        cw = bh * v['w'] / (v['h'] - v['top'] - v['bot'] - 12)  # the clip block keeps the clip's own shape: the dog is never cropped
+        bw = 100 - 3 * g - cw
+        tl, cl = (g, 2 * g + bw) if not flip else (2 * g + cw, g)
+        body = (f'<div style="position:absolute;left:{tl}cqw;top:{top}cqw;width:{bw}cqw;height:{bh}cqw;border-radius:1.6cqw;background:{block_bg};'
+                f'display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4cqw">{title(bw - 10)}{foot()}</div>'
+                + clip(cl, top, cw, bh))
+    else:  # bento
+        cw = 56
+        rw = 100 - 3 * g - cw
+        th = bh * .62
+        body = (clip(g, top, cw, bh)
+                + f'<div style="position:absolute;left:{2 * g + cw}cqw;top:{top}cqw;width:{rw}cqw;height:{th}cqw;border-radius:1.6cqw;background:{block_bg};display:flex;align-items:center;justify-content:center;padding:0 2cqw">{title(rw - 4)}</div>'
+                + f'<div style="position:absolute;left:{2 * g + cw}cqw;top:{top + th + g}cqw;width:{rw}cqw;height:{bh - th - g}cqw;border-radius:1.6cqw;background:{ink};display:flex;flex-direction:column;align-items:center;justify-content:center">'
+                + f'<p style="margin:0;font:500 1.3cqw/1.3 Poppins;color:{block_bg};text-align:center;padding:0 2cqw">{esc(sub)}</p>'
+                + f'<span style="display:inline-block;margin-top:1cqw;padding:.9cqw 2.4cqw;border-radius:99px;background:{block_bg};color:{ink};font:600 1.3cqw/1 Poppins">{esc(cta)}</span></div>')
+    frame = art(nav + body, 'company', 'r169', label=f'{w1} {w2}', extra=f'--bg:{page_bg}')
+    return f'<div class="web"><div class="wb-bar"><i></i><i></i><i></i><span>{esc(url)}</span></div>{frame}</div>'

@@ -85,3 +85,5 @@
 .phone .sc-top{padding-top:11.5cqw}
 .phone .art>.lk{top:23.5cqw!important}
 .phone .art>.big{transform:translateY(6cqw)}
+/* lines of a measured title always stack (fit.js resets inline display) */
+[data-uniform] > span[data-fit]{display:block}
