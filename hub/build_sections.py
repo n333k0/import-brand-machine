@@ -76,6 +76,8 @@ THEMES = [
             ('Exploración del tablero', B + 'exploracion-v004.html', 'Afiches, mockups y producto a partir del Pinterest.')]),
     ]),
     ('web', 'Web y tienda', 'Web y tienda', 'La tienda navegable, los heroes, las landings y las capturas.', 'tienda', [
+        ('animada', 'Web animada', [
+            ('Web animada v1', B + 'web-animada-v001.html', 'Sitio con movimiento: preloader, heroes con video, rueda de perros, tarjetas que se apilan, colores que cambian.')]),
         ('heroes', 'Heroes', [
             ('Heroes v4 · video', B + 'heroes-v004.html', 'Clips en loop: palabra a cada lado, apilado, dos bloques.'),
             ('Heroes v3', B + 'heroes-v003.html', 'Cielo animado, blanco y negro, desde la correa.'),

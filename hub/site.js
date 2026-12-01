@@ -541,6 +541,24 @@ window.HUB_SITE = {
    "menu": true
   },
   {
+   "id": "tema-web-animada",
+   "href": "secciones/web.html#animada",
+   "label": "Web animada",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "web-animada-0",
+   "href": "brands/inu-by-ikon/web-animada-v001.html",
+   "label": "Web animada v1",
+   "group": "web",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
    "id": "tema-web-heroes",
    "href": "secciones/web.html#heroes",
    "label": "Heroes",
