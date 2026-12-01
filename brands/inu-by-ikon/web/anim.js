@@ -33,14 +33,7 @@
   } else heroIn.play();
   if (AT) window.addEventListener('load', function () { var e = $(AT); if (e) window.scrollTo(0, e.getBoundingClientRect().top + scrollY + (+Q.get('dy') || 0)); ScrollTrigger.refresh(); });
 
-  // slider hero
-  var slides = $$('.hero.slider .slide');
-  if (slides.length) {
-    var dots = $$('.hero.slider .dots b'), cur = 0, busy = false, timer;
-    var play = function (i) { var v = slides[i].querySelector('video'); if (v) v.play().catch(function () {}); };
-    var bars = function () {
-      clearTimeout(timer); dots.forEach(function (d, i) { gsap.killTweensOf(d); gsap.set(d, { scaleX: i < cur ? 1 : 0 }); });
-      // colour bands: tap or click opens one (hover does it on desktop)
+  // colour bands: tap or click opens one (hover does it on desktop)
   $$('.bands > div').forEach(function (d) { d.addEventListener('click', function () { var on = d.classList.contains('on'); $$('.bands > div').forEach(function (x) { x.classList.remove('on'); }); if (!on) d.classList.add('on'); }); });
   // clip sequence in a hero: cross-fade to the next clip every few seconds
   (function () {
@@ -54,6 +47,14 @@
       var old = seq[i]; setTimeout(function () { old.pause(); }, 800); i = n;
     }, 4200);
   })();
+
+  // slider hero
+  var slides = $$('.hero.slider .slide');
+  if (slides.length) {
+    var dots = $$('.hero.slider .dots b'), cur = 0, busy = false, timer;
+    var play = function (i) { var v = slides[i].querySelector('video'); if (v) v.play().catch(function () {}); };
+    var bars = function () {
+      clearTimeout(timer); dots.forEach(function (d, i) { gsap.killTweensOf(d); gsap.set(d, { scaleX: i < cur ? 1 : 0 }); });
   if (reduce) return;
       gsap.to(dots[cur], { scaleX: 1, duration: 4.5, ease: 'none' });
       timer = setTimeout(function () { go((cur + 1) % slides.length); }, 4500);

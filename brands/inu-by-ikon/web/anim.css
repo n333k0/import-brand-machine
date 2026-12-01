@@ -352,3 +352,9 @@ body.full .hero{height:calc(100svh - 34px);min-height:600px}
 /* v19: the clip box a little bigger (the space allows it) */
 .hero.cbox .vw{height:68vh;transform:translate(-50%,-53%)}
 .hero.cbox .vw{height:64vh;transform:translate(-50%,-54%)}
+/* touch screens: a band only opens when tapped (no sticky hover leftovers) */
+@media (hover:none){.bands div:hover:not(.on) img,.bands div:hover:not(.on) em{opacity:0}.bands div:hover:not(.on) span{opacity:1}}
+/* phones: an open band is tall enough for the whole product, which sits above its line of text */
+@media (max-width:760px){.bands div.on{padding:66vw 0 3.4vh}.bands div.on em{position:static}.bands img,.bands img.leash{width:52vw;top:35vw}}
+@media (max-width:760px){.bands div.on span{display:none}}
+@media (max-width:760px){.bands div.on{padding-top:80vw}.bands img,.bands img.leash{top:39vw}}

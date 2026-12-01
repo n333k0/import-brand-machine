@@ -106,3 +106,8 @@ body.inner main{padding-top:110px}
 .top.vid .tx{align-items:flex-start;max-width:44vw}
 .top.vid video{object-position:50% 30%}
 @media (max-width:860px){.top.vid{place-items:start;min-height:82svh}.top.vid .tx{max-width:none}.top.vid video{object-position:78% 50%}}
+/* empty cart: no blank space between the title and the message */
+.cartp .cols:has(.items:empty){display:none}
+.cartp h1{margin-bottom:2.4vh}.cartp .empty p{margin-bottom:16px}
+/* cart: the title block on the pale sky tint (owner 2026-12-01), running up behind the header */
+.cartp{background:#E6F0F5;margin-top:-110px;padding-top:150px;padding-bottom:8vh}
