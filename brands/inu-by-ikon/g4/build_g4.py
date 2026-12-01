@@ -42,12 +42,12 @@ def page(fname, title, h1, lead, body, chips=()):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · {title}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="g4/g4.css?v=20261201b"><style>{PAGE_CSS}</style></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="g4/g4.css?v=20261201d"><style>{PAGE_CSS}</style></head>
 <body>{blob_defs()}<div class="wrap"><div class="pg-top">{lockup('#111', 1.6, 'position:static;font-size:1.6rem')}<span class="v">{title}</span></div>
 <header class="intro"><h1>{h1}</h1><p>{lead}</p><div class="chips">{ch}</div></header>
 {body}
 <footer>Borradores para presentar · diciembre 2026. Las fotos son generadas con IA; los perros recortados en la compu con el recorte de macOS. Tipografía, colores y logo en código, con el archivo real de ikon.</footer></div>
-<script src="g4/fit.js?v=20261201b" defer></script><script src="../../hub/nav.js" data-pos="bottom" defer></script></body></html>"""
+<script src="g4/fit.js?v=20261201d" defer></script><script src="../../hub/nav.js" data-pos="bottom" defer></script></body></html>"""
     open(os.path.join(BRAND, fname), 'w').write(doc)
     print('wrote', fname, len(doc) // 1024, 'KB')
 
@@ -320,32 +320,32 @@ def anim():
         m_story('video', '19-chihuahua-trono', ['rey de la', 'vereda'], '#FFD43B', '#0E9F57', cls='g-cond', fit=60, at='above', head=4),
         m_story('video', '22-cucha', ['casa', 'nueva'], '#07399C', '#FF3EA5')]),
     ('Hecha para tironear', '#07399C', [
-        m_story('video', '02-tug-of-war', ['hecha para', 'tironear'], '#FBEAD0', '#07399C', cls='g-heavy', fit=82, top=35),
-        m_story('video', '03-samoyed-tangled', ['me', 'enredé'], '#07399C', '#FF3EA5'),
+        m_story('video', '02-tug-of-war', ['hecha para', 'tironear'], '#FBEAD0', '#07399C', cls='g-heavy', fit=82),
+        m_story('video', '03-samoyed-tangled', ['me', 'enredé'], '#07399C', '#FF3EA5', width=86),
         m_story('video', '05-collie-upside-down', ['patas', 'arriba'], '#FBEAD0', '#7B2FBE', cls='g-heavy', fit=82)]),
     ('Caras', '#D7F264', [
-        m_story('video', '07-pug-tilt', ['¿¿y el', 'paseo??'], '#FBEAD0', '#07399C', drop=24),
-        m_story('video', '14-boxer-sniff', ['huele a', 'plaza'], '#D7F264', '#FF8FC0', cls='g-cond', fit=76, top=31, drop=22),
-        m_story('video', '09-shiba-wave', ['¡chau,', 'me voy!'], '#FFD43B', '#FF8FC0')]),
+        m_story('video', '07-pug-tilt', ['¿¿y el', 'paseo??'], '#FBEAD0', '#07399C', width=86),
+        m_story('video', '14-boxer-sniff', ['huele a', 'plaza'], '#D7F264', '#FF8FC0', cls='g-cond', fit=76, width=84),
+        m_story('video', '09-shiba-wave', ['¡chau,', 'me voy!'], '#FFD43B', '#FF8FC0', width=88)]),
 ]
 
 def futura():
   return [
-    m_story('video', '10-corgi-wiggle', ['meneo', '<i>con estilo</i>'.replace('<i>', '').replace('</i>', '')], '#FBEAD0', '#07399C', cls='g-futura', fit=76, top=30),
-    m_story('video', '11-saint-bernard-hat', ['dos', 'pisos'], '#FFD43B', '#FF3EA5', cls='g-futura', fit=70, top=30),
-    m_story('video', '06-sheepdog-stack', ['todos', 'los', 'colores'], '#07399C', '#FF3EA5', cls='g-futura', fit=66, top=28, lead=.86),
+    m_story('video', '10-corgi-wiggle', ['meneo', '<i>con estilo</i>'.replace('<i>', '').replace('</i>', '')], '#FBEAD0', '#07399C', cls='g-futura', fit=76),
+    m_story('video', '11-saint-bernard-hat', ['dos', 'pisos'], '#FFD43B', '#FF3EA5', cls='g-futura', fit=70, width=86),
+    m_story('video', '06-sheepdog-stack', ['todos', 'los', 'colores'], '#07399C', '#FF3EA5', cls='g-futura', fit=66, lead=.86, width=86),
 ]
 
 def zoomsets():
   return [
     ('Zoom de estudio · cielo y rosa', '#FBEAD0', [
-        m_story('photo', '17-poodle-sky', ['¿qué', 'mirás?'], '#FF3EA5', '#07399C', top=28, pos='50% 18%', zoom=1.28, copy='Soga naranja, pelo negro, cero dudas.'),
-        m_story('photo', '63-sheepdog-stack-pink', ['no veo', 'nada'], '#FBEAD0', '#07399C', top=28, pos='50% 22%', zoom=1.3, copy='…pero salgo igual.'),
-        m_story('photo', '72-boxer-closeup-plum', ['¿y mi', 'soga?'], '#D7F264', '#FF8FC0', top=28, pos='50% 30%', zoom=1.12, copy='La pregunta de todas las mañanas.')]),
+        m_story('photo', '17-poodle-sky', ['¿qué', 'mirás?'], '#FF3EA5', '#07399C', pos='50% 18%', zoom=1.28, copy='Soga naranja, pelo negro, cero dudas.'),
+        m_story('photo', '63-sheepdog-stack-pink', ['no veo', 'nada'], '#FBEAD0', '#07399C', pos='50% 22%', zoom=1.3, copy='…pero salgo igual.'),
+        m_story('photo', '72-boxer-closeup-plum', ['¿y mi', 'soga?'], '#D7F264', '#FF8FC0', pos='50% 30%', zoom=1.12, copy='La pregunta de todas las mañanas.')]),
     ('Zoom de estudio · cobalto y rojo', '#FF8FC0', [
-        m_story('photo', '33-pug-pink', ['sonreí'], '#FBEAD0', '#07399C', top=30, pos='50% 30%', zoom=1.25, copy='Collar azul, lengua afuera.'),
-        m_story('photo', '14-frenchie-red', ['mmm…'], '#FBEAD0', '#FFD43B', top=30, pos='50% 30%', zoom=1.2, copy='Está pensando a dónde ir.'),
-        m_story('photo', '31-dalmatian-jump-cobalt', ['¡ya!'], '#FF8FC0', '#FFD43B', top=31, pos='50% 40%', zoom=1.1, copy='Cinco segundos después de ver la soga.')]),
+        m_story('photo', '33-pug-pink', ['sonreí'], '#FBEAD0', '#07399C', pos='50% 30%', zoom=1.25, copy='Collar azul, lengua afuera.'),
+        m_story('photo', '14-frenchie-red', ['mmm…'], '#FBEAD0', '#FFD43B', pos='50% 30%', zoom=1.2, copy='Está pensando a dónde ir.'),
+        m_story('photo', '31-dalmatian-jump-cobalt', ['¡ya!'], '#FF8FC0', '#FFD43B', pos='50% 40%', zoom=1.1, copy='Cinco segundos después de ver la soga.')]),
 ]
 
 
@@ -396,6 +396,19 @@ def heroes_more():
   ]
 
 
+def blocks_list():
+    return [  # (clip, word 1, word 2, descriptive line, button, ink, block colour, page colour, font) · pairs picked to sit with each clip's wall
+        ('20-salchicha-corre', 'sale', 'volando', 'Soga de escalada liviana: no pesa, no se corta y se lava. Para perros que salen disparados.', 'Armá tu kit', '#FBEAD0', '#07399C', '#F3EDE3', 'g-cond'),
+        ('12-basset-ears', 'orejas', 'al viento', 'Paseos más largos con una correa que aguanta tirones y no lastima la mano.', 'Ver sogas', '#07399C', '#FBEAD0', '#F3EDE3', 'g-cond'),
+        ('10-corgi-wiggle', 'meneo', 'incluido', 'Diez colores de soga para combinar con tu barrio, tu campera o tu perro.', 'Elegí tu color', '#B0145E', '#FBE3EC', '#F3EDE3', 'g-futura'),
+        ('13-puppy-rope-nest', 'primera', 'soga', 'Kit cachorro: correa, collar y bolsita, en una caja lista para regalar.', 'Regalar', '#FBEAD0', '#6A3FA0', '#F3EDE3', 'g-round'),
+        ('09-shiba-wave', 'chau,', 'me voy', 'Correa cruzada al pecho: dos manos libres para el mate y la bolsita.', 'Ver manos libres', '#450330', '#E6F2A6', '#F3EDE3', 'g-cond'),
+        ('03-samoyed-tangled', 'me', 'enredé', 'Se enreda, se desenreda y va al lavarropas. Queda como nueva.', 'Ver sogas', '#07399C', '#E3F0F8', '#F3EDE3', 'g-round'),
+        ('19-chihuahua-trono', 'rey de', 'la vereda', 'Una soga de cada color, una para cada día de la semana.', 'Ver la gama', '#FBEAD0', '#B0145E', '#F3EDE3', 'g-cond'),
+        ('08-dalmatian-jump', 'salimos', 'ya', 'Sogas, collares y correas cruzadas, hechas para el paseo de todos los días.', 'Comprar', '#002B98', '#FFE3EE', '#F3EDE3', 'g-round'),
+    ]
+
+
 def heroes4():
     def hero(t):
         kind, n, a, b, sub, cta, ink, cls, lay = t
@@ -408,16 +421,7 @@ def heroes4():
     rows = sec('01 · Palabra a cada lado', 'Split', 'El clip al medio sobre la pared de estudio que copia su borde; una palabra a cada lado, mismo tamaño, en el centro vertical. Botón abajo al medio con su línea arriba.',
                g2([hero(t) for t in allsplit[:4]]) + '<div style="height:20px"></div>' + g2([hero(t) for t in allsplit[4:8]]) + '<div style="height:20px"></div>' + g2([hero(t) for t in allsplit[8:12]]))
     rows += sec('02 · Título apilado al costado', 'Apilado', 'El perro corrido a un lado y el título apilado del otro, centrado en el eje vertical.', g2([hero(t) for t in side[:4]]) + '<div style="height:20px"></div>' + g2([hero(t) for t in side[4:8]]))
-    BL = [  # (clip, word 1, word 2, descriptive line, button, ink, block colour, page colour, font) · pairs picked to sit with each clip's wall
-        ('20-salchicha-corre', 'sale', 'volando', 'Soga de escalada liviana: no pesa, no se corta y se lava. Para perros que salen disparados.', 'Armá tu kit', '#FBEAD0', '#07399C', '#F3EDE3', 'g-cond'),
-        ('12-basset-ears', 'orejas', 'al viento', 'Paseos más largos con una correa que aguanta tirones y no lastima la mano.', 'Ver sogas', '#07399C', '#FBEAD0', '#F3EDE3', 'g-cond'),
-        ('10-corgi-wiggle', 'meneo', 'incluido', 'Diez colores de soga para combinar con tu barrio, tu campera o tu perro.', 'Elegí tu color', '#B0145E', '#FBE3EC', '#F3EDE3', 'g-futura'),
-        ('13-puppy-rope-nest', 'primera', 'soga', 'Kit cachorro: correa, collar y bolsita, en una caja lista para regalar.', 'Regalar', '#FBEAD0', '#6A3FA0', '#F3EDE3', 'g-round'),
-        ('09-shiba-wave', 'chau,', 'me voy', 'Correa cruzada al pecho: dos manos libres para el mate y la bolsita.', 'Ver manos libres', '#450330', '#E6F2A6', '#F3EDE3', 'g-cond'),
-        ('03-samoyed-tangled', 'me', 'enredé', 'Se enreda, se desenreda y va al lavarropas. Queda como nueva.', 'Ver sogas', '#07399C', '#E3F0F8', '#F3EDE3', 'g-round'),
-        ('19-chihuahua-trono', 'rey de', 'la vereda', 'Una soga de cada color, una para cada día de la semana.', 'Ver la gama', '#FBEAD0', '#B0145E', '#F3EDE3', 'g-cond'),
-        ('08-dalmatian-jump', 'salimos', 'ya', 'Sogas, collares y correas cruzadas, hechas para el paseo de todos los días.', 'Comprar', '#002B98', '#FFE3EE', '#F3EDE3', 'g-round'),
-    ]
+    BL = blocks_list()
     blocks = [web_blocks('video', c, a, b, l, bt, ink, bb, pb, cls=f, flip=(i % 2 == 1)) for i, (c, a, b, l, bt, ink, bb, pb, f) in enumerate(BL)]
     equal = [web_blocks('video', c, a, b, l, bt, ink, bb, pb, cls=f, layout='equal', flip=(i % 2 == 0)) for i, (c, a, b, l, bt, ink, bb, pb, f) in enumerate(BL)]
     rows += sec('03 · En dos bloques', 'Bloques', 'Otra forma: el clip entero en su propio bloque redondeado, con la forma del video para que el perro nunca se recorte, y el título con una línea descriptiva en un bloque de otro color.',
@@ -501,7 +505,7 @@ def brandkit3():
             + bk_row([bk_img(I + '43-product-set-grid.jpg', 'Kit'), bk_img(I + '49-product-collar-grid.jpg', 'Diez colores'), bk_img(I + '40-product-heart-knot.jpg', 'Corazón'), bk_img(F + '71-soga-juguete.jpg', 'Juguete')], 'bk-4'))
     digital = bk_row([phone(m_story('video', '20-salchicha-corre', ['¡frená!'], '#07399C', '#FF3EA5')),
                       phone(m_story('video', '13-puppy-rope-nest', ['mi primera', 'soga'], '#7B2FBE', '#FF3EA5', cls='g-cond', fit=80)),
-                      phone(m_story('photo', '17-poodle-sky', ['¿qué', 'mirás?'], '#FF3EA5', '#07399C', top=28, pos='50% 18%', zoom=1.28))], 'bk-3')
+                      phone(m_story('photo', '17-poodle-sky', ['¿qué', 'mirás?'], '#FF3EA5', '#07399C', pos='50% 18%', zoom=1.28))], 'bk-3')
     web = web_hero('video', '12-basset-ears', 'orejas', 'al viento', 'Paseos más largos, con una soga que no se corta.', 'Ver sogas', '#FFD43B')
     body = (f'<style>{BK_CSS}</style><div class="bk">'
             + sec('00', 'INU by ikon', '', cover, 'cover')
@@ -632,13 +636,18 @@ def hub_inject():
     sp = '<div style="height:14px"></div>'
     def sub(t):
         return f'<h4 style="margin:22px 0 10px;font:600 .8rem/1 Poppins;letter-spacing:.08em;text-transform:uppercase;color:#666">{t}</h4>'
-    st = ''.join(sub(t) + board(p, c) for t, c, p in anim())
-    st += sub('Tipografía futura') + board(futura(), '#111')
-    st += ''.join(sub(t) + board(p, c) for t, c, p in zoomsets())
-    st += sub('Zoom recortado') + zoom_trio() + sp + zoom_trio2()
-    st += sub('El mimado de la clase') + mimado()
-    st += sub('En el teléfono') + f'<div class="board" style="--fb:#FBEAD0">{phone(anim()[0][2][0])}{phone(futura()[2])}{phone(zoomsets()[0][2][0])}</div>'
-    hs = ''.join(f'<div style="margin-bottom:18px">{web_hero(kind, n, a, b, su, cta, ink, cls=cls or "g-cond", layout=lay)}</div>' for kind, n, a, b, su, cta, ink, cls, lay in heroes_list() + heroes_more())
+    # story trios two per row so the home does not get endless; each keeps its small title
+    items = [(t, board(p, c)) for t, c, p in anim()] + [('Tipografía futura', board(futura(), '#111'))]
+    items += [(t, board(p, c)) for t, c, p in zoomsets()]
+    items += [('Zoom recortado', zoom_trio()), ('Mmm, ñam, ¡hola!', zoom_trio2()), ('El mimado de la clase', mimado()),
+              ('En el teléfono', f'<div class="board" style="--fb:#FBEAD0">{phone(anim()[0][2][0])}{phone(futura()[2])}{phone(zoomsets()[0][2][0])}</div>')]
+    st = ''.join('<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:6px">'
+                 + ''.join(f'<div>{sub(t)}{h}</div>' for t, h in items[i:i + 2]) + '</div>' for i in range(0, len(items), 2))
+    # heroes four per block, two columns, so the home stays short
+    _h = [web_hero(kind, n, a, b, su, cta, ink, cls=cls or "g-cond", layout=lay) for kind, n, a, b, su, cta, ink, cls, lay in heroes_list() + heroes_more()]
+    _h += [web_blocks('video', c, a, b, l, bt, ink, bb, pb, cls=f, flip=(i % 2 == 1)) for i, (c, a, b, l, bt, ink, bb, pb, f) in enumerate(blocks_list())]
+    hs = ''.join('<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px">'
+                 + ''.join(f'<div>{x}</div>' for x in _h[i:i + 4]) + '</div>' for i in range(0, len(_h), 4))
     SL = surreal_lines()
     camp = ''.join(f'<div><a href="{B}campanas-surreales-v001.html#c{i + 1}" style="text-decoration:none;color:inherit">{keys[0]}<p class="cap"><b>{t}</b></p></a></div>' for i, (t, p, keys, sts, hero, col) in enumerate(SL))
     camp_st = board(SL[0][3], SL[0][5]) + sp + board(SL[2][3], SL[2][5])

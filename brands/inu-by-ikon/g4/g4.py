@@ -443,7 +443,11 @@ def media(kind, name, bottom=0, width=100, left=None, fade=14, extra='', pos=Non
         el = (f'<img src="{PRE}{src_of(name)}" alt="" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;{op}'
               f'transform:scale({zoom});transform-origin:{(pos or "50% 0").split()[0]} 0">')
     lf = f'left:{left}cqw;' if left is not None else f'left:{(100 - width) / 2}cqw;'
-    mask = (f'-webkit-mask-image:linear-gradient(transparent,#000 {fade}%);mask-image:linear-gradient(transparent,#000 {fade}%);' if fade else '')
+    if fade and width < 100:  # a smaller clip also fades softly at the sides into the wall
+        mk = f'linear-gradient(transparent,#000 {fade}%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)'
+        mask = f'-webkit-mask-image:{mk};mask-image:{mk};-webkit-mask-composite:source-in;mask-composite:intersect;'
+    else:
+        mask = (f'-webkit-mask-image:linear-gradient(transparent,#000 {fade}%);mask-image:linear-gradient(transparent,#000 {fade}%);' if fade else '')
     return (f'<div class="mwrap" style="{lf}width:{width}cqw;bottom:{bottom}cqw;aspect-ratio:{ar};{mask}{extra}">{el}</div>')
 
 
@@ -461,41 +465,43 @@ def full(kind, name, pos='50% 50%', zoom=1.0):
     return f'<div class="mwrap" style="inset:0">{el}</div>'
 
 
-def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=28, word2=None, copy=None,
+LK_TOP = 28  # lockup below the Instagram top safe zone (about 250 px of 1920 = 23cqw), plus air
+
+
+def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=None, word2=None, copy=None,
             bg=None, width=100, on=1, badge_on=True, lk_color=None, maxs=None, lead=None, pos='50% 50%', zoom=1.0, drop=None, at='top', head=0):
-    """9:16 story: the clip fills the frame, big type on the plain top of the shot, lockup above it, a line at the bottom"""
+    """9:16 story: lockup just below the IG safe zone, the title right under it, the clip below the title.
+    The title is sized to the space that is left above the clip, so it never sits on the dog's head."""
     bg = bg or (VBG[name].get('edge_top', VBG[name]['bg']) if kind == 'video' else photo_bg(name))
     lead = lead or (.8 if cls == 'g-round' else .84)
-    if cls == 'g-round':
-        top += 4  # the rounded face has a tall line box: more room under the lockup
-    if at == 'above':  # video with the dog low: the clip sits at the foot and the title is centred in the wall above, sized to fit
-        v = VBG[name]
-        ptop = 177.8 - width * (v['h'] - v['top'] - v['bot']) / v['w'] + head
-        free = ptop - 23
-        t = big(lines, cls=cls, top=23 + free / 2, fit=fit, color=ink, uniform=True, maxs=round(free * .95 / len(lines), 1),
-                extra=f'transform:translateY(-50%);line-height:{lead};z-index:3')
-        drop = 0
-    elif kind == 'photo' and at == 'top':  # the photo sits whole on its wall colour; the title is centred in the space above it
-        ptop = 177.8 - width * 1.25 + (drop or 0)
-        base = 30 if cls == 'g-round' else 26  # the rounded face has a tall line box
-        free = ptop - base
-        t = big(lines, cls=cls, top=base + free / 2, fit=fit, color=ink, uniform=True, maxs=round(free * .95 / len(lines), 1),
-                extra=f'transform:translateY(-50%);line-height:{lead};z-index:3')
-        drop = drop or 0
-    elif at == 'bottom':  # dog's head high in the frame: the title goes under it, never on the face
+    n = len(lines)
+    t0 = LK_TOP + (9 if cls == 'g-round' else 7.5)       # title starts right under the lockup
+    clip_h = width * 1.25 if kind == 'photo' else width * (VBG[name]['h'] - VBG[name]['top'] - VBG[name]['bot']) / VBG[name]['w']
+    if at == 'bottom':  # dog's head high in the frame: the title goes under it, never on the face
         t = big(lines, cls=cls, bottom=10, fit=fit, color=ink, uniform=True, maxs=maxs, extra=f'line-height:{lead};z-index:3')
         drop = 0 if drop is None else drop
     else:
-        t = big(lines, cls=cls, top=top, fit=fit, color=ink, uniform=True, maxs=maxs, extra=f'line-height:{lead};z-index:3')
-    if drop is None:  # push the clip down so the title never sits on the dog's head
-        n = len(lines)
-        drop = 0 if kind == 'photo' else ({1: 0, 2: 14, 3: 26} if cls == 'g-round' else {1: 0, 2: 5, 3: 18}).get(n, 26)
-    m = media(kind, name, -drop, width, pos=pos if kind == 'photo' else None, zoom=zoom, fade=0 if kind == 'photo' else 12)  # wall plate above matches the clip's top edge, so the short fade disappears
+        target = {1: 26, 2: 21, 3: 15}.get(n, 12)          # wished size of each line, cqw
+        ink_h = 1.02 if cls == 'g-round' else .92  # real height of a line of ink per cqw of font size (rounded face is taller)
+        if drop is None:  # lower the clip just enough for the title at its wished size
+            need = t0 + n * target * ink_h + 4 - (177.8 - clip_h) - head
+            drop = max(0, min(40, need))
+        ptop = 177.8 - clip_h + drop + head                 # where the dog starts
+        mx = (ptop - t0 - 4) / (n * ink_h)
+        if maxs:
+            mx = min(mx, maxs)
+        if at == 'above':  # dog low in the clip: the title is centred in the free wall between lockup and head
+            free = ptop - t0
+            t = big(lines, cls=cls, top=t0 + free / 2, fit=fit, color=ink, uniform=True, maxs=round(free * .9 / (n * lead), 1),
+                    extra=f'transform:translateY(-50%);line-height:{lead};z-index:3')
+        else:
+            t = big(lines, cls=cls, top=t0, fit=fit, color=ink, uniform=True, maxs=round(mx, 1), extra=f'line-height:{lead};z-index:3')
+    m = media(kind, name, -drop, width, pos=pos if kind == 'photo' else None, zoom=zoom, fade=0 if kind == 'photo' else 12)  # wall plate above matches the clip's top edge
     cp = (f'<span class="cta" style="bottom:7cqw;z-index:4;background:{ink};color:{bg};font-size:3.4cqw;padding:2.2cqw 4.6cqw">'
           f'{esc(copy)}</span>') if copy else ''
     bpos = {'top': 'right:5cqw;bottom:24cqw;', 'bottom': 'right:5cqw;top:30cqw;', 'above': 'right:5cqw;top:58cqw;'}[at]
     b = badge(bc=acc, bt=bg, size=15 if at == 'above' else 19, pos=bpos) if badge_on else ''
-    lk = lockup(lk_color or ink, 5.6, 'left:50%;transform:translateX(-50%);top:15cqw;')
+    lk = lockup(lk_color or ink, 5.6, f'left:50%;transform:translateX(-50%);top:{LK_TOP}cqw;')
     pl = f';background:{plate(name, "s")},{bg}' if (kind == 'video' or name in PHOTO_PLATES) else ''
     return art(story_top(color=ink, on=on) + m + t + cp + b + lk, 'company', 'r916 round',
                label=' '.join(lines), extra=f'--bg:{bg}{pl}')

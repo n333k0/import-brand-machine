@@ -83,7 +83,6 @@
 .phone>.art{border-radius:10%/5%!important}
 .phone .ph-isl{position:absolute;z-index:9;left:50%;top:4.6%;transform:translateX(-50%);width:28%;height:2.6%;border-radius:99px;background:#000}
 .phone .sc-top{padding-top:11.5cqw}
-.phone .art>.lk{top:23.5cqw!important}
-.phone .art>.big{transform:translateY(6cqw)}
+.phone .art>.lk{top:29cqw!important}
 /* lines of a measured title always stack (fit.js resets inline display) */
 [data-uniform] > span[data-fit]{display:block}
