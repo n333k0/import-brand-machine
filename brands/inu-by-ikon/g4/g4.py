@@ -462,16 +462,24 @@ def full(kind, name, pos='50% 50%', zoom=1.0):
 
 
 def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=28, word2=None, copy=None,
-            bg=None, width=100, on=1, badge_on=True, lk_color=None, maxs=None, lead=None, pos='50% 50%', zoom=1.0, drop=None, at='top'):
+            bg=None, width=100, on=1, badge_on=True, lk_color=None, maxs=None, lead=None, pos='50% 50%', zoom=1.0, drop=None, at='top', head=0):
     """9:16 story: the clip fills the frame, big type on the plain top of the shot, lockup above it, a line at the bottom"""
     bg = bg or (VBG[name].get('edge_top', VBG[name]['bg']) if kind == 'video' else photo_bg(name))
     lead = lead or (.8 if cls == 'g-round' else .84)
     if cls == 'g-round':
         top += 4  # the rounded face has a tall line box: more room under the lockup
-    if kind == 'photo' and at == 'top':  # the photo sits whole on its wall colour; the title is centred in the space above it
-        ptop = 177.8 - width * 1.25 + (drop or 0)
+    if at == 'above':  # video with the dog low: the clip sits at the foot and the title is centred in the wall above, sized to fit
+        v = VBG[name]
+        ptop = 177.8 - width * (v['h'] - v['top'] - v['bot']) / v['w'] + head
         free = ptop - 23
         t = big(lines, cls=cls, top=23 + free / 2, fit=fit, color=ink, uniform=True, maxs=round(free * .95 / len(lines), 1),
+                extra=f'transform:translateY(-50%);line-height:{lead};z-index:3')
+        drop = 0
+    elif kind == 'photo' and at == 'top':  # the photo sits whole on its wall colour; the title is centred in the space above it
+        ptop = 177.8 - width * 1.25 + (drop or 0)
+        base = 30 if cls == 'g-round' else 26  # the rounded face has a tall line box
+        free = ptop - base
+        t = big(lines, cls=cls, top=base + free / 2, fit=fit, color=ink, uniform=True, maxs=round(free * .95 / len(lines), 1),
                 extra=f'transform:translateY(-50%);line-height:{lead};z-index:3')
         drop = drop or 0
     elif at == 'bottom':  # dog's head high in the frame: the title goes under it, never on the face
@@ -485,7 +493,8 @@ def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=28
     m = media(kind, name, -drop, width, pos=pos if kind == 'photo' else None, zoom=zoom, fade=0 if kind == 'photo' else 12)  # wall plate above matches the clip's top edge, so the short fade disappears
     cp = (f'<span class="cta" style="bottom:7cqw;z-index:4;background:{ink};color:{bg};font-size:3.4cqw;padding:2.2cqw 4.6cqw">'
           f'{esc(copy)}</span>') if copy else ''
-    b = badge(bc=acc, bt=bg, size=19, pos='right:5cqw;bottom:24cqw;' if at == 'top' else 'right:5cqw;top:30cqw;') if badge_on else ''
+    bpos = {'top': 'right:5cqw;bottom:24cqw;', 'bottom': 'right:5cqw;top:30cqw;', 'above': 'right:5cqw;top:58cqw;'}[at]
+    b = badge(bc=acc, bt=bg, size=15 if at == 'above' else 19, pos=bpos) if badge_on else ''
     lk = lockup(lk_color or ink, 5.6, 'left:50%;transform:translateX(-50%);top:15cqw;')
     pl = f';background:{plate(name, "s")},{bg}' if (kind == 'video' or name in PHOTO_PLATES) else ''
     return art(story_top(color=ink, on=on) + m + t + cp + b + lk, 'company', 'r916 round',
