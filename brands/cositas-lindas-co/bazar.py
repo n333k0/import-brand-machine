@@ -5,9 +5,13 @@ from build_site import (head, ann, header, foot, tail, buybox, card, more, prelo
 from catalog import PRODUCTS, BY_ID
 
 CHIPS = [('todo', 'Todo'), ('escritorio', 'Para el escritorio'), ('cartera', 'Para la cartera'), ('cuello', 'Para el cuello'), ('mochila', 'Para la mochila'), ('regalo', 'Para regalar')]
-COMBOS = [('combo oficina', 'Para el escritorio y la cartera.', ['brisa', 'brisita', 'llaverito'], 'var(--pileta)', 'var(--tinta)'),
-          ('combo viajero', 'Colectivo, plaza y paraguas.', ['cuellito', 'pinzita', 'llaverito'], 'var(--chicle)', 'var(--tinta)'),
-          ('combo regalo', 'Uno para vos, dos para regalar.', ['brisita', 'cuellito', 'llaverito'], 'var(--uva)', 'var(--crema)')]
+# soft tints of the brand colours (lilac, sky, peach): calm next to the photos, not a jumble (owner, 2026-12-02)
+COMBOS = [('combo oficina', 'Para el escritorio y la cartera.', ['brisa', 'brisita', 'llaverito'], '#C9B3E2', 'var(--tinta)'),
+          ('combo viajero', 'Colectivo, plaza y paraguas.', ['cuellito', 'pinzita', 'llaverito'], '#A9D0EA', 'var(--tinta)'),
+          ('combo regalo', 'Uno para vos, dos para regalar.', ['brisita', 'cuellito', 'llaverito'], '#F4C7A6', 'var(--tinta)')]
+# combo photos: other shots than the shop cards above, so no photo shows twice
+COMBO_IMG = {'brisa': 'media/fotos/color-beige.jpg', 'brisita': 'media/productos/brisita-beige.jpg', 'cuellito': 'media/productos/cuellito-blanco.jpg',
+             'pinzita': 'media/productos/pinzita-trio.jpg', 'llaverito': 'media/productos/llaverito-cuatro.jpg'}
 REVS = [('El Brisita entra en la cartera y en la oficina lo paro al lado de la compu. Lo uso todo el día.', 'Martina', 'Brisita beige', 'var(--chicle)', 'var(--tinta)'),
         ('Me colgué el Cuellito en el 60 y llegué al trabajo sin transpirar. La placa fría es lo más.', 'Juan', 'Cuellito blanco', 'var(--pileta)', 'var(--tinta)'),
         ('Compré el combo regalo para mis sobrinas y terminé quedándome un Llaverito rosa.', 'Sofi', 'Combo regalo', 'var(--mostaza)', 'var(--tinta)'),
@@ -105,10 +109,11 @@ def combos():
     for t, d, ids, bg, fg in COMBOS:
         ps = [BY_ID[i] for i in ids]
         full = sum(p['price'] for p in ps)
-        # each cosita as a sticker with its little round photo, so you see what you take (owner, 2026-12-02)
-        ims = ''.join(f'<a href="{p["page"]}" style="--k:{k}"><img src="{p["card"]}" alt="" loading="lazy">{p["short"]}<small>{money(p["price"])}</small></a>' for k, p in enumerate(ps))
-        out += (f'<article style="--bg:{bg};--fg:{fg}"><h3>{t}</h3><p>{d}</p><div class="ims">{ims}</div>'
-                f'<div class="cp"><b>{money(full * .9)}</b><s>{money(full)}</s></div><button type="button" class="btn light" data-combo="{",".join(ids)}">Llevar el combo</button></article>')
+        # the three cositas as photos, each with its name and price on a cream sticker: you see what you take (owner, 2026-12-02)
+        ims = ''.join(f'<a href="{p["page"]}" style="--k:{k}"><img src="{COMBO_IMG[p["id"]]}" alt="{esc(p["name"].capitalize())}" loading="lazy">'
+                      f'<span>{p["short"]}<small>{money(p["price"])}</small></span></a>' for k, p in enumerate(ps))
+        out += (f'<article style="--bg:{bg};--fg:{fg}"><h3>{t}</h3><p>{d}</p><div class="cph">{ims}</div>'
+                f'<div class="cp"><b>{money(full * .9)}</b><s>{money(full)}</s></div><button type="button" class="btn" data-combo="{",".join(ids)}">Llevar el combo</button></article>')
     return (f'<section class="combo" id="combo"><div class="sh" data-rise><h2>armá<br>tu combo</h2><p>Llevando 3 cositas distintas te descontamos 10% en todo. Estos ya vienen armados; '
             f'si querés otros, sumalos al carrito y el descuento se aplica solo.</p></div><div class="g3" data-rise>{out}</div></section>\n')
 

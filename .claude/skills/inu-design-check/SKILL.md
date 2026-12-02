@@ -199,7 +199,17 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
   bottom centre of the slider, above where the purchase notes come in (phones: at the bottom of the photo, with no
   price sticker under them); autoplay keeps going and picks up again a few seconds after you touch it.
   Hero titles in TWO lines on desktop (shrink until they fit; never three lines or clipped at the top); phones may stack big.
-- Slider timing: 5 s per slide (time to read title + price; e-commerce guidance is 5–7 s, 2–3 s is too fast).
+- Slider timing (owner's call, 2026-12-02, over the 5–7 s guidance): 3 s per slide, ALWAYS; touching an arrow or
+  swiping only restarts the 3 s, it never stops the slider. Arrow hover: black circle, cream arrow (no yellow).
+- Calm colour (owner, 2026-12-02: "menos cambalache"): big content cards in light boxes (reviews on papel with a hairline);
+  the colour goes to SMALL pieces (the four benefits: envío, cuotas, 10% off, cambios). Payment pills (cuotas,
+  transferencia) have no fill: outline + text in the colour of where they sit (black on yellow, cream on the dark bar).
+  Text cards over photos use a pair already in the site (light lilac #C9B3E2 + black), not a new loud mix. Combos: soft
+  tints (lilac, sky, peach) with photos of the three cositas.
+- Spacing between a block and a full-width band (purple word strip, dark manifesto) = the side margin (--g), measured.
+- Product with a landing AND a buy page: the landing tells the story (hero, details, "chiquito y poderoso", colours,
+  manifesto, lifestyle photos, reviews, FAQ, closing, más cositas) and has NO buy box: every buy button goes to the buy
+  page. The buy page is for buying: buy box, details, specs, reviews, ficha, más cositas; no word strip, no "lo que viene".
   Phones: the photo (4:3) AND its text box fit on the first screen of a 390×844 phone, with the arrows + dots under
   both (the slider is the pair, not only the photo); buttons side by side, the long line hidden when a price is there.
 - Title size per slide, by its words: short lines ("armá / tu combo") go much bigger than long ones. Every title gets it.

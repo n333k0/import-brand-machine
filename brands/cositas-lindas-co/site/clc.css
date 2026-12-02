@@ -801,3 +801,41 @@ body:not(:has(.fbuy)) .toast{bottom:20px !important}
 .combo .ims a{align-items:center;padding:.3em 1em .3em .3em}
 .combo .ims a img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:var(--papel)}
 .fav .tx p{text-wrap:balance}
+
+/* combos round 3 (owner, 2026-12-02): photos of the three cositas, soft tints, dark buttons; the same air above and below the
+   blocks that sit between full-width bands as on their sides (--g) */
+.combo{background:transparent}
+.combo .cph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 clamp(18px,2vw,28px)}
+.combo .cph a{position:relative;display:block;aspect-ratio:1;border-radius:calc(var(--r) * .6);overflow:hidden;background:var(--crema);text-decoration:none;color:var(--tinta)}
+.combo .cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.combo .cph a:hover img{transform:scale(1.05)}
+.combo .cph span{position:absolute;left:6px;right:6px;bottom:6px;background:var(--crema);border-radius:99px;padding:.42em .5em;font:700 .86rem/1 var(--f);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.combo .cph small{display:none}
+.combo .btn{background:var(--tinta);color:var(--crema)}.combo .btn:hover{background:var(--crema);color:var(--tinta)}
+main > section.combo{padding-bottom:var(--g)}
+main > section.gift{padding-top:var(--g)}
+@media (max-width:900px){main > section.gift{padding-top:var(--g)}.combo .cph span{font-size:.8rem}}
+.combo .cph{align-self:stretch;width:100%}
+
+/* calmer colour (owner, 2026-12-02): reviews in light boxes, not full colour; the instalment and transfer pills lose their
+   colour and take the text colour of where they sit (black on the yellow, cream on the dark bar), with a thin outline */
+.revs article{background:var(--papel);color:var(--tinta);box-shadow:inset 0 0 0 1px rgba(20,17,20,.08)}
+.revs article > div:first-child{color:var(--mandarina)}
+.pays .q,.pays .t,.fbuy .fpay .q,.fbuy .fpay .t{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.fbuy .fpay > span{box-shadow:inset 0 0 0 1.5px rgba(255,243,224,.45)}
+/* the four small benefits carry the colour now that reviews are light (owner, 2026-12-02) */
+.ben .g div{box-shadow:none;color:var(--tinta)}
+.ben .g div:nth-child(4n+1){background:var(--chicle)}.ben .g div:nth-child(4n+2){background:var(--pileta)}
+.ben .g div:nth-child(4n+3){background:var(--mostaza)}.ben .g div:nth-child(4n+4){background:var(--uva);color:var(--crema)}
+.ben .g div{text-wrap:balance}
+/* slider arrows: hover turns the circle black and the arrow cream (owner, 2026-12-02: less colour) */
+.hs .ctl > button:hover{background:var(--tinta);color:var(--crema)}
+/* "fresquita" card: light lilac + black, a pair already in use (owner, 2026-12-02: less colour) */
+.hs .full.card .pn{background:#C9B3E2;color:var(--tinta)}
+.hs .full.card .tt{color:var(--tinta)}.hs .full.card .mono{color:var(--tinta);opacity:.8}
+.hs .full.card .btn{background:var(--tinta);color:var(--crema)}.hs .full.card .btn:hover{background:var(--crema);color:var(--tinta)}
+.hs .full.card .btn.ghost{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.hs .full.card .btn.ghost:hover{background:var(--tinta);color:var(--crema)}
+@media (max-width:900px){.hs .full.card .pn{background:#C9B3E2}}
+@media (max-width:900px){.hs .full .pn{justify-content:center}}
+@media (max-width:900px){.hs .pn,.hs .full .pn,.hs .full.wall .pn,.hs .full.card .pn{justify-content:center}}
