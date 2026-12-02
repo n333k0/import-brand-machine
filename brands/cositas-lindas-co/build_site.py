@@ -8,9 +8,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '9'  # bump when site/clc.css or site/clc.js change
+V = '12'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
+WAS = 54900  # list price shown struck through
+RATING, NREV = '4,9', 128  # demo social proof (the footer says reviews are samples)
+OFF = round((WAS - PRICE) / WAS * 100)
 # id, name shown, plastic colour (swatch), block colour behind it, ink on that block
 COLORS = [('chicle', 'Chicle', '#F6A9C8', '#22A84E', '#FFF3E0'), ('manteca', 'Manteca', '#F7DF8C', '#7B4ECB', '#FFF3E0'),
           ('pileta', 'Pileta', '#9FD3F0', '#EB7A2F', '#141114'), ('menta', 'Menta', '#A8E2BE', '#EA7FA8', '#141114'),
@@ -46,8 +49,8 @@ def head(title, desc):
 def ann():
     items = ['<b>Primera tanda</b> · siete colores', 'Envío gratis desde $50.000', '3 cuotas sin interés', '10% off pagando por transferencia',
              'Llevando 2: 15% off', 'Cambios gratis por 30 días']
-    s = ''.join(f'<span>{t}</span>' for t in items)
-    return f'<div class="ann" aria-label="Avisos"><div>{s}{s}</div></div>\n'
+    s = ''.join(f'<span>{t}</span>{flor("af", c)}' for t, c in zip(items, ['var(--chicle)', 'var(--mostaza)', 'var(--pileta)', 'var(--pasto)', 'var(--mandarina)', 'var(--durazno)']))
+    return f'<div class="ann" aria-label="Avisos"><div>{s * 4}</div></div>\n'  # four copies: the strip never shows a gap
 
 
 def header():
@@ -64,6 +67,8 @@ def foot():
             f'<div><h4>Tienda</h4><a href="web-producto.html">El Brisa</a><a href="web-v001.html#colores">Los siete colores</a><a href="web-v001.html#regalo">Para regalar</a><a href="web-carrito.html">Carrito</a></div>'
             f'<div><h4>Ayuda</h4><a href="web-v001.html#ayuda">Preguntas</a><a href="web-v001.html#ayuda">Envíos y cambios</a><a href="https://wa.me/?text=Hola%20Cositas%20Lindas" target="_blank" rel="noopener">WhatsApp</a></div>'
             f'<div><h4>La marca</h4><a href="manual-v001.html">Manual de marca</a><a href="web-v001.html#club">Club Cosita</a><a href="web-v001.html#manifiesto">Manifiesto</a></div></footer>\n'
+            f'<a class="fbuy" href="web-producto.html#comprar" aria-label="Comprar el Brisa"><img src="media/fotos/caja.jpg" alt="">'
+            f'<span class="fp"><b>{money(PRICE)}</b><s>{money(WAS)}</s></span><span class="fc">Comprar</span></a>'
             '<a class="wa" href="https://wa.me/?text=Hola%20Cositas%20Lindas%2C%20quiero%20consultar%20por%20el%20Brisa" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">'
             '<svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>\n')
 
@@ -97,9 +102,9 @@ def buybox(h='h2', intro=True):
     sw = ''.join(f'<button type="button" style="--c:{s}" aria-label="Color {n}" title="{n}"></button>' for i, n, s, b, _ in COLORS)
     return (f'<div class="buy"><div class="gal"><div class="main"></div><div class="th">{thumbs}</div></div>'
             f'<div class="info"><span class="mono kk">Cosita Nº 1 · Primera tanda</span><{h}>el brisa</{h}>'
-            f'<div class="stars">★★★★★ <small>4,9 · reseñas de ejemplo</small></div>'
+            f'<a class="stars" href="web-v001.html#resenas">★★★★★ <small>{RATING} · {NREV} reseñas</small></a>'
             + ('<p style="font-size:1.12rem;max-width:40ch">El ventilador retro sin cable. Se carga como el celu, oscila solo y tiene teclas de máquina de escribir. Ponelo donde quieras: no busca enchufe.</p>' if intro else '') +
-            f'<div class="price"><b>{money(PRICE)}</b><s>$54.900</s></div>'
+            f'<div class="price"><b>{money(PRICE)}</b><s>{money(WAS)}</s><span class="off">{OFF}% off</span></div>'
             f'<div class="pays"><span><i>%</i><b>{money(PRICE * .9)}</b>&nbsp;pagando por transferencia</span><span><i>3</i>3 cuotas sin interés de&nbsp;<b>{money(PRICE / 3)}</b></span></div>'
             f'<div class="sw">{sw}</div><p class="cname">Color: <b>Chicle</b></p><p class="pnote">En las fotos, el Brisa nube. Las fotos de cada color llegan con la primera tanda.</p>'
             f'<div class="stock"><span>Quedan pocos de la primera tanda</span><div class="bar"><i style="--w:28%"></i></div></div>'
@@ -137,6 +142,9 @@ def home():
                   f'{" autoplay" if k == 0 else ""} preload="{"auto" if k == 0 else "none"}"></video>' for k, c in enumerate(['tilt', 'press', 'sleep']))
     hero = (f'<section class="hero" id="top"><div class="pn"><h1><span class="ln"><span style="--d:.05s">viento</span></span><span class="ln"><span style="--d:.15s">a favor</span></span></h1>'
             f'<p class="sb">El ventilador retro sin cable: se carga como el celu y viene en siete colores.</p>'
+            f'<a class="hr" href="#resenas"><span>★★★★★</span><b>{RATING}</b> · {NREV} reseñas · <b>+600</b> en la lista de espera</a>'
+            f'<div class="hp"><div class="row"><b>{money(PRICE)}</b><s>{money(WAS)}</s><span class="off">{OFF}% off</span></div>'
+            f'<small><b>{money(PRICE * .9)}</b> por transferencia · 3 cuotas sin interés de <b>{money(PRICE / 3)}</b></small></div>'
             f'<div class="btns"><a class="btn" href="#comprar">Elegí tu color</a><a class="btn ghost" href="web-producto.html">Conocé el Brisa</a></div></div>'
             f'<div class="fx" aria-label="El Brisa en uso">{ims}{badge("nuevo<br>nuevito")}</div></section>\n')
     buy = f'<section id="comprar" data-rise>{buybox()}</section>\n'
@@ -162,7 +170,7 @@ def home():
             '<ul><li>Llevando 2, el segundo con 15% off</li><li>Tarjetita escrita a mano, gratis</li><li>Cambio de color sin vueltas</li></ul>'
             '<a class="btn" href="#comprar" style="align-self:flex-start">Regalar un Brisa</a></div></section>\n')
     revs = ''.join(f'<article style="--bg:{bg};--fg:{fg}"><div>★★★★★</div><p>{esc(t)}</p><small>{w} · {c}</small></article>' for t, w, c, bg, fg in REVS)
-    revs = (f'<section class="revs"><div class="sh" data-rise><h2>lo que dicen<br>en casa</h2><p>Cuatro personas que ya tienen su Brisa.</p></div>'
+    revs = (f'<section class="revs" id="resenas"><div class="sh" data-rise><h2>lo que dicen<br>en casa</h2><p><b>★★★★★ {RATING} de 5</b> en {NREV} reseñas. Acá van algunas.</p></div>'
             f'<div class="g" data-rise>{revs}</div><span class="mono ex">Reseñas de ejemplo para la tienda de muestra</span></section>\n')
     ben = ''.join(f'<div><b>{a}</b>{b}</div>' for a, b in [('envío gratis', f'Desde {money(FREE)} a todo el país.'), ('3 cuotas', 'Sin interés con todas las tarjetas.'),
                                                            ('10% off', 'Pagando por transferencia.'), ('cambios', 'Gratis por 30 días.')])

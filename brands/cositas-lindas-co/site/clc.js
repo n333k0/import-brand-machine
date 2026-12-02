@@ -31,6 +31,30 @@
   var bg = $('.burger'), mn = $('.mnav');
   if (bg && mn) { bg.addEventListener('click', function () { var on = mn.classList.toggle('on'); bg.setAttribute('aria-expanded', on); }); $$('a', mn).forEach(function (a) { a.addEventListener('click', function () { mn.classList.remove('on'); }); }); }
 
+  // floating buy pill: shows once the hero/buy box are out of view; jumps to the buy box on this page
+  var fb = $('.fbuy'), bx = $('.buy');
+  if (fb) {
+    if (bx) fb.setAttribute('href', '#comprar-ya');
+    var bxIn = false, upd = function () { fb.classList.toggle('on', scrollY > innerHeight * .8 && !bxIn); };
+    if (bx && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { bxIn = es[0].isIntersecting; upd(); }, { threshold: .15 }).observe(bx);
+    addEventListener('scroll', upd, { passive: true }); upd();
+    fb.addEventListener('click', function (e) { if (bx) { e.preventDefault(); bx.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } });
+  }
+
+  // social proof: a small note about a recent purchase now and then (demo data, like the reviews)
+  var T = [['Sofi', 'Rosario', 'manteca'], ['Juan', 'Palermo, CABA', 'pileta'], ['Meli', 'Córdoba', 'chicle'], ['Tomi', 'La Plata', 'menta'],
+           ['Caro', 'Mendoza', 'lavanda'], ['Nico', 'Mar del Plata', 'mandarina'], ['Agus', 'Tucumán', 'nube']];
+  if (D.colors && $('.buy') && !reduce) {
+    var to = document.createElement('div'); to.className = 'toast'; to.setAttribute('aria-live', 'polite'); document.body.appendChild(to);
+    var tk = 0, showT = function () {
+      var t = T[tk++ % T.length], col = D.colors.find(function (c) { return c.id === t[2]; }) || D.colors[0];
+      to.innerHTML = '<i style="--c:' + col.sw + '"></i><div><b>' + t[0] + '</b> de ' + t[1] + ' se llevó un Brisa ' + t[2] + '<small>hace ' + (4 + tk * 7 % 40) + ' minutos</small></div>';
+      if (fb && fb.classList.contains('on') && innerWidth > 900) to.style.bottom = '20px';
+      to.classList.add('on'); setTimeout(function () { to.classList.remove('on'); }, 5200);
+    };
+    setTimeout(function () { showT(); setInterval(showT, 24000); }, 9000);
+  }
+
   // hero: real clips of the fan cross-fade
   var seq = $$('.hero .fx video');
   if (seq.length > 1 && !reduce) {
