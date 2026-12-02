@@ -496,3 +496,6 @@ body.withann .hd{top:46px}body.withann .hero{height:calc(100svh - 34px);min-heig
 }
 /* full-photo heroes with a single video: the sky clips carry a 2px black line at the top; push it outside the frame */
 .hero.bleed video.media:not(.seq){top:-1%;height:102%}
+/* pages with the announcement bar: once the bar has scrolled away, the menu rises to its normal place */
+.hd{transition:top .35s cubic-bezier(.22,1,.36,1)}
+body.full.past .hd,body.withann.past .hd{top:16px}

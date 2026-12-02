@@ -62,6 +62,13 @@
     if (!reduce) t = setTimeout(function () { go(1); }, 5200);
   })();
 
+  // announcement bar gone: the menu moves up to its normal place
+  (function () {
+    var ann = $('.ann'); if (!ann) return;
+    var on = function () { document.body.classList.toggle('past', scrollY > ann.offsetHeight + 4); };
+    on(); addEventListener('scroll', on, { passive: true });
+  })();
+
   // slider hero
   var slides = $$('.hero.slider .slide');
   if (slides.length) {
