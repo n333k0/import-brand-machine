@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '72'  # bump when site/clc.css or site/clc.js change
+V = '74'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -200,6 +200,14 @@ def home():
             f'<div class="g" data-rise>{det}</div></section>\n')
     specs = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in SPECS)
     specs = f'<section class="specs"><div class="sh" data-rise><h2>chiquito<br>y poderoso</h2><p>Todo lo que tiene el Brisa, en seis números.</p></div><div class="g" data-rise>{specs}</div></section>\n'
+    # the long story (owner, 2026-12-02): the box shot and the keys detail clip, big, the things he likes most
+    unbox = ('<section class="unbox" id="caja"><div class="tx" data-rise><span class="mono">Lo que viene</span><h2>abrí<br>la caja</h2>'
+             '<p>El Brisa, su cable USB-C y el manual, en una caja blanca que ya parece regalo. Si es para alguien, sumamos la tarjetita escrita a mano.</p>'
+             '<a class="btn" href="web-producto.html#comprar">Comprar el Brisa</a></div>'
+             '<figure class="ph" data-rise><img src="media/fotos/caja.jpg" alt="El Brisa blanco junto a su caja, el cable USB-C y el manual" loading="lazy">'
+             '<figcaption>todo lo que viene</figcaption></figure>'
+             '<figure class="ph" data-rise><video src="media/clips/keys.mp4" poster="media/clips/keys.jpg" muted loop playsinline preload="none" data-auto></video>'
+             '<figcaption>clic, clic, aire</figcaption></figure></section>\n')
     gift = ('<section class="gift" id="regalo" data-rise><div class="ph"><img src="media/fotos/te.jpg" alt="Una señora con anteojos de sol sirve té en una cafetería pastel, con el Brisa en la mesa" loading="lazy"></div>'
             '<div class="tx"><span class="mono">Para regalar</span><h2>un regalo<br>que da aire</h2><p>Viene en su caja con el cable USB-C. Si es para regalar, le sumamos una tarjetita escrita a mano con lo que quieras decir.</p>'
             '<ul><li>Llevando 2, el segundo con 15% off</li><li>Tarjetita escrita a mano, gratis</li><li>Cambio de color sin vueltas</li></ul>'
@@ -220,7 +228,7 @@ def home():
            f'<a class="btn" href="web-producto.html#comprar">Elegí tu color</a></div>{parade}</section>\n')
     PARTS.update(words=words, dets=dets, specs=specs, revs=revs)
     body = (head('Cositas Lindas Co. · El Brisa, ventilador retro sin cable', 'Cositas Lindas Co.: objetos lindos para la casa. Primera tanda: el Brisa, ventilador retro sin cable en beige y verde.')
-            + preloader() + ann() + header() + '<main>\n' + hero + dets + specs + cols + words + mani + gift + revs + ben + faq + club + end + more(PRODUCTS[0]) + '</main>\n' + foot(PRODUCTS[0]) + tail(PRODUCTS[0]))
+            + preloader() + ann() + header() + '<main>\n' + hero + dets + specs + unbox + cols + words + mani + gift + revs + ben + faq + club + end + more(PRODUCTS[0]) + '</main>\n' + foot(PRODUCTS[0]) + tail(PRODUCTS[0]))
     return body
 
 

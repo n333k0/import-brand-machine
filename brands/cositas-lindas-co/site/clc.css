@@ -839,3 +839,23 @@ main > section.gift{padding-top:var(--g)}
 @media (max-width:900px){.hs .full.card .pn{background:#C9B3E2}}
 @media (max-width:900px){.hs .full .pn{justify-content:center}}
 @media (max-width:900px){.hs .pn,.hs .full .pn,.hs .full.wall .pn,.hs .full.card .pn{justify-content:center}}
+/* landing: "abrí la caja" (owner, 2026-12-02): text card + the box shot + the keys clip, three equal squares */
+main > section.unbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:var(--g)}
+.unbox .tx{background:#C9B3E2;color:var(--tinta);border-radius:var(--r);padding:clamp(26px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:16px;aspect-ratio:1}
+.unbox h2{font-size:clamp(3rem,5.4vw,6rem);text-wrap:balance}
+.unbox p{margin:0;font-size:1.1rem;line-height:1.4;max-width:34ch;text-wrap:balance}
+.unbox .btn{align-self:flex-start;background:var(--tinta);color:var(--crema)}.unbox .btn:hover{background:var(--crema);color:var(--tinta)}
+.unbox .ph{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:#E9E9EB}
+.unbox .ph img,.unbox .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.unbox figcaption{position:absolute;left:14px;bottom:14px;background:var(--crema);color:var(--tinta);border-radius:99px;padding:.55em 1em;font:700 .95rem/1 var(--f)}
+@media (max-width:900px){
+  main > section.unbox{grid-template-columns:1fr 1fr;padding:var(--g)}
+  .unbox .tx{grid-column:1/-1;aspect-ratio:auto;align-items:center;text-align:center;padding:36px 22px}
+  .unbox .btn{align-self:center}
+  .unbox figcaption{left:8px;bottom:8px;font-size:.8rem}
+}
+/* home (owner, 2026-12-02): the four benefits in black, as a row between the purple word strip and the manifesto */
+.ben .g div,.ben .g div:nth-child(n){background:var(--tinta);color:var(--crema)}
+.ben .g b{color:var(--mostaza)}
+main > section.ben{padding:var(--g) !important}
+.ben .g b{color:inherit}

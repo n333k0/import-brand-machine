@@ -159,7 +159,7 @@ def home():
     end = ('<section class="end"><div class="et"><h2 data-rise>llevate una<br>cosita linda</h2><p data-rise>El calor llega igual. Que te encuentre con una cosita linda cerca.</p>'
            '<a class="btn" href="#tienda">Ver las cositas</a></div><div class="endv ph4"><img src="media/fotos/peluqueria.jpg" alt="Una señora lee bajo el secador de pelo, con un ventilador en un carrito al lado" loading="lazy"></div></section>\n')
     page = (head('Cositas Lindas Co. · Aire lindo a precio de bazar', 'Cositas Lindas Co.: ventiladores sin cable y cositas lindas para la casa, desde $9.900. Primera tanda: cinco cositas.', 'og/home.jpg?v=1', 'Cositas Lindas Co.: aire lindo a precio de bazar, desde $9.900')
-            + preloader() + ann() + header() + '<main>\n' + hero() + shop() + (fav() if SHOW_FAVS else '') + (combos() if SHOW_COMBOS else '') + words + mani + gift + revs + ben + faq + club + end + '</main>\n' + foot() + tail())
+            + preloader() + ann() + header() + '<main>\n' + hero() + shop() + (fav() if SHOW_FAVS else '') + (combos() if SHOW_COMBOS else '') + revs + words + ben + mani + gift + faq + club + end + '</main>\n' + foot() + tail())
     if not SHOW_COMBOS:  # the combos block is hidden: its buttons go to the shop
         page = (page.replace('<a class="btn" href="#combo">Ver los combos</a><a class="btn ghost" href="#tienda">Armar el mío</a>', '<a class="btn" href="#tienda">Armar el mío</a>')
                 .replace('<a class="btn ghost" href="#combo">Armá tu combo</a>', '').replace('href="#combo" style="align-self:flex-start">Ver los combos', 'href="#tienda" style="align-self:flex-start">Ver las cositas'))
