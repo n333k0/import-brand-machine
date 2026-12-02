@@ -165,6 +165,9 @@ FAQ = [('¿Cuánto dura la batería?', 'Tiene 4000 mAh. Rinde más en la velocid
        ('¿Y si no me gusta el color?', 'Lo cambiás gratis dentro de los 30 días, sin vueltas. Escribinos por WhatsApp.')]
 
 
+PARTS = {}  # blocks of the Brisa landing reused on its buy page (owner, 2026-12-02)
+
+
 def home():
     ims = ''.join(f'<video class="seq{" on" if k == 0 else ""}" src="media/clips/{c}.mp4" poster="media/clips/{c}.jpg" muted loop playsinline'
                   f'{" autoplay" if k == 0 else ""} preload="{"auto" if k == 0 else "none"}"></video>' for k, c in enumerate(['tilt', 'sleep']))
@@ -211,18 +214,22 @@ def home():
     parade = '<div class="endv ph4"><img src="media/fotos/peluqueria.jpg" alt="Una señora lee bajo el secador de pelo, con el Brisa en un carrito al lado" loading="lazy"></div>'
     end = (f'<section class="end"><div class="et"><h2 data-rise>llevate<br>uno lindo</h2><p data-rise>El calor llega igual. Que te encuentre con un Brisa en el escritorio.</p>'
            f'<a class="btn" href="#comprar">Elegí tu color</a></div>{parade}</section>\n')
+    PARTS.update(words=words, dets=dets, specs=specs, revs=revs)
     body = (head('Cositas Lindas Co. · El Brisa, ventilador retro sin cable', 'Cositas Lindas Co.: objetos lindos para la casa. Primera tanda: el Brisa, ventilador retro sin cable en beige y verde.')
-            + preloader() + ann() + header() + '<main>\n' + hero + buy + cols + words + mani + dets + specs + gift + revs + ben + faq + club + end + '</main>\n' + foot(PRODUCTS[0]) + tail(PRODUCTS[0]))
+            + preloader() + ann() + header() + '<main>\n' + hero + buy + cols + words + mani + dets + specs + gift + revs + ben + faq + club + end + more(PRODUCTS[0]) + '</main>\n' + foot(PRODUCTS[0]) + tail(PRODUCTS[0]))
     return body
 
 
 def product():
+    if not PARTS:
+        home()
     specs = ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in [('Modelo', 'Brisa (F17)'), ('Velocidades', '4, con teclas mecánicas'), ('Oscilación', 'Automática, de lado a lado'),
                     ('Inclinación', 'Cabezal regulable a mano'), ('Timer', '1, 2, 3 o 4 horas'), ('Batería', '4000 mAh, recargable'), ('Carga', 'USB-C (cable incluido)'),
                     ('En la caja', 'Ventilador, cable USB-C y manual'), ('Garantía', '6 meses')])
     soon = ''.join(f'<div style="--bg:{bg};--fg:{fg}"><span class="mono">Cosita Nº {n} · pronto</span><b>{t}</b></div>' for n, t, bg, fg in
                    [(2, 'una taza que da ganas', 'var(--chicle)', 'var(--tinta)'), (3, 'una lámpara para prender de día', 'var(--pileta)', 'var(--tinta)'), (4, 'un reloj que no apura', 'var(--uva)', 'var(--crema)')])
     main = (f'<section class="pg"><div class="crumbs mono"><a href="web-v001.html">Inicio</a> / El Brisa</div><div id="comprar">{buybox("h1")}</div></section>\n'
+            + PARTS['dets'] + PARTS['specs'] + PARTS['words'] + PARTS['revs'] +
             f'<section class="fsec"><div class="faq ficha"><div><span class="mono kk">Ficha</span><h2>todo sobre<br>el brisa</h2></div>'
             f'<div><table class="tabl">{specs}</table><form class="ship" style="margin-top:28px"><input inputmode="numeric" maxlength="4" placeholder="Tu código postal" aria-label="Código postal"><button class="btn light" type="submit">Calcular envío</button></form>'
             f'<p class="shipr" aria-live="polite"></p></div></div></section>\n'
