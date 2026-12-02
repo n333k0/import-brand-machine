@@ -431,3 +431,7 @@ html.noanim .rise{opacity:1;transform:none}
 }
 /* buy pill: thin subtle grey stroke so it still reads over the black footer */
 .fbuy{box-shadow:inset 0 0 0 1px rgba(255,246,230,.2),0 8px 24px rgba(20,17,20,.22)}
+/* desktop: while the buy pill is hidden (price still on screen) the purchase notes sit at the pill's height,
+   and glide up above it once the pill appears */
+.toast{transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s,bottom .45s cubic-bezier(.22,1,.36,1)}
+@media (min-width:901px){body.fb-off .toast{bottom:24px !important}}

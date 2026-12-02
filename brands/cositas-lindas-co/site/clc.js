@@ -35,8 +35,16 @@
   var fb = $('.fbuy'), bx = $('.buy');
   if (fb) {
     if (bx) fb.setAttribute('href', '#comprar-ya');
-    // always there, so 'Comprar' is one tap away on every screen (not on the cart page, where you are already buying)
-    if (!$('.cartp')) fb.classList.add('on');
+    // phones: always there, so 'Comprar' is one tap away (not on the cart page, where you are already buying).
+    // desktop: only once the price has left the screen; until then the purchase notes sit at the pill's height
+    if (!$('.cartp')) {
+      var pr = $('.hero .hp') || $('.buy .price');
+      var fbSync = function () {
+        var on = innerWidth <= 900 || !pr || pr.getBoundingClientRect().bottom < 90;
+        fb.classList.toggle('on', on); document.body.classList.toggle('fb-off', !on);
+      };
+      fbSync(); addEventListener('scroll', fbSync, { passive: true }); addEventListener('resize', fbSync);
+    }
     // it lands where you buy: on phones the price sits just under the header pill, so price, colours and
     // 'Agregar al carrito' are all on screen; on wide screens the whole buy box (photos + info) under the pill
     fb.addEventListener('click', function (e) {
@@ -57,7 +65,6 @@
     var tk = 0, showT = function () {
       var t = T[tk++ % T.length], col = D.colors.find(function (c) { return c.id === t[2]; }) || D.colors[0];
       to.innerHTML = '<i style="background-image:url(media/caras/' + t[3] + '.jpg);--c:' + col.sw + ';--k:' + col.sw + '"></i><div><b>' + t[0] + '</b> de ' + t[1] + ' se llevó un Brisa ' + t[2] + '<small>hace ' + (4 + tk * 7 % 40) + ' minutos</small></div>';
-      if (fb && fb.classList.contains('on') && innerWidth > 900) to.style.bottom = '20px';
       to.classList.add('on'); setTimeout(function () { to.classList.remove('on'); }, 5200);
     };
     setTimeout(function () { showT(); setInterval(showT, 24000); }, 9000);

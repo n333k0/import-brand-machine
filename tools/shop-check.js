@@ -60,23 +60,33 @@
   if (n0) { var rg = document.createRange(); rg.selectNodeContents(n0); var g = rg.getBoundingClientRect(), o = R(n0); if (Math.abs((g.top + g.bottom) / 2 - (o.top + o.bottom) / 2) > 1.5) I.push('cart count is not centred in its circle'); }
   if (hd) { var lg = $('.lg, .logo', hd); if (lg && cart && R(lg).right > R(cart).left - 6) I.push('logo runs into the cart button'); }
 
-  // 4. floating buy pill: always there (not on the cart page), inside the screen, not on top of WhatsApp, nothing spilling out
+  // 4. floating buy pill: inside the screen, not on top of WhatsApp, nothing spilling out.
+  //    Phones: always there (not on the cart page). Desktop (>900): hidden while the price is on screen, shown once
+  //    you scroll past it (owner, 2026-12-02). The light 1px stroke is wanted (owner, 2026-12-02).
   var fbuy = $('.fbuy'), wa = $('.wa');
   if (fbuy) {
     var onCart = !!$('.cartp');
-    if (!onCart && !fbuy.classList.contains('on')) I.push('buy pill is not showing (it should always be visible)');
+    var pr = $('.hero .hp') || $('.buy .price');
+    var prShown = pr && R(pr).bottom > 90 && R(pr).top < innerHeight;
+    if (!onCart && phone && !fbuy.classList.contains('on')) I.push('buy pill is not showing on the phone (it should always be visible)');
+    if (!onCart && !phone && pr) {
+      if (prShown && fbuy.classList.contains('on')) I.push('desktop buy pill shows while the price is still on screen');
+      if (R(pr).bottom < 90 && !fbuy.classList.contains('on')) I.push('desktop buy pill is hidden although you scrolled past the price');
+    }
+    var forced = !onCart && !fbuy.classList.contains('on');
+    if (forced) { fbuy.style.transition = 'none'; fbuy.classList.add('on'); }
     var f = R(fbuy);
     if (fbuy.classList.contains('on')) {
       if (f.left < 0 || f.right > innerWidth || f.bottom > innerHeight) I.push('buy pill leaves the screen');
       if (wa) { var w = R(wa); if (f.right > w.left - 4 && f.bottom > w.top) I.push('buy pill touches the WhatsApp button'); }
       if (fbuy.scrollWidth > fbuy.clientWidth + 1) I.push('buy pill content does not fit (hide the extra chip at this width)');
-      if (/0 0 0 [1-9]/.test(getComputedStyle(fbuy).boxShadow)) I.push('buy pill has a light ring; it should be plain dark');
       // desktop: centred at the bottom, with the instalments and the transfer price inside
       if (innerWidth >= 1100) {
         if (Math.abs((f.left + f.right) / 2 - innerWidth / 2) > 4) I.push('buy pill is not centred at the bottom on desktop');
         if (!/cuotas/i.test(fbuy.textContent) || !/transferencia/i.test(fbuy.textContent)) I.push('buy pill on desktop should also show the instalments and the transfer price');
       }
     }
+    if (forced) { fbuy.classList.remove('on'); fbuy.style.transition = ''; }
   }
 
   // 5. Brand Machine tab: dark, on the vertical middle of the left edge, normal size
