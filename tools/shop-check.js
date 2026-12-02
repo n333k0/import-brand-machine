@@ -71,6 +71,11 @@
       if (wa) { var w = R(wa); if (f.right > w.left - 4 && f.bottom > w.top) I.push('buy pill touches the WhatsApp button'); }
       if (fbuy.scrollWidth > fbuy.clientWidth + 1) I.push('buy pill content does not fit (hide the extra chip at this width)');
       if (/0 0 0 [1-9]/.test(getComputedStyle(fbuy).boxShadow)) I.push('buy pill has a light ring; it should be plain dark');
+      // desktop: centred at the bottom, with the instalments and the transfer price inside
+      if (innerWidth >= 1100) {
+        if (Math.abs((f.left + f.right) / 2 - innerWidth / 2) > 4) I.push('buy pill is not centred at the bottom on desktop');
+        if (!/cuotas/i.test(fbuy.textContent) || !/transferencia/i.test(fbuy.textContent)) I.push('buy pill on desktop should also show the instalments and the transfer price');
+      }
     }
   }
 

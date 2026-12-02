@@ -161,8 +161,8 @@ main > section.hero{padding-bottom:var(--g)}
 .cg .cta .btn{align-self:flex-start}
 
 /* big words sliding sideways while you scroll */
-.words{padding:clamp(20px,3.2vh,48px) 0 !important;overflow:hidden;background:var(--uva);color:var(--mostaza)}
-.words .row{display:flex;white-space:nowrap;font:800 clamp(3.6rem,10.5vw,10.5rem)/.9 var(--f);letter-spacing:-.055em;text-transform:lowercase;will-change:transform}
+.words{padding:clamp(28px,4.8vh,60px) 0 !important;overflow:hidden;background:var(--uva);color:var(--mostaza)}
+.words .row{display:flex;white-space:nowrap;font:800 clamp(3.6rem,10.5vw,10.5rem)/.93 var(--f);letter-spacing:-.055em;text-transform:lowercase;will-change:transform}
 .words .row span{padding-right:.35em}.words .row span.br{text-transform:none}
 .words .row:nth-child(2){color:var(--chicle)}.words .row .ic{color:var(--pileta)}.words .row:nth-child(2) .ic{color:var(--crema)}
 .words .row .ic{display:inline-block;width:.5em;height:.5em;vertical-align:-.02em;margin-right:.35em}
@@ -343,4 +343,34 @@ html.noanim .rise{opacity:1;transform:none}
 /* manifesto ends with a small signature: spinning flower + logo, well apart from the text */
 .mani .sig{font-size:1.15rem;gap:10px;margin-top:clamp(40px,7vh,80px)}
 .mani .sig .flor{width:1.15em;height:1.15em;animation:spin 9s linear infinite}
+@media (prefers-reduced-motion:reduce){.mani .sig .flor{animation:none}}
+
+/* payment options as boxes: 3 cuotas in green, transfer in blue, the amount big */
+.pays{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:.9em 0 1.4em;max-width:460px}
+.pays > div{border-radius:18px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.pays .q{background:var(--pasto);color:var(--crema)}.pays .t{background:var(--pileta);color:var(--tinta)}
+.pays span{display:block;font:700 .98rem/1.1 var(--f);letter-spacing:-.01em}
+.pays b{font:800 clamp(1.6rem,2.2vw,2rem)/1 var(--f);letter-spacing:-.04em;margin-top:6px}
+.pays small{font:500 .7rem/1.2 var(--m);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.hero .pays{margin:.2em 0 0;width:100%}
+@media (max-width:900px){.hero .pays{margin:.2em auto 0}.hero .pays,.buy .pays{max-width:none}.pays > div{text-align:center;justify-items:center}}
+
+/* desktop: the buy pill sits centred at the bottom and also shows the instalments and the transfer price */
+.fbuy .fpay{display:none}
+@media (min-width:1100px){
+  .fbuy{right:0;left:0;margin:0 auto;width:max-content;bottom:24px}
+  .fbuy .fpay{display:flex;gap:8px;align-items:center}
+  .fbuy .fpay > span{font:500 .9rem/1 var(--f);padding:.62em .9em;border-radius:99px;white-space:nowrap}
+  .fbuy .fpay .q{background:var(--pasto);color:var(--crema)}.fbuy .fpay .t{background:var(--pileta);color:var(--tinta)}
+  .fbuy .fpay b{font-weight:800}
+}
+@media (min-width:1100px){
+  .fbuy{bottom:20px} /* same middle line as the WhatsApp button */
+  .toast{bottom:100px !important} /* purchase notes sit above the centred pill, never under it */
+}
+
+/* manifesto signature, round 2: a bit bigger, and the spinning flower slides through the brand colours */
+.mani .sig{font-size:1.5rem;gap:12px}
+.mani .sig .flor{width:1.2em;height:1.2em;animation:spin 9s linear infinite,sigc 10s ease-in-out infinite}
+@keyframes sigc{0%,100%{color:var(--chicle)}20%{color:var(--mostaza)}40%{color:var(--pileta)}60%{color:var(--pasto)}80%{color:var(--mandarina)}}
 @media (prefers-reduced-motion:reduce){.mani .sig .flor{animation:none}}

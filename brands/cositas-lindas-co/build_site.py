@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '27'  # bump when site/clc.css or site/clc.js change
+V = '32'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -72,7 +72,9 @@ def foot():
             f'<div><h4>Ayuda</h4><a href="web-v001.html#ayuda">Preguntas</a><a href="web-v001.html#ayuda">Envíos y cambios</a><a href="https://wa.me/?text=Hola%20Cositas%20Lindas" target="_blank" rel="noopener">WhatsApp</a></div>'
             f'<div><h4>La marca</h4><a href="manual-v001.html">Manual de marca</a><a href="web-v001.html#club">Club Cosita</a><a href="web-v001.html#manifiesto">Manifiesto</a></div></footer>\n'
             f'<a class="fbuy" href="web-producto.html#comprar" aria-label="Comprar el Brisa"><img src="media/fotos/caja.jpg" alt="">'
-            f'<span class="fp"><b>{money(PRICE)}</b><s>{money(WAS)}</s><i class="fo">{OFF}% off</i></span><span class="fc">Comprar</span></a>'
+            f'<span class="fp"><b>{money(PRICE)}</b><s>{money(WAS)}</s><i class="fo">{OFF}% off</i></span>'
+            f'<span class="fpay"><span class="q"><b>3 cuotas sin interés</b> de {money(PRICE / 3)}</span><span class="t"><b>{money(PRICE * .9)}</b> por transferencia</span></span>'
+            f'<span class="fc">Comprar</span></a>'
             '<a class="wa" href="https://wa.me/?text=Hola%20Cositas%20Lindas%2C%20quiero%20consultar%20por%20el%20Brisa" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">'
             '<svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>\n')
 
@@ -98,6 +100,12 @@ def badge(text, color='var(--uva)'):
     return f'<div class="badge">{flor("", color)}<b>{text}</b></div>'
 
 
+def pays():
+    """payment options as two boxes that catch the eye: instalments in green, transfer discount in blue"""
+    return (f'<div class="pays"><div class="q"><span>3 cuotas<br>sin interés</span><b>{money(PRICE / 3)}</b><small>por mes</small></div>'
+            f'<div class="t"><span>10% off por<br>transferencia</span><b>{money(PRICE * .9)}</b><small>en un pago</small></div></div>')
+
+
 def buybox(h='h2', intro=True):
     th = [('caja', 'media/fotos/caja.jpg', 'media/fotos/caja.jpg'), ('foto', 'media/fotos/blanco.jpg', 'media/fotos/blanco.jpg'), ('press', 'media/clips/press.jpg', 'media/clips/press.mp4'),
           ('tilt', 'media/clips/tilt.jpg', 'media/clips/tilt.mp4'), ('sleep', 'media/clips/sleep.jpg', 'media/clips/sleep.mp4')]
@@ -109,7 +117,7 @@ def buybox(h='h2', intro=True):
             f'<a class="stars" href="web-v001.html#resenas">★★★★★ <small>{RATING} · {NREV} reseñas</small></a>'
             + ('<p style="font-size:1.12rem;max-width:40ch">El ventilador retro sin cable. Se carga como el celu y se siente como los 80: oscila solo y tiene teclas de máquina de escribir. Ponelo donde quieras: no busca enchufe.</p>' if intro else '') +
             f'<div class="price"><b>{money(PRICE)}</b><s>{money(WAS)}</s><span class="off">{OFF}% off</span></div>'
-            f'<div class="pays"><span><i>%</i><b>{money(PRICE * .9)}</b>&nbsp;pagando por transferencia</span><span><i>3</i>3 cuotas sin interés de&nbsp;<b>{money(PRICE / 3)}</b></span></div>'
+            + pays() +
             f'<div class="sw">{sw}</div><p class="cname">Color: <b>Chicle</b></p><p class="pnote">En las fotos, el Brisa nube. Las fotos de cada color llegan con la primera tanda.</p>'
             f'<div class="stock"><span>Quedan pocos de la primera tanda</span><div class="bar"><i style="--w:28%"></i></div></div>'
             f'<div class="addrow"><div class="qty"><button type="button" data-d="-1" aria-label="Uno menos">−</button><span>1</span><button type="button" data-d="1" aria-label="Uno más">+</button></div>'
@@ -148,7 +156,7 @@ def home():
             f'<p class="sb">El ventilador retro sin cable: se carga por <span class="nw">USB-C</span> y se siente como los 80.</p>'
             f'<a class="hr" href="#resenas"><span>★★★★★</span> <b>{RATING}</b> · {NREV} reseñas<i class="wl"> · </i><em class="wt"><b>+600</b> en la lista de espera</em></a>'
             f'<div class="hp"><div class="row"><b>{money(PRICE)}</b><s>{money(WAS)}</s><span class="off">{OFF}% off</span></div>'
-            f'<small><b>{money(PRICE * .9)}</b> por transferencia · 3 cuotas sin interés de <b>{money(PRICE / 3)}</b></small></div>'
+            + '</div>' + pays() +
             f'<div class="btns"><a class="btn" href="#comprar">Elegí tu color</a><a class="btn ghost" href="web-producto.html">Conocé el Brisa</a></div></div>'
             f'<div class="fx" aria-label="El Brisa en uso">{ims}{badge("nuevo<br>nuevito")}</div></section>\n')
     buy = f'<section id="comprar" data-rise>{buybox()}</section>\n'
