@@ -546,3 +546,29 @@ body.full.past .hd,body.withann.past .hd{top:16px}
 @media (max-width:760px){.shop .prod .row,.rel .prod .row{flex-direction:column;align-items:flex-start;gap:2px}}
 /* section headers on phones: title, then its sentence under it (side by side they squeezed each other) */
 @media (max-width:760px){.shop .hdr,.rel .hdr{flex-direction:column;align-items:flex-start;text-align:left;gap:10px}.shop .hdr p,.rel .hdr p{text-align:left;max-width:none}}
+
+/* owner 2026-12-02 (v19 phone review), applied to every version */
+@media (max-width:760px){
+  /* call-to-action buttons: wide, as wide as the paragraphs (full width with margin), centred, same breathing everywhere */
+  .hero .btn,.end .btn,.best .hdr .btn,.spot .btn,.each .btn,.cols .btn,.mani .btn,.fam form button,.fam form input{
+    display:block;width:100%;max-width:460px;margin-left:auto;margin-right:auto;text-align:center;box-sizing:border-box}
+  .hero .foot .btn,.hero .box .btn,.hero .panel .btn,.ps .btn{width:calc(100vw - 12vw);max-width:460px}
+  .hd .btn{width:auto;display:inline-block}
+  /* product landings: centred like the rest */
+  .spot .tx{text-align:center;align-items:center}
+  .spot .tx ul{display:inline-block;text-align:left;margin-left:auto;margin-right:auto}
+  .spot .tx .sw{justify-content:center}
+  /* best sellers: "Agregar al carrito" breathes like the other buttons, in the section's colour instead of black */
+  .best .buy{padding:1.15em;margin:14px 6px 0;background:var(--bg);color:var(--fg)}
+  /* #INUfam newsletter: less empty space, a wide button in another colour */
+  .fam{padding:9vh 6vw 8vh}
+  .fam form{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:5vh}
+  .fam form button{background:#4A1332 !important;color:#FBEAD0 !important;padding:1.1em}
+  /* cream blocks one after another (shop, gallery, reviews, colours, faq): less air between them */
+  .revs{padding:9vh 0 7vh}.cols{padding-top:8vh;padding-bottom:0}.gal{padding-top:8vh;padding-bottom:6vh}.faq{padding-top:9vh;padding-bottom:8vh}
+  /* closings: no draft line under the dog; v19's big closing title bigger, dog standing on the black footer */
+  .end footer{display:none}
+  .end.big h2{font-size:17vw}
+  .end.big .dog{margin-bottom:0}
+}
+@media (max-width:760px){.end.side.big h2,.end.big h2{font-size:19vw;line-height:.92}}
