@@ -209,6 +209,8 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
   Text cards over photos use a pair already in the site (light lilac #C9B3E2 + black), not a new loud mix. Combos: soft
   tints (lilac, sky, peach) with photos of the three cositas.
 - Spacing between a block and a full-width band (purple word strip, dark manifesto) = the side margin (--g), measured.
+- The benefits row (envío gratis, 3 cuotas, 10% off, cambios; black tiles) ALWAYS sits right under the reviews ("lo que dicen
+  en casa"), on every page that has both, one side margin below the review cards (owner, 2026-12-02).
 - Product with a landing AND a buy page: the landing tells the story (hero, details, "chiquito y poderoso", colours,
   manifesto, lifestyle photos, reviews, FAQ, closing, más cositas) and has NO buy box: every buy button goes to the buy
   page. The buy page is for buying: buy box, details, specs, reviews, ficha, más cositas; no word strip, no "lo que viene".

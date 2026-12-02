@@ -867,3 +867,5 @@ main > section.ben{padding:var(--g) !important}
 main > section.shop:has(+ .ben){padding-bottom:0}
 /* Brisa pages: the benefits right under "los detalles que enamoran", one side margin below the cards */
 main > section.det:has(+ .ben){padding-bottom:0}
+/* the benefits always sit right under the reviews, on every page that has both (owner, 2026-12-02) */
+main > section.revs:has(+ .ben){padding-bottom:0 !important}
