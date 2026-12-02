@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '6'  # bump when site/clc.css or site/clc.js change
+V = '8'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 # id, name shown, plastic colour (swatch), block colour behind it, ink on that block
@@ -27,7 +27,7 @@ def flor(cls='flor', fill='currentColor'):
     return f'<svg class="{cls}" viewBox="0 0 100 100" aria-hidden="true"><g fill="{fill}">{c}<circle cx="50" cy="50" r="28"/></g></svg>'
 
 
-LOGO = '<span class="logo-w">cositas <u>lindas</u> co.</span>'
+LOGO = '<span class="logo-w">Cositas Lindas Co.</span>'
 NAV = [('El Brisa', 'web-producto.html'), ('Colores', 'web-v001.html#colores'), ('Para regalar', 'web-v001.html#regalo'), ('Club Cosita', 'web-v001.html#club'), ('Ayuda', 'web-v001.html#ayuda')]
 CART_N = '<b data-n>0</b>'
 
@@ -74,7 +74,7 @@ def money(n):
 
 
 def preloader():
-    name = 'cositas lindas co.'
+    name = 'Cositas Lindas Co.'
     sp = ''.join('<span class="sp"></span>' if ch == ' ' else f'<span style="--i:{k}">{esc(ch)}</span>' for k, ch in enumerate(name))
     bars = ''.join(f'<i style="--i:{k};--c:{c[3]}"></i>' for k, c in enumerate(COLORS))
     return f'<div class="pre" aria-hidden="true">{flor("fl")}<div class="nm">{sp}</div><div class="bars">{bars}</div></div>\n'
@@ -137,12 +137,12 @@ def home():
             f'<div class="fx" aria-label="El Brisa en uso">{ims}{badge("nuevo<br>nuevito")}</div></section>\n')
     buy = f'<section id="comprar" data-rise>{buybox()}</section>\n'
     cards = ''.join(f'<a href="web-producto.html?c={i}" style="--bg:{sw};--fg:var(--tinta)"><span class="fl">{flor("", b)}</span>'
-                    f'<div class="nm"><b>{n.lower()}</b><span>Brisa<br>{money(PRICE)}</span></div></a>' for i, n, sw, b, fg in COLORS)
+                    f'<div class="nm"><b>{n.lower()}</b><span>Brisa <br>{money(PRICE)}</span></div></a>' for i, n, sw, b, fg in COLORS)
     cards += f'<a class="cta" href="#comprar"><b>¿cuál es el tuyo?</b><span>Siete colores, una sola tanda. Cuando se terminan, se terminan.</span><span class="btn light">Elegir</span></a>'
     cols = (f'<section class="cols" id="colores"><div class="sh" data-rise><h2>siete colores<br>para elegir</h2><p>Cada Brisa tiene nombre de cosa linda del verano. '
             f'Elegí uno para tu escritorio y otro para regalar.</p></div><div class="cg" data-rise>{cards}</div></section>\n')
     ic = flor('ic')
-    w1 = ''.join(f'<span>{ic}{t}</span>' for t in ['cositas lindas', 'viento a favor', 'siesta con timer', 'teclas de antes'] * 2)
+    w1 = ''.join(f'<span{" class=br" if t[0].isupper() else ""}>{ic}{t}</span>' for t in ['Cositas Lindas', 'viento a favor', 'siesta con timer', 'teclas de antes'] * 2)
     w2 = ''.join(f'<span>{ic}{t}</span>' for t in ['sin cable', 'siete colores', 'para regalar', 'chiquito y poderoso'] * 2)
     words = f'<section class="words" aria-hidden="true"><div class="row">{w1}</div><div class="row">{w2}</div></section>\n'
     mani = ('<section class="mani" id="manifiesto"><div class="in"><span class="mono kk" style="color:var(--mostaza)">Manifiesto</span>'

@@ -109,11 +109,11 @@ def page():
     nombre = ('<section id="nombre" style="background:var(--papel)"><div class="chap"><span class="mono">02</span><h2>el nombre</h2></div><div class="two"><div>'
               '<p class="lead">Cositas Lindas Co. dice exactamente lo que vende, en el idioma de todos los días.</p></div><div><p>"Cositas" es cariñoso y chiquito, como los objetos. "Lindas" es la vara: si no es linda, no la traemos. '
               '"Co." le da aire de marca, de compañía, de cosa con oficio, y deja que el nombre crezca más allá del ventilador.</p>'
-              '<p>Se escribe siempre en minúscula en el logo: <b>cositas lindas co.</b> En un texto corrido va como nombre propio: Cositas Lindas Co. De forma corta, entre nosotros: "Cositas".</p>'
+              '<p>Se escribe siempre así, con mayúsculas y punto: <b>Cositas Lindas Co.</b> En el logo, en los textos y en las redes. De forma corta, entre nosotros: "Cositas".</p>'
               '<p class="note">Falta confirmar disponibilidad de marca en el INPI, dominio e usuario de Instagram.</p></div></div></section>')
     lgs = ''.join(f'<div class="lg" style="--bg:{bg};--fg:{fg}">{LOGO}<span class="mono">{t}</span></div>' for bg, fg, t in
                   [('var(--crema)', 'var(--tinta)', 'Sobre crema'), ('var(--tinta)', 'var(--crema)', 'Sobre tinta'), ('var(--mostaza)', 'var(--tinta)', 'Sobre mostaza'), ('var(--chicle)', 'var(--tinta)', 'Sobre chicle')])
-    logo = (f'<section id="logo"><div class="chap"><span class="mono">03</span><h2>logo</h2></div><p class="lead">Tres palabras en minúscula, en una sola línea y sin adornos: ni subrayado, ni sombra, ni contorno. '
+    logo = (f'<section id="logo"><div class="chap"><span class="mono">03</span><h2>logo</h2></div><p class="lead">Cositas Lindas Co., con mayúsculas, en una sola línea y sin adornos: ni subrayado, ni sombra, ni contorno. '
             f'La gracia la ponen el color de fondo y la flor que la acompaña.</p><div class="two">{lgs}'
             f'<div class="lg" style="--bg:#333;--fg:var(--crema)"><img src="media/clips/keys.jpg" alt="" style="filter:brightness(.72)">{LOGO}<span class="mono" style="color:var(--crema)">Sobre foto, oscurecida pareja</span></div>'
             f'<div class="lg" style="--bg:var(--uva);--fg:var(--crema)"><div class="mono-mark" style="--fg2:var(--tinta)">{flor("", "var(--mostaza)")}<b>cl</b></div><span class="mono">El monograma: cl en la flor</span></div></div>'

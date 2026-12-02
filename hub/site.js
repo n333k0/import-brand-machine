@@ -1081,6 +1081,51 @@ window.HUB_SITE = {
    "menu": true
   },
   {
+   "id": "tema-otras-cositas",
+   "href": "secciones/otras.html#cositas",
+   "label": "Cositas Lindas Co. · objetos lindos",
+   "group": "otras",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "otras-cositas-0",
+   "href": "brands/cositas-lindas-co/web-v001.html",
+   "label": "Cositas Lindas Co. · tienda de lanzamiento",
+   "group": "otras",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "otras-cositas-1",
+   "href": "brands/cositas-lindas-co/manual-v001.html",
+   "label": "Cositas Lindas Co. · manual de marca",
+   "group": "otras",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "otras-cositas-2",
+   "href": "brands/cositas-lindas-co/web-producto.html",
+   "label": "Cositas Lindas Co. · página del Brisa",
+   "group": "otras",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "otras-cositas-3",
+   "href": "brands/cositas-lindas-co/web-carrito.html",
+   "label": "Cositas Lindas Co. · carrito",
+   "group": "otras",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
    "id": "tema-otras-asado",
    "href": "secciones/otras.html#asado",
    "label": "Asado · marca #2",

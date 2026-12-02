@@ -138,7 +138,12 @@ THEMES = [
             ('Simulador de campaña', 'tools/simulador-campana.html', 'Cuánto rinde una campaña.'),
             ('Costo por creatividad', 'tools/costo-creativo.html', 'Cuánto cuesta cada pieza.')]),
     ]),
-    ('otras', 'Otras marcas', 'Otras marcas', 'La marca #2, las próximas y el research de productos.', 'otras', [
+    ('otras', 'Otras marcas', 'Otras marcas', 'Cositas Lindas Co., la marca #2, las próximas y el research de productos.', 'otras', [
+        ('cositas', 'Cositas Lindas Co. · objetos lindos', [
+            ('Cositas Lindas Co. · tienda de lanzamiento', 'brands/cositas-lindas-co/web-v001.html', 'El Brisa, ventilador retro sin cable: tienda de un solo producto con descuentos, cuotas y carrito.'),
+            ('Cositas Lindas Co. · manual de marca', 'brands/cositas-lindas-co/manual-v001.html', 'Idea, nombre, logo, color, tipografía, gráfica, tono de voz y el primer producto.'),
+            ('Cositas Lindas Co. · página del Brisa', 'brands/cositas-lindas-co/web-producto.html', 'La ficha del producto con fotos y videos reales.'),
+            ('Cositas Lindas Co. · carrito', 'brands/cositas-lindas-co/web-carrito.html', 'Carrito de muestra: 2 unidades con 15% off, códigos y envío gratis.')]),
         ('asado', 'Asado · marca #2', [
             ('Asado · caso completo', 'brands/asado-kit/caso-asado-v001.html', 'Marca #2 desde cero.')]),
         ('proximas', 'Próximas marcas', [
