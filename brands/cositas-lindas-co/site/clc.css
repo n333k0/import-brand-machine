@@ -416,3 +416,8 @@ html.noanim .rise{opacity:1;transform:none}
 .gift .ph{aspect-ratio:4/5}.gift .ph img{object-position:50% 30%}
 .endv.ph4{aspect-ratio:4/5;max-width:520px}.endv.ph4 img{width:100%;height:100%;object-fit:cover;display:block}
 .gal .th{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* desktop: gift photo square (as tall as wide, the pink block doesn't stretch); closing photo horizontal 3:2 with face and fan in frame */
+@media (min-width:901px){
+  .gift .ph{aspect-ratio:1}.gift .ph img{object-position:50% 25%}
+  .endv.ph4{aspect-ratio:3/2;max-width:880px}.endv.ph4 img{object-position:50% 21%}
+}
