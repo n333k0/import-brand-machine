@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '76'  # bump when site/clc.css or site/clc.js change
+V = '78'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -226,9 +226,9 @@ def home():
     parade = '<div class="endv ph4"><img src="media/fotos/peluqueria.jpg" alt="Una señora lee bajo el secador de pelo, con el Brisa en un carrito al lado" loading="lazy"></div>'
     end = (f'<section class="end"><div class="et"><h2 data-rise>llevate<br>uno lindo</h2><p data-rise>El calor llega igual. Que te encuentre con un Brisa en el escritorio.</p>'
            f'<a class="btn" href="web-producto.html#comprar">Elegí tu color</a></div>{parade}</section>\n')
-    PARTS.update(words=words, dets=dets, specs=specs, revs=revs)
+    PARTS.update(words=words, dets=dets, specs=specs, revs=revs, ben=ben)
     body = (head('Cositas Lindas Co. · El Brisa, ventilador retro sin cable', 'Cositas Lindas Co.: objetos lindos para la casa. Primera tanda: el Brisa, ventilador retro sin cable en beige y verde.')
-            + preloader() + ann() + header() + '<main>\n' + hero + dets + specs + unbox + cols + words + mani + gift + revs + ben + faq + club + end + more(PRODUCTS[0]) + '</main>\n' + foot(PRODUCTS[0]) + tail(PRODUCTS[0]))
+            + preloader() + ann() + header() + '<main>\n' + hero + dets + ben + specs + unbox + cols + revs + words + mani + gift + faq + club + end + more(PRODUCTS[0]) + '</main>\n' + foot(PRODUCTS[0]) + tail(PRODUCTS[0]))
     return body
 
 
@@ -241,7 +241,7 @@ def product():
     soon = ''.join(f'<div style="--bg:{bg};--fg:{fg}"><span class="mono">Cosita Nº {n} · pronto</span><b>{t}</b></div>' for n, t, bg, fg in
                    [(2, 'una taza que da ganas', 'var(--chicle)', 'var(--tinta)'), (3, 'una lámpara para prender de día', 'var(--pileta)', 'var(--tinta)'), (4, 'un reloj que no apura', 'var(--uva)', 'var(--crema)')])
     main = (f'<section class="pg"><div class="crumbs mono"><a href="index.html">Inicio</a> / <a href="index.html#tienda">Tienda</a> / El Brisa · <a href="web-v001.html">su historia</a></div><div id="comprar">{buybox("h1")}</div></section>\n'
-            + PARTS['dets'] + PARTS['specs'] + PARTS['revs'] +
+            + PARTS['dets'] + PARTS['ben'] + PARTS['specs'] + PARTS['revs'] +
             f'<section class="fsec"><div class="faq ficha"><div><span class="mono kk">Ficha</span><h2>todo sobre<br>el brisa</h2></div>'
             f'<div><table class="tabl">{specs}</table><form class="ship" style="margin-top:28px"><input inputmode="numeric" maxlength="4" placeholder="Tu código postal" aria-label="Código postal"><button class="btn light" type="submit">Calcular envío</button></form>'
             f'<p class="shipr" aria-live="polite"></p></div></div></section>\n'

@@ -863,3 +863,7 @@ main > section.ben{padding:var(--g) !important}
    (no fill, no outline), in the colour of where it sits */
 .pays .q,.fbuy .fpay .q{background:var(--pasto);color:var(--crema);box-shadow:none}
 .pays .t,.fbuy .fpay .t{background:transparent;color:inherit;box-shadow:none;padding-left:.2em;padding-right:.2em}
+/* home (owner, 2026-12-02): the benefits sit right under the five cositas, one side margin below the cards */
+main > section.shop:has(+ .ben){padding-bottom:0}
+/* Brisa pages: the benefits right under "los detalles que enamoran", one side margin below the cards */
+main > section.det:has(+ .ben){padding-bottom:0}
