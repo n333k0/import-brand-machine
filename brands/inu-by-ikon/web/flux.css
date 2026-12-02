@@ -245,3 +245,27 @@ body.flux{background:#F4DFC0}
 @media (max-width:860px){.wa{bottom:64px}body.bm-hidden .wa{bottom:16px}}
 /* phones: the top bar gets the same subtle shadow as the menu pill of the other versions (owner 2026-12-02), so the page can keep the cream */
 @media (max-width:860px){.rail{box-shadow:0 6px 24px rgba(0,0,0,.08)}}
+
+/* colours: the leash opens in the same place, in a small window over the swatch (mouse: on hover · touch: first tap); no row-wide panel */
+.cols2 .g a{position:relative}
+.cols2 .g a.on{grid-column:auto;display:block;background:none;padding:0;border-radius:0}
+.cols2 .g a.on i{width:auto;margin:0 0 10px;aspect-ratio:1/2}
+.cols2 .g a.on span{font-weight:600;font-size:inherit}
+.cols2 .g .lp{display:block !important;position:absolute;z-index:5;left:50%;bottom:calc(100% - 8px);width:190px;max-width:none !important;margin:0 !important;
+  padding:12px;background:#FFF7E8;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.14);
+  opacity:0;transform:translate(-50%,10px) scale(.94);transition:opacity .25s ease-out,transform .35s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.cols2 .g em{display:block !important;position:absolute;z-index:6;left:50%;bottom:calc(100% - 2px);transform:translateX(-50%);white-space:nowrap;
+  font:600 .78rem/1 Poppins;font-style:normal;text-decoration:none !important;opacity:0;transition:opacity .2s ease-out;pointer-events:none}
+@media (hover:hover){.cols2 .g a:hover .lp{opacity:1;transform:translate(-50%,0) scale(1)}.cols2 .g a:hover em{opacity:1}.cols2 .g a:hover i{transform:translateY(-8px)}}
+.cols2 .g a.on .lp{opacity:1;transform:translate(-50%,0) scale(1)}.cols2 .g a.on em{opacity:1}
+.cols2 .g a:first-child .lp,.cols2 .g a:first-child em{left:0;transform:none}
+.cols2 .g a:last-child .lp,.cols2 .g a:last-child em{left:auto;right:0;transform:none}
+@media (max-width:760px){
+  .cols2 .g .lp{width:150px}
+  .cols2 .g a:nth-child(5n+1) .lp,.cols2 .g a:nth-child(5n+1) em{left:0;right:auto;transform:none}
+  .cols2 .g a:nth-child(5n) .lp,.cols2 .g a:nth-child(5n) em{left:auto;right:0;transform:none}
+}
+.cols .g a .lp,.cols2 .g a .lp,.cols .g a.on .lp,.cols2 .g a.on .lp{width:190px !important;height:auto !important;flex:none !important}
+@media (max-width:760px){.cols .g a .lp,.cols2 .g a .lp,.cols .g a.on .lp,.cols2 .g a.on .lp{width:150px !important}}
+.cols .g a .lp,.cols2 .g a .lp{padding:12px 12px 34px !important}
+.cols .g a em,.cols2 .g a em{bottom:calc(100% + 2px) !important}

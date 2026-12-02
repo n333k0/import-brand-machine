@@ -83,7 +83,7 @@ def build_one(n):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{n} · Tienda calma · {'Correas' if n == 20 else 'Videos'}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=82"><link rel="stylesheet" href="web/flux.css?v=30"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=82"><link rel="stylesheet" href="web/flux.css?v=33"></head>
 <body class="flux">
 <aside class="rail"><button class="burger" type="button" aria-label="Abrir el menú" aria-expanded="false"><i></i><i></i></button><a class="vlogo" href="#top" aria-label="INU by ikon">{LK}</a></aside>
 <a class="shopnow pill" href="web-tienda.html">Comprar</a>

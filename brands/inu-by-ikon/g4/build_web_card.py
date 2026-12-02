@@ -46,7 +46,7 @@ def build():
         best += (f'<a class="pc" href="web-producto-{slug}.html"><div class="im"><img src="{ph[0]}" alt="{esc(n)}" loading="lazy">'
                  + (f'<span class="tag">{esc(tag)}</span>' if tag else '') + f'</div><div class="nm"><b>{esc(n)}</b><span>{money(pr)}</span></div>'
                  f'<div class="st">★★★★★ <small>reseñas de ejemplo</small></div><span class="add">Agregar al carrito</span></a>')
-    posters = ''.join(f'<figure class="poster" style="--pb:{pbg(k)};--pi:{ink(pbg(k))}"><img src="{T}{k}.jpg" alt="" loading="lazy"><figcaption>{esc(t)}</figcaption></figure>'
+    posters = ''.join(f'<figure class="poster" style="--pb:{pbg(k)};--pi:{ink(pbg(k))}"><img src="{T}{k}.jpg" alt="" loading="lazy"><figcaption>{esc(t)}</figcaption><span class="plk">{LK}</span></figure>'
                       for k, t in POSTERS)
     frases = ''.join(f'<figure class="frase" style="--pb:{pbg(k)};--pi:{ink(pbg(k))}"><img src="{T}{k}.jpg" alt="" loading="lazy"><figcaption>{esc(t)}</figcaption></figure>'
                      for k, t in FRASES)
@@ -61,7 +61,7 @@ def build():
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v22 · Tienda editorial · Manos libres</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/card.css?v=3"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/card.css?v=7"></head>
 <body class="card">
 <div class="ann" aria-label="Avisos"><div><span>Envío gratis en CABA desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span><span>Envío gratis en CABA desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span></div></div>
 <header class="top"><a class="logo" href="#top" aria-label="INU by ikon">{LK}</a><nav>{nav}</nav>{CART_ICON}</header>
@@ -87,13 +87,14 @@ def build():
 <section class="faq"><h2>Preguntas frecuentes</h2><div class="l">{faq}</div></section>
 <section class="wait" style="--bg:{cobalt}"><h2>Anotate y comprá 48 horas antes</h2><p>{sentences('La lista de espera entra primero. Elige barrio con stock completo y se entera del precio final antes que nadie.')}</p>
 <form onsubmit="this.querySelector('button').textContent='¡Listo! (de ejemplo)';return false"><input type="email" placeholder="tu@email.com" aria-label="Tu email"><button type="submit">Avisame</button></form></section>
-<section class="end" style="--bg:{pbg('64-dog-circle-butter')}"><div class="tx"><h2>Reunión de consorcio.<br>Orden del día: salir.</h2><p>{sentences('Correas de soga de escalada en colores de barrio. Para pasear por Buenos Aires con las manos libres.')}</p>
+<section class="end" style="--bg:#C3A6E6"><div class="tx"><h2>Reunión de consorcio.<br>Orden del día: salir.</h2><p>{sentences('Correas de soga de escalada en colores de barrio. Para pasear por Buenos Aires con las manos libres.')}</p>
 <a class="btn dark" href="web-tienda.html#kits">Armá tu kit</a></div><div class="ph"><img src="{T}64-dog-circle-butter.jpg" alt="Perros en ronda con correas de colores" loading="lazy"></div></section>
 </main>
 {FOOT}
 {vers(22)}
 {WA}
 <script>
+(function(){{var tp=document.querySelector('.top');function pl(){{tp.classList.toggle('pill',scrollY>60);}}pl();addEventListener('scroll',pl,{{passive:true}});}})();
 (function(){{var cs=[].slice.call(document.querySelectorAll('.cols .g a'));
 cs.forEach(function(a){{a.addEventListener('click',function(e){{if(a.classList.contains('on'))return;e.preventDefault();cs.forEach(function(x){{x.classList.remove('on');}});a.classList.add('on');}});}});
 var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target);}}}});}},{{rootMargin:'0px 0px -8% 0px'}});

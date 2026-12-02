@@ -128,3 +128,48 @@ main > section.end{padding:13vh 4vw 6vh}
 /* no block taller than it needs to be on desktop (owner 2026-12-02) */
 @media (min-width:761px){.poster img{aspect-ratio:1/1}.intro .ph,.pase .ph,.end .ph{aspect-ratio:auto;height:min(78vh,44vw)}.frase img{aspect-ratio:1/1}}
 @media (max-width:760px){.hero .panel p{max-width:100%;font-size:1.02rem}.hero .pf{width:100%}}
+
+/* owner 2026-12-02 (v22 review) */
+/* menu: no bar at first (logo, links and cart in their places); on scroll they come together into a centred rounded pill */
+.top{background:transparent;box-shadow:none;left:0;right:0;margin:0 auto;width:100%;border-radius:0;
+  transition:width .6s cubic-bezier(.65,0,.35,1),transform .6s cubic-bezier(.65,0,.35,1),border-radius .6s,background-color .4s,box-shadow .4s,padding .6s}
+.top.pill{width:min(860px,92vw);transform:translateY(12px);border-radius:99px;background:var(--cream);box-shadow:0 6px 24px rgba(0,0,0,.1);padding:10px 12px 10px 26px}
+@media (max-width:760px){.top.pill{width:calc(100vw - 20px);padding:8px 10px 8px 18px}}
+/* best sellers: air between the title and the products */
+.best h2{margin-bottom:9vh}
+/* posters: the line goes straight on the photo, like the campaign, no colour band */
+.poster{position:relative;background:none}
+.poster img{aspect-ratio:1/1}
+.poster figcaption{position:absolute;left:7%;right:7%;top:7%;padding:0;color:var(--pi);font-size:clamp(1.8rem,3.4vw,3.2rem)}
+.poster .plk{position:absolute;left:7%;bottom:6%;color:var(--pi)}.poster .plk .lk{font-size:clamp(20px,2vw,30px);color:currentColor}
+/* four lines: photos less cropped */
+.frase img{aspect-ratio:4/5 !important;object-position:50% 30%}
+/* questions centred */
+.faq{text-align:center}.faq .l{margin-left:auto;margin-right:auto;text-align:left}
+/* closing: the title in the button's colour, on lilac (the photo is yellow) */
+.end .tx h2{color:var(--plum)}
+@media (max-width:760px){.poster figcaption{font-size:8.4vw}}
+
+/* colours: the leash opens in the same place, in a small window over the swatch (mouse: on hover · touch: first tap); no row-wide panel */
+.cols .g a{position:relative}
+.cols .g a.on{grid-column:auto;display:block;background:none;padding:0;border-radius:0}
+.cols .g a.on i{width:auto;margin:0 0 10px;aspect-ratio:1/2}
+.cols .g a.on span{font-weight:600;font-size:inherit}
+.cols .g .lp{display:block !important;position:absolute;z-index:5;left:50%;bottom:calc(100% - 8px);width:190px;max-width:none !important;margin:0 !important;
+  padding:12px;background:#FFF7E8;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.14);
+  opacity:0;transform:translate(-50%,10px) scale(.94);transition:opacity .25s ease-out,transform .35s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.cols .g em{display:block !important;position:absolute;z-index:6;left:50%;bottom:calc(100% - 2px);transform:translateX(-50%);white-space:nowrap;
+  font:600 .78rem/1 Poppins;font-style:normal;text-decoration:none !important;opacity:0;transition:opacity .2s ease-out;pointer-events:none}
+@media (hover:hover){.cols .g a:hover .lp{opacity:1;transform:translate(-50%,0) scale(1)}.cols .g a:hover em{opacity:1}.cols .g a:hover i{transform:translateY(-8px)}}
+.cols .g a.on .lp{opacity:1;transform:translate(-50%,0) scale(1)}.cols .g a.on em{opacity:1}
+.cols .g a:first-child .lp,.cols .g a:first-child em{left:0;transform:none}
+.cols .g a:last-child .lp,.cols .g a:last-child em{left:auto;right:0;transform:none}
+@media (max-width:760px){
+  .cols .g .lp{width:150px}
+  .cols .g a:nth-child(5n+1) .lp,.cols .g a:nth-child(5n+1) em{left:0;right:auto;transform:none}
+  .cols .g a:nth-child(5n) .lp,.cols .g a:nth-child(5n) em{left:auto;right:0;transform:none}
+}
+.cols .g a .lp,.cols2 .g a .lp,.cols .g a.on .lp,.cols2 .g a.on .lp{width:190px !important;height:auto !important;flex:none !important}
+@media (max-width:760px){.cols .g a .lp,.cols2 .g a .lp,.cols .g a.on .lp,.cols2 .g a.on .lp{width:150px !important}}
+.cols .g a .lp,.cols2 .g a .lp{padding:12px 12px 34px !important}
+.cols .g a em,.cols2 .g a em{bottom:calc(100% + 2px) !important}

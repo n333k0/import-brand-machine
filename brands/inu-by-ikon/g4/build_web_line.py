@@ -78,7 +78,7 @@ def page(n, name, body, dark_header):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{n} · {esc(name)}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/line.css?v=4"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/line.css?v=7"></head>
 <body class="line">
 <div class="ann" aria-label="Avisos"><div>{'<span>Envío gratis desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span>' * 2}</div></div>
 {header(dark_header)}
