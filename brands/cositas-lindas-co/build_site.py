@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '16'  # bump when site/clc.css or site/clc.js change
+V = '17'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -30,7 +30,7 @@ def flor(cls='flor', fill='currentColor'):
     return f'<svg class="{cls}" viewBox="0 0 100 100" aria-hidden="true"><g fill="{fill}">{c}<circle cx="50" cy="50" r="28"/></g></svg>'
 
 
-LOGO = '<span class="logo-w">Cositas Lindas Co.</span>'
+LOGO = '<span class="logo-w"><span class="k">C</span>ositas Lindas <span class="k">C</span>o.</span>'  # C and o kerned closer
 NAV = [('El Brisa', 'web-producto.html'), ('Colores', 'web-v001.html#colores'), ('Para regalar', 'web-v001.html#regalo'), ('Club Cosita', 'web-v001.html#club'), ('Ayuda', 'web-v001.html#ayuda')]
 CART_N = '<b data-n>0</b>'
 

@@ -8,7 +8,7 @@ CSS = """<style>
 .mn section{padding:clamp(48px,8vh,96px) var(--g)}
 .mn .cover{min-height:100svh;background:var(--mostaza);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(20px,4vh,44px);position:relative;padding-top:clamp(28px,5vh,48px);padding-bottom:clamp(90px,12vh,130px)}
 .mn .cover > .row:first-child{position:absolute;top:clamp(28px,5vh,48px);left:var(--g);right:var(--g)}
-.mn .cover .big{font-size:min(calc((100vw - 2 * var(--g)) / 7.4),15rem);line-height:.9;white-space:nowrap}
+.mn .cover .big{font-size:min(calc((100vw - 2 * var(--g)) / 7.25),15rem);line-height:.9;white-space:nowrap}
 .mn .cover .cf{display:none;position:absolute;right:var(--g);top:13vh;width:min(19vw,25vh);aspect-ratio:1;place-items:center}
 .mn .cover .cf svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}.mn .cover .cf b{position:relative;font:800 min(5.6vw,7.4vh)/1 var(--f);letter-spacing:-.01em;padding-top:.08em}
 @media (min-height:840px) and (min-width:901px){.mn .cover .cf{display:grid}}

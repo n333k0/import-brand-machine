@@ -22,7 +22,7 @@ p{margin:0 0 1em}
 
 /* logo: lowercase wordmark, plain (no underline) */
 .logo-w{font:800 1em/1 var(--f);letter-spacing:-.05em;white-space:nowrap;color:inherit;text-transform:none}
-.logo-w u{text-decoration:none}
+.logo-w u{text-decoration:none}.logo-w .k{letter-spacing:-.085em}
 .flor{display:inline-block;width:1em;height:1em;vertical-align:middle}
 
 /* announcement bar */
@@ -276,11 +276,11 @@ html.noanim .rise{opacity:1;transform:none}
 .btn.add:hover,.buy .two:hover{background:var(--uva);color:var(--crema)}
 
 @media (max-width:900px){
-  .hd{top:44px;grid-template-columns:minmax(0,1fr) auto;gap:10px}.hd .lg,.hd.pill .lg{font-size:1.2rem}
+  .hd{top:34px;grid-template-columns:minmax(0,1fr) auto;gap:10px}.hd .lg,.hd.pill .lg{font-size:1.36rem}
   .hd nav{display:none}.burger{display:grid}.mnav{display:flex}
   .hd.pill{top:12px;padding:8px 8px 8px 20px;width:calc(100% - 20px)}
   .cart{padding:0 10px 0 16px}
-  .hero{grid-template-columns:1fr;height:auto;min-height:0;max-height:none;padding-top:80px}
+  .hero{grid-template-columns:1fr;height:auto;min-height:0;max-height:none;padding-top:60px}
   .hero .fx{order:-1;height:min(52svh,480px)}
   .hero .pn{padding:40px 24px 44px;text-align:center;align-items:center}
   .hero h1{font-size:19vw}
