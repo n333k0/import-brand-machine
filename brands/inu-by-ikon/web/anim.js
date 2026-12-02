@@ -48,6 +48,20 @@
     }, 4200);
   })();
 
+  // v5 photo slider: photo, title, line and button change together every few seconds; the bars can be tapped
+  (function () {
+    var ps = $$('.hero.pslider .ps'), bs = $$('.hero.pslider .pbars button'); if (ps.length < 2) return;
+    var i = 0, t;
+    function go(n) {
+      ps[i].classList.remove('on'); bs[i].classList.remove('on'); i = n; ps[i].classList.add('on'); ps[i].parentNode.style.setProperty('--pfg', getComputedStyle(ps[i]).getPropertyValue('--fg'));
+      void bs[i].offsetWidth; bs[i].classList.add('on');
+      clearTimeout(t); if (!reduce) t = setTimeout(function () { go((i + 1) % ps.length); }, 5200);
+    }
+    ps[0].parentNode.style.setProperty('--pfg', getComputedStyle(ps[0]).getPropertyValue('--fg'));
+    bs.forEach(function (b, k) { b.addEventListener('click', function () { go(k); }); });
+    if (!reduce) t = setTimeout(function () { go(1); }, 5200);
+  })();
+
   // slider hero
   var slides = $$('.hero.slider .slide');
   if (slides.length) {

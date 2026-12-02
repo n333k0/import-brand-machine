@@ -21,7 +21,7 @@ def _S():
 
 def cta_href(t):
     """hero buttons go where their words say"""
-    return {'Ver correas': 'web-tienda.html#sogas', 'Armá tu kit': 'web-tienda.html#kits', 'Comprar ahora': 'web-tienda.html'}.get(t, '#linea')
+    return {'Ver correas': 'web-tienda.html#sogas', 'Armá tu kit': 'web-tienda.html#kits', 'Comprar ahora': 'web-tienda.html', 'Ver arneses': 'web-producto-arnes-soga.html', 'Ver el kit': 'web-producto-kit-correa-collar.html'}.get(t, '#linea')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Instrument+Serif:ital@0;1&family=Jost:wght@500;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">')
 LK = '<span class="lk" aria-label="INU by ikon"><span class="inu">INU</span><span class="lk-by"><span class="by">BY</span><span class="ik" role="img" aria-label="ikon"></span></span></span>'
@@ -44,6 +44,12 @@ def barcut(c):
     bar = (max(v['top'], v['bot']) + 6) / v['h']
     e = bar / (1 - 2 * bar) * 100
     return f'top:{-e:.2f}%;height:{100 + 2 * e:.2f}%'
+
+
+def sentences(t):
+    """closing lines: each sentence on its own line, so no word is left alone at the bottom (owner 2026-12-02)"""
+    parts = [x for x in t.replace('. ', '.\n').split('\n') if x]
+    return '<br>'.join(esc(x) for x in parts)
 
 
 def lines(ls):
@@ -69,8 +75,17 @@ def hero(h):
         if h.get('box'):  # same layout, the clip inside a rounded box on a flat colour
             return (f'<section class="hero cbox" style="--bg:{h["bg"]};--fg:{fg}">{vw(c)}'
                     f'<h1 class="t2 {f} split">{lines(h["title"])}</h1>{foot}</section>')
-        return (f'<section class="hero{" mstack" if h.get("mstack") else ""}{" mlow" if h.get("mlow") else ""}" style="--bg:{VBG[c]["edge_side"]};--fg:{fg}"><div class="wall" style="{wall(c)}">{clipdiv}</div>'
+        return (f'<section class="hero{" mstack" if h.get("mstack") else ""}{" mlow" if h.get("mlow") else ""}" style="--bg:{VBG[c]["edge_side"]};--fg:{fg};{h.get("mvars", "")}"><div class="wall" style="{wall(c)}">{clipdiv}</div>'
                 f'<h1 class="t2 {f} split">{lines(h["title"])}</h1>{foot}</section>')
+    if k == 'pslider':  # v5: studio photo + a panel of its own colour; photo, title, line and button change together, no hint
+        sl = ''
+        for i, (img, ttl, sub, cta, bg, fg2, pos) in enumerate(h['slides']):
+            tag = 'h1' if i == 0 else 'h2'
+            sl += (f'<div class="ps{" on" if i == 0 else ""}" style="--bg:{bg};--fg:{fg2}"><div class="tx"><{tag} class="anton">{lines(ttl)}</{tag}>'
+                   f'<p>{subl(sub)}</p><a class="btn" style="background:{fg2};color:{bg}" href="{cta_href(cta)}">{esc(cta)}</a></div>'
+                   f'<div class="ph"><img src="images/_thumbs/{img}.jpg" alt="" style="object-position:{pos}"{"" if i == 0 else " loading=lazy"}></div></div>')
+        bars = ''.join(f'<button type="button" aria-label="Portada {i + 1}"{" class=on" if i == 0 else ""}><b></b></button>' for i in range(len(h['slides'])))
+        return f'<section class="hero pslider">{sl}<div class="pbars">{bars}</div></section>'
     if k == 'slider':
         sl = ''
         for i, (c, t, col, ff) in enumerate(h['slides']):
@@ -174,10 +189,10 @@ def story(p):
     dog = f'<div class="dog"><img src="cutouts/{e[5]}.webp" alt="" loading="lazy"></div>'
     foot = '<footer>INU by ikon · borrador para presentar · precios de ejemplo</footer>'
     if p['n'] % 2:  # text on the left, big dog on the right
-        end = (f'<section class="end side {p.get("endcls", "")}" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><div class="txt"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{esc(e[1])}</p>'
+        end = (f'<section class="end side {p.get("endcls", "")}" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><div class="txt"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{sentences(e[1])}</p>'
                f'<a class="btn" href="web-tienda.html">Ir a la tienda</a></div>{dog}{foot}</section>')
     else:
-        end = (f'<section class="end {p.get("endcls", "")}" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{esc(e[1])}</p>'
+        end = (f'<section class="end {p.get("endcls", "")}" id="fin" style="--bg:{e[2]};--fg:{e[3]}"><h2 class="{e[4]} split">{lines(e[0])}</h2><p>{sentences(e[1])}</p>'
                f'<a class="btn" href="web-tienda.html">Ir a la tienda</a>{dog}{foot}</section>')
     fb = full_blocks(p) if p.get('full') else dict(behind='', best='', revs='', each='', faq='', fam='', ft='')
     if p.get('full'):
@@ -285,15 +300,18 @@ PAGES = [
          mani='Cada perro sale distinto: uno vuela, otro menea, otro se enreda. La soga es la misma para todos.',
          big=('03-samoyed-tangled', ['me enredé'], 'Se desenreda y va al lavarropas.', '#07399C', 'bagel'),
          steps=('#FF3EA5', '#FBEAD0'), stream=('#07399C', '#FBEAD0'), end=(['¿Quién saca', 'a quién?'], 'Elegí la soga y avisale que hoy la vuelta es larga.', '#FBEAD0', '#FF3EA5', 'bagel', '33-pug-pink')),
-    dict(n=4, name='El cielo también se pasea', note='Portada con video de cielo a pantalla completa.', gallery='sky',
-         hero=dict(kind='bleed', video='videos/cielo-01-borzoi.mp4', poster='fotos-v3/_thumbs/poster-cielo-01-borzoi.jpg', title=['el cielo', 'también se pasea.'], font='serif', fg='#FBEAD0', lay='mid',
+    dict(n=4, name='Vuela alto, vuelve con vos', note='Portada con video de cielo a pantalla completa y franja de avisos.', gallery='sky', ann=('#FF3EA5', '#4A1332'),
+         hero=dict(kind='bleed', video='videos/cielo-01-borzoi.mp4', poster='fotos-v3/_thumbs/poster-cielo-01-borzoi.jpg', title=['vuela alto,', 'vuelve con vos.'], font='serif', fg='#FBEAD0', lay='mid',
                    sub='Correa trenzada de soga de escalada, en diez colores.', cta='Ver correas'),
          mani='Los perros viven a cuarenta centímetros del piso. Por una vez miramos desde abajo: perro, soga y cielo.',
          big=('20-salchicha-corre', ['sale volando'], 'Liviana, firme y lavable.', '#07399C', 'anton'),
          steps=('#70D0F8', '#07399C'), stream=('#FBEAD0', '#07399C'), end=(['Mirá para arriba.'], 'Y después salí. La soga ya la tenés elegida.', '#07399C', '#FBEAD0', 'serif', '15-greyhound-lilac')),
-    dict(n=5, name='Capota baja, correa corta', note='Portada con foto a pantalla completa.',
-         hero=dict(kind='bleed', img='pinterest/_thumbs/76-descapotable.jpg', pos='50% 62%', title=['Capota baja,', 'correa corta.'], font='anton', fg='#FBEAD0', dim=.12, lay='left right',
-                   sub='Sogas para salir en serio, aunque sea a la vuelta.', cta='Ver la línea'),
+    dict(n=5, name='Cuatro paseos', note='Portada que va cambiando: foto de estudio, título y botón juntos.',
+         hero=dict(kind='pslider', fg='#111', cta='Ver correas', slides=[
+             ('74-dachshund-speed-sky', ['Sale', 'volando.'], 'Sogas de escalada livianas. Firmes cuando tira.', 'Ver correas', '#68C9F6', '#07399C', '50% 50%'),
+             ('65-corgi-behind-pink', ['Meneo', 'con estilo.'], 'Arnés y correa del mismo color. Diez para elegir.', 'Ver arneses', '#F63681', '#FBEAD0', '50% 50%'),
+             ('86-golden-bandana-cobalt', ['La soga', 'es suya.'], 'Juguete de soga incluido. En el kit de regalo.', 'Ver el kit', '#013ABB', '#FBEAD0', '50% 40%'),
+             ('67-vizsla-catch-lilac', ['Atrapá', 'la vuelta.'], 'Correas que aguantan el salto. Y la vuelta larga.', 'Ver correas', '#C3A4D9', '#4A1332', '50% 45%')]),
          mani='Hay paseos de cinco cuadras y paseos de ruta. Para los dos, la misma soga: corta cuando hay que cruzar, larga cuando hay plaza.',
          big=('12-basset-ears', ['orejas al viento'], 'Paseos más largos, con una soga que no se corta.', '#FFD43B', 'anton'),
          steps=('#E1001A', '#FBEAD0'), stream=('#4A1332', '#D7F264'), end=(['Subite,', 'que salimos.'], 'Elegí color, nosotros llevamos la soga.', '#FED968', '#E1001A', 'anton', '86-golden-bandana-cobalt')),
@@ -331,13 +349,13 @@ PAGES = [
          mani='Cada barrio huele distinto y ellos lo saben. Diez colores de soga, uno por barrio, para que el paseo también se vea.',
          big=None, steps=('#FED968', '#07399C'), stream=('#07399C', '#FED968'), end=(['Olé, olé,', 'a pasear.'], 'Elegí el color de tu barrio.', '#FED968', '#07399C', 'serif', '86-golden-bandana-cobalt')),
     dict(n=12, name='Chau, me voy', note='Portada con el shiba que saluda.',
-         hero=dict(kind='clip', clip='09-shiba-wave', mstack=True, title=['chau,', 'me voy'], font='anton', fg='#D7F264', sub='Correa cruzada: manos libres para el mate.', cta='Ver manos libres'),
+         hero=dict(kind='clip', clip='09-shiba-wave', mstack=True, mvars='--mh:40%;--mdog:calc(100px + 39svh)', title=['chau,', 'me voy'], font='anton', fg='#D7F264', sub='Correa cruzada: manos libres para el mate.', cta='Ver manos libres'),
          mani='Hay perros que avisan que se van. Saludan, agarran la soga y esperan en la puerta. A esos hay que seguirlos.',
          big=None, steps=('#4B0233', '#D7F264'), stream=('#FBEAD0', '#4B0233'), end=(['Nos vemos', 'en la plaza.'], 'La soga ya está elegida. Falta el horario.', '#D7F264', '#4B0233', 'anton', '36-shiba-highfive-plum')),
     dict(n=13, name='Rey de la vereda', note='Portada con el chihuahua en su trono.',
-         hero=dict(kind='clip', clip='19-chihuahua-trono', mstack=True, mlow=True, scale=.8, title=['rey de', 'la vereda'], font='anton', fg='#FFD43B', sub='Una soga de cada color, para cada día.', cta='Ver la gama'),
+         hero=dict(kind='clip', clip='19-chihuahua-trono', mstack=True, mvars='--mh:42%;--mdog:calc(100px + 40svh)', scale=.8, title=['rey de', 'la vereda'], font='anton', fg='#FFD43B', sub='Una soga de cada color, para cada día.', cta='Ver la gama'),
          mani='Mide veinte centímetros y manda en toda la cuadra. Para él, una soga de cada color: una por día y tres de repuesto.',
-         big=None, steps=('#FD107A', '#FFD43B'), stream=('#FBEAD0', '#FD107A'), end=(['Larga vida', 'al rey.'], 'Diez colores para elegir. Él ya eligió todos.', '#FFD43B', '#B0145E', 'anton', '33-pug-pink')),
+         big=None, steps=('#FD107A', '#FFD43B'), stream=('#FBEAD0', '#FD107A'), end=(['Larga vida al rey.'], 'Diez colores para elegir. Él ya eligió todos.', '#FFD43B', '#B0145E', 'anton', '33-pug-pink')),
     dict(n=14, name='La vereda es la pasarela', note='Foto a pantalla completa, texto abajo a la izquierda.',
          hero=dict(kind='bleed', lay='left', img='pinterest/_thumbs/61-pasarela-borzoi.jpg', pos='50% 30%', title=['La vereda', 'es la pasarela.'], font='serif', fg='#FBEAD0', dim=.14,
                    sub='Sogas que combinan con todo, hasta con el perro.', cta='Ver la línea'),
@@ -404,12 +422,12 @@ def build():
     for p in PAGES:
         msg = '<span>Envío gratis desde $60.000</span><span>6 cuotas sin interés</span><span>Cambio de talle sin vueltas</span><span>10% en tu primera compra</span>'
         ac = p.get('ann', ('#6A3FA0', '#D7F264'))  # violet and lime by default (owner 2026-12-02)
-        ann = f'<div class="ann" style="background:{ac[0]};color:{ac[1]}" aria-label="Avisos"><div>{msg * 4}</div></div>' if p.get('full') else ''
+        ann = f'<div class="ann" style="background:{ac[0]};color:{ac[1]}" aria-label="Avisos"><div>{msg * 4}</div></div>' if (p.get('full') or p.get('ann')) else ''
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=62"></head>
-<body class="{'full' if p.get('full') else ''}">
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=66"></head>
+<body class="{'full' if p.get('full') else ''}{' withann' if p.get('ann') and not p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>
 {_S().header(home=True)}
@@ -419,7 +437,7 @@ def build():
 {_S().WA}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="store/lockup.js" defer></script><script src="web/anim.js?v=13"></script><script src="web/shop.js?v=2"></script>
+<script src="store/lockup.js" defer></script><script src="web/anim.js?v=15"></script><script src="web/shop.js?v=2"></script>
 <script src="../../hub/nav.js" data-pos="bottom" defer></script>
 </body></html>"""
         f = f'web-animada-v{p["n"]:03d}.html'
