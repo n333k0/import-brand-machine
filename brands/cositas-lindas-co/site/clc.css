@@ -339,3 +339,8 @@ html.noanim .rise{opacity:1;transform:none}
 
 /* header logo: the cap height (not the line box) sits on the vertical middle of the buttons */
 .hd .logo-w{position:relative;top:.11em}
+
+/* manifesto ends with a small signature: spinning flower + logo, well apart from the text */
+.mani .sig{font-size:1.15rem;gap:10px;margin-top:clamp(40px,7vh,80px)}
+.mani .sig .flor{width:1.15em;height:1.15em;animation:spin 9s linear infinite}
+@media (prefers-reduced-motion:reduce){.mani .sig .flor{animation:none}}
