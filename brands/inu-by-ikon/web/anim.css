@@ -474,3 +474,25 @@ html,body{overflow-x:clip}
 /* phones: closing titles (one line or two) at a readable size; desktop rules written later must not shrink them */
 @media (max-width:760px){.end h2,.end.side h2{font-size:12.5vw}.end h2:has(.ln:only-child),.end.side h2:has(.ln:only-child){font-size:11.6vw;white-space:nowrap}.end p{margin-top:.5em}}
 body.withann .hd{top:46px}body.withann .hero{height:calc(100svh - 34px);min-height:600px}
+/* colour bands: a closed band opens on the first tap; its product link only works once it is open (or hovered with a mouse) */
+.bands div:not(.on) em,.bands div:not(.on) em a{pointer-events:none}
+@media (hover:hover){.bands div:hover em,.bands div:hover em a{pointer-events:auto}}
+
+/* sliders fit the phone's height (owner 2026-12-02): no "click to advance" hint anywhere, the bars are enough */
+.hero.slider .hint{display:none}
+@media (max-width:760px){
+  /* v3: each clip whole above the presentation bar; the title and the button sit together in the free wall above it */
+  .hero.slider .slide .vw{bottom:86px;height:min(44%,calc(100svh - 470px));
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 7%,#000 94%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 7%,#000 94%,transparent);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  .hero.slider .slide .t2{top:calc(92px + (100svh - 92px - 86px - min(44svh, 100svh - 470px) - 200px) / 2)}
+  .hero.slider .foot{top:calc(92px + (100svh - 92px - 86px - min(44svh, 100svh - 470px) - 200px) / 2 + 132px);bottom:auto}
+  .hero.slider .dots{top:auto;bottom:96px}
+  /* v5: the photo takes what the screen can give, the bars sit on its bottom edge, the text package fits above the bar */
+  .ps .ph{height:min(112vw,calc(100svh - 410px))}
+  .ps .tx{padding:3.2vh 6vw 96px;justify-content:center}
+  .pbars{bottom:auto;top:calc(min(112vw, 100svh - 410px) - 18px)}
+}
+/* full-photo heroes with a single video: the sky clips carry a 2px black line at the top; push it outside the frame */
+.hero.bleed video.media:not(.seq){top:-1%;height:102%}

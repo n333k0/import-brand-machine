@@ -231,3 +231,10 @@ body.flux{background:#F4DFC0}
   .news2 form{flex-direction:column;align-items:stretch}
   .news2 button{width:100%;text-align:center}
 }
+/* colours: tap a pill and it opens a panel with the leash in that colour; tap again (or the line) to go to it */
+.cols2 .lp,.cols2 em{display:none}
+.cols2 a.on{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;background:#FFF7E8;border-radius:18px;padding:18px 16px 20px}
+.cols2 a.on i{width:26px;margin:0;aspect-ratio:1/2;transform:none}
+.cols2 a.on span{font-weight:600;font-size:1rem}
+.cols2 a.on .lp{display:block;flex:0 0 100%;width:auto;max-width:min(62vw,300px);height:auto;margin:4px auto 0}
+.cols2 a.on em{display:block;flex:0 0 100%;text-align:center;font:600 .95rem Poppins;font-style:normal;text-decoration:underline}

@@ -5,7 +5,7 @@ Instagram grid, reviews with a rating card, and a pale footer with a giant wordm
 plus a floating WhatsApp button bottom right.
 Shared: web/flux.css + web/shop.js (cart count, home memory). Run through build_web.py, or alone."""
 import os
-from build_web import BRAND, LK, COLORS, BEHIND, FAQ, esc, no_white
+from build_web import BRAND, LK, COLORS, BEHIND, FAQ, esc, no_white, TINT_L
 from build_web_shop import CATALOG, BY_SLUG, money, vers, CART_ICON, WA
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -60,7 +60,10 @@ def build_one(n):
                   f'<small>{esc(c[1])} · {money(c[3])}</small><h2>{esc(t)}</h2><p>{esc(d)}</p><ul>{"".join(f"<li>{esc(x)}</li>" for x in pts)}</ul>'
                   f'<a class="pill dark" href="web-producto-{slug}.html">Ver la correa</a></div></section>')
     behind = ''.join(f'<div class="rise"><i>{n}</i><b>{esc(t)}</b><p>{esc(d)}</p></div>' for n, t, d in BEHIND)
-    cols = ''.join(f'<a href="web-producto-correa-soga.html?c={esc(n)}"><i style="background:{h}"></i><span>{esc(n)}</span></a>' for n, h, _ in COLORS)
+    # each colour: a pill; tapping it opens a panel with the leash in that colour and the link (desktop: hover shows the leash)
+    cols = ''.join(f'<a href="web-producto-correa-soga.html?c={esc(n)}" data-c="{esc(n)}"><i style="background:{h}"></i><span>{esc(n)}</span>'
+                   f'<img class="lp" src="cutouts/products/42-product-coil-butter.webp" alt="Correa {esc(n.lower())}" loading="lazy" style="filter:{TINT_L[n]}">'
+                   f'<em>Correa {esc(n.lower())} · Ver →</em></a>' for n, h, _ in COLORS)
     ig = ''.join(f'<a href="#fam"><img src="{p}" alt="" loading="lazy"></a>' for p in IG)
     revs = ''.join(f'<article><div class="who"><span class="av">{w[0]}</span><div><b>{esc(w)}</b><small>{esc(dd)} · {esc(when)}</small></div></div>'
                    f'<div class="st">★★★★★</div><p>{esc(t)}</p></article>' for t, w, dd, when in REVS)
@@ -80,7 +83,7 @@ def build_one(n):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{n} · Tienda calma · {'Correas' if n == 20 else 'Videos'}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=66"><link rel="stylesheet" href="web/flux.css?v=26"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=69"><link rel="stylesheet" href="web/flux.css?v=27"></head>
 <body class="flux">
 <aside class="rail"><button class="burger" type="button" aria-label="Abrir el menú" aria-expanded="false"><i></i><i></i></button><a class="vlogo" href="#top" aria-label="INU by ikon">{LK}</a></aside>
 <a class="shopnow pill" href="web-tienda.html">Comprar</a>
@@ -127,6 +130,8 @@ var o=v[s.i];setTimeout(function(){{o.pause();var m=v[(n+1)%v.length];if(m.prelo
 (function(){{var l=document.querySelector('.vlogo'),h=document.querySelector('.fh');
 function on(){{var r=l.getBoundingClientRect(),y=r.top+r.height/2;document.body.classList.toggle('onhero',innerWidth>860&&y<h.getBoundingClientRect().bottom);}}
 on();addEventListener('scroll',on,{{passive:true}});addEventListener('resize',on);}})();
+(function(){{var cs=[].slice.call(document.querySelectorAll('.cols2 .g a'));
+cs.forEach(function(a){{a.addEventListener('click',function(e){{if(a.classList.contains('on'))return;e.preventDefault();cs.forEach(function(x){{x.classList.remove('on');}});a.classList.add('on');}});}});}})();
 (function(){{var w=document.querySelector('.ff .word'),l=w&&w.querySelector('.lk');if(!l)return;
 function fit(){{w.style.fontSize='100px';var r=l.getBoundingClientRect().width;w.style.fontSize=(100*w.clientWidth/r)+'px';}}
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);setTimeout(fit,800);}})();
