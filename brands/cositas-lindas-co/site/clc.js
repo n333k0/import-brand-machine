@@ -37,7 +37,16 @@
     if (bx) fb.setAttribute('href', '#comprar-ya');
     // always there, so 'Comprar' is one tap away on every screen (not on the cart page, where you are already buying)
     if (!$('.cartp')) fb.classList.add('on');
-    fb.addEventListener('click', function (e) { if (bx) { e.preventDefault(); bx.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } });
+    // it lands where you buy: on phones the price sits just under the header pill, so price, colours and
+    // 'Agregar al carrito' are all on screen; on wide screens the whole buy box (photos + info) under the pill
+    fb.addEventListener('click', function (e) {
+      if (!bx) return; e.preventDefault();
+      var el = innerWidth <= 900 ? ($('.price', bx) || bx) : bx;
+      var pillBottom = hd && hd.classList.contains('pill') ? hd.getBoundingClientRect().bottom : (innerWidth <= 900 ? 76 : 96);
+      // offsetTop ignores the rise-in transform the box may still have, so the landing is exact
+      var y = 0; for (var o = el; o; o = o.offsetParent) y += o.offsetTop;
+      scrollTo({ top: y - pillBottom - 18, behavior: reduce ? 'auto' : 'smooth' });
+    });
   }
 
   // social proof: a small note about a recent purchase now and then (demo data, like the reviews)
