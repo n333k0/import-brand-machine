@@ -616,3 +616,70 @@ main > section.fav{padding-top:12px;padding-bottom:12px}
   .ar-p{grid-column:1/-1}
   .ar-n{margin-left:0}
 }
+
+/* ===== index.html: the home (round 2 of the bazaar, owner's notes of 2026-12-02) ===== */
+/* slider: three selling slides, each a coloured panel + rounded photos; arrows and dots on the photo side */
+.hero.hs{display:block;height:auto;min-height:0;max-height:none;position:relative}
+.hs .trk{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;border-radius:var(--r)}
+.hs .trk::-webkit-scrollbar{display:none}
+.hs .sl{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;height:clamp(560px,calc(100svh - 34px - 96px - var(--g)),1060px)}
+.hs h1,.hs .tt{font-size:min(5.6vw,12.5vh);line-height:.86;margin:0}
+@media (min-width:901px){.hs h1 .ln{white-space:nowrap}}
+.hs h1 br.m{display:none}
+.hs .tt{letter-spacing:-.055em}
+.hs .fx{background:transparent;overflow:visible;display:grid;gap:12px;place-items:stretch;padding:0}
+.hs .tl{position:relative;display:block;min-height:0;border-radius:var(--r);overflow:hidden;background:var(--papel)}
+.hs .tl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs .clg{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.hs .trio{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.hs .trio .tl:first-child{grid-column:1/-1}
+.hs .solo{grid-template-columns:1fr}
+.hs .clg .st{transform:rotate(var(--rot));box-shadow:none;background:var(--sc)}
+.clg .tl:nth-child(n) .st{background:var(--sc)}
+.hs .clg .tl{transform:none;opacity:1}
+.hs .ctl{position:absolute;right:calc(var(--g) + 16px);top:calc(96px + 16px);z-index:3;display:flex;align-items:center;gap:6px;background:var(--crema);border-radius:99px;padding:5px}
+.hs .ctl > button{border:0;cursor:pointer;width:40px;height:40px;border-radius:50%;background:transparent;font:700 1.1rem/1 var(--f);color:var(--tinta);transition:background-color .2s}
+.hs .ctl > button:hover{background:var(--mostaza)}
+.hs .dts{display:flex;gap:6px}.hs .dts button{border:0;cursor:pointer;width:10px;height:10px;padding:0;border-radius:99px;background:rgba(20,17,20,.25);transition:width .3s,background-color .3s}
+.hs .dts button.on{width:26px;background:var(--tinta)}
+/* products: five in one row, every card the same (no colour per product) */
+.pg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.pcard{background:transparent;color:var(--tinta);padding:0;gap:14px}
+.pcard .ph{border-radius:var(--r);background:var(--papel)}
+.pcard .offc{left:12px;right:auto;top:12px}
+.pcard .tx{padding:0 4px;gap:6px}
+.pcard h3{font-size:clamp(1.5rem,1.9vw,2rem)}
+.pcard p{font-size:.95rem;opacity:.8}
+.pcard .pr{display:flex;align-items:baseline;gap:.45em;margin-top:2px}.pcard .pr b{font:800 1.45rem/1 var(--f);letter-spacing:-.035em}.pcard .pr s{font:500 .9rem/1 var(--f);opacity:.55}
+.pcard .dots i{box-shadow:inset 0 0 0 1px rgba(20,17,20,.18)}
+.pcard .qa{height:42px;padding:0 18px}
+.more .pcard .ph{background:var(--crema)}
+/* combos: more air between the three cositas and the price */
+.combo .ims{margin-bottom:clamp(22px,2.6vw,40px)}
+/* the favourite, small: one yellow block with a small square photo */
+.fav.fav2{display:block}
+.fav2 .in{display:grid;grid-template-columns:minmax(220px,380px) minmax(0,1fr);gap:clamp(20px,3vw,56px);align-items:center;background:var(--mostaza);border-radius:var(--r);padding:12px}
+.fav2 .ph{aspect-ratio:1;border-radius:calc(var(--r) - 6px)}
+.fav2 .badge{width:96px;right:12px;top:12px}
+.fav2 .tx{background:none;padding:clamp(12px,2vw,36px) clamp(12px,2vw,36px) clamp(12px,2vw,36px) 0}
+.fav2 h2{font-size:clamp(2.6rem,4.6vw,4.6rem)}
+/* no buy pill on the home: the purchase notes sit at the bottom */
+body:not(:has(.fbuy)) .toast{bottom:20px !important}
+@media (max-width:1100px){.pg5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  .hs .sl{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;height:auto}
+  .hs .hp .row{justify-content:center}
+  .hs .fx{order:-1;height:auto;aspect-ratio:1}
+  .hs h1{font-size:15vw}.hs h1 br.m{display:inline}.hs .tt{font-size:15vw}
+  .hs .ctl{position:static;width:max-content;margin:12px auto 0;background:var(--papel)}
+  .hs .pn{justify-content:center}
+  .pg5{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--g) * -1);padding:0 var(--g);scroll-padding:0 var(--g);gap:10px}
+  .pg5::-webkit-scrollbar{display:none}
+  .pg5 .pcard{flex:0 0 62%;scroll-snap-align:start}
+  .pcard .row{flex-direction:row;flex-wrap:wrap;align-items:center}.pcard .qa{height:40px}
+  .pg4 .pcard .row{flex-direction:column;align-items:stretch}
+  .pcard h3{font-size:1.6rem}
+  .fav2 .in{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .fav2 .ph{width:min(100%,340px)}
+  .fav2 .tx{padding:6px 12px 24px;align-items:center}
+  body:not(:has(.fbuy)) .toast{bottom:16px !important;right:82px}
+}

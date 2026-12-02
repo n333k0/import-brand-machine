@@ -21,6 +21,7 @@
       var cs = getComputedStyle(p);
       if (cs.overflowX !== 'visible') {
         if (/ann|words|track|mnav|marq|strip|gal|th\b/.test(p.className)) break;
+        if (cs.overflowX === 'auto' || cs.overflowX === 'scroll') break; // a row you swipe (products, slider): its cards are meant to run off the side
         var q = R(p); if (r.left < q.left - 1 || r.right > q.right + 1) I.push('word cut by its box: ' + lbl(e) + ' in ' + lbl(p));
         break;
       }
@@ -64,6 +65,8 @@
   //    Phones: always there (not on the cart page). Desktop (>900): hidden while the price is on screen, shown once
   //    you scroll past it (owner, 2026-12-02). The light 1px stroke is wanted (owner, 2026-12-02).
   var fbuy = $('.fbuy'), wa = $('.wa');
+  // the floating buy pill belongs to product pages only: the home shows every product (owner, 2026-12-02)
+  if (fbuy && $('.shop') && !$('.buy')) I.push('the home has a floating buy pill (only product pages carry one)');
   if (fbuy) {
     var onCart = !!$('.cartp');
     var pr = $('.hero .hp') || $('.buy .price');

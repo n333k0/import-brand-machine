@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '53'  # bump when site/clc.css or site/clc.js change
+V = '54'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -32,8 +32,8 @@ def flor(cls='flor', fill='currentColor'):
 
 
 LOGO = '<span class="logo-w"><span class="k">C</span>ositas Lindas <span class="k">C</span>o.</span>'  # C and o kerned closer
-# the main home is web-v002.html (the bazaar with every product); web-v001.html is the Brisa's own landing
-NAV = [('Tienda', 'web-v002.html#tienda'), ('El Brisa', 'web-v001.html'), ('Combos', 'web-v002.html#combo'), ('Para regalar', 'web-v002.html#regalo'), ('Ayuda', 'web-v002.html#ayuda')]
+# the main home is index.html (the bazaar with every product; web-v002.html is its frozen first draft); web-v001.html is the Brisa's own landing
+NAV = [('Tienda', 'index.html#tienda'), ('El Brisa', 'web-v001.html'), ('Combos', 'index.html#combo'), ('Para regalar', 'index.html#regalo'), ('Ayuda', 'index.html#ayuda')]
 CART_N = '<b data-n>0</b>'
 
 
@@ -61,7 +61,7 @@ def header():
     mnav = (''.join(f'<a href="{h}" style="--i:{k}">{t}</a>' for k, (t, h) in enumerate(links))
             + f'<div class="mx" style="--i:{len(links)}"><a href="https://www.instagram.com/cositaslindas.co/" target="_blank" rel="noopener">Instagram</a>'
               '<a href="https://wa.me/?text=Hola%20Cositas%20Lindas" target="_blank" rel="noopener">Contacto</a></div>')
-    return (f'<header class="hd"><a class="lg" href="web-v002.html" aria-label="Cositas Lindas Co., inicio">{LOGO}</a><nav aria-label="Principal">{nav}</nav>'
+    return (f'<header class="hd"><a class="lg" href="index.html" aria-label="Cositas Lindas Co., inicio">{LOGO}</a><nav aria-label="Principal">{nav}</nav>'
             f'<div style="justify-self:end;display:flex;gap:8px;align-items:center"><a class="cart" href="web-carrito.html">Carrito {CART_N}</a>'
             f'<button class="burger" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button></div></header>\n'
             f'<div class="mnav">{mnav}</div>\n')
@@ -75,14 +75,11 @@ def foot(p=None):
                 f'<span class="fpay"><span class="q"><b>3 cuotas sin interés</b> de {money(p["price"] / 3)}</span><span class="t"><b>{money(p["price"] * .9)}</b> por transferencia</span></span>'
                 f'<span class="fc">Comprar</span></a>')
     else:
-        pill = ('<a class="fbuy" href="web-v002.html#tienda" aria-label="Ver todas las cositas"><img src="media/productos/llaverito-rosa.jpg" alt="">'
-                f'<span class="fp"><small class="fd">desde</small><b>{money(min(x["price"] for x in PRODUCTS))}</b></span>'
-                '<span class="fpay"><span class="q"><b>3 cuotas sin interés</b> en todo</span><span class="t"><b>10% off</b> por transferencia</span></span>'
-                '<span class="fc">Comprar</span></a>')
+        pill = ''  # the floating buy pill lives only on product pages
     return (f'<footer class="ft"><div><div class="lgb">{LOGO}</div><small>Objetos lindos para la casa y el escritorio, traídos de a tandas y con nombre propio.</small></div>'
-            f'<div><h4>Tienda</h4><a href="web-v002.html#tienda">Todas las cositas</a>{shop}<a href="web-carrito.html">Carrito</a></div>'
-            f'<div><h4>Ayuda</h4><a href="web-v002.html#ayuda">Preguntas</a><a href="web-v002.html#ayuda">Envíos y cambios</a><a href="https://wa.me/?text=Hola%20Cositas%20Lindas" target="_blank" rel="noopener">WhatsApp</a></div>'
-            f'<div><h4>La marca</h4><a href="manual-v001.html">Manual de marca</a><a href="web-v002.html#club">Club Cosita</a><a href="web-v001.html#manifiesto">Manifiesto</a></div></footer>\n'
+            f'<div><h4>Tienda</h4><a href="index.html#tienda">Todas las cositas</a>{shop}<a href="web-carrito.html">Carrito</a></div>'
+            f'<div><h4>Ayuda</h4><a href="index.html#ayuda">Preguntas</a><a href="index.html#ayuda">Envíos y cambios</a><a href="https://wa.me/?text=Hola%20Cositas%20Lindas" target="_blank" rel="noopener">WhatsApp</a></div>'
+            f'<div><h4>La marca</h4><a href="manual-v001.html">Manual de marca</a><a href="index.html#club">Club Cosita</a><a href="web-v001.html#manifiesto">Manifiesto</a></div></footer>\n'
             + pill +
             '<a class="wa" href="https://wa.me/?text=Hola%20Cositas%20Lindas%2C%20quiero%20consultar" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">'
             '<svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>\n')
@@ -131,7 +128,7 @@ def buybox(h='h2', intro=True, p=None):
     two = 'Llevate 2 con 15% off: uno para regalar'
     return (f'<div class="buy"><div class="gal"><div class="main"></div><div class="th">{thumbs}</div></div>'
             f'<div class="info"><span class="mono kk">{"Cosita Nº 1 · Primera tanda" if p["id"] == "brisa" else p["kind"] + " · Primera tanda"}</span><{h}>{p["name"]}</{h}>'
-            f'<a class="stars" href="web-v002.html#resenas">★★★★★ <small>{RATING} · {NREV} reseñas</small></a>'
+            f'<a class="stars" href="index.html#resenas">★★★★★ <small>{RATING} · {NREV} reseñas</small></a>'
             + (f'<p style="font-size:1.12rem;max-width:40ch">{p["intro"]}</p>' if intro else '') +
             f'<div class="price"><b>{money(p["price"])}</b><s>{money(p["was"])}</s><span class="off">{off}% off</span></div>'
             + pays(p['price']) +
@@ -233,13 +230,14 @@ def product():
 
 
 def card(p, k=0):
-    """a product card: real photo (the second photo shows on hover), price sticker, name, line, colour dots, quick add"""
+    """a product card (same look for every product, no colour per product): real photo, discount chip, name, line,
+    price, colour dots, quick add"""
     off = round((p['was'] - p['price']) / p['was'] * 100)
     dots = ''.join(f'<i style="--c:{sw}" title="{n}"></i>' for i, n, sw in p['colors'])
-    return (f'<article class="pcard" data-tags="{" ".join(p["tags"])}" style="--bg:{p["bg"]};--fg:{p["fg"]};--k:{k}">'
-            f'<a class="ph" href="{p["page"]}"><img src="{p["card"]}" alt="{esc(p["name"].capitalize())}" loading="lazy">' + (f'<img class="h2" src="{p["card2"]}" alt="" loading="lazy">' if p['card2'] else '') +
-            f'<span class="tag"><b>{money(p["price"])}</b><s>{money(p["was"])}</s></span><span class="offc">{off}% off</span></a>'
+    return (f'<article class="pcard" data-tags="{" ".join(p["tags"])}" style="--k:{k}">'
+            f'<a class="ph" href="{p["page"]}"><img src="{p["card"]}" alt="{esc(p["name"].capitalize())}" loading="lazy"><span class="offc">{off}% off</span></a>'
             f'<div class="tx"><a href="{p["page"]}"><h3>{p["name"]}</h3></a><p>{p["line"]}</p>'
+            f'<div class="pr"><b>{money(p["price"])}</b><s>{money(p["was"])}</s></div>'
             f'<div class="row"><span class="dots" aria-label="Colores">{dots}</span><button type="button" class="qa" data-p="{p["id"]}">Agregar</button></div></div></article>')
 
 

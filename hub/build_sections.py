@@ -142,7 +142,8 @@ THEMES = [
     ]),
     ('otras', 'Otras marcas', 'Otras marcas', 'Cositas Lindas Co., la marca #2, las próximas y el research de productos.', 'otras', [
         ('cositas', 'Cositas Lindas Co. · objetos lindos', [
-            ('Cositas Lindas Co. · tienda bazar (v002)', 'brands/cositas-lindas-co/web-v002.html', 'La home principal: cinco cositas desde $9.900, filtros por uso, combos de 3 con 10% off y carrito para todo.'),
+            ('Cositas Lindas Co. · home de la tienda', 'brands/cositas-lindas-co/index.html', 'La home: slider de tres (cinco cositas, combo de 3 con 10% off, regalitos), las cinco en una fila, combos, el Brisa y carrito para todo.'),
+            ('Cositas Lindas Co. · tienda bazar, primer borrador (v002)', 'brands/cositas-lindas-co/web-v002.html', 'Primer borrador de la home con las cinco cositas (archivo).'),
             ('Cositas Lindas Co. · landing del Brisa (v001)', 'brands/cositas-lindas-co/web-v001.html', 'El Brisa, ventilador retro sin cable en beige y verde: su propia página de venta.'),
             ('Cositas Lindas Co. · manual de marca', 'brands/cositas-lindas-co/manual-v001.html', 'Idea, nombre, logo, color, tipografía, gráfica, tono de voz y el primer producto.'),
             ('Cositas Lindas Co. · página del Brisa', 'brands/cositas-lindas-co/web-producto.html', 'La ficha del producto con fotos y videos reales.'),

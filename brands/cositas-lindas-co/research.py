@@ -135,7 +135,7 @@ def page():
             f'<li><b>Publicamos</b>La tienda ya está armada con las cinco cositas. Medimos qué se vende en Instagram y ML antes de traer más.</li>'
             f'<li><b>Primer pedido</b>Por avión también, solo de lo que funcionó, en los colores que más se vendieron.</li>'
             f'<li><b>Lo que falta</b>Precio por unidad y mínimo de compra de Yunmai, la tarifa por kilo del avión (con eso se completa la cuenta de arriba), y mirar "Más vendidos" en ML con una cuenta.</li></ol>'
-            f'<p class="note">El análisis completo, con lo que dejamos afuera, está en <a href="proximos-productos-v001.html">la primera versión de este informe</a>. La tienda con las cinco: <a href="web-v002.html">Cositas Lindas, web v002</a>.</p></section>\n')
+            f'<p class="note">El análisis completo, con lo que dejamos afuera, está en <a href="proximos-productos-v001.html">la primera versión de este informe</a>. La tienda con las cinco: <a href="index.html">la home de Cositas Lindas</a>.</p></section>\n')
     js = ('<script>(function(){document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){var d=document.getElementById(b.dataset.open);if(d.showModal)d.showModal();else d.setAttribute("open","");});});'
           'document.querySelectorAll("dialog").forEach(function(d){d.querySelector(".x").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});});'
           'var R=document.getElementById("a-rate"),F=document.getElementById("a-fx");function calc(){var r=+R.value||0,f=+F.value||0;'

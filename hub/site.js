@@ -1109,8 +1109,8 @@ window.HUB_SITE = {
   },
   {
    "id": "otras-cositas-0",
-   "href": "brands/cositas-lindas-co/web-v002.html",
-   "label": "Cositas Lindas Co. · tienda bazar (v002)",
+   "href": "brands/cositas-lindas-co/index.html",
+   "label": "Cositas Lindas Co. · home de la tienda",
    "group": "otras",
    "stop": 0,
    "exists": true,
@@ -1118,6 +1118,15 @@ window.HUB_SITE = {
   },
   {
    "id": "otras-cositas-1",
+   "href": "brands/cositas-lindas-co/web-v002.html",
+   "label": "Cositas Lindas Co. · tienda bazar, primer borrador (v002)",
+   "group": "otras",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "otras-cositas-2",
    "href": "brands/cositas-lindas-co/web-v001.html",
    "label": "Cositas Lindas Co. · landing del Brisa (v001)",
    "group": "otras",
@@ -1126,7 +1135,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "otras-cositas-2",
+   "id": "otras-cositas-3",
    "href": "brands/cositas-lindas-co/manual-v001.html",
    "label": "Cositas Lindas Co. · manual de marca",
    "group": "otras",
@@ -1135,7 +1144,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "otras-cositas-3",
+   "id": "otras-cositas-4",
    "href": "brands/cositas-lindas-co/web-producto.html",
    "label": "Cositas Lindas Co. · página del Brisa",
    "group": "otras",
@@ -1144,7 +1153,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "otras-cositas-4",
+   "id": "otras-cositas-5",
    "href": "brands/cositas-lindas-co/web-carrito.html",
    "label": "Cositas Lindas Co. · carrito",
    "group": "otras",
@@ -1153,7 +1162,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "otras-cositas-5",
+   "id": "otras-cositas-6",
    "href": "brands/cositas-lindas-co/web-producto-brisita.html",
    "label": "Cositas Lindas Co. · el Brisita",
    "group": "otras",
@@ -1162,7 +1171,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "otras-cositas-6",
+   "id": "otras-cositas-7",
    "href": "brands/cositas-lindas-co/web-producto-cuellito.html",
    "label": "Cositas Lindas Co. · el Cuellito",
    "group": "otras",
@@ -1171,7 +1180,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "otras-cositas-7",
+   "id": "otras-cositas-8",
    "href": "brands/cositas-lindas-co/web-producto-pinzita.html",
    "label": "Cositas Lindas Co. · la Pinzita",
    "group": "otras",
@@ -1180,7 +1189,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "otras-cositas-8",
+   "id": "otras-cositas-9",
    "href": "brands/cositas-lindas-co/web-producto-llaverito.html",
    "label": "Cositas Lindas Co. · el Llaverito",
    "group": "otras",
@@ -1189,7 +1198,7 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "otras-cositas-9",
+   "id": "otras-cositas-10",
    "href": "brands/cositas-lindas-co/proximos-productos-v001.html",
    "label": "Cositas Lindas Co. · qué traer después",
    "group": "otras",
