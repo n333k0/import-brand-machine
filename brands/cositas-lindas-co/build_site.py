@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '54'  # bump when site/clc.css or site/clc.js change
+V = '64'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -176,7 +176,7 @@ def home():
     buy = f'<section id="comprar" data-rise>{buybox()}</section>\n'
     cards = ''.join(f'<a class="pc" href="web-producto.html?c={i}" style="--bg:{sw};--fg:var(--tinta)"><img src="media/fotos/color-{i}.jpg" alt="El Brisa en {n.lower()}" loading="lazy">'
                     f'<div class="nm"><b>{n.lower()}</b><span>Brisa <br>{money(PRICE)}</span></div></a>' for i, n, sw, b, fg in COLORS)
-    cards += f'<a class="cta" href="#comprar"><b>¿cuál es el tuyo?</b><span>Dos colores, una sola tanda. Cuando se terminan, se terminan.</span><span class="btn light">Elegir</span></a>'
+    cards += f'<a class="cta" href="#comprar"><b>¿cuál es<br>el tuyo?</b><span>Dos colores, una sola tanda. Cuando se terminan, se terminan.</span><span class="btn light">Elegir color</span></a>'
     cols = (f'<section class="cols" id="colores"><div class="sh" data-rise><h2>beige<br>o verde</h2><p>Dos colores suaves, como los ventiladores de antes. '
             f'Elegí uno para tu escritorio y otro para regalar.</p></div><div class="cg two" data-rise>{cards}</div></section>\n')
     ic = flor('ic')

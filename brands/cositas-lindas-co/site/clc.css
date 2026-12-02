@@ -371,7 +371,7 @@ html.noanim .rise{opacity:1;transform:none}
 
 /* manifesto signature, round 2: a bit bigger, and the spinning flower slides through the brand colours */
 .mani .sig{font-size:1.5rem;gap:12px}
-.mani .sig .flor{width:1.2em;height:1.2em;animation:spin 9s linear infinite,sigc 10s ease-in-out infinite}
+.mani .sig .flor{width:1.2em;height:1.2em;animation:spin 9s linear infinite,sigc 10s ease-in-out infinite;position:relative;top:-.07em} /* on the middle of the capitals, like a logo (measured on the ink) */
 @keyframes sigc{0%,100%{color:var(--chicle)}20%{color:var(--mostaza)}40%{color:var(--pileta)}60%{color:var(--pasto)}80%{color:var(--mandarina)}}
 @media (prefers-reduced-motion:reduce){.mani .sig .flor{animation:none}}
 
@@ -465,7 +465,7 @@ html.noanim .rise{opacity:1;transform:none}
 /* hero: the panel sells the lowest price; the right side is a collage of real photos with bazaar price stickers */
 .hero.bz .pn{background:var(--chicle)}
 .hero.bz .pn .mono{opacity:.8}
-.hero .hp .from{font:700 1.05rem/1 var(--f);align-self:flex-end;margin-bottom:.35em}
+.hero .hp .from{font:700 1.05rem/1 var(--f);align-self:center;margin:0;position:relative;top:-.16em} /* on the vertical middle of the price's digits (owner, 2026-12-02) */
 .hero .fx.clg{background:var(--crema);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;place-items:stretch;padding:0;overflow:visible}
 .clg .tl{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg);display:block;min-height:0;opacity:0;transform:translateY(40px);transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .5s;transition-delay:calc(.35s + var(--k) * .09s)}
 body.ready .clg .tl,.noload .clg .tl{opacity:1;transform:none}
@@ -683,3 +683,94 @@ body:not(:has(.fbuy)) .toast{bottom:20px !important}
   .fav2 .tx{padding:6px 12px 24px;align-items:center}
   body:not(:has(.fbuy)) .toast{bottom:16px !important;right:82px}
 }
+
+/* ===== home round 3 (owner, 2026-12-02): five slides, two of them full photos; controls float bottom-centre; two favourites ===== */
+.hs .tt{font-size:var(--ts,min(5.6vw,12.5vh))}
+.hs h1{font-size:min(6.3vw,14vh)}.hs h1 .mo{display:none}
+.hs .sl.full{display:block;position:relative;border-radius:var(--r);overflow:hidden;background:var(--wall)}
+.hs .full .fx{position:absolute;inset:0;display:block}
+.hs .full .fx img{width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
+.hs .full .pn{position:absolute;background:none;color:var(--tinta)}
+.hs .full.wall .pn{top:0;right:0;width:46%;padding:clamp(28px,7vh,80px) clamp(28px,4vw,70px) 0 0}
+.hs .full.card .pn{top:0;bottom:0;right:clamp(16px,2.2vw,32px);margin:auto 0;height:fit-content;width:min(40%,560px);background:var(--crema);border-radius:calc(var(--r) - 4px);padding:clamp(28px,3vw,52px)}
+/* arrows + dots: bottom centre, floating, above where the purchase notes come in */
+.hs .ctl{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:calc(96px - var(--g))}
+/* two favourites side by side, each with its own colour */
+.fav.fav2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fav2 .in{background:var(--bg);grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(16px,2vw,36px)}
+.fav2 .ph{width:100%}
+.fav2 h2{font-size:clamp(2.3rem,3.4vw,3.8rem)}
+.fav2 .badge{width:clamp(112px,9vw,140px);right:10px;top:10px}
+.fav2 .badge b{font-size:clamp(1.1rem,1.35vw,1.4rem);line-height:.92}
+.fav2 .btns{flex-wrap:wrap}
+@media (max-width:1250px){.fav.fav2{grid-template-columns:minmax(0,1fr)}.fav2 .in{grid-template-columns:minmax(220px,360px) minmax(0,1fr)}}
+/* Brisa landing, colour cards: the question big, its line right under it, the button at the bottom */
+.cg.two .cta{justify-content:flex-start;container-type:inline-size}
+.cg.two .cta b{font-size:clamp(2.6rem,18cqw,7.5rem);line-height:.88;letter-spacing:-.055em}
+.cg.two .cta > span:not(.btn){font-size:clamp(1.05rem,1.3vw,1.3rem);line-height:1.35;max-width:26em}
+.cg.two .cta .btn{margin-top:auto}
+@media (max-width:900px){
+  .hs .sl.full{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px;background:none;overflow:visible;border-radius:0}
+  .hs .full .fx{position:relative;inset:auto;aspect-ratio:1;border-radius:var(--r);overflow:hidden}
+  .hs .full .fx img{position:absolute;inset:0;object-position:50% 30%}
+  .hs .full .pn,.hs .full.wall .pn,.hs .full.card .pn{position:static;width:auto;height:auto;margin:0;background:var(--wall);border-radius:var(--r);padding:40px 24px 44px}
+  .hs .ctl{position:absolute;margin:0;background:var(--crema);bottom:auto;top:calc(100vw - 2 * var(--g) - 64px)}
+  .fav2 .in{grid-template-columns:1fr}
+  .cg.two .cta .btn{margin-top:14px}
+  .hs .tt{font-size:var(--tm,15vw)}
+  .hs h1{font-size:15vw}.hs h1 .mo{display:inline}.hs h1 .dk{display:none}
+  .hs .clg .tl:nth-child(n+3) .st{top:8px;bottom:auto} /* the arrows float at the bottom of the photo */
+}
+
+/* ===== research: the partner's questions (mark-up, the Brisa's price ceiling, against Temu) ===== */
+.mk-t{display:grid;gap:8px}
+.mk-r{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,.8fr)) minmax(0,1.6fr);align-items:center;gap:10px;background:var(--papel);border-radius:20px;padding:10px 18px 10px 10px;font:600 1.05rem var(--f)}
+.mk-r small{display:block;font:500 .62rem/1.2 var(--m);letter-spacing:.07em;text-transform:uppercase;opacity:.65;margin-bottom:4px}
+.mk-r .ar-p small{font:500 .9rem/1.3 var(--f);letter-spacing:0;text-transform:none;opacity:.75;margin:0}
+.mk-x{font:800 1.6rem/1 var(--f);letter-spacing:-.03em}
+.mk-r .vc{font-size:.95rem}
+.mk-c{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.mk-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-top:28px}
+.mk-top > div{background:var(--mostaza);border-radius:var(--r);padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.mk-top h3{font-size:clamp(2.6rem,4.6vw,4.6rem);line-height:.9}
+.mk-top p{margin:0;font-size:1.05rem;line-height:1.45}
+.lad{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:8px}
+.lad li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);align-items:center;gap:14px;background:var(--papel);border-radius:20px;padding:16px 20px}
+.lad li b{font:800 clamp(1.2rem,1.6vw,1.5rem)/1 var(--f);letter-spacing:-.03em}
+.lad li span{font-size:.98rem;line-height:1.3}.lad li small{display:block;font-size:.82rem;opacity:.65;margin-top:2px}
+.lad li.now{background:var(--pileta)}.lad li.on{background:var(--chicle)}
+.mk-sh{margin-top:clamp(48px,6vw,90px)}
+.mk-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mk-g div{background:var(--pasto);color:var(--crema);border-radius:var(--r);padding:clamp(22px,2.4vw,32px);font-size:1.02rem}
+.mk-g div:nth-child(2n){background:var(--uva)}
+.mk-g b{display:block;font:800 clamp(1.6rem,2.2vw,2.1rem)/.95 var(--f);letter-spacing:-.04em;margin-bottom:.5em}
+@media (max-width:1100px){.mk-r{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px}.mk-r .ar-p{grid-column:1/-1}.mk-c{grid-column:1/-1;justify-content:flex-start}.mk-top{grid-template-columns:1fr}.mk-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.mk-g{grid-template-columns:1fr}.lad li{grid-template-columns:1fr;gap:6px}}
+
+/* empty cart: the title twice as big, in two even lines (owner, 2026-12-02) */
+.empty h2{font-size:clamp(3rem,5.6vw,6.4rem);line-height:.9;letter-spacing:-.05em}
+@media (max-width:900px){.empty h2{font-size:12vw}}
+
+/* home slider on phones, round 4 (owner, 2026-12-02): photo and text box both fit on the first screen; arrows + dots
+   go under the two boxes (the slider is both, not only the photo) */
+@media (max-width:900px){
+  .hs .fx,.hs .full .fx{aspect-ratio:4/3}
+  .hs .pn,.hs .full .pn,.hs .full.wall .pn,.hs .full.card .pn{padding:22px 18px 24px;gap:10px;justify-content:flex-start}
+  .hs .pn .sb{display:none}
+  .hs .pn .mono{font-size:.62rem}
+  .hs .ctl{position:static;transform:none;margin:10px auto 0;background:var(--papel)}
+  .hs .clg .tl:nth-child(n+3) .st{top:auto;bottom:8px}
+  .hs .clg .st{width:62px}.hs .clg .st b{font-size:.86rem}.hs .clg .st small{font-size:.5rem}
+}
+@media (max-width:900px){
+  .hs .btns{flex-direction:row;flex-wrap:nowrap;gap:8px}.hs .btns .btn{flex:1 1 0;width:auto;min-width:0;height:46px;padding:0 10px;font-size:.88rem}
+  .hs .pays{margin:2px 0 4px;gap:6px}.hs .pays > div{padding:7px 12px;font-size:.8rem}
+  .hs .hr{font-size:.82rem}
+  .hs .hp b{font-size:2.6rem}
+}
+@media (max-width:900px){
+  .hs .sl .fx.clg{aspect-ratio:4/3}
+  .hs h1{font-size:11vw}.hs h1 .dk{display:inline}.hs h1 .mo{display:none}.hs h1 br.m{display:none} /* same balanced break as desktop */
+}
+@media (max-width:900px){.hs .sl .pn{justify-content:center}} /* equal air above and below inside the box */
+@media (max-width:900px){.hs .full .pn .sb{display:block}} /* a slide without a price keeps its line */

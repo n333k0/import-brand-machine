@@ -106,6 +106,61 @@ def air():
             f'Los impuestos de entrada y el precio del proveedor todavía no los tenemos.</p></section>\n')
 
 
+# the partner's questions (2026-12-02): which ones hold a high mark-up ("costo ciego": the buyer can't find the same thing cheaper
+# to compare), what's the most we could ask for the Brisa, and how we beat Temu. Cost = middle of the landed-cost estimate above.
+# id, landed cost (ARS, estimate), blind cost? (label, colour), why
+MARK = [('brisa', 16000, ('sí', 'g'), 'En ML no hay ninguno igual: nadie sabe cuánto cuesta.'),
+        ('pinzita', 12000, ('a medias', 'y'), 'En ML casi no hay de este tipo con buena pinta.'),
+        ('brisita', 9000, ('no', 'y'), 'Hay cientos parecidos en ML y en Temu: se compara fácil.'),
+        ('llaverito', 4500, ('no', 'y'), 'Se compara fácil, pero no lo traemos para ganar: sube el ticket.'),
+        ('cuellito', 17500, ('no', 'y'), 'En ML hay muchos de cuello de $19.000 a $35.000.')]
+BRISA_TOP = 59900
+LADDER = [('Ventilador de escritorio recargable genérico', '$12.000 a $27.000', 'ML Argentina y tiendas online'),
+          ('"Ventilador retro de mesa" en ML', '~$39.000', 'una publicación en ML Argentina'),
+          ('El Brisa hoy', '$44.900', 'nuestro precio'),
+          ('Techo que proponemos', '$59.900', '3 cuotas de $19.967'),
+          ('Vornado VFAN Mini (retro de marca, importado)', '$171.000 a $197.000', 'Frávega y Megatone, compra internacional')]
+LADDER_SRC = [('ML: ventilador retro de mesa', 'https://listado.mercadolibre.com.ar/ventilador-retro-de-mesa'),
+              ('ML: ventilador portátil recargable', 'https://listado.mercadolibre.com.ar/ventilador-portatil-recargable'),
+              ('Frávega: Vornado VFAN Mini', 'https://www.fravega.com/p/ventilador-circulador-de-aire-vornado-vfan-mini-22929619/'),
+              ('Megatone: Vornado', 'https://www.megatone.net/marca/vornado/')]
+TEMU = [('garantía', '6 meses por falla y cambio gratis por 30 días si no te gusta el color.'),
+        ('atención', 'Te contesta una persona por WhatsApp, antes y después de comprar.'),
+        ('3 cuotas', 'Sin interés, y 10% off por transferencia. En pesos, sin sorpresas.'),
+        ('llega ya', 'CABA en 24–48 h, el resto del país en 3 a 6 días. No en semanas.'),
+        ('caja linda', 'Para regalar, con tarjetita escrita a mano. Temu llega en una bolsita.'),
+        ('marca', 'Instagram, reseñas reales y una tienda que se ve linda: se confía más.')]
+
+
+def markup():
+    rows = ''
+    for pid, cost, (cb, cc), why in MARK:
+        p = BY_ID[pid]
+        x = p['price'] / cost
+        xs = str(round(x, 1)).replace('.', ',')
+        hold = ('alto', 'g') if x >= 2.6 else ('medio', 'y') if x >= 2 else ('bajo', 'y')
+        img = next(w[1] for w in WHY if w[0] == pid)
+        rows += (f'<div class="mk-r"><div class="ar-p"><img src="{img}" alt="" loading="lazy"><b>{p["short"]}</b><small>{why}</small></div>'
+                 f'<div><small>costo puesto</small>~{money(cost)}</div><div><small>precio</small>{money(p["price"])}</div>'
+                 f'<div><small>mark-up</small><b class="mk-x">×{xs}</b></div><div class="mk-c">{chips([("costo ciego", cb, cc), ("aguanta", hold[0], hold[1])])}</div></div>')
+    br = BY_ID['brisa']
+    lad = ''.join(f'<li{" class=on" if "Techo" in a else " class=now" if "hoy" in a else ""}><b>{b}</b><span>{a}<small>{c}</small></span></li>' for a, b, c in LADDER)
+    src = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in LADDER_SRC)
+    temu = ''.join(f'<div><b>{a}</b>{b}</div>' for a, b in TEMU)
+    return (f'<section class="mk" id="markup"><div class="sh"><h2>cuánto<br>le ganamos</h2><p>La idea del socio: elegir productos que aguanten un mark-up alto. '
+            f'Funciona cuando el costo es "ciego": el cliente no encuentra lo mismo más barato para comparar. Mark-up = precio ÷ lo que nos cuesta puesto acá.</p></div>'
+            f'<div class="mk-t">{rows}</div>'
+            f'<p class="note">Costo puesto: el medio del estimado de cada producto (FOB × 2), hasta que Yunmai cotice. ×2,6 o más es alto; menos de ×2 es bajo.</p>'
+            f'<div class="mk-top"><div><span class="mono">El Brisa · precio máximo</span><h3>hasta {money(BRISA_TOP)}</h3>'
+            f'<p>Es el único con costo ciego: no hay uno igual en ML, y el retro de marca (Vornado) se vende a más de $170.000. Creemos que aguanta hasta {money(BRISA_TOP)} '
+            f'(×{str(round(BRISA_TOP / 16000, 1)).replace(chr(46), chr(44))} sobre el costo), siempre que la tienda se vea de marca y tenga garantía y cuotas. Arriba de $60.000 se va del "regalo lindo" y cuesta más venderlo.</p>'
+            f'<p>Cómo probarlo: salimos a $44.900 con la primera tanda; si se agota rápido, la segunda sale a $52.900 y después a $59.900.</p>'
+            f'<button type="button" class="btn ghost" data-open="d-techo">Ver las fuentes</button></div><ol class="lad">{lad}</ol></div>'
+            f'<dialog id="d-techo" aria-label="Fuentes del precio del Brisa"><div class="dh"><h3>el precio del Brisa: fuentes</h3><button type="button" class="x" aria-label="Cerrar">×</button></div>'
+            f'<ul>{src}</ul><p class="note">Precios vistos el 2 de diciembre de 2026 en los listados que muestran los buscadores. Pueden cambiar.</p></dialog>'
+            f'<div class="sh mk-sh"><h2>contra temu</h2><p>Temu siempre va a ser más barato. Le ganamos con lo que Temu no da:</p></div><div class="g mk-g">{temu}</div></section>\n')
+
+
 def chips(cs):
     return ''.join(f'<span class="vc {c}"><small>{a}</small>{b}</span>' for a, b, c in cs)
 
@@ -129,7 +184,7 @@ def page():
             f'<div class="sum"><div><b>5</b>productos, todos del mismo proveedor</div><div><b>$9.900–44.900</b>precios de bazar lindo</div><div><b>por avión</b>el proveedor ya nos manda las primeras pruebas</div></div></section>\n'
             f'<section class="whys"><div class="sh"><h2>uno por uno</h2><p>Ordenados por cuánto creemos que van a vender. En cada uno, "Ver los números" abre los datos y las fuentes.</p></div>{cards}</section>\n'
             f'<section class="ar"><div class="sh"><h2>por qué<br>en argentina</h2><p>Lo que pasa acá con el calor y con Mercado Libre.</p></div><div class="g">{ar}</div></section>\n'
-            + air() +
+            + air() + markup() +
             f'<section class="mues"><div class="sh"><h2>cómo lo<br>probamos</h2><p>Sin gastar de más: ya estamos hablando con el proveedor y nos manda pruebas por avión.</p></div><ol>'
             f'<li><b>Pruebas por avión</b>En marcha: Yunmai nos manda pruebas por avión y estamos eligiendo cuáles. Lo ideal: una de cada una de las cinco. Las probamos y sacamos fotos y videos propios.</li>'
             f'<li><b>Publicamos</b>La tienda ya está armada con las cinco cositas. Medimos qué se vende en Instagram y ML antes de traer más.</li>'

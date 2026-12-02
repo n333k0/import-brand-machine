@@ -35,28 +35,49 @@ def slide(k, n, bg, fg, kicker, title, line, price, buttons, media, mcls):
             f'<p class="sb">{line}</p>{price}<div class="btns">{buttons}</div></div><div class="fx {mcls}">{media}</div></div>')
 
 
+def full(k, n, img, alt, pos, wall, kicker, title, line, price, buttons, var):
+    """a full-photo slide: the creative photo fills the rounded slide, the text sits on its free wall (var 'wall')
+    or in a cream card (var 'card'); on phones the photo goes first and the text under it, on the wall's colour"""
+    return (f'<div class="sl full {var}" role="group" aria-roledescription="diapositiva" aria-label="{k + 1} de {n}" style="--pos:{pos};--wall:{wall}">'
+            f'<div class="fx"><img src="{img}" alt="{alt}"></div><div class="pn"><span class="mono">{kicker}</span>{title}'
+            f'<p class="sb">{line}</p>{price}<div class="btns">{buttons}</div></div></div>')
+
+
 def hero():
     low = min(PRODUCTS, key=lambda p: p['price'])
     ll = BY_ID['llaverito']
     off = lambda p: round((p['was'] - p['price']) / p['was'] * 100)
     cheap3 = sorted(PRODUCTS, key=lambda p: p['price'])[:3]
     full3 = sum(p['price'] for p in cheap3)
-    t1 = ('<h1><span class="ln"><span style="--d:.05s">aire lindo</span></span>'
-          '<span class="ln"><span style="--d:.15s">a precio <br class="m">de bazar</span></span></h1>')
+    # balanced break: two lines of about the same length on desktop ("aire lindo a / precio de bazar"); three on phones
+    t1 = ('<h1><span class="ln"><span style="--d:.05s">aire lindo<span class="dk"> a</span></span></span>'
+          '<span class="ln"><span style="--d:.15s"><span class="mo">a </span>precio <br class="m">de bazar</span></span></h1>')
     p1 = (f'<a class="hr" href="#resenas"><span>★★★★★</span> <b>{RATING}</b> · {NREV} reseñas<i class="wl"> · </i><em class="wt"><b>Combo de 3:</b> 10% off</em></a>'
           f'<div class="hp"><div class="row"><small class="from">desde</small><b>{money(low["price"])}</b></div></div>' + pays(low['price']))
     p2 = (f'<div class="hp"><div class="row"><small class="from">desde</small><b>{money(full3 * .9)}</b><s>{money(full3)}</s><span class="off">10% off</span></div></div>')
     p3 = (f'<div class="hp"><div class="row"><b>{money(ll["price"])}</b><s>{money(ll["was"])}</s><span class="off">{off(ll)}% off</span></div></div>' + pays(ll['price']))
     trio = ''.join(f'<a class="tl" href="{BY_ID[i]["page"]}" style="--k:{k}"><img src="{src}" alt="{esc(BY_ID[i]["name"].capitalize())}"></a>'
                    for k, (i, src) in enumerate([('pinzita', 'media/productos/pinzita-trio.jpg'), ('cuellito', 'media/productos/cuellito-brazo.jpg'), ('brisita', 'media/productos/brisita-mano.jpg')]))
+    br = BY_ID['brisa']
+    pb = (f'<div class="hp"><div class="row"><b>{money(br["price"])}</b><s>{money(br["was"])}</s><span class="off">{off(br)}% off</span></div></div>' + pays(br['price']))
+    N = 5
     slides = [
-        slide(0, 3, 'var(--chicle)', 'var(--tinta)', 'Primera tanda · cinco cositas', t1,
+        # first (owner's favourite): the Brisa, a colour block on one side, the creative photo on the other (owner, 2026-12-02)
+        slide(0, N, '#c9b3e2', 'var(--tinta)', 'El Brisa · beige o verde', '<h2 class="tt" style="--ts:min(6.6vw,14vh);--tm:13vw">la merienda<br>con brisa</h2>',
+              'El ventilador retro de escritorio, con teclas de máquina de escribir. Sin cable: se carga por <span class="nw">USB-C</span>.', pb,
+              f'<a class="btn" href="{br["page"]}">Comprar el Brisa</a><a class="btn ghost" href="{br["landing"]}">Conocé su historia</a>',
+              f'<a class="tl one" href="{br["page"]}"><img src="media/fotos/te.jpg" alt="Una señora con anteojos de sol sirve té en una cafetería pastel, con un ventilador en la mesa" style="object-position:50% 30%"></a>', 'solo'),
+        slide(1, N, 'var(--chicle)', 'var(--tinta)', 'Primera tanda · cinco cositas', t1,
               'Ventiladores sin cable para el escritorio, la cartera, el cuello y la mochila. Todos se cargan por <span class="nw">USB-C</span>.', p1,
               '<a class="btn" href="#tienda">Ver las cositas</a><a class="btn ghost" href="#combo">Armá tu combo</a>', collage(), 'clg'),
-        slide(1, 3, 'var(--pileta)', 'var(--tinta)', 'Combo de 3 · 10% off', '<h2 class="tt">armá<br>tu combo</h2>',
+        slide(2, N, 'var(--pileta)', 'var(--tinta)', 'Combo de 3 · 10% off', '<h2 class="tt" style="--ts:min(9vw,17vh)">armá<br>tu combo</h2>',
               'Llevando tres cositas distintas te descontamos 10% en todo. Se aplica solo en el carrito.', p2,
               '<a class="btn" href="#combo">Ver los combos</a><a class="btn ghost" href="#tienda">Armar el mío</a>', trio, 'trio'),
-        slide(2, 3, 'var(--mostaza)', 'var(--tinta)', 'Para regalar · cuatro colores', '<h2 class="tt">regalitos<br>que soplan</h2>',
+        full(3, N, 'media/fotos/peluqueria.jpg', 'Una señora lee bajo el secador de pelo, con un ventilador en un carrito al lado', '50% 22%', '#f2b3c8',
+             'Para la pelu, la ofi y la siesta', '<h2 class="tt" style="--ts:min(5.4vw,10.5vh);--tm:13vw">fresquita<br>todo el día</h2>',
+             'Cinco cositas sin cable, de $9.900 a $44.900. Llevando tres, 10% off en todo.', '',
+             '<a class="btn" href="#tienda">Ver las cositas</a><a class="btn ghost" href="#combo">Armá tu combo</a>', 'card'),
+        slide(4, N, 'var(--mostaza)', 'var(--tinta)', 'Para regalar · cuatro colores', '<h2 class="tt" style="--ts:min(7.6vw,15vh);--tm:13.5vw">regalitos<br>que soplan</h2>',
               'El Llaverito se cuelga de la mochila y viene en su caja. Si es para regalar, va con tarjetita escrita a mano.', p3,
               f'<a class="btn" href="{ll["page"]}">Comprar el Llaverito</a><a class="btn ghost" href="#regalo">Más regalos</a>',
               '<a class="tl one" href="web-producto-llaverito.html"><img src="media/productos/llaverito-cuatro.jpg" alt="El Llaverito en verde, rosa, blanco y naranja"></a>', 'solo')]
@@ -87,12 +108,19 @@ def combos():
 
 
 def fav():
-    """the favourite, small: one block with a small photo (the catalog photo is not big enough to fill half the screen)"""
-    p = BY_ID['brisa']
-    return (f'<section class="fav fav2" data-rise><div class="in"><div class="ph"><img src="media/fotos/par.jpg" alt="El Brisa en verde y en beige, en una mesa al aire libre" loading="lazy">{badge("el<br>favorito", "var(--uva)")}</div>'
-            f'<div class="tx"><span class="mono">Cosita Nº 1</span><h2>el brisa</h2><p>El ventilador retro de escritorio, con teclas de máquina de escribir. En beige o verde.</p>'
-            f'<div class="price"><b>{money(p["price"])}</b><s>{money(p["was"])}</s></div>'
-            f'<div class="btns"><a class="btn" href="{p["page"]}">Comprar el Brisa</a><a class="btn ghost" href="{p["landing"]}">Conocé su historia</a></div></div></div></section>\n')
+    """two favourites side by side, each a small block (the catalog photos are not big enough to fill half the screen)"""
+    def one(n, p, img, alt, bdg, bc, bg, line, b2):
+        return (f'<div class="in" style="--bg:{bg}"><div class="ph"><img src="{img}" alt="{alt}" loading="lazy">{badge(bdg, bc)}</div>'
+                f'<div class="tx"><span class="mono">Cosita Nº {n}</span><h2>{p["name"]}</h2><p>{line}</p>'
+                f'<div class="price"><b>{money(p["price"])}</b><s>{money(p["was"])}</s></div>'
+                f'<div class="btns"><a class="btn" href="{p["page"]}">Comprar el {p["short"]}</a>{b2}</div></div></div>')
+    br, cu = BY_ID['brisa'], BY_ID['cuellito']
+    return ('<section class="fav fav2" data-rise>'
+            + one(1, br, 'media/fotos/par.jpg', 'El Brisa en verde y en beige, en una mesa al aire libre', 'favorito', 'var(--uva)', 'var(--mostaza)',
+                  'El ventilador retro de escritorio, con teclas de máquina de escribir. En beige o verde.', f'<a class="btn ghost" href="{br["landing"]}">Su historia</a>')
+            + one(2, cu, 'media/productos/cuellito-verde.jpg', 'El Cuellito en blanco, beige y verde', 'manos<br>libres', 'var(--chicle)', 'var(--pileta)',
+                  'Se cuelga del cuello y te tira aire en la cara. Para el colectivo, el subte o la fila del banco.', '')
+            + '</section>\n')
 
 
 def home():
@@ -100,7 +128,7 @@ def home():
     w1 = ''.join(f'<span{" class=br" if t[0].isupper() else ""}>{ic}{t}</span>' for t in ['Cositas Lindas', 'aire a precio de bazar', 'cinco cositas', 'sin cable'] * 2)
     w2 = ''.join(f'<span>{ic}{t}</span>' for t in ['para el escritorio', 'para la cartera', 'para el cuello', 'para la mochila'] * 2)
     words = f'<section class="words" aria-hidden="true"><div class="row">{w1}</div><div class="row">{w2}</div></section>\n'
-    gift = ('<section class="gift" id="regalo" data-rise><div class="ph"><img src="media/fotos/te.jpg" alt="Una señora con anteojos de sol sirve té en una cafetería pastel, con un ventilador en la mesa" loading="lazy"></div>'
+    gift = ('<section class="gift" id="regalo" data-rise><div class="ph"><img src="media/mockups/card.jpg" alt="Una caja de regalo con papel de seda amarillo y una tarjetita" loading="lazy"></div>'
             '<div class="tx"><span class="mono">Para regalar</span><h2>regalos<br>que dan aire</h2><p>Cada cosita viene en su caja con el cable USB-C. Si es para regalar, le sumamos una tarjetita escrita a mano.</p>'
             '<ul><li>Desde $9.900, para quedar bien sin gastar de más</li><li>Combo de 3: 10% off en todo</li><li>Tarjetita escrita a mano, gratis</li></ul>'
             '<a class="btn" href="#combo" style="align-self:flex-start">Ver los combos</a></div></section>\n')
@@ -116,7 +144,7 @@ def home():
             '<p>Te avisamos antes que a nadie cuando llega una tanda nueva y te regalamos 10% en tu primera compra.</p>'
             '<form><input type="email" required placeholder="tu mail" aria-label="Tu mail"><button class="btn" type="submit">Quiero mi 10%</button></form><p class="done" aria-live="polite"></p></section>\n')
     end = ('<section class="end"><div class="et"><h2 data-rise>llevate una<br>cosita linda</h2><p data-rise>El calor llega igual. Que te encuentre con una cosita linda cerca.</p>'
-           '<a class="btn" href="#tienda">Ver las cositas</a></div><div class="endv ph4"><img src="media/fotos/peluqueria.jpg" alt="Una señora lee bajo el secador de pelo, con un ventilador en un carrito al lado" loading="lazy"></div></section>\n')
+           '<a class="btn" href="#tienda">Ver las cositas</a></div><div class="endv ph4"><img src="media/mockups/bag.jpg" alt="Una bolsa de regalo rosa sobre fondo amarillo" loading="lazy"></div></section>\n')
     return (head('Cositas Lindas Co. · Aire lindo a precio de bazar', 'Cositas Lindas Co.: ventiladores sin cable y cositas lindas para la casa, desde $9.900. Primera tanda: cinco cositas.')
             + preloader() + ann() + header() + '<main>\n' + hero() + shop() + combos() + words + fav() + gift + revs + ben + faq + club + end + '</main>\n' + foot() + tail())
 

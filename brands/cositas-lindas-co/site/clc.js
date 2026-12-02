@@ -80,20 +80,20 @@
     setTimeout(function () { showT(); setInterval(showT, 24000); }, 9000);
   }
 
-  // home slider: swipe or arrows; moves on its own every 6.5 s until you touch it (still with reduced motion)
+  // home slider: swipe, arrows or dots; it moves on its own every 5 s (time to read title + price; e-commerce guidance is 5-7 s) and picks up again 8 s after you touch it
   (function () {
     var hs = $('.hs'); if (!hs) return;
-    var trk = $('.trk', hs), sl = $$('.sl', hs), dt = $$('.dts button', hs), cur = 0, auto = !reduce, tmr;
+    var trk = $('.trk', hs), sl = $$('.sl', hs), dt = $$('.dts button', hs), cur = 0, last = 0;
     var go = function (k, smooth) { cur = (k + sl.length) % sl.length; trk.scrollTo({ left: sl[cur].offsetLeft, behavior: smooth === false || reduce ? 'auto' : 'smooth' }); };
     var mark = function () { var k = Math.round(trk.scrollLeft / (sl[1] ? sl[1].offsetLeft : 1)); if (k !== cur || !dt[k].classList.contains('on')) { cur = k; dt.forEach(function (d, i) { d.classList.toggle('on', i === k); }); } };
-    var stop = function () { auto = false; clearInterval(tmr); };
+    var touch = function () { last = Date.now(); };
     trk.addEventListener('scroll', function () { requestAnimationFrame(mark); }, { passive: true });
-    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (e) { trk.addEventListener(e, stop, { passive: true }); });
-    $('.pv', hs).addEventListener('click', function () { stop(); go(cur - 1); });
-    $('.nx', hs).addEventListener('click', function () { stop(); go(cur + 1); });
-    dt.forEach(function (d, i) { d.addEventListener('click', function () { stop(); go(i); }); });
-    var hov = false; hs.addEventListener('mouseenter', function () { hov = true; }); hs.addEventListener('mouseleave', function () { hov = false; });
-    if (auto) tmr = setInterval(function () { if (!hov && !document.hidden) go(cur + 1); }, 6500);
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (e) { trk.addEventListener(e, touch, { passive: true }); });
+    $('.pv', hs).addEventListener('click', function () { touch(); go(cur - 1); });
+    $('.nx', hs).addEventListener('click', function () { touch(); go(cur + 1); });
+    dt.forEach(function (d, i) { d.addEventListener('click', function () { touch(); go(i); }); });
+    var hov = false; trk.addEventListener('mouseenter', function () { hov = true; }); trk.addEventListener('mouseleave', function () { hov = false; });
+        if (!reduce) setInterval(function () { if (!hov && !document.hidden && Date.now() - last > 8000) go(cur + 1); }, 5000);
   })();
 
   // hero: real clips of the fan cross-fade
@@ -116,7 +116,10 @@
   if (rows.length && !reduce) {
     var wrd = $('.words'), wCur = null, wGoal = 0, wRun = false;
     var wAim = function () { var r = wrd.getBoundingClientRect(); wGoal = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); };
-    var wPaint = function () { rows.forEach(function (row, k) { var w = Math.max(row.scrollWidth - innerWidth, 0); row.style.transform = 'translate3d(' + ((k % 2 ? -(1 - wCur) : -wCur) * w * .6).toFixed(1) + 'px,0,0)'; }); };
+    // the little flowers between the words spin like wheels as the strip rolls, with the same lazy easing (owner, 2026-12-02)
+    var wIcs = rows.map(function (row) { return $$('.ic', row); });
+    var wPaint = function () { rows.forEach(function (row, k) { var w = Math.max(row.scrollWidth - innerWidth, 0), x = (k % 2 ? -(1 - wCur) : -wCur) * w * .6; row.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+      var a = (x * 0.9).toFixed(1); wIcs[k].forEach(function (ic) { ic.style.transform = 'rotate(' + a + 'deg)'; }); }); };
     var wLoop = function () {
       var d = wGoal - wCur; wCur += d * .045;
       wPaint();
@@ -223,7 +226,7 @@
     var draw = function () {
       var c = cart(), list = $('.items', cp), sub = 0, n = 0;
       var per = {};
-      if (!c.length) { list.innerHTML = '<div class="empty"><h2 style="font-size:2.6rem">tu carrito está vacío</h2><p style="margin:1em 0 1.4em">Todavía no elegiste ninguna cosita.</p><a class="btn" href="index.html#tienda">Ver las cositas</a></div>'; }
+      if (!c.length) { list.innerHTML = '<div class="empty"><h2>tu carrito<br>está vacío</h2><p style="margin:1em 0 1.4em">Todavía no elegiste ninguna cosita.</p><a class="btn" href="index.html#tienda">Ver las cositas</a></div>'; }
       else list.innerHTML = c.map(function (it, k) {
         var pp = prod(it.p), col = colOf(pp, it.c); sub += pp.price * it.q; n += it.q; per[pp.id] = (per[pp.id] || 0) + it.q;
         return '<div class="it"><div class="im"><img src="' + pp.img.replace('{c}', col.id) + '" alt=""></div><div><b>' + pp.name + ' ' + col.name.toLowerCase() + '</b><small>' + pp.kind + ' · ' + money(pp.price) + '</small><br><button class="rm" data-k="' + k + '">Sacar</button></div>'
