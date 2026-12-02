@@ -243,3 +243,5 @@ body.flux{background:#F4DFC0}
 @media (max-width:860px){.wa{bottom:64px}}
 .wa{right:16px;bottom:16px}
 @media (max-width:860px){.wa{bottom:64px}body.bm-hidden .wa{bottom:16px}}
+/* phones: the top bar gets the same subtle shadow as the menu pill of the other versions (owner 2026-12-02), so the page can keep the cream */
+@media (max-width:860px){.rail{box-shadow:0 6px 24px rgba(0,0,0,.08)}}
