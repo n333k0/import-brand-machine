@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '36'  # bump when site/clc.css or site/clc.js change
+V = '37'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -100,9 +100,10 @@ def badge(text, color='var(--uva)'):
 
 
 def pays():
-    """payment options as two boxes that catch the eye: instalments in green, transfer discount in blue"""
-    return (f'<div class="pays"><div class="q"><span>3 cuotas<br>sin interés</span><b>{money(PRICE / 3)}</b><small>por mes</small></div>'
-            f'<div class="t"><span>10% off por<br>transferencia</span><b>{money(PRICE * .9)}</b><small>en un pago</small></div></div>')
+    """payment options as two coloured pills, one line each: they catch the eye without taking room
+    (instalments in green, transfer discount in blue)"""
+    return (f'<div class="pays"><div class="q"><b>3 cuotas sin interés</b>&nbsp;de {money(PRICE / 3)}</div>'
+            f'<div class="t"><b>{money(PRICE * .9)}</b>&nbsp;por transferencia</div></div>')
 
 
 def buybox(h='h2', intro=True):

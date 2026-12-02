@@ -402,3 +402,10 @@ html.noanim .rise{opacity:1;transform:none}
 .gal .main{transition:background-color .35s}
 .gal .main img.cut,.gal .th button.ct img,.it .im img.cut{object-fit:contain;padding:9%}
 .gal .th{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+/* payment pills, round 2: one line each, side by side, wrapping (centred) on narrow screens */
+.pays{display:flex;flex-wrap:wrap;gap:8px;max-width:none;margin:.7em 0 1.2em}
+.pays > div{display:block;border-radius:99px;padding:.62em 1.05em;font:500 1.02rem/1.1 var(--f);white-space:nowrap}
+.pays b{font:800 1.02rem/1.1 var(--f);letter-spacing:-.01em;margin:0}
+.hero .pays{margin:.1em 0 0}
+@media (max-width:900px){.pays{justify-content:center}.hero .pays{margin:.1em auto 0}.pays > div{font-size:.95rem}.pays b{font-size:.95rem}}
