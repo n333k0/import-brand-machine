@@ -49,7 +49,7 @@
   var rows = $$('.words .row');
   if (rows.length && !reduce) {
     var tick = function () {
-      var s = $('.words'), r = s.getBoundingClientRect(), p = (innerHeight - r.top) / (innerHeight + r.height);
+      var s = $('.words'), r = s.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
       rows.forEach(function (row, k) { var w = row.scrollWidth - innerWidth; row.style.transform = 'translateX(' + (k % 2 ? -(1 - p) : -p) * Math.max(w, 0) * .6 + 'px)'; });
     };
     tick(); addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true }); addEventListener('resize', tick);

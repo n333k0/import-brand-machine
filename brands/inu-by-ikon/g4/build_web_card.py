@@ -61,12 +61,12 @@ def build():
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v22 · Tienda editorial · Manos libres</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/card.css?v=12"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/card.css?v=13"></head>
 <body class="card">
 <div class="ann" aria-label="Avisos"><div><span>Envío gratis en CABA desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span><span>Envío gratis en CABA desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span></div></div>
 <header class="top"><a class="logo" href="#top" aria-label="INU by ikon">{LK}</a><nav>{nav}</nav>{CART_ICON}</header>
 <main id="top">
-<section class="hero"><div class="panel" style="--bg:{red}"><h1>Manos<br>libres</h1><div class="pf"><p>{subl('Cruzate la correa y dejá las manos libres: para el mate, el café, el celular y la medialuna.')}</p>
+<section class="hero"><div class="panel" style="--bg:{red}"><h1>Manos<br>libres</h1><div class="pf"><p>Cruzate la correa<br class="mbr"> y dejá las manos libres:<br class="mbr"> para el mate, el café,<br class="mbr"> el celular y la medialuna.</p>
 <div class="btns"><a class="btn" href="web-tienda.html#kits">Armá tu kit</a><a class="btn ghost" href="web-producto-correa-manos-libres.html">Ver la correa</a></div></div></div>
 <div class="ph" style="--bg:{cobalt}"><img src="{T}57-manos-ocupadas-cafe-cobalt.jpg" alt="Correa cruzada al cuerpo con las manos ocupadas y el perro al lado"></div></section>
 <section class="intro"><div class="tx"><h2>En esta ciudad siempre falta una mano.</h2><p>Hay mate, termo, medialunas, la SUBE y un perro que vio una paloma. La correa de INU se cruza al cuerpo y te devuelve las dos.</p>

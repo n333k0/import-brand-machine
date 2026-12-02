@@ -8,13 +8,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '1'  # bump when site/clc.css or site/clc.js change
+V = '3'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 # id, name shown, plastic colour (swatch), block colour behind it, ink on that block
 COLORS = [('chicle', 'Chicle', '#F6A9C8', '#22A84E', '#FFF3E0'), ('manteca', 'Manteca', '#F7DF8C', '#7B4ECB', '#FFF3E0'),
           ('pileta', 'Pileta', '#9FD3F0', '#EB7A2F', '#141114'), ('menta', 'Menta', '#A8E2BE', '#EA7FA8', '#141114'),
-          ('lavanda', 'Lavanda', '#C9B5F0', '#E3AE0B', '#141114'), ('mandarina', 'Mandarina', '#F7B07A', '#4C9DCC', '#141114'),
+          ('lavanda', 'Lavanda', '#C9B5F0', '#141114', '#FFF3E0'), ('mandarina', 'Mandarina', '#F7B07A', '#4C9DCC', '#141114'),
           ('nube', 'Nube', '#F4F1EC', '#D9A08F', '#141114')]
 PAL = [('Mostaza', '#E3AE0B', 'el color de la marca'), ('Chicle', '#EA7FA8', 'ofertas y regalos'), ('Pileta', '#4C9DCC', 'aire y verano'),
        ('Pasto', '#22A84E', 'beneficios, todo bien'), ('Mandarina', '#EB7A2F', 'detalles y estrellas'), ('Uva', '#7B4ECB', 'el Club Cosita'),
@@ -169,7 +169,7 @@ def home():
     club = (f'<section class="club" id="club"><span class="mono">Club Cosita</span><h2>sumate al club</h2>'
             '<p>Te avisamos antes que a nadie cuando llega una tanda nueva y te regalamos 10% en tu primera compra.</p>'
             '<form><input type="email" required placeholder="tu mail" aria-label="Tu mail"><button class="btn" type="submit">Quiero mi 10%</button></form><p class="done" aria-live="polite"></p></section>\n')
-    parade = ''.join(f'<img src="media/fan/fan-frente-{i}.webp" alt="" loading="lazy">' for i, *_ in COLORS)
+    parade = ''.join(f'<img src="media/fan/fan-frente-{i}.webp" alt="">' for i, *_ in COLORS)
     end = (f'<section class="end"><h2 data-rise>llevate<br>uno lindo</h2><p data-rise>El calor llega igual. Que te encuentre con un Brisa en el escritorio.</p>'
            f'<a class="btn" href="#comprar">Elegí tu color</a><div class="parade">{parade}</div></section>\n')
     body = (head('Cositas Lindas Co. · El Brisa, ventilador retro sin cable', 'Cositas Lindas Co.: objetos lindos para la casa. Primera tanda: el Brisa, ventilador retro sin cable en siete colores.')

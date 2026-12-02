@@ -209,3 +209,4 @@ section.cols .g a.on .lp{transform:translate(-50%,-50%) scale(1) !important}
   section.cols .g a .lp{top:calc(min(96vw,420px) / 2) !important;width:56vw !important}
   section.cols .g a em{bottom:18px !important;font-size:.85rem}
 }
+@media (min-width:761px){.hero br.mbr{display:none}}

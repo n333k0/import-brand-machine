@@ -1,0 +1,355 @@
+- generic [active] [ref=f1e1]:
+  - generic "Avisos" [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - generic [ref=f1e4]: Primera tanda · siete colores
+      - text: "Envío gratis desde $50.0003 cuotas sin interés10% off pagando por transferenciaLlevando 2: 15% offCambios gratis por 30 días"
+      - generic [ref=f1e5]: Primera tanda · siete colores
+      - text: "Envío gratis desde $50.0003 cuotas sin interés10% off pagando por transferenciaLlevando 2: 15% offCambios gratis por 30 días"
+  - banner [ref=f1e6]:
+    - link "Cositas Lindas Co., inicio" [ref=f1e7] [cursor=pointer]:
+      - /url: web-v001.html
+      - generic [ref=f1e8]: cositas lindas co.
+    - generic [ref=f1e9]:
+      - link "Carrito 0" [ref=f1e10] [cursor=pointer]:
+        - /url: web-carrito.html
+        - text: Carrito
+        - generic [ref=f1e11]: "0"
+      - button "Menú" [ref=f1e12] [cursor=pointer]
+  - generic [ref=f1e16]:
+    - link "El Brisa" [ref=f1e17] [cursor=pointer]:
+      - /url: web-producto.html
+    - link "Colores" [ref=f1e18] [cursor=pointer]:
+      - /url: web-v001.html#colores
+    - link "Para regalar" [ref=f1e19] [cursor=pointer]:
+      - /url: web-v001.html#regalo
+    - link "Club Cosita" [ref=f1e20] [cursor=pointer]:
+      - /url: web-v001.html#club
+    - link "Ayuda" [ref=f1e21] [cursor=pointer]:
+      - /url: web-v001.html#ayuda
+    - link "Carrito" [ref=f1e22] [cursor=pointer]:
+      - /url: web-carrito.html
+  - main [ref=f1e23]:
+    - generic [ref=f1e24]:
+      - generic [ref=f1e25]:
+        - heading "viento a favor" [level=1] [ref=f1e26]:
+          - generic [ref=f1e27]: viento
+          - generic [ref=f1e29]: a favor
+        - paragraph [ref=f1e31]: "El ventilador retro sin cable: se carga como el celu y viene en siete colores."
+        - generic [ref=f1e32]:
+          - link "Elegí tu color" [ref=f1e33] [cursor=pointer]:
+            - /url: "#comprar"
+          - link "Conocé el Brisa" [ref=f1e34] [cursor=pointer]:
+            - /url: web-producto.html
+      - generic "El Brisa en sus siete colores" [ref=f1e35]:
+        - img "Ventilador Brisa color chicle" [ref=f1e36]: "0"
+        - img "Ventilador Brisa color manteca" [ref=f1e37]: "0"
+        - img "Ventilador Brisa color pileta" [ref=f1e38]: "0"
+        - img "Ventilador Brisa color menta" [ref=f1e39]: "0"
+        - img "Ventilador Brisa color lavanda" [ref=f1e40]: "0"
+        - img "Ventilador Brisa color mandarina" [ref=f1e41]: "0"
+        - img "Ventilador Brisa color nube" [ref=f1e42]: "0"
+        - generic [ref=f1e43]: Chicle
+        - generic [ref=f1e45]: nuevonuevito
+    - generic [ref=f1e56]:
+      - generic [ref=f1e57]:
+        - img "Ventilador Brisa color chicle" [ref=f1e59]
+        - generic [ref=f1e60]:
+          - button "Ver foto 1" [ref=f1e61] [cursor=pointer]
+          - button "Ver foto 2" [ref=f1e62] [cursor=pointer]
+          - button "Ver foto 3" [ref=f1e63] [cursor=pointer]
+          - button "Ver foto 4" [ref=f1e64] [cursor=pointer]
+          - button "Ver foto 5" [ref=f1e65] [cursor=pointer]
+      - generic [ref=f1e66]:
+        - generic [ref=f1e67]: Cosita Nº 1 · Primera tanda
+        - heading "el brisa" [level=2] [ref=f1e68]
+        - generic [ref=f1e69]: ★★★★★ 4,9 · reseñas de ejemplo
+        - paragraph [ref=f1e70]: "El ventilador retro sin cable. Se carga como el celu, oscila solo y tiene teclas de máquina de escribir. Ponelo donde quieras: no busca enchufe."
+        - generic [ref=f1e71]:
+          - generic [ref=f1e72]: $44.900
+          - generic [ref=f1e73]: $54.900
+        - generic [ref=f1e74]:
+          - generic [ref=f1e75]:
+            - generic [ref=f1e76]: "%"
+            - generic [ref=f1e77]: $40.410
+            - text: pagando por transferencia
+          - generic [ref=f1e78]:
+            - generic [ref=f1e79]: "3"
+            - text: 3 cuotas sin interés de
+            - generic [ref=f1e80]: $14.967
+        - generic [ref=f1e81]:
+          - button "Color Chicle" [ref=f1e82] [cursor=pointer]
+          - button "Color Manteca" [ref=f1e83] [cursor=pointer]
+          - button "Color Pileta" [ref=f1e84] [cursor=pointer]
+          - button "Color Menta" [ref=f1e85] [cursor=pointer]
+          - button "Color Lavanda" [ref=f1e86] [cursor=pointer]
+          - button "Color Mandarina" [ref=f1e87] [cursor=pointer]
+          - button "Color Nube" [ref=f1e88] [cursor=pointer]
+        - paragraph [ref=f1e89]: "Color: Chicle"
+        - generic [ref=f1e90]: Quedan pocos de la primera tanda
+        - generic [ref=f1e94]:
+          - generic [ref=f1e95]:
+            - button "Uno menos" [ref=f1e96] [cursor=pointer]: −
+            - generic [ref=f1e97]: "1"
+            - button "Uno más" [ref=f1e98] [cursor=pointer]: +
+          - button "Agregar al carrito" [ref=f1e99] [cursor=pointer]
+        - 'button "Llevate 2 con 15% off: uno para regalar" [ref=f1e100] [cursor=pointer]'
+        - paragraph [ref=f1e101]
+        - generic [ref=f1e102]:
+          - generic [ref=f1e103]:
+            - generic [ref=f1e104]: Envío gratis
+            - text: desde $50.000 a todo el país
+          - generic [ref=f1e105]:
+            - generic [ref=f1e106]: Cambios gratis
+            - text: por 30 días, sin vueltas
+          - generic [ref=f1e107]:
+            - generic [ref=f1e108]: Garantía
+            - text: de 6 meses en el motor y la batería
+          - generic [ref=f1e109]:
+            - generic [ref=f1e110]: Para regalar
+            - text: con tarjetita escrita a mano
+    - generic [ref=f1e111]:
+      - generic [ref=f1e112]:
+        - heading "siete colores para elegir" [level=2] [ref=f1e113]: siete colorespara elegir
+        - paragraph [ref=f1e114]: Cada Brisa tiene nombre de cosa linda del verano. Elegí uno para tu escritorio y otro para regalar.
+      - generic [ref=f1e115]:
+        - link "Brisa chicle chicle Brisa $44.900" [ref=f1e116] [cursor=pointer]:
+          - /url: web-producto.html?c=chicle
+          - img "Brisa chicle" [ref=f1e117]
+          - generic [ref=f1e118]:
+            - generic [ref=f1e119]: chicle
+            - generic [ref=f1e120]: Brisa$44.900
+        - link "Brisa manteca manteca Brisa $44.900" [ref=f1e121] [cursor=pointer]:
+          - /url: web-producto.html?c=manteca
+          - img "Brisa manteca" [ref=f1e122]
+          - generic [ref=f1e123]:
+            - generic [ref=f1e124]: manteca
+            - generic [ref=f1e125]: Brisa$44.900
+        - link "Brisa pileta pileta Brisa $44.900" [ref=f1e126] [cursor=pointer]:
+          - /url: web-producto.html?c=pileta
+          - img "Brisa pileta" [ref=f1e127]
+          - generic [ref=f1e128]:
+            - generic [ref=f1e129]: pileta
+            - generic [ref=f1e130]: Brisa$44.900
+        - link "Brisa menta menta Brisa $44.900" [ref=f1e131] [cursor=pointer]:
+          - /url: web-producto.html?c=menta
+          - img "Brisa menta" [ref=f1e132]
+          - generic [ref=f1e133]:
+            - generic [ref=f1e134]: menta
+            - generic [ref=f1e135]: Brisa$44.900
+        - link "Brisa lavanda lavanda Brisa $44.900" [ref=f1e136] [cursor=pointer]:
+          - /url: web-producto.html?c=lavanda
+          - img "Brisa lavanda" [ref=f1e137]
+          - generic [ref=f1e138]:
+            - generic [ref=f1e139]: lavanda
+            - generic [ref=f1e140]: Brisa$44.900
+        - link "Brisa mandarina mandarina Brisa $44.900" [ref=f1e141] [cursor=pointer]:
+          - /url: web-producto.html?c=mandarina
+          - img "Brisa mandarina" [ref=f1e142]
+          - generic [ref=f1e143]:
+            - generic [ref=f1e144]: mandarina
+            - generic [ref=f1e145]: Brisa$44.900
+        - link "Brisa nube nube Brisa $44.900" [ref=f1e146] [cursor=pointer]:
+          - /url: web-producto.html?c=nube
+          - img "Brisa nube" [ref=f1e147]
+          - generic [ref=f1e148]:
+            - generic [ref=f1e149]: nube
+            - generic [ref=f1e150]: Brisa$44.900
+        - link "¿cuál es el tuyo? Siete colores, una sola tanda. Cuando se terminan, se terminan. Elegir" [ref=f1e151] [cursor=pointer]:
+          - /url: "#comprar"
+          - generic [ref=f1e152]: ¿cuál es el tuyo?
+          - generic [ref=f1e153]: Siete colores, una sola tanda. Cuando se terminan, se terminan.
+          - generic [ref=f1e154]: Elegir
+    - generic [aria-hidden] [ref=f1e155]:
+      - generic [ref=f1e156]:
+        - generic [ref=f1e157]: cositas lindas
+        - generic [ref=f1e166]: viento a favor
+        - generic [ref=f1e175]: siesta con timer
+        - generic [ref=f1e184]: teclas de antes
+        - generic [ref=f1e193]: cositas lindas
+        - generic [ref=f1e202]: viento a favor
+        - generic [ref=f1e211]: siesta con timer
+        - generic [ref=f1e220]: teclas de antes
+      - generic [ref=f1e229]:
+        - generic [ref=f1e230]: sin cable
+        - generic [ref=f1e239]: siete colores
+        - generic [ref=f1e248]: para regalar
+        - generic [ref=f1e257]: chiquito y poderoso
+        - generic [ref=f1e266]: sin cable
+        - generic [ref=f1e275]: siete colores
+        - generic [ref=f1e284]: para regalar
+        - generic [ref=f1e293]: chiquito y poderoso
+    - generic [ref=f1e303]:
+      - generic [ref=f1e304]: Manifiesto
+      - paragraph [ref=f1e305]: Cositas Lindas es una manera de mirar la casa.
+      - paragraph [ref=f1e306]: "Creemos que un objeto chiquito puede cambiarte la tarde: el ventilador que suena a verano en lo de la abuela, la taza que elegiste por el color, la lámpara que prendés aunque sea de día."
+      - paragraph [ref=f1e307]: Las buscamos por el mundo, las traemos de a tandas y les ponemos nombre. Que el escritorio sea un lugar lindo para estar. Que el calor se pase con estilo. Que regalar sea fácil.
+      - paragraph [ref=f1e308]: Cositas lindas, para darse gustos chiquitos todos los días.
+      - generic [ref=f1e309]: cositas lindas co.
+    - generic [ref=f1e319]:
+      - generic [ref=f1e320]:
+        - heading "los detalles que enamoran" [level=2] [ref=f1e321]: los detallesque enamoran
+        - paragraph [ref=f1e322]: Lo diseñaron como los ventiladores de antes y lo armaron con todo lo de ahora.
+      - generic [ref=f1e323]:
+        - figure "teclas de antes Cuatro teclas como las de una máquina de escribir. Apretás, hace clic y sale el viento." [ref=f1e324]:
+          - generic [ref=f1e326]:
+            - generic [ref=f1e327]: teclas de antes
+            - text: Cuatro teclas como las de una máquina de escribir. Apretás, hace clic y sale el viento.
+        - figure "mira para donde estés El cabezal se inclina con la mano y oscila solo para repartir el aire." [ref=f1e328]:
+          - generic [ref=f1e330]:
+            - generic [ref=f1e331]: mira para donde estés
+            - text: El cabezal se inclina con la mano y oscila solo para repartir el aire.
+        - 'figure "siesta con timer Programalo de 1 a 4 horas y dormite tranqui: se apaga solo." [ref=f1e332]':
+          - generic [ref=f1e334]:
+            - generic [ref=f1e335]: siesta con timer
+            - text: "Programalo de 1 a 4 horas y dormite tranqui: se apaga solo."
+        - figure "se limpia en un minuto La rejilla de adelante sale entera para sacarle el polvo." [ref=f1e336]:
+          - generic [ref=f1e338]:
+            - generic [ref=f1e339]: se limpia en un minuto
+            - text: La rejilla de adelante sale entera para sacarle el polvo.
+    - generic [ref=f1e340]:
+      - generic [ref=f1e341]:
+        - heading "chiquito y poderoso" [level=2] [ref=f1e342]: chiquitoy poderoso
+        - paragraph [ref=f1e343]: Todo lo que tiene el Brisa, en seis números.
+      - generic [ref=f1e344]:
+        - generic [ref=f1e345]:
+          - generic [ref=f1e346]: "4"
+          - generic [ref=f1e347]: velocidades con teclas de clic
+        - generic [ref=f1e348]:
+          - generic [ref=f1e349]: 180°
+          - generic [ref=f1e350]: oscila solo, de lado a lado
+        - generic [ref=f1e351]:
+          - generic [ref=f1e352]: 1–4 h
+          - generic [ref=f1e353]: timer para la siesta
+        - generic [ref=f1e354]:
+          - generic [ref=f1e355]: "4000"
+          - generic [ref=f1e356]: mAh de batería recargable
+        - generic [ref=f1e357]:
+          - generic [ref=f1e358]: USB-C
+          - generic [ref=f1e359]: se carga como el celu
+        - generic [ref=f1e360]:
+          - generic [ref=f1e361]: "0"
+          - generic [ref=f1e362]: cables mientras lo usás
+    - generic [ref=f1e363]:
+      - img "El Brisa con su caja y el cable USB-C" [ref=f1e365]
+      - generic [ref=f1e366]:
+        - generic [ref=f1e367]: Para regalar
+        - heading "un regalo que da aire" [level=2] [ref=f1e368]: un regaloque da aire
+        - paragraph [ref=f1e369]: Viene en su caja con el cable USB-C. Si es para regalar, le sumamos una tarjetita escrita a mano con lo que quieras decir.
+        - list [ref=f1e370]:
+          - listitem [ref=f1e371]: ✿ Llevando 2, el segundo con 15% off
+          - listitem [ref=f1e372]: ✿ Tarjetita escrita a mano, gratis
+          - listitem [ref=f1e373]: ✿ Cambio de color sin vueltas
+        - link "Regalar un Brisa" [ref=f1e374] [cursor=pointer]:
+          - /url: "#comprar"
+    - generic [ref=f1e375]:
+      - generic [ref=f1e376]:
+        - heading "lo que dicen en casa" [level=2] [ref=f1e377]: lo que dicenen casa
+        - paragraph [ref=f1e378]: Cuatro personas que ya tienen su Brisa.
+      - generic [ref=f1e379]:
+        - article [ref=f1e380]:
+          - generic [ref=f1e381]: ★★★★★
+          - paragraph [ref=f1e382]: Lo tengo en el escritorio y todos me preguntan de dónde es. Encima no hace ruido.
+          - generic [ref=f1e383]: Martina · Brisa chicle
+        - article [ref=f1e384]:
+          - generic [ref=f1e385]: ★★★★★
+          - paragraph [ref=f1e386]: Me lo llevo del living a la pieza sin buscar enchufe. Las teclas son lo más.
+          - generic [ref=f1e387]: Juan · Brisa pileta
+        - article [ref=f1e388]:
+          - generic [ref=f1e389]: ★★★★★
+          - paragraph [ref=f1e390]: Lo compré para regalar y terminé comprando otro para mí. El manteca es divino.
+          - generic [ref=f1e391]: Sofi · Brisa manteca
+        - article [ref=f1e392]:
+          - generic [ref=f1e393]: ★★★★★
+          - paragraph [ref=f1e394]: El timer de la siesta me cambió el verano. Llegó en dos días a Rosario.
+          - generic [ref=f1e395]: Lucas · Brisa menta
+      - generic [ref=f1e396]: Reseñas de ejemplo para la tienda de muestra
+    - generic [ref=f1e398]:
+      - generic [ref=f1e399]:
+        - generic [ref=f1e400]: envío gratis
+        - text: Desde $50.000 a todo el país.
+      - generic [ref=f1e401]:
+        - generic [ref=f1e402]: 3 cuotas
+        - text: Sin interés con todas las tarjetas.
+      - generic [ref=f1e403]:
+        - generic [ref=f1e404]: 10% off
+        - text: Pagando por transferencia.
+      - generic [ref=f1e405]:
+        - generic [ref=f1e406]: cambios
+        - text: Gratis por 30 días.
+    - generic [ref=f1e407]:
+      - generic [ref=f1e408]:
+        - generic [ref=f1e409]: Ayuda
+        - heading "preguntas lindas" [level=2] [ref=f1e410]: preguntaslindas
+      - generic [ref=f1e411]:
+        - group [ref=f1e412]:
+          - generic "¿Cuánto dura la batería? +" [ref=f1e413] [cursor=pointer]
+        - group [ref=f1e414]:
+          - generic "¿Cómo se carga? +" [ref=f1e415] [cursor=pointer]
+        - group [ref=f1e416]:
+          - generic "¿Hace ruido? +" [ref=f1e417] [cursor=pointer]
+        - group [ref=f1e418]:
+          - generic "¿Cuánto tarda el envío? +" [ref=f1e419] [cursor=pointer]
+        - group [ref=f1e420]:
+          - generic "¿Cómo pago? +" [ref=f1e421] [cursor=pointer]
+        - group [ref=f1e422]:
+          - generic "¿Y si no me gusta el color? +" [ref=f1e423] [cursor=pointer]
+    - generic [ref=f1e424]:
+      - text: Club Cosita
+      - heading "sumate al club" [level=2] [ref=f1e425]
+      - paragraph [ref=f1e426]: Te avisamos antes que a nadie cuando llega una tanda nueva y te regalamos 10% en tu primera compra.
+      - generic [ref=f1e427]:
+        - textbox "Tu mail" [ref=f1e428]:
+          - /placeholder: tu mail
+        - button "Quiero mi 10%" [ref=f1e429] [cursor=pointer]
+      - paragraph [ref=f1e430]
+    - generic [ref=f1e431]:
+      - heading "llevate uno lindo" [level=2] [ref=f1e432]: llevateuno lindo
+      - paragraph [ref=f1e433]: El calor llega igual. Que te encuentre con un Brisa en el escritorio.
+      - link "Elegí tu color" [ref=f1e434] [cursor=pointer]:
+        - /url: "#comprar"
+  - contentinfo [ref=f1e436]:
+    - generic [ref=f1e437]:
+      - generic [ref=f1e438]: cositas lindas co.
+      - generic [ref=f1e440]: "Objetos lindos para la casa y el escritorio, traídos de a tandas y con nombre propio. Tienda de ejemplo de Brand Machine: precios, envíos y reseñas son de muestra."
+    - generic [ref=f1e441]:
+      - heading "Tienda" [level=4] [ref=f1e442]
+      - link "El Brisa" [ref=f1e443] [cursor=pointer]:
+        - /url: web-producto.html
+      - link "Los siete colores" [ref=f1e444] [cursor=pointer]:
+        - /url: web-v001.html#colores
+      - link "Para regalar" [ref=f1e445] [cursor=pointer]:
+        - /url: web-v001.html#regalo
+      - link "Carrito" [ref=f1e446] [cursor=pointer]:
+        - /url: web-carrito.html
+    - generic [ref=f1e447]:
+      - heading "Ayuda" [level=4] [ref=f1e448]
+      - link "Preguntas" [ref=f1e449] [cursor=pointer]:
+        - /url: web-v001.html#ayuda
+      - link "Envíos y cambios" [ref=f1e450] [cursor=pointer]:
+        - /url: web-v001.html#ayuda
+      - link "WhatsApp" [ref=f1e451] [cursor=pointer]:
+        - /url: https://wa.me/?text=Hola%20Cositas%20Lindas
+    - generic [ref=f1e452]:
+      - heading "La marca" [level=4] [ref=f1e453]
+      - link "Manual de marca" [ref=f1e454] [cursor=pointer]:
+        - /url: manual-v001.html
+      - link "Club Cosita" [ref=f1e455] [cursor=pointer]:
+        - /url: web-v001.html#club
+      - link "Manifiesto" [ref=f1e456] [cursor=pointer]:
+        - /url: web-v001.html#manifiesto
+  - link "Escribinos por WhatsApp" [ref=f1e457] [cursor=pointer]:
+    - /url: https://wa.me/?text=Hola%20Cositas%20Lindas%2C%20quiero%20consultar%20por%20el%20Brisa
+  - navigation "Brand Machine":
+    - generic [ref=f1e460]:
+      - link "Volver al hub Brand Machine" [ref=f1e461] [cursor=pointer]:
+        - /url: http://localhost:4191/index.html
+        - generic [ref=f1e462]: ←
+        - generic [ref=f1e463]: Brand Machine
+      - button "Menú" [ref=f1e465] [cursor=pointer]
+      - generic [ref=f1e466]:
+        - generic [aria-hidden] [ref=f1e467]: ‹
+        - generic "Recorrido para presentar" [ref=f1e468]: ·/8
+        - 'link "Siguiente: parada 1, La máquina" [ref=f1e469] [cursor=pointer]':
+          - /url: http://localhost:4191/index.html#cover
+          - text: ›
+      - button "Esconder el menú Brand Machine" [ref=f1e470] [cursor=pointer]: ×
