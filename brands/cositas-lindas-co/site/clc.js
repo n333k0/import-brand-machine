@@ -80,18 +80,32 @@
     setTimeout(function () { showT(); setInterval(showT, 24000); }, 9000);
   }
 
-  // home slider: swipe, arrows or dots; it moves on its own every 4 s (owner asked a bit faster than 5 s) and picks up again 8 s after you touch it
+  // home slider: swipe, arrows or dots; it moves on its own every 5 s and loops forward from the last slide to the first
+  // through a copy of the first slide at the end (owner, 2026-12-02: never run back through every slide)
   (function () {
     var hs = $('.hs'); if (!hs) return;
-    var trk = $('.trk', hs), sl = $$('.sl', hs), dt = $$('.dts button', hs), cur = 0, last = 0;
-    var go = function (k, smooth) { cur = (k + sl.length) % sl.length; trk.scrollTo({ left: sl[cur].offsetLeft, behavior: smooth === false || reduce ? 'auto' : 'smooth' }); };
-    var mark = function () { var k = Math.round(trk.scrollLeft / (sl[1] ? sl[1].offsetLeft : 1)); if (k !== cur || !dt[k].classList.contains('on')) { cur = k; dt.forEach(function (d, i) { d.classList.toggle('on', i === k); }); } };
+    var trk = $('.trk', hs), sl = $$('.sl', hs), dt = $$('.dts button', hs), n = sl.length, cur = 0, last = 0;
+    var cl = sl[0].cloneNode(true); cl.setAttribute('aria-hidden', 'true'); cl.classList.add('cl');
+    $$('a,button', cl).forEach(function (e) { e.setAttribute('tabindex', '-1'); }); trk.appendChild(cl);
+    var step = function () { return sl[1] ? sl[1].offsetLeft - sl[0].offsetLeft : trk.clientWidth; };
+    var jump = function (k) { trk.scrollTo({ left: k * step(), behavior: 'instant' }); };
+    var go = function (k, smooth) {
+      if (k < 0) { jump(n); k = n - 1; }                     // back from the first: from the copy to the last, one step
+      if (k > n) { jump(0); k = 1; }
+      cur = k; trk.scrollTo({ left: k * step(), behavior: smooth === false || reduce ? 'instant' : 'smooth' });
+    };
+    var idle;
+    var mark = function () {
+      var k = Math.round(trk.scrollLeft / step()), d = k % n;
+      dt.forEach(function (b, i) { b.classList.toggle('on', i === d); }); cur = k;
+      clearTimeout(idle); if (k === n) idle = setTimeout(function () { if (Math.round(trk.scrollLeft / step()) === n) { jump(0); cur = 0; } }, 160);
+    };
     var touch = function () { last = Date.now(); };
     trk.addEventListener('scroll', function () { requestAnimationFrame(mark); }, { passive: true });
     ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (e) { trk.addEventListener(e, touch, { passive: true }); });
     $('.pv', hs).addEventListener('click', function () { touch(); go(cur - 1); });
     $('.nx', hs).addEventListener('click', function () { touch(); go(cur + 1); });
-    dt.forEach(function (d, i) { d.addEventListener('click', function () { touch(); go(i); }); });
+    dt.forEach(function (d, i) { d.addEventListener('click', function () { touch(); go(cur === n && i === 0 ? n : i); }); });
     var hov = false; trk.addEventListener('mouseenter', function () { hov = true; }); trk.addEventListener('mouseleave', function () { hov = false; });
         // every 5 s it moves on, always (owner, 2026-12-02: 3 s and 4 s felt too fast): touching or changing the slide only restarts the 5 s
         last = Date.now();

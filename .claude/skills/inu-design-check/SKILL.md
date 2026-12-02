@@ -209,6 +209,8 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
   Text cards over photos use a pair already in the site (light lilac #C9B3E2 + black), not a new loud mix. Combos: soft
   tints (lilac, sky, peach) with photos of the three cositas.
 - Spacing between a block and a full-width band (purple word strip, dark manifesto) = the side margin (--g), measured.
+- Sliders loop forward: after the last slide comes the first, moving forward (copy of the first slide at the end,
+  then an invisible jump), never scrolling back through every slide (owner, 2026-12-02).
 - Every "Comprar" button that goes to the buy page from ANOTHER page links to the page itself (no `#comprar` anchor): the
   buy page always opens at the very top, with the price and photo on the first screen (owner, 2026-12-02).
 - "$X por transferencia" is a bit bigger than the cuotas pill text (about 1.2rem vs ~1rem). Secondary offers such as
