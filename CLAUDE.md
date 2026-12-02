@@ -22,9 +22,10 @@ check in `tools/shop-check.js` or `tools/balance-check.js`, so it compounds into
 - Don't spend Higgsfield credits without asking; new photos need the owner's go-ahead.
 
 ## Navigation: brand first, then themes (one list)
-Brand selector first, each brand in its colour (`BRANDS` in `hub/build_sections.py`): **INU by ikon** (Marca ·
-Campañas · Redes · Fotos y videos · Web y tienda (Webs, Heroes, Piezas sueltas) · Negocio), **Cositas Lindas Co.**
-(Estudio de mercado · Tienda · Marca) and **Estudio** (Herramientas · Próximas marcas). After picking a brand the home
+Brand selector first, only two brands, each in its colour (`BRANDS` in `hub/build_sections.py`); each brand keeps
+its own studies and research. **INU by ikon** (lila): Marca · Campañas · Redes · Fotos y videos · Web y tienda (Webs,
+Heroes, Piezas sueltas) · Negocio · Herramientas · Próximas marcas. **Cositas Lindas Co.** (rosa): Estudio de mercado
+(first) · Tienda · Marca. There is no separate "Estudio" brand (owner 2026-12-02). After picking a brand the home
 menu, the `secciones/` pages and the sub-page pill (`hub/nav.js`) show only that brand's themes. `THEMES` is the
 single list of pages: it writes `secciones/<tema>.html` (newest version with a live preview, older ones as archive),
 the home's top menu, theme strip and gallery rows, and feeds the pill via `hub/build_hub_data.py`. A new page goes
