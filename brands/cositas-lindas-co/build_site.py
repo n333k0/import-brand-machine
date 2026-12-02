@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '17'  # bump when site/clc.css or site/clc.js change
+V = '18'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -40,9 +40,9 @@ def head(title, desc):
             f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="noindex">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Cositas Lindas Co."><meta property="og:locale" content="es_AR">'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
-            f'<meta property="og:image" content="https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image" content="https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta property="og:image:alt" content="Cositas Lindas Co.: el Brisa, ventilador retro sin cable, con su caja">'
-            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og.jpg">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og.jpg?v=2">'
             f'<meta name="theme-color" content="#F2BD1D">{FONTS}<link rel="stylesheet" href="site/clc.css?v={V}"></head>\n<body class="clc">\n')
 
 
@@ -55,10 +55,14 @@ def ann():
 
 def header():
     nav = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)
+    links = list(NAV) + [('Carrito', 'web-carrito.html')]
+    mnav = (''.join(f'<a href="{h}" style="--i:{k}">{t}</a>' for k, (t, h) in enumerate(links))
+            + f'<div class="mx" style="--i:{len(links)}"><a href="https://www.instagram.com/cositaslindas.co/" target="_blank" rel="noopener">Instagram</a>'
+              '<a href="https://wa.me/?text=Hola%20Cositas%20Lindas" target="_blank" rel="noopener">Contacto</a></div>')
     return (f'<header class="hd"><a class="lg" href="web-v001.html" aria-label="Cositas Lindas Co., inicio">{LOGO}</a><nav aria-label="Principal">{nav}</nav>'
             f'<div style="justify-self:end;display:flex;gap:8px;align-items:center"><a class="cart" href="web-carrito.html">Carrito {CART_N}</a>'
             f'<button class="burger" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button></div></header>\n'
-            f'<div class="mnav">{nav}<a href="web-carrito.html">Carrito</a></div>\n')
+            f'<div class="mnav">{mnav}</div>\n')
 
 
 def foot():
@@ -195,7 +199,7 @@ def product():
     soon = ''.join(f'<div style="--bg:{bg};--fg:{fg}"><span class="mono">Cosita Nº {n} · pronto</span><b>{t}</b></div>' for n, t, bg, fg in
                    [(2, 'una taza que da ganas', 'var(--chicle)', 'var(--tinta)'), (3, 'una lámpara para prender de día', 'var(--pileta)', 'var(--tinta)'), (4, 'un reloj que no apura', 'var(--uva)', 'var(--crema)')])
     main = (f'<section class="pg"><div class="crumbs mono"><a href="web-v001.html">Inicio</a> / El Brisa</div>{buybox("h1")}</section>\n'
-            f'<section style="background:var(--papel)"><div class="faq" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)"><div><span class="mono kk">Ficha</span><h2>todo<br>sobre el brisa</h2></div>'
+            f'<section style="background:var(--papel)"><div class="faq ficha"><div><span class="mono kk">Ficha</span><h2>todo sobre<br>el brisa</h2></div>'
             f'<div><table class="tabl">{specs}</table><form class="ship" style="margin-top:28px"><input inputmode="numeric" maxlength="4" placeholder="Tu código postal" aria-label="Código postal"><button class="btn" type="submit">Calcular envío</button></form>'
             f'<p class="shipr" aria-live="polite"></p><p class="demo">Colores: vista digital del modelo blanco hasta tener las fotos de cada color de la primera tanda.</p></div></div></section>\n'
             f'<section class="soon"><div class="sh"><h2>lo que viene</h2><p>Cositas Lindas va a tener más cositas. Estas son las próximas tandas que estamos buscando.</p></div><div class="g">{soon}</div></section>\n')

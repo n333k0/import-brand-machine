@@ -29,7 +29,7 @@
   var hd = $('.hd');
   if (hd) { var pl = function () { hd.classList.toggle('pill', scrollY > 40); }; pl(); addEventListener('scroll', pl, { passive: true }); }
   var bg = $('.burger'), mn = $('.mnav');
-  if (bg && mn) { bg.addEventListener('click', function () { var on = mn.classList.toggle('on'); bg.setAttribute('aria-expanded', on); }); $$('a', mn).forEach(function (a) { a.addEventListener('click', function () { mn.classList.remove('on'); }); }); }
+  if (bg && mn) { bg.addEventListener('click', function () { var on = mn.classList.toggle('on'); bg.setAttribute('aria-expanded', on); }); $$('a', mn).forEach(function (a) { a.addEventListener('click', function () { mn.classList.remove('on'); bg.setAttribute('aria-expanded', false); }); }); }
 
   // floating buy pill: shows once the hero/buy box are out of view; jumps to the buy box on this page
   var fb = $('.fbuy'), bx = $('.buy');
