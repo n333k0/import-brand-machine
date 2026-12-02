@@ -6,9 +6,11 @@ build_g4.py page builders + `hub_inject` for the home).
 
 ## Before any visual work: load the skill
 Use the `inu-design-check` skill (`.claude/skills/inu-design-check/SKILL.md`) for every story, post, poster, hero,
-campaign, mockup or brand-kit change. It holds the owner's rules (balance, faces, IG safe zones, flat backgrounds,
-logo, colour, mockups, presentation) and the validation pass. The owner is tired of correcting the same things:
-read it first, apply it while building, and validate before saying done.
+campaign, mockup, brand-kit, manual or shop change, for EVERY brand (INU, Cositas Lindas Co., the next ones). It holds
+the owner's rules (balance, faces, IG safe zones, flat backgrounds, logo, colour, mockups, presentation, and section 9:
+shop rules) and the validation pass. The owner is tired of correcting the same things: read it first, apply it while
+building, and validate before saying done. Every new correction becomes a rule in the skill and, when measurable, a
+check in `tools/shop-check.js` or `tools/balance-check.js`, so it compounds into the next page.
 
 ## Non-negotiables (short version; the skill has the detail)
 - Balance first. Titles big and on the vertical centre of their space; logo small; logo + title read as one block.
@@ -34,6 +36,9 @@ python3 hub/build_sections.py && python3 hub/build_hub_data.py && python3 hub/ch
 Then in the browser pane (1500×1100) on each changed page:
 `eval(await (await fetch('/tools/balance-check.js?'+Date.now())).text())` and look at screenshots after videos load.
 Bump the `?v=` on `g4/g4.css` and `g4/fit.js` when they change (browsers cache them).
+Shops (any brand): also run `eval(await (await fetch('/tools/shop-check.js?'+Date.now())).text())` at 1500, 390 and
+375 px on home, product and cart; zero issues. Cositas Lindas Co.: `cd brands/cositas-lindas-co && python3 build_site.py`
+(writes the shop and the manual; bump `V` when `site/clc.css` or `site/clc.js` change).
 
 ## Web animada (GSAP)
 `brands/inu-by-ikon/web/anim.css` + `web/anim.js` are the shared styles and motion; `g4/build_web.py` (PAGES) writes

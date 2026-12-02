@@ -68,14 +68,20 @@
     }, 4200);
   }
 
-  // big words slide sideways with the scroll (they sit still if motion is reduced)
+  // big words slide sideways with the scroll, lazily: they chase the scroll and keep gliding after you stop,
+  // slowing down softly (they sit still if motion is reduced)
   var rows = $$('.words .row');
   if (rows.length && !reduce) {
-    var tick = function () {
-      var s = $('.words'), r = s.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-      rows.forEach(function (row, k) { var w = row.scrollWidth - innerWidth; row.style.transform = 'translateX(' + (k % 2 ? -(1 - p) : -p) * Math.max(w, 0) * .6 + 'px)'; });
+    var wrd = $('.words'), wCur = null, wGoal = 0, wRun = false;
+    var wAim = function () { var r = wrd.getBoundingClientRect(); wGoal = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); };
+    var wPaint = function () { rows.forEach(function (row, k) { var w = Math.max(row.scrollWidth - innerWidth, 0); row.style.transform = 'translate3d(' + ((k % 2 ? -(1 - wCur) : -wCur) * w * .6).toFixed(1) + 'px,0,0)'; }); };
+    var wLoop = function () {
+      var d = wGoal - wCur; wCur += d * .045;
+      wPaint();
+      if (Math.abs(d) > .0004) requestAnimationFrame(wLoop); else { wCur = wGoal; wPaint(); wRun = false; }
     };
-    tick(); addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true }); addEventListener('resize', tick);
+    var wGo = function () { wAim(); if (wCur === null) { wCur = wGoal; wPaint(); } if (!wRun) { wRun = true; requestAnimationFrame(wLoop); } };
+    wGo(); addEventListener('scroll', wGo, { passive: true }); addEventListener('resize', wGo);
   }
 
   // manifesto: words light up as you read
