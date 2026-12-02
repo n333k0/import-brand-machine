@@ -440,3 +440,13 @@ main { padding: 0 var(--g); }
 .plate.inu-plate { padding: clamp(2rem, 3.6vw, 4.4rem); }
 .wait { padding: clamp(1.6rem, 3vw, 3rem) !important; }
 .inu-card { padding: clamp(1.6rem, 2.2vw, 2.4rem); }
+
+/* phones: no reading text under ~12.5px, links and buttons easy to hit (owner 2026-12-01: "Walking economy" buttons too small).
+   Artwork thumbnails (.art, mockups) keep their own scale. */
+@media (max-width:760px){
+  .label,.pill,.k,.tag-ai,.fit,.rank,.lbl,.bar span,.wb-bar span,.cap2,dt,.n,.idx,.top span,.tagline span,figcaption span,figcaption b,li.k b,li.w b,.mbtn{font-size:12.5px !important}
+  .more,.go,.l,.d,.ghead .more,.filler p,.note,p.note,.stat p,.inu-card p,td.num,dd{font-size:15px !important;line-height:1.45}
+  .pcard .d,a .l{font-size:15px !important}
+  #walking a[style*="border-radius:99px"],section a[style*="border-radius:99px"]{display:block !important;text-align:center;font-size:1rem !important;padding:1em 1.3em !important;margin:0 0 10px !important}
+  section p{font-size:max(15px,1em)}
+}
