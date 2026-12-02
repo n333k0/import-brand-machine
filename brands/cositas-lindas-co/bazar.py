@@ -136,7 +136,7 @@ def home():
     words = f'<section class="words" aria-hidden="true"><div class="row">{w1}</div><div class="row">{w2}</div></section>\n'
     mani = ('<section class="mani" id="manifiesto"><div class="in">' + ''.join(f'<p>{esc(p)}</p>' for p in HOME_MANI)
             + f'<div class="sig">{flor()}{LOGO}</div></div></section>\n')
-    gift = ('<section class="gift" id="regalo" data-rise><div class="ph"><img src="media/mockups/card.jpg" alt="Una caja de regalo con papel de seda amarillo y una tarjetita" loading="lazy"></div>'
+    gift = ('<section class="gift" id="regalo" data-rise><div class="ph"><img src="media/fotos/te.jpg" alt="Una señora con anteojos de sol sirve té en una cafetería pastel, con el Brisa en la mesa" loading="lazy"></div>'
             '<div class="tx"><span class="mono">Para regalar</span><h2>regalos<br>que dan aire</h2><p>Cada cosita viene en su caja con el cable USB-C. Si es para regalar, le sumamos una tarjetita escrita a mano.</p>'
             '<ul><li>Desde $9.900, para quedar bien sin gastar de más</li><li>Combo de 3: 10% off en todo</li><li>Tarjetita escrita a mano, gratis</li></ul>'
             '<a class="btn" href="#combo" style="align-self:flex-start">Ver los combos</a></div></section>\n')
