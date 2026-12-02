@@ -438,7 +438,7 @@ def build():
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="store/lockup.js" defer></script><script src="web/anim.js?v=16"></script><script src="web/shop.js?v=2"></script>
-<script src="../../hub/nav.js?v=3" data-pos="bottom" defer></script>
+<script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""
         f = f'web-animada-v{p["n"]:03d}.html'
         no_white(doc, f)

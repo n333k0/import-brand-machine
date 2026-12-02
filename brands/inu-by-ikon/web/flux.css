@@ -269,3 +269,31 @@ body.flux{background:#F4DFC0}
 @media (max-width:760px){.cols .g a .lp,.cols2 .g a .lp,.cols .g a.on .lp,.cols2 .g a.on .lp{width:150px !important}}
 .cols .g a .lp,.cols2 .g a .lp{padding:12px 12px 34px !important}
 .cols .g a em,.cols2 .g a em{bottom:calc(100% + 2px) !important}
+
+/* owner 2026-12-02: colours go back to the bands logic — the swatch itself grows and shows the leash inside (hover with a mouse, first tap on touch), no window above */
+section.cols2 .g{display:flex !important;gap:10px;height:min(58vh,500px);grid-template-columns:none}
+section.cols2 .g a{flex:1 1 0;min-width:0;position:relative;display:flex !important;flex-direction:column;align-items:stretch !important;flex-wrap:nowrap !important;background:none !important;padding:0 !important;border-radius:0 !important;
+  transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}
+section.cols2 .g a i{flex:1;width:auto !important;aspect-ratio:auto !important;margin:0 0 10px !important;border-radius:99px;transform:none !important}
+section.cols2 .g a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;font-size:.85rem}
+section.cols2 .g a:hover,section.cols2 .g a.on{flex-grow:4}
+section.cols2 .g:hover a.on:not(:hover){flex-grow:1}
+section.cols2 .g a .lp{position:absolute !important;left:50% !important;right:auto !important;top:44% !important;bottom:auto !important;width:min(22vw,300px) !important;max-width:86% !important;
+  padding:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important;
+  opacity:0;transform:translate(-50%,-50%) scale(.9) !important;transition:opacity .3s ease-out,transform .4s cubic-bezier(.22,1,.36,1) !important}
+section.cols2 .g a em{position:absolute !important;left:50% !important;right:auto !important;top:auto !important;bottom:calc(1.2em + 28px) !important;transform:translateX(-50%) !important;
+  background:#FFF7E8;color:#1E1A2E;padding:8px 14px;border-radius:99px;font:600 .8rem/1 Poppins;text-decoration:none !important;white-space:nowrap;opacity:0}
+section.cols2 .g a.on .lp,section.cols2 .g a.on em{opacity:1}
+section.cols2 .g a.on .lp{transform:translate(-50%,-50%) scale(1) !important}
+@media (hover:hover){section.cols2 .g a:hover .lp,section.cols2 .g a:hover em{opacity:1}section.cols2 .g a:hover .lp{transform:translate(-50%,-50%) scale(1) !important}
+  section.cols2 .g:hover a.on:not(:hover) .lp,section.cols2 .g:hover a.on:not(:hover) em{opacity:0}}
+/* phone: horizontal stripes stacked, the tapped one opens tall with the leash inside */
+@media (max-width:760px){
+  section.cols2 .g{flex-direction:column;height:auto;gap:8px}
+  section.cols2 .g a{flex:none !important;transition:none}
+  section.cols2 .g a i{flex:none;height:52px;margin:0 !important;transition:height .4s cubic-bezier(.2,.8,.2,1)}
+  section.cols2 .g a span{position:absolute;left:50%;top:26px;transform:translate(-50%,-50%);background:#FFF7E8;color:#1E1A2E;padding:6px 12px;border-radius:99px;font-size:.8rem;font-weight:600}
+  section.cols2 .g a.on i{height:min(96vw,420px);border-radius:36px}
+  section.cols2 .g a .lp{top:calc(min(96vw,420px) / 2) !important;width:56vw !important}
+  section.cols2 .g a em{bottom:18px !important;font-size:.85rem}
+}

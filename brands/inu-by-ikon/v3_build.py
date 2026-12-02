@@ -539,7 +539,7 @@ def build_heroes():
 fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);
 var rm=matchMedia('(prefers-reduced-motion: reduce)');function mo(){{document.querySelectorAll('video').forEach(function(v){{if(rm.matches){{v.pause();v.removeAttribute('autoplay')}}else{{v.play&&v.play().catch(function(){{}})}}}})}}mo();rm.addEventListener&&rm.addEventListener('change',mo);}})();
 </script>
-<script src="../../hub/nav.js?v=3" data-pos="bottom" defer></script>
+<script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""
     (ROOT / 'heroes-v003.html').write_text(page)
     if os.environ.get('V3_CHECK'):  # one page per frame at native size, for headless screenshots
@@ -645,7 +645,7 @@ def store_page(cfg, prods):
 <div><h4>Seguinos</h4><ul><li>Instagram @ikonlamps</li><li>TikTok</li><li>Pinterest</li><li><a href="index.html">Ver las otras tiendas v3</a></li></ul></div></div>
 <div class="ft__low"><span>© 2026 ikon · Buenos Aires</span><span>Tienda de muestra · {cfg['title']}</span></div></footer>
 <script>(function(){{var rm=matchMedia('(prefers-reduced-motion: reduce)');document.querySelectorAll('video').forEach(function(v){{if(rm.matches){{v.pause()}}else{{v.play&&v.play().catch(function(){{}})}}}})}})();</script>
-<script src="../../../hub/nav.js?v=3" data-pos="bottom" defer></script>
+<script src="../../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""
     (ROOT / 'store-v3' / cfg['file']).write_text(page)
     return cfg
@@ -990,7 +990,7 @@ a{{color:inherit}}h1,h2,p{{margin:0}}
 <script>(function(){{function fit(){{document.querySelectorAll('.fr').forEach(function(f){{var w=+f.dataset.w,h=+f.dataset.h,i=f.querySelector('iframe'),s=f.clientWidth/w,sb=f.querySelector('.sb'),top=sb?44:0;
 i.style.width=w+'px';i.style.height=(h-top)+'px';i.style.transform='translateY('+(top*s)+'px) scale('+s+')';if(sb){{sb.style.width=w+'px';sb.style.transform='scale('+s+')'}}
 f.style.height=(h*s+(f.offsetHeight-f.clientHeight))+'px'}})}}fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body)}})();</script>
-<script src="../../../hub/nav.js?v=3" data-pos="bottom" defer></script>
+<script src="../../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""
     (d / 'index.html').write_text(page)
     print(f'store-v3/  index + {len(cfgs)} stores, {len(prods)} products with photos')
@@ -1178,7 +1178,7 @@ def build_feeds():
 {''.join(secs)}
 <div style="height:6rem"></div>
 <script>(function(){{var rm=matchMedia('(prefers-reduced-motion: reduce)');document.querySelectorAll('video').forEach(function(v){{if(rm.matches){{v.pause()}}else{{v.play&&v.play().catch(function(){{}})}}}})}})();</script>
-<script src="../../hub/nav.js?v=3" data-pos="bottom" defer></script>
+<script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""
     (ROOT / 'feeds-v002.html').write_text(page)
     print(f'feeds-v002.html  {len(PL)} plans')

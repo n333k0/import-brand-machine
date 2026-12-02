@@ -61,7 +61,7 @@ def build():
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v22 · Tienda editorial · Manos libres</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/card.css?v=7"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/card.css?v=12"></head>
 <body class="card">
 <div class="ann" aria-label="Avisos"><div><span>Envío gratis en CABA desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span><span>Envío gratis en CABA desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span></div></div>
 <header class="top"><a class="logo" href="#top" aria-label="INU by ikon">{LK}</a><nav>{nav}</nav>{CART_ICON}</header>
@@ -101,7 +101,7 @@ var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isInt
 document.querySelectorAll('main > section:not(.hero)').forEach(function(el){{el.classList.add('rise');io.observe(el);}});}})();
 </script>
 <script src="store/lockup.js" defer></script><script src="web/shop.js?v=2"></script>
-<script src="../../hub/nav.js?v=3" data-pos="bottom" defer></script>
+<script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""
     f = 'web-animada-v022.html'
     no_white(doc, f)

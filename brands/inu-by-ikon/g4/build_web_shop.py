@@ -128,7 +128,7 @@ def page(title, body, desc=''):
 <div class="toast" role="status" aria-live="polite"></div>
 {WA}
 <script src="store/lockup.js" defer></script><script src="web/shop.js?v=2"></script>
-<script src="../../hub/nav.js?v=3" data-pos="bottom" defer></script>
+<script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""
     return doc
 

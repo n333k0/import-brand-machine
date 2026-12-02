@@ -83,7 +83,7 @@ def build_one(n):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{n} · Tienda calma · {'Correas' if n == 20 else 'Videos'}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=82"><link rel="stylesheet" href="web/flux.css?v=33"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=82"><link rel="stylesheet" href="web/flux.css?v=36"></head>
 <body class="flux">
 <aside class="rail"><button class="burger" type="button" aria-label="Abrir el menú" aria-expanded="false"><i></i><i></i></button><a class="vlogo" href="#top" aria-label="INU by ikon">{LK}</a></aside>
 <a class="shopnow pill" href="web-tienda.html">Comprar</a>
@@ -137,7 +137,7 @@ function fit(){{w.style.fontSize='100px';var r=l.getBoundingClientRect().width;w
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);setTimeout(fit,800);}})();
 </script>
 <script src="store/lockup.js" defer></script><script src="web/shop.js?v=2"></script>
-<script src="../../hub/nav.js?v=3" data-pos="bottom" defer></script>
+<script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""
     f = f'web-animada-v{n:03d}.html'
     no_white(doc, f)

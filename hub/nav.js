@@ -195,13 +195,16 @@
     var tab = el('button', 'bm-tab', 'Brand Machine');
     tab.type = 'button'; tab.setAttribute('aria-label', 'Mostrar el menú Brand Machine');
     document.body.appendChild(tab);
+    var isWeb = /\/(web-animada-|web-tienda|web-producto-|web-carrito|web-ayuda)|\/store(-v\d)?\//.test(location.pathname);  // the shop sites
+    var KEY = isWeb ? 'bmMinWeb' : 'bmMin';
     var setMin = function (m) {
       nav.classList.toggle('bm-min', m); tab.hidden = !m; document.body.classList.toggle('bm-hidden', m);
-      try { localStorage.setItem('bmMin', m ? '1' : ''); } catch (e) {}
+      try { localStorage.setItem(KEY, m ? '1' : '0'); } catch (e) {}
     };
     hideBtn.addEventListener('click', function () { close(); setMin(true); });
     tab.addEventListener('click', function () { setMin(false); });
-    var wasMin = false; try { wasMin = localStorage.getItem('bmMin') === '1'; } catch (e) {}
+    // on the shop sites the bar starts tucked away so the site can be seen whole; elsewhere it starts open
+    var wasMin = isWeb; try { var st = localStorage.getItem(KEY); if (st === '1') wasMin = true; else if (st === '0') wasMin = false; } catch (e) {}
     setMin(wasMin);
 
     // the way back, unmissable: a fixed "← Brand Machine" at the top-left when the page has no

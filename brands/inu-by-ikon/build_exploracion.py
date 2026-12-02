@@ -53,5 +53,5 @@ footer{{padding:1vw 3vw 9vw;font-size:13px;color:#666}}
 <p>Borrador v004. Cada imagen parte de una idea del tablero de Pinterest «INU by Ikon» y la lleva a nuestros productos y nuestro logo: chapitas, cajas, cucha, bálsamo de patitas, afiches con tipografía, stories, vía pública, flash, ángulos y zooms. Tocá una imagen para verla grande.</p></header>
 {body}
 <footer>{len(fs)} piezas · se suma a las versiones anteriores, no reemplaza nada.</footer>
-<script src="../../hub/nav.js?v=3" data-pos="bottom" defer></script></body></html>'''
+<script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script></body></html>'''
 open('exploracion-v004.html','w').write(html); print('built', len(fs))

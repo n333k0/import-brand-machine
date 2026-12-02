@@ -49,6 +49,6 @@ figcaption{{display:flex;justify-content:space-between;gap:1em;font-size:12px;pa
 </style></head><body>
 <header><h1>{lock()}</h1>
 <p>Draft v003 · all dogs. Photo shoots, product and situations, with the first test videos. Click an image for full size.</p></header>
-{body}<script src="../../hub/nav.js?v=3" defer></script></body></html>'''
+{body}<script src="../../hub/nav.js?v=4" defer></script></body></html>'''
 open('directions-v003.html', 'w').write(html)
 print('built', sum(len([k for k in s[2] if k in fs]) for s in sections), 'images,', len(vids), 'videos')
