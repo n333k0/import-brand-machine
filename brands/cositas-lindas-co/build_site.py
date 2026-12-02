@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '42'  # bump when site/clc.css or site/clc.js change
+V = '44'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -196,8 +196,8 @@ def home():
             '<p>Te avisamos antes que a nadie cuando llega una tanda nueva y te regalamos 10% en tu primera compra.</p>'
             '<form><input type="email" required placeholder="tu mail" aria-label="Tu mail"><button class="btn" type="submit">Quiero mi 10%</button></form><p class="done" aria-live="polite"></p></section>\n')
     parade = '<div class="endv ph4"><img src="media/fotos/peluqueria.jpg" alt="Una señora lee bajo el secador de pelo, con el Brisa en un carrito al lado" loading="lazy"></div>'
-    end = (f'<section class="end"><h2 data-rise>llevate<br>uno lindo</h2><p data-rise>El calor llega igual. Que te encuentre con un Brisa en el escritorio.</p>'
-           f'<a class="btn" href="#comprar">Elegí tu color</a>{parade}</section>\n')
+    end = (f'<section class="end"><div class="et"><h2 data-rise>llevate<br>uno lindo</h2><p data-rise>El calor llega igual. Que te encuentre con un Brisa en el escritorio.</p>'
+           f'<a class="btn" href="#comprar">Elegí tu color</a></div>{parade}</section>\n')
     body = (head('Cositas Lindas Co. · El Brisa, ventilador retro sin cable', 'Cositas Lindas Co.: objetos lindos para la casa. Primera tanda: el Brisa, ventilador retro sin cable en siete colores.')
             + preloader() + ann() + header() + '<main>\n' + hero + buy + cols + words + mani + dets + specs + gift + revs + ben + faq + club + end + '</main>\n' + foot() + tail())
     return body

@@ -421,3 +421,13 @@ html.noanim .rise{opacity:1;transform:none}
   .gift .ph{aspect-ratio:1}.gift .ph img{object-position:50% 25%}
   .endv.ph4{aspect-ratio:3/2;max-width:880px}.endv.ph4 img{object-position:50% 21%}
 }
+/* desktop closing: text left (left-aligned), photo right, nearly square */
+@media (min-width:901px){
+  .end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,90px);align-items:center;text-align:left}
+  .end .et{padding-left:clamp(0px,2vw,40px)}
+  .end h2{font-size:clamp(3.6rem,8.4vw,9.5rem)}
+  .end p{margin:1.2em 0 1.6em}
+  .endv.ph4{aspect-ratio:1;max-width:none;width:100%;margin:0}.endv.ph4 img{object-position:50% 22%}
+}
+/* buy pill: thin subtle grey stroke so it still reads over the black footer */
+.fbuy{box-shadow:inset 0 0 0 1px rgba(255,246,230,.2),0 8px 24px rgba(20,17,20,.22)}
