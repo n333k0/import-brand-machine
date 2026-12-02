@@ -119,7 +119,7 @@ def page(title, body, desc=''):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · {esc(title)}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=75"><link rel="stylesheet" href="web/shop.css?v=9"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=79"><link rel="stylesheet" href="web/shop.css?v=11"></head>
 <body class="inner">
 {header()}
 <main>{body}</main>
@@ -128,7 +128,7 @@ def page(title, body, desc=''):
 <div class="toast" role="status" aria-live="polite"></div>
 {WA}
 <script src="store/lockup.js" defer></script><script src="web/shop.js?v=2"></script>
-<script src="../../hub/nav.js?v=2" data-pos="bottom" defer></script>
+<script src="../../hub/nav.js?v=3" data-pos="bottom" defer></script>
 </body></html>"""
     return doc
 

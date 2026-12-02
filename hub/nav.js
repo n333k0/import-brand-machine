@@ -48,7 +48,7 @@
     document.head.appendChild(n);
   };
 
-  load('link', { rel: 'stylesheet', href: ROOT + 'hub/nav.css?v=4' });
+  load('link', { rel: 'stylesheet', href: ROOT + 'hub/nav.css?v=5' });
   if (window.HUB_SITE) ready(build); else load('script', { src: ROOT + 'hub/site.js' }, function () { ready(build); });
 
   function ready(fn) {
@@ -195,7 +195,7 @@
     tab.type = 'button'; tab.setAttribute('aria-label', 'Mostrar el menú Brand Machine');
     document.body.appendChild(tab);
     var setMin = function (m) {
-      nav.classList.toggle('bm-min', m); tab.hidden = !m;
+      nav.classList.toggle('bm-min', m); tab.hidden = !m; document.body.classList.toggle('bm-hidden', m);
       try { localStorage.setItem('bmMin', m ? '1' : ''); } catch (e) {}
     };
     hideBtn.addEventListener('click', function () { close(); setMin(true); });

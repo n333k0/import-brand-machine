@@ -241,3 +241,5 @@ body.flux{background:#F4DFC0}
 /* WhatsApp button a little lower (owner 2026-12-02); on phones it stays just above the presentation bar */
 .wa{bottom:16px}
 @media (max-width:860px){.wa{bottom:64px}}
+.wa{right:16px;bottom:16px}
+@media (max-width:860px){.wa{bottom:64px}body.bm-hidden .wa{bottom:16px}}

@@ -112,3 +112,4 @@ body.inner main{padding-top:110px}
 /* cart: the title block on the pale sky tint (owner 2026-12-01), running up behind the header */
 .cartp{background:#E6F0F5;margin-top:-110px;padding-top:150px;padding-bottom:8vh}
 .buyrow .add,.cartp .go{padding-top:1.3em;padding-bottom:1.3em}
+@media (max-width:760px){.cat .hdr,.shop .hdr,.rel .hdr{flex-direction:column;align-items:flex-start;gap:10px}.cat .hdr p,.shop .hdr p,.rel .hdr p{text-align:left;max-width:none}}

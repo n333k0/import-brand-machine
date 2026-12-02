@@ -287,7 +287,7 @@ def page(fname, title, css, body, label):
     top = (f'<div class="top">{logo("futura", "#111", "1.6rem")}<span class="v">{E(label)}</span></div>')
     doc = (f'<!doctype html>\n<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            f'<title>INU by ikon · {E(title)}</title><meta name="robots" content="noindex">{FONTS}<style>{CSS}{css}</style></head>'
-           f'<body>{SPRITE}{top}{body}<script src="../../hub/nav.js?v=2" data-pos="bottom" defer></script></body></html>\n')
+           f'<body>{SPRITE}{top}{body}<script src="../../hub/nav.js?v=3" data-pos="bottom" defer></script></body></html>\n')
     open(fname, 'w').write(doc)
     print('built', fname, f'{len(doc) // 1024} KB')
 
