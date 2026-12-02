@@ -161,8 +161,8 @@ main > section.hero{padding-bottom:var(--g)}
 .cg .cta .btn{align-self:flex-start}
 
 /* big words sliding sideways while you scroll */
-.words{padding:clamp(34px,6vh,70px) 0 !important;overflow:hidden;background:var(--uva);color:var(--mostaza)}
-.words .row{display:flex;white-space:nowrap;font:800 clamp(3.6rem,10.5vw,10.5rem)/.95 var(--f);letter-spacing:-.055em;text-transform:lowercase;will-change:transform}
+.words{padding:clamp(20px,3.2vh,48px) 0 !important;overflow:hidden;background:var(--uva);color:var(--mostaza)}
+.words .row{display:flex;white-space:nowrap;font:800 clamp(3.6rem,10.5vw,10.5rem)/.9 var(--f);letter-spacing:-.055em;text-transform:lowercase;will-change:transform}
 .words .row span{padding-right:.35em}.words .row span.br{text-transform:none}
 .words .row:nth-child(2){color:var(--chicle)}.words .row .ic{color:var(--pileta)}.words .row:nth-child(2) .ic{color:var(--crema)}
 .words .row .ic{display:inline-block;width:.5em;height:.5em;vertical-align:-.02em;margin-right:.35em}
