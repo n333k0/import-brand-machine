@@ -93,9 +93,9 @@
     $('.nx', hs).addEventListener('click', function () { touch(); go(cur + 1); });
     dt.forEach(function (d, i) { d.addEventListener('click', function () { touch(); go(i); }); });
     var hov = false; trk.addEventListener('mouseenter', function () { hov = true; }); trk.addEventListener('mouseleave', function () { hov = false; });
-        // every 3 s it moves on, always: touching or changing the slide only restarts the 3 s (owner, 2026-12-02)
+        // every 4 s it moves on, always (like Mercado Libre): touching or changing the slide only restarts the 4 s (owner, 2026-12-02)
         last = Date.now();
-        if (!reduce) setInterval(function () { if (!document.hidden && Date.now() - last >= 3000) { last = Date.now(); go(cur + 1); } }, 200);
+        if (!reduce) setInterval(function () { if (!document.hidden && Date.now() - last >= 4000) { last = Date.now(); go(cur + 1); } }, 200);
   })();
 
   // hero: real clips of the fan cross-fade
