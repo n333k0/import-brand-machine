@@ -127,7 +127,7 @@ def page(title, body, desc=''):
 {vers()}
 <div class="toast" role="status" aria-live="polite"></div>
 {WA}
-<script src="store/lockup.js" defer></script><script src="web/shop.js?v=2"></script>
+<script src="store/lockup.js" defer></script><script src="web/shop.js?v=4"></script>
 <script>/* the logo and "Inicio" go back to the web version you came from */(function(){{var m=(document.referrer||'').match(/web-animada-v\\d+[^/?#]*\\.html/),h;try{{if(m)localStorage.setItem('inuHome',m[0]);h=localStorage.getItem('inuHome');}}catch(e){{h=m&&m[0];}}if(h)document.querySelectorAll('[data-home]').forEach(function(a){{a.setAttribute('href',h);}});}})();</script>
 <script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""

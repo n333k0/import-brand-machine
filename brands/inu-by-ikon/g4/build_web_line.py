@@ -104,7 +104,7 @@ t.addEventListener('click',function(e){{if(mv){{e.preventDefault();e.stopPropaga
 requestAnimationFrame(function(){{document.body.classList.add('ready');}});
 }})();
 </script>
-<script src="store/lockup.js" defer></script><script src="web/shop.js?v=2"></script>
+<script src="store/lockup.js" defer></script><script src="web/shop.js?v=4"></script>
 <script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""
     f = f'web-animada-v{n:03d}.html'

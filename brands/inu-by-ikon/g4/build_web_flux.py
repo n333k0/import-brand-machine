@@ -136,7 +136,7 @@ cs.forEach(function(a){{a.addEventListener('click',function(e){{if(a.classList.c
 function fit(){{w.style.fontSize='100px';var r=l.getBoundingClientRect().width;w.style.fontSize=(100*w.clientWidth/r)+'px';}}
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);setTimeout(fit,800);}})();
 </script>
-<script src="store/lockup.js" defer></script><script src="web/shop.js?v=2"></script>
+<script src="store/lockup.js" defer></script><script src="web/shop.js?v=4"></script>
 <script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>"""
     f = f'web-animada-v{n:03d}.html'

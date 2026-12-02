@@ -40,6 +40,6 @@ cs.forEach(function(a){a.addEventListener('click',function(e){if(a.classList.con
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('main > section:not(.hero)').forEach(function(el){el.classList.add('rise');io.observe(el);});})();
 </script>
-<script src="store/lockup.js" defer></script><script src="web/shop.js?v=2"></script>
+<script src="store/lockup.js" defer></script><script src="web/shop.js?v=4"></script>
 <script src="../../hub/nav.js?v=4" data-pos="bottom" defer></script>
 </body></html>
