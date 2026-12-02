@@ -275,7 +275,7 @@ html.noanim .rise{opacity:1;transform:none}
   .det .g,.revs .g,.ben .g{grid-template-columns:1fr 1fr}
   .specs .g{grid-template-columns:1fr 1fr}
   .soon .g{grid-template-columns:1fr}
-  .ft{grid-template-columns:1fr 1fr}.ft > div:first-child{grid-column:1/-1}
+  .ft{grid-template-columns:1fr 1fr}.ft > div:first-child{grid-column:1/-1}.ft .lgb{font-size:clamp(2rem,9.5vw,2.6rem)}
   main > section{padding:64px var(--g)}
   main > section.gift{padding:12px var(--g)}
   .mani p{font-size:7.4vw}
@@ -287,7 +287,7 @@ html.noanim .rise{opacity:1;transform:none}
   .ben .g{grid-template-columns:1fr 1fr}
   .perks{grid-template-columns:1fr}
   .it{grid-template-columns:80px minmax(0,1fr)}.it .im{width:80px;height:80px}.it .qty{grid-column:2}
-  .club form{flex-direction:column;border-radius:24px;padding:8px}.club input{flex:none;height:50px}
+  .club form{flex-direction:column;border-radius:24px;padding:8px}.club input{flex:none;height:60px;font-size:1.1rem}
   .gal .th{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.rise{opacity:1;transform:none}}

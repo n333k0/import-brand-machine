@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '8'  # bump when site/clc.css or site/clc.js change
+V = '9'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 # id, name shown, plastic colour (swatch), block colour behind it, ink on that block
@@ -35,6 +35,11 @@ CART_N = '<b data-n>0</b>'
 def head(title, desc):
     return (f'<!doctype html>\n<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="noindex">'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Cositas Lindas Co."><meta property="og:locale" content="es_AR">'
+            f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
+            f'<meta property="og:image" content="https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image:alt" content="Cositas Lindas Co.: el Brisa, ventilador retro sin cable, con su caja">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og.jpg">'
             f'<meta name="theme-color" content="#E3AE0B">{FONTS}<link rel="stylesheet" href="site/clc.css?v={V}"></head>\n<body class="clc">\n')
 
 
@@ -85,9 +90,8 @@ def badge(text, color='var(--uva)'):
 
 
 def buybox(h='h2', intro=True):
-    th = [('foto', 'media/fotos/blanco.jpg', 'media/fotos/blanco.jpg'), ('press', 'media/clips/press.jpg', 'media/clips/press.mp4'),
-          ('tilt', 'media/clips/tilt.jpg', 'media/clips/tilt.mp4'), ('sleep', 'media/clips/sleep.jpg', 'media/clips/sleep.mp4'),
-          ('caja', 'media/fotos/caja.jpg', 'media/fotos/caja.jpg')]
+    th = [('caja', 'media/fotos/caja.jpg', 'media/fotos/caja.jpg'), ('foto', 'media/fotos/blanco.jpg', 'media/fotos/blanco.jpg'), ('press', 'media/clips/press.jpg', 'media/clips/press.mp4'),
+          ('tilt', 'media/clips/tilt.jpg', 'media/clips/tilt.mp4'), ('sleep', 'media/clips/sleep.jpg', 'media/clips/sleep.mp4')]
     thumbs = ''.join(f'<button type="button" data-v="{v}" data-full="{full}" aria-label="Ver foto {k + 1}"><img src="{src}" alt="" loading="lazy"></button>'
                      for k, (v, src, full) in enumerate(th))
     sw = ''.join(f'<button type="button" style="--c:{s}" aria-label="Color {n}" title="{n}"></button>' for i, n, s, b, _ in COLORS)

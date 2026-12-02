@@ -79,7 +79,7 @@
   var buy = $('.buy');
   if (buy && D.colors) {
     var cur = Math.max(0, D.colors.findIndex(function (c) { return c.id === Q.get('c'); }));
-    var q = 1, main = $('.gal .main', buy), view = 'foto';
+    var q = 1, main = $('.gal .main', buy), view = 'caja';
     var paint = function () {
       var c = D.colors[cur];
       $$('.sw button', buy).forEach(function (b, k) { b.classList.toggle('on', k === cur); });
