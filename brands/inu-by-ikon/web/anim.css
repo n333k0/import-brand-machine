@@ -512,3 +512,11 @@ body.full.past .hd,body.withann.past .hd{top:16px}
 }
 /* v19 phones, half and half: blue clip on the top half, the text package centred in the pink half (owner 2026-12-02) */
 @media (max-width:760px){.hero.cbox .vw{height:50%}.hero.cbox .t2{top:calc(75% - 104px);bottom:auto}.hero.cbox .foot{top:calc(75% - 34px);bottom:auto}}
+/* v19 phones (owner, final): the clip in its rounded box, big and centred with pink around it, like desktop;
+   title on one line under it, then line and button. The box takes what the screen can give. */
+@media (max-width:760px){
+  .hero.cbox{--bh:min(calc(100% - 330px),106vw)}
+  .hero.cbox .vw{top:92px;bottom:auto;left:50%;right:auto;width:auto;height:var(--bh);aspect-ratio:3/4;transform:translateX(-50%);border-radius:28px}
+  .hero.cbox .t2{top:calc(92px + var(--bh) + 20px);bottom:auto}
+  .hero.cbox .foot{top:calc(92px + var(--bh) + 86px);bottom:auto}
+}
