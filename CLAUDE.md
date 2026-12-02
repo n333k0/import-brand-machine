@@ -28,6 +28,11 @@ preview, older ones as archive), the home's top menu and theme strip, and feeds 
 `hub/build_hub_data.py`. A new page is added to THEMES in its theme/category (newest first) — never as a new menu
 link. Then run `python3 hub/build_sections.py && python3 hub/build_hub_data.py`.
 
+## Building a web: load the theme skill
+For any new web / shop / landing (any brand), load `brand-machine-web` (`.claude/skills/brand-machine-web/SKILL.md`):
+intake (real photos only, every colour), the floor every web reaches, the piece library (Cositas + INU), a fresh
+variation each time (logged in the skill), campaign + Instagram from the same input, validation, compounding.
+
 ## What the machine is for, and the base theme
 The owner sends a product link + photos, or a Pinterest board / ideas, and the machine makes everything together: the
 web (shop), the campaigns and the Instagram posts/stories, under one brand. Each web is a "theme"; themes vary in look,
