@@ -859,3 +859,7 @@ main > section.unbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
 .ben .g b{color:var(--mostaza)}
 main > section.ben{padding:var(--g) !important}
 .ben .g b{color:inherit}
+/* payment (owner, 2026-12-02, final): "3 cuotas sin interés" keeps its green pill; "por transferencia" is text only
+   (no fill, no outline), in the colour of where it sits */
+.pays .q,.fbuy .fpay .q{background:var(--pasto);color:var(--crema);box-shadow:none}
+.pays .t,.fbuy .fpay .t{background:transparent;color:inherit;box-shadow:none;padding-left:.2em;padding-right:.2em}

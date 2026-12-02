@@ -118,7 +118,8 @@ These apply to any new shop or landing, whatever the brand. `tools/shop-check.js
 checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `site/clc.css` + `site/clc.js`.
 - Selling first: price big on the first screen, struck list price, discount chip, payment options and stars + review
   count right by it. Payment options must jump out WITHOUT taking room: two coloured one-line pills under the price, in the hero AND
-  the buy box ("3 cuotas sin interés de $X" in green, "$Y por transferencia" in blue), side by side on desktop,
+  the buy box ("3 cuotas sin interés de $X" as a green pill, "$Y por transferencia" as plain text next to it, no pill),
+  side by side on desktop,
   wrapping centred on phones. Tall boxes were tried and squeezed the hero: never stack big payment cards.
 - The manifesto ends with a signature, not a second logo: brand symbol spinning and sliding through the brand colours
   + the logo at about 1.5rem, well apart from the text (40–80 px).
@@ -203,7 +204,8 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
   arrow or swiping only restarts the 4 s, it never stops the slider. Arrow hover: black circle, cream arrow (no yellow).
 - Calm colour (owner, 2026-12-02: "menos cambalache"): big content cards in light boxes (reviews on papel with a hairline);
   the colour goes to SMALL pieces (the four benefits: envío, cuotas, 10% off, cambios). Payment pills (cuotas,
-  transferencia) have no fill: outline + text in the colour of where they sit (black on yellow, cream on the dark bar).
+  transferencia): "3 cuotas sin interés" KEEPS its green pill (the owner likes that colour); "$X por transferencia" is TEXT
+  ONLY, no fill, no outline, no circle, in the colour of where it sits (black on yellow, cream on the dark bar).
   Text cards over photos use a pair already in the site (light lilac #C9B3E2 + black), not a new loud mix. Combos: soft
   tints (lilac, sky, peach) with photos of the three cositas.
 - Spacing between a block and a full-width band (purple word strip, dark manifesto) = the side margin (--g), measured.
