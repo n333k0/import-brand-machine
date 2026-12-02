@@ -21,12 +21,15 @@ check in `tools/shop-check.js` or `tools/balance-check.js`, so it compounds into
 - Galleries in two columns, four per block.
 - Don't spend Higgsfield credits without asking; new photos need the owner's go-ahead.
 
-## Navigation: eight themes, one list
-Marca · Campañas · Redes · Fotos y videos · Web y tienda (three groups only: Webs, Heroes, Piezas sueltas) · Negocio · Herramientas · Otras marcas.
-`hub/build_sections.py` (THEMES) is the single list: it writes `secciones/<tema>.html` (newest version with a live
-preview, older ones as archive), the home's top menu and theme strip, and feeds the sub-page pill via
-`hub/build_hub_data.py`. A new page is added to THEMES in its theme/category (newest first) — never as a new menu
-link. Then run `python3 hub/build_sections.py && python3 hub/build_hub_data.py`.
+## Navigation: brand first, then themes (one list)
+Brand selector first, each brand in its colour (`BRANDS` in `hub/build_sections.py`): **INU by ikon** (Marca ·
+Campañas · Redes · Fotos y videos · Web y tienda (Webs, Heroes, Piezas sueltas) · Negocio), **Cositas Lindas Co.**
+(Estudio de mercado · Tienda · Marca) and **Estudio** (Herramientas · Próximas marcas). After picking a brand the home
+menu, the `secciones/` pages and the sub-page pill (`hub/nav.js`) show only that brand's themes. `THEMES` is the
+single list of pages: it writes `secciones/<tema>.html` (newest version with a live preview, older ones as archive),
+the home's top menu, theme strip and gallery rows, and feeds the pill via `hub/build_hub_data.py`. A new page goes
+into THEMES in its theme/category (newest first) — never as a new menu link; a new brand = a BRANDS entry with its
+colour plus its themes. Then run `python3 hub/build_sections.py && python3 hub/build_hub_data.py`.
 
 ## Building a web: load the theme skill
 For any new web / shop / landing (any brand), load `brand-machine-web` (`.claude/skills/brand-machine-web/SKILL.md`):

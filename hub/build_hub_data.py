@@ -275,16 +275,20 @@ B = "brands/inu-by-ikon/"
 # pill still knows which theme a page belongs to, without making the menu long.
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_sections import THEMES  # noqa: E402
+from build_sections import THEMES, BRANDS, BRAND_OF, brand_themes  # noqa: E402
 
-GROUPS = [(t[0], t[1]) for t in THEMES]
+# brand first: groups are listed brand by brand; each knows its brand. A "flat" brand (few pages, e.g. Cositas)
+# lists every page in the pill instead of the categories.
+GROUPS = [(t[0], t[1], BRAND_OF[t[0]][0]) for b in BRANDS for t in brand_themes(b)]
 PAGES = []
-for _tid, _label, _title, _line, _anchor, _cats in THEMES:
+for _tid, _label, _title, _line, _anchor, _cats in (t for b in BRANDS for t in brand_themes(b)):
+    _flat = BRAND_OF[_tid][7]
     PAGES.append((f"tema-{_tid}", f"secciones/{_tid}.html", f"{_label} · ver todo", _tid, 0, True))
     for _cid, _ctitle, _items in _cats:
-        PAGES.append((f"tema-{_tid}-{_cid}", f"secciones/{_tid}.html#{_cid}", _ctitle, _tid, 0, True))
+        if not _flat:
+            PAGES.append((f"tema-{_tid}-{_cid}", f"secciones/{_tid}.html#{_cid}", _ctitle, _tid, 0, True))
         for _n, (_t, _h, _l) in enumerate(_items):
-            PAGES.append((f"{_tid}-{_cid}-{_n}", _h, _t, _tid, 0, False))
+            PAGES.append((f"{_tid}-{_cid}-{_n}", _h, _t, _tid, 0, _flat))
 # The route to walk someone through the project: 8 stops, one line each.
 JOURNEY = [
     ("La máquina", "index.html#cover", "El loop de siete pasos: encontrar, validar, importar, marcar, vender."),
@@ -305,7 +309,8 @@ def exists(path: str) -> bool:
 def site_map() -> dict:
     return {
         "generated": date.today().isoformat(),
-        "groups": [{"id": g, "label": label} for g, label in GROUPS],
+        "brands": [{"id": b[0], "label": b[1], "short": b[2], "color": b[3], "ink": b[4], "line": b[5], "groups": b[6]} for b in BRANDS],
+        "groups": [{"id": g, "label": label, "brand": brand} for g, label, brand in GROUPS],
         "pages": [
             {"id": i, "href": href, "label": label, "group": group, "stop": stop, "exists": exists(href), "menu": menu}
             for i, href, label, group, stop, menu in PAGES

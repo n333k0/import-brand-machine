@@ -451,3 +451,27 @@ main { padding: 0 var(--g); }
   section p{font-size:max(15px,1em)}
 }
 @media (max-width:760px){.hd .brand img{height:1.75rem}}
+
+/* ============================================================ brand first (2026-12-02)
+   The owner picks the brand first: one coloured entry per brand, its dropdown holds only that brand's themes. */
+.hd.is-pill .hd-in { box-shadow: 0 8px 28px rgba(0, 0, 0, .14), 0 1px 3px rgba(0, 0, 0, .08); }   /* a soft shadow so the pill never disappears over grey */
+.hd nav .mg-b > a { display: inline-flex; align-items: center; gap: .55em; color: var(--graphite); }
+.hd nav .mg-b > a i { width: .75em; height: .75em; border-radius: 50%; background: var(--bc); flex: 0 0 auto; }
+.hd nav .mg-b:hover > a, .hd nav .mg-b:focus-within > a, .hd nav .mg-b.is-open > a { background: var(--bc); color: var(--bi); }
+.hd nav .mg-b:hover > a i, .hd nav .mg-b:focus-within > a i, .hd nav .mg-b.is-open > a i { background: var(--bi); }
+.hd nav .mg-b .sub > div { border-top: 3px solid var(--bc); box-shadow: 0 12px 32px rgba(0, 0, 0, .12); }
+.hd nav .mg-b .sub a.pg { padding-left: 1.6em; color: var(--grey); font-size: .85rem; }
+.hd nav .mg-b:last-child .sub { left: auto; right: 0; }
+.toc a { border-top: 4px solid var(--bc, transparent); }
+@media (max-width: 1080px) {
+  .js .hd.open-menu nav { grid-template-columns: 1fr; width: min(100%, 22rem); }
+  .hd nav .mg-b > a { width: 100%; padding: .75em .9em; font-size: .8rem; color: var(--graphite); background: var(--card); }
+  .hd nav .mg-b > a::after { display: inline-block; margin-left: auto; }
+  .hd nav .mg-b .sub { display: none; }
+  .hd nav .mg-b.is-open .sub { display: block; padding: .3rem 0 .5rem; }
+  .hd nav .mg-b:hover > a, .hd nav .mg-b:focus-within > a { background: var(--card); color: var(--graphite); }
+  .hd nav .mg-b:hover > a i, .hd nav .mg-b:focus-within > a i { background: var(--bc); }
+  .hd nav .mg-b.is-open > a, .hd nav .mg-b.is-open > a:hover { background: var(--bc); color: var(--bi); }
+  .hd nav .mg-b.is-open > a i { background: var(--bi); }
+  .hd nav .mg-b .sub > div { border-top: 0; box-shadow: none; }
+}

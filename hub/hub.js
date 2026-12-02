@@ -250,7 +250,18 @@
       btn.setAttribute('aria-expanded', open);
       btn.textContent = open ? 'Cerrar' : 'Menú';
     });
-    hd.querySelector('nav').addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
+    hd.querySelector('nav').addEventListener('click', function (e) {
+      // phone menu, brand first: tapping a brand opens only that brand's pages
+      var b = e.target.closest('.mg-b > a');
+      if (b && window.matchMedia('(max-width: 1080px)').matches) {
+        e.preventDefault();
+        var g = b.parentNode, was = g.classList.contains('is-open');
+        Array.prototype.forEach.call(hd.querySelectorAll('.mg-b.is-open'), function (x) { x.classList.remove('is-open'); });
+        if (!was) g.classList.add('is-open');
+        return;
+      }
+      if (e.target.closest('a')) closeMenu();
+    });
   }
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;

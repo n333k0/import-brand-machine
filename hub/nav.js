@@ -11,7 +11,8 @@
 
    What it adds: a small floating glass pill with
      ← Brand Machine      back to the hub (also a fixed button top-left when the page has no top bar)
-     Marca · Contenido · Negocio · Tienda · Otras marcas · Importación   the group menus
+     [● INU by ikon ▾]    the brand selector (each brand in its colour, from BRANDS in hub/build_sections.py)
+     Marca · Campañas · …  the theme menus of the chosen brand only
      ‹ 3/8 ›              previous / next stop on the presentation route
    Pages that do not exist yet are listed as "en construcción" and are not links.
 
@@ -49,7 +50,7 @@
     document.head.appendChild(n);
   };
 
-  load('link', { rel: 'stylesheet', href: ROOT + 'hub/nav.css?v=8' });
+  load('link', { rel: 'stylesheet', href: ROOT + 'hub/nav.css?v=9' });
   if (window.HUB_SITE) ready(build); else load('script', { src: ROOT + 'hub/site.js' }, function () { ready(build); });
 
   function ready(fn) {
@@ -107,7 +108,18 @@
     home.setAttribute('aria-label', 'Volver al hub Brand Machine');
     bar.appendChild(home);
 
-    // group menus
+    // brand first (owner 2026-12-02): a coloured brand selector, then only that brand's theme menus.
+    // The brand is the one of the page you are on; elsewhere the last one picked (remembered in this browser).
+    var brands = SITE.brands || [], brandOf = {};
+    (SITE.groups || []).forEach(function (g) { brandOf[g.id] = g.brand; });
+    var byId = function (id) { for (var k = 0; k < brands.length; k++) if (brands[k].id === id) return brands[k]; return null; };
+    var brand = current ? byId(brandOf[current.group]) : null;
+    if (!brand && /^brands\/cositas-lindas-co\//.test(path)) brand = byId('cositas');
+    if (!brand && /^brands\/inu-by-ikon\//.test(path)) brand = byId('inu');
+    if (!brand) { try { brand = byId(localStorage.getItem('bmBrand')); } catch (e) {} }
+    if (!brand) brand = brands[0] || null;
+    var paint = function (n, b) { if (b) { n.style.setProperty('--bmc', b.color); n.style.setProperty('--bmi', b.ink); } };
+
     var groups = el('div', 'bm-groups');
     var openBtn = null;
     var close = function (focus) {
@@ -135,34 +147,85 @@
         into.appendChild(a);
       });
     };
-    (SITE.groups || []).forEach(function (g, i) {
-      var wrap = el('div', 'bm-g');
-      var b = el('button', 'bm-btn', g.label);
-      b.type = 'button';
-      b.setAttribute('aria-expanded', 'false');
-      b.setAttribute('aria-controls', 'bm-pop-' + i);
-      if (current && current.group === g.id) b.classList.add('bm-here');
-      var pop = el('div', 'bm-pop');
-      pop.id = 'bm-pop-' + i; pop.hidden = true;
-      list(g, pop);
-      b.addEventListener('click', function () { open(b); });
-      wrap.appendChild(b); wrap.appendChild(pop);
-      groups.appendChild(wrap);
+    var brandGroups = function () {
+      return (SITE.groups || []).filter(function (g) { return !brand || !g.brand || g.brand === brand.id; });
+    };
+
+    // the selector: a coloured button with the brand's name; its list has every brand, each in its colour
+    var bwrap = el('div', 'bm-g bm-bsel');
+    var bb = el('button', 'bm-btn bm-brand');
+    bb.type = 'button'; bb.setAttribute('aria-expanded', 'false'); bb.setAttribute('aria-controls', 'bm-pop-brand');
+    bb.setAttribute('aria-label', 'Elegir marca');
+    var bpop = el('div', 'bm-pop bm-bpop'); bpop.id = 'bm-pop-brand'; bpop.hidden = true;
+    bpop.appendChild(el('span', 'bm-head', 'Elegir marca'));
+    var brandRow = el('div', 'bm-brands');                // the same choice inside the phone panel
+    var pick = function (b) {
+      brand = b;
+      try { localStorage.setItem('bmBrand', b.id); } catch (e) {}
+      close(); render();
+    };
+    brands.forEach(function (b) {
+      var it = el('button', 'bm-item bm-bitem');
+      it.type = 'button'; paint(it, b);
+      it.appendChild(el('i', 'bm-dot'));
+      var t = el('span', null); t.appendChild(el('b', null, b.label)); t.appendChild(el('small', null, b.line)); it.appendChild(t);
+      it.addEventListener('click', function () { pick(b); });
+      bpop.appendChild(it);
+      var chip = el('button', 'bm-chip', b.short);
+      chip.type = 'button'; paint(chip, b);
+      chip.insertBefore(el('i', 'bm-dot'), chip.firstChild);
+      chip.addEventListener('click', function (e) { e.stopPropagation(); pick(b); open(mb); });
+      brandRow.appendChild(chip);
     });
+    bb.addEventListener('click', function () { open(bb); });
+    bwrap.appendChild(bb); bwrap.appendChild(bpop);
+    if (brands.length) bar.appendChild(bwrap);
     bar.appendChild(groups);
 
-    // one "Menú" button for narrow screens: every group in a single panel
+    // one "Menú" button for narrow screens: the brands on top, then every group of the chosen brand in one panel
     var mwrap = el('div', 'bm-g bm-all');
     var mb = el('button', 'bm-btn', 'Menú');
     mb.type = 'button'; mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-controls', 'bm-pop-all');
     var mpop = el('div', 'bm-pop'); mpop.id = 'bm-pop-all'; mpop.hidden = true;
-    (SITE.groups || []).forEach(function (g) {
-      mpop.appendChild(el('span', 'bm-head', g.label));
-      list(g, mpop);
-    });
     mb.addEventListener('click', function () { open(mb); });
     mwrap.appendChild(mb); mwrap.appendChild(mpop);
     bar.appendChild(mwrap);
+
+    function render() {
+      bb.textContent = '';
+      bb.appendChild(el('i', 'bm-dot'));
+      bb.appendChild(el('span', 'bm-bname', brand ? brand.label : 'Marca'));
+      bb.appendChild(el('span', 'bm-caret', '▾'));
+      paint(bb, brand); paint(mb, brand); mb.classList.add('bm-mbrand');
+      Array.prototype.forEach.call(bpop.querySelectorAll('.bm-bitem'), function (it, k) {
+        var on = brand && brands[k].id === brand.id; it.classList.toggle('bm-here', !!on);
+        if (on) it.setAttribute('aria-current', 'true'); else it.removeAttribute('aria-current');
+      });
+      Array.prototype.forEach.call(brandRow.children, function (c, k) { c.classList.toggle('bm-on', !!(brand && brands[k].id === brand.id)); });
+      groups.textContent = '';
+      brandGroups().forEach(function (g, i) {
+        var wrap = el('div', 'bm-g');
+        var b = el('button', 'bm-btn', g.label);
+        b.type = 'button';
+        b.setAttribute('aria-expanded', 'false');
+        b.setAttribute('aria-controls', 'bm-pop-' + i);
+        if (current && current.group === g.id) b.classList.add('bm-here');
+        paint(b, brand);
+        var pop = el('div', 'bm-pop');
+        pop.id = 'bm-pop-' + i; pop.hidden = true;
+        list(g, pop);
+        b.addEventListener('click', function () { open(b); });
+        wrap.appendChild(b); wrap.appendChild(pop);
+        groups.appendChild(wrap);
+      });
+      mpop.textContent = '';
+      if (brands.length) { mpop.appendChild(el('span', 'bm-head', 'Marca')); mpop.appendChild(brandRow); }
+      brandGroups().forEach(function (g) {
+        mpop.appendChild(el('span', 'bm-head', g.label));
+        list(g, mpop);
+      });
+    }
+    render();
 
     // previous / next on the presentation route
     if (journey.length) {
@@ -230,7 +293,7 @@
       if (e.key === 'Escape') { if (openBtn) { e.preventDefault(); close(true); } return; }
       if (!openBtn || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
       var pop = document.getElementById(openBtn.getAttribute('aria-controls'));
-      var items = Array.prototype.slice.call(pop.querySelectorAll('a'));
+      var items = Array.prototype.slice.call(pop.querySelectorAll('a, button'));
       if (!items.length) return;
       e.preventDefault();
       var i = items.indexOf(document.activeElement);

@@ -123,8 +123,6 @@ THEMES = [
             ('Checklist de lanzamiento', B + 'launch-kit-v001.html#checklist', 'Lo que falta para salir.'),
             ('Preguntas del socio', 'company/preguntas-socio-v001.html', 'Las preguntas y sus respuestas.')]),
         ('mercado', 'Mercado', [
-            ('Cositas Lindas Co. · por qué estas cinco (v002)', 'brands/cositas-lindas-co/proximos-productos-v002.html', 'Para el socio: por qué traemos cada producto, con los números de Mercado Libre y de afuera en un pop-up.'),
-            ('Cositas Lindas Co. · qué traer después (v001)', 'brands/cositas-lindas-co/proximos-productos-v001.html', 'Catálogo de GZ Yunmai contra el mercado argentino: la familia beige y verde del Brisa y los cuatro modelos a sumar.'),
             ('Competencia', B + 'competencia-v001.html', '35 marcas comparadas.')]),
         ('importacion', 'Importación', [
             ('Reglas de importación', 'index.html#import', 'Cómo se importa, paso a paso.')]),
@@ -140,19 +138,32 @@ THEMES = [
             ('Simulador de campaña', 'tools/simulador-campana.html', 'Cuánto rinde una campaña.'),
             ('Costo por creatividad', 'tools/costo-creativo.html', 'Cuánto cuesta cada pieza.')]),
     ]),
-    ('otras', 'Otras marcas', 'Otras marcas', 'Cositas Lindas Co., la marca #2, las próximas y el research de productos.', 'otras', [
-        ('cositas', 'Cositas Lindas Co. · objetos lindos', [
-            ('Cositas Lindas Co. · home de la tienda', 'brands/cositas-lindas-co/index.html', 'La home: slider de tres (cinco cositas, combo de 3 con 10% off, regalitos), las cinco en una fila, combos, el Brisa y carrito para todo.'),
-            ('Cositas Lindas Co. · tienda bazar, primer borrador (v002)', 'brands/cositas-lindas-co/web-v002.html', 'Primer borrador de la home con las cinco cositas (archivo).'),
-            ('Cositas Lindas Co. · landing del Brisa (v001)', 'brands/cositas-lindas-co/web-v001.html', 'El Brisa, ventilador retro sin cable en beige y verde: su propia página de venta.'),
-            ('Cositas Lindas Co. · manual de marca', 'brands/cositas-lindas-co/manual-v001.html', 'Idea, nombre, logo, color, tipografía, gráfica, tono de voz y el primer producto.'),
-            ('Cositas Lindas Co. · página del Brisa', 'brands/cositas-lindas-co/web-producto.html', 'La ficha del producto con fotos y videos reales.'),
-            ('Cositas Lindas Co. · carrito', 'brands/cositas-lindas-co/web-carrito.html', 'Carrito para todas las cositas: 2 iguales con 15% off, combo de 3 con 10% off, códigos y envío gratis.'),
-            ('Cositas Lindas Co. · el Brisita', 'brands/cositas-lindas-co/web-producto-brisita.html', 'Ventilador plegable de mano y de mesa.'),
-            ('Cositas Lindas Co. · el Cuellito', 'brands/cositas-lindas-co/web-producto-cuellito.html', 'Ventilador de cuello con placa fría.'),
-            ('Cositas Lindas Co. · la Pinzita', 'brands/cositas-lindas-co/web-producto-pinzita.html', 'Ventilador con clip.'),
-            ('Cositas Lindas Co. · el Llaverito', 'brands/cositas-lindas-co/web-producto-llaverito.html', 'Mini ventilador con mosquetón.'),
-            ('Cositas Lindas Co. · qué traer después', 'brands/cositas-lindas-co/proximos-productos-v001.html', 'Investigación de mercado y los próximos productos del proveedor.')]),
+    # ---- Cositas Lindas Co. (brand #2)
+    ('cositas-mercado', 'Estudio de mercado', 'Estudio de mercado', 'Cositas Lindas Co.: qué traer y por qué. Los números de Mercado Libre y de afuera, el mark-up, el costo ciego, cómo ganarle a Temu y la cuenta del avión.', 'otras', [
+        ('estudio', 'Qué traer después', [
+            ('Por qué estas cinco · estudio de mercado (v002)', 'brands/cositas-lindas-co/proximos-productos-v002.html', 'Para el socio: por qué traemos cada producto, mark-up y costo ciego, cómo ganarle a Temu, las pruebas por avión y la cuenta del avión.'),
+            ('Qué traer después (v001)', 'brands/cositas-lindas-co/proximos-productos-v001.html', 'Catálogo de GZ Yunmai contra el mercado argentino: la familia beige y verde del Brisa y los cuatro modelos a sumar.')]),
+    ]),
+    ('cositas-tienda', 'Tienda', 'Tienda', 'Cositas Lindas Co.: la tienda, la landing del Brisa, cada producto y el carrito.', 'otras', [
+        ('tienda', 'La tienda', [
+            ('Home de la tienda', 'brands/cositas-lindas-co/index.html', 'Slider de tres (cinco cositas, combo de 3 con 10% off, regalitos), las cinco en una fila, combos, el Brisa y carrito para todo.'),
+            ('Tienda bazar, primer borrador (v002)', 'brands/cositas-lindas-co/web-v002.html', 'Primer borrador de la home con las cinco cositas (archivo).')]),
+        ('landing', 'Landing del Brisa', [
+            ('Landing del Brisa (v001)', 'brands/cositas-lindas-co/web-v001.html', 'El Brisa, ventilador retro sin cable en beige y verde: su propia página de venta.')]),
+        ('productos', 'Productos', [
+            ('El Brisa', 'brands/cositas-lindas-co/web-producto.html', 'La ficha del producto con fotos y videos reales.'),
+            ('El Brisita', 'brands/cositas-lindas-co/web-producto-brisita.html', 'Ventilador plegable de mano y de mesa.'),
+            ('El Cuellito', 'brands/cositas-lindas-co/web-producto-cuellito.html', 'Ventilador de cuello con placa fría.'),
+            ('La Pinzita', 'brands/cositas-lindas-co/web-producto-pinzita.html', 'Ventilador con clip.'),
+            ('El Llaverito', 'brands/cositas-lindas-co/web-producto-llaverito.html', 'Mini ventilador con mosquetón.')]),
+        ('carrito', 'Carrito', [
+            ('Carrito', 'brands/cositas-lindas-co/web-carrito.html', 'Carrito para todas las cositas: 2 iguales con 15% off, combo de 3 con 10% off, códigos y envío gratis.')]),
+    ]),
+    ('cositas-marca', 'Marca', 'Marca', 'Cositas Lindas Co.: el manual de marca.', 'otras', [
+        ('manual', 'Manual de marca', [
+            ('Manual de marca', 'brands/cositas-lindas-co/manual-v001.html', 'Idea, nombre, logo, color, tipografía, gráfica, tono de voz y el primer producto.')]),
+    ]),
+    ('otras', 'Próximas marcas', 'Próximas marcas', 'Asado, las marcas que vienen y el research de productos.', 'otras', [
         ('asado', 'Asado · marca #2', [
             ('Asado · caso completo', 'brands/asado-kit/caso-asado-v001.html', 'Marca #2 desde cero.')]),
         ('proximas', 'Próximas marcas', [
@@ -162,14 +173,39 @@ THEMES = [
     ]),
 ]
 
+
+# Brand first (owner 2026-12-02: "en el brand machine puedas elegir la marca también... con color"). Every theme
+# belongs to one brand; the menus show the brand selector first and then only that brand's themes.
+# (brand id, name, short name, colour, ink on the colour, one line, [theme ids], flat: list every page in the pill)
+BRANDS = [
+    ('inu', 'INU by ikon', 'INU', '#7B93FF', '#0B0B2A', 'Correas y paseo: marca, campañas, redes, fotos, web y negocio.',
+     ['marca', 'campanas', 'redes', 'fotos', 'web', 'negocio'], False),
+    ('cositas', 'Cositas Lindas Co.', 'Cositas', '#EA7FA8', '#2A0716', 'Objetos lindos: estudio de mercado, tienda y marca.',
+     ['cositas-mercado', 'cositas-tienda', 'cositas-marca'], True),
+    ('estudio', 'Estudio', 'Estudio', '#7FD8B0', '#05281A', 'Lo que sirve a todas las marcas: herramientas y las próximas marcas.',
+     ['herramientas', 'otras'], False),
+]
+THEME_BY_ID = {t[0]: t for t in THEMES}
+BRAND_OF = {tid: b for b in BRANDS for tid in b[6]}
+assert sorted(THEME_BY_ID) == sorted(BRAND_OF), 'every theme needs exactly one brand'
+
+
+def brand_themes(b):
+    return [THEME_BY_ID[tid] for tid in b[6]]
+
 CSS = """
 *{box-sizing:border-box}body{margin:0;background:#F3F3F5;color:#111;font-family:Poppins,system-ui,sans-serif;line-height:1.5}
 a{color:inherit}.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
 .top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:.8rem}@media (max-width:760px){.top{font-size:1rem}}
 .top a{text-decoration:none}.top .v{opacity:.6}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.brands a{display:inline-flex;align-items:center;gap:.55em;font-size:.9rem;font-weight:500;text-decoration:none;background:#fff;border-radius:99px;padding:.45em 1.1em .45em .8em;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.brands a i{width:.8em;height:.8em;border-radius:50%;background:var(--c)}
+.brands a.on{background:var(--c);color:var(--i);box-shadow:0 4px 14px rgba(0,0,0,.12)}.brands a.on i{background:var(--i)}
 .themes{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
 .themes a{font-size:.78rem;text-decoration:none;border:1px solid #111;border-radius:99px;padding:.3em .9em}
-.themes a.on{background:#111;color:#fff}
+.themes a.on{background:var(--c,#111);color:var(--i,#fff);border-color:var(--c,#111)}
+header.intro .bn{justify-self:start;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--c);color:var(--i);border-radius:99px;padding:.3em .9em}
 header.intro{padding:clamp(24px,5vw,64px) 0 18px;display:grid;gap:14px;max-width:900px}
 header.intro h1{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(3rem,9vw,7rem);line-height:.86;margin:0}
 header.intro p{margin:0;max-width:62ch;color:#333}
@@ -214,7 +250,9 @@ def esc(s):
 def theme_page(t):
     tid, label, title, line, anchor, cats = t
     up = '../'
-    themes = ''.join(f'<a href="{x[0]}.html"{" class=on" if x[0] == tid else ""}>{esc(x[1])}</a>' for x in THEMES)
+    br = BRAND_OF[tid]
+    brands = ''.join(f'<a href="{x[6][0]}.html" style="--c:{x[3]};--i:{x[4]}"{" class=on aria-current=true" if x[0] == br[0] else ""}><i></i>{esc(x[1])}</a>' for x in BRANDS)
+    themes = ''.join(f'<a href="{x[0]}.html"{" class=on" if x[0] == tid else ""}>{esc(x[1])}</a>' for x in brand_themes(br))
     chips = ''.join(f'<a href="#{c[0]}">{esc(c[1])}</a>' for c in cats)
     body = ''
     for cid, ctitle, items in cats:
@@ -235,35 +273,44 @@ def theme_page(t):
         body += f'<section class="cat" id="{cid}"><h2>{esc(ctitle)}</h2><div class="lead">{prev}{info}</div>{arch}</section>'
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brand Machine · {esc(title)}</title><meta name="robots" content="noindex">
+<title>Brand Machine · {esc(br[1])} · {esc(title)}</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head>
 <body><div class="wrap">
-<div class="top"><a href="{up}index.html">← Brand Machine</a><span class="v">{esc(title)}</span></div>
-<nav class="themes" aria-label="Temas">{themes}</nav>
-<header class="intro"><h1>{esc(title)}</h1><p>{esc(line)} Lo más nuevo arriba con vista previa; las versiones anteriores, debajo, como archivo.</p></header>
+<div class="top"><a href="{up}index.html">← Brand Machine</a><span class="v">{esc(br[1])} · {esc(title)}</span></div>
+<nav class="brands" aria-label="Marca">{brands}</nav>
+<nav class="themes" aria-label="Temas de {esc(br[1])}" style="--c:{br[3]};--i:{br[4]}">{themes}</nav>
+<header class="intro"><span class="bn" style="--c:{br[3]};--i:{br[4]}">{esc(br[1])}</span><h1>{esc(title)}</h1><p>{esc(line)} Lo más nuevo arriba con vista previa; las versiones anteriores, debajo, como archivo.</p></header>
 <nav class="cats" aria-label="Categorías">{chips}</nav>
 {body}
 <footer>Cada tema junta sus páginas: nada se borró, solo se ordenó. Las páginas viejas siguen abiertas desde acá.</footer>
 </div>
-<script>{JS}</script><script src="{up}hub/nav.js?v=4" data-pos="bottom" defer></script></body></html>"""
+<script>{JS}</script><script src="{up}hub/nav.js?v=5" data-pos="bottom" defer></script></body></html>"""
     (OUT / f'{tid}.html').write_text(doc, encoding='utf-8')
     return f'secciones/{tid}.html'
 
 
 def write_home_menu():
-    """index.html top menu: the same eight themes; each opens its home section, the dropdown has the theme page and its categories."""
+    """index.html top menu, brand first: one coloured entry per brand; its dropdown holds only that brand's themes
+    (and, for a flat brand like Cositas, the newest page of each category so the market study is one click away)."""
     idx = ROOT / 'index.html'
     h = idx.read_text(encoding='utf-8')
     groups = ''
-    for tid, label, title, line, anchor, cats in THEMES:
-        sub = f'<a href="secciones/{tid}.html"><b>Ver todo</b></a>' + ''.join(f'<a href="secciones/{tid}.html#{c[0]}">{esc(c[1])}</a>' for c in cats)
-        groups += f'<div class="mg"><a href="#{anchor}" data-theme="{tid}">{esc(label)}</a><div class="sub"><div>{sub}</div></div></div>'
-    new = f'<nav id="nav" aria-label="Secciones">{groups}</nav>'
-    h = re.sub(r'<nav id="nav" aria-label="Secciones">.*?</nav>', lambda m: new, h, count=1, flags=re.S)
+    for bid, name, short, col, ink, line, tids, flat in BRANDS:
+        sub = ''
+        for t in (THEME_BY_ID[x] for x in tids):
+            sub += f'<a href="secciones/{t[0]}.html"><b>{esc(t[1])}</b></a>'
+            if flat:
+                sub += ''.join(f'<a class="pg" href="{c[2][0][1]}">{esc(c[2][0][0])}</a>' for c in t[5])
+        groups += (f'<div class="mg mg-b" style="--bc:{col};--bi:{ink}"><a href="secciones/{tids[0]}.html" data-brand="{bid}">'
+                   f'<i></i>{esc(name)}</a><div class="sub"><div>{sub}</div></div></div>')
+    new = f'<nav id="nav" aria-label="Marcas">{groups}</nav>'
+    h, n = re.subn(r'<nav id="nav" aria-label="(?:Secciones|Marcas)">.*?</nav>', lambda m: new, h, count=1, flags=re.S)
+    assert n == 1, 'home menu not found'
     toc = '<nav class="toc block" aria-label="Grupos">\n' + ''.join(
-        f'  <a href="secciones/{tid}.html"><span class="label">Tema</span><b>{esc(label)}</b></a>\n' for tid, label, *_ in THEMES) + '</nav>'
+        f'  <a href="secciones/{t[0]}.html" style="--bc:{BRAND_OF[t[0]][3]}"><span class="label">{esc(BRAND_OF[t[0]][2])}</span><b>{esc(t[1])}</b></a>\n'
+        for b in BRANDS for t in brand_themes(b)) + '</nav>'
     h = re.sub(r'<nav class="toc block" aria-label="Grupos">.*?</nav>', lambda m: toc, h, count=1, flags=re.S)
     idx.write_text(h, encoding='utf-8')
 
@@ -295,11 +342,15 @@ def pick_shots(theme, n=4, idx=None):
 
 # hand-picked, good-quality thumbnails per theme (photos and clean crops only; themes without visuals show none)
 B_ = 'brands/inu-by-ikon/'
+C_ = 'brands/cositas-lindas-co/'
 ROW_THUMBS = {
     'marca': [B_ + 'fotos-v3/_thumbs/53-logo-caja-felpudo.jpg', B_ + 'fotos-v3/_thumbs/57-tag-metal-inu.jpg', B_ + 'fotos-v3/_thumbs/77-mockup-pins.jpg', B_ + 'fotos-v3/_thumbs/80-buzo-humano.jpg'],
     'campanas': ['hub/shots/brands-inu-by-ikon-campanas-surreales-v001-0.jpg', 'hub/shots/brands-inu-by-ikon-campanas-surreales-v001-1.jpg', 'hub/shots/brands-inu-by-ikon-campanas-surreales-v001-2.jpg', B_ + 'pinterest/_thumbs/81-ronda-de-mate.jpg'],
     'redes': ['hub/shots/brands-inu-by-ikon-stories-v003-0.jpg', 'hub/shots/brands-inu-by-ikon-stories-v003-1.jpg', 'hub/shots/brands-inu-by-ikon-stories-v003-3.jpg', 'hub/shots/brands-inu-by-ikon-stories-v002-0.jpg'],
     'fotos': [B_ + 'images/_thumbs/17-poodle-sky.jpg', B_ + 'images/_thumbs/63-sheepdog-stack-pink.jpg', B_ + 'images/_thumbs/31-dalmatian-jump-cobalt.jpg', B_ + 'images/_thumbs/69-basset-ears-sky.jpg'],
+    'cositas-mercado': [C_ + 'media/fotos/color-beige.jpg', C_ + 'media/fotos/color-verde.jpg', C_ + 'media/productos/cuellito-trio.jpg', C_ + 'media/fotos/par.jpg'],
+    'cositas-tienda': [C_ + 'media/fotos/te.jpg', C_ + 'media/productos/brisita-mano.jpg', C_ + 'media/productos/cuellito-hombro.jpg', C_ + 'media/fotos/peluqueria.jpg'],
+    'cositas-marca': [C_ + 'media/mockups/box.jpg', C_ + 'media/mockups/bag.jpg', C_ + 'media/mockups/card.jpg', C_ + 'media/mockups/tote.jpg'],
     'web': ['hub/shots/brands-inu-by-ikon-heroes-v004-0.jpg', 'hub/shots/brands-inu-by-ikon-heroes-v004-1.jpg', 'hub/shots/brands-inu-by-ikon-heroes-v002-1.jpg', 'hub/shots/brands-inu-by-ikon-heroes-v002-0.jpg'],
 }
 GALLERY_CSS = (".xg{margin:var(--gap,24px) 0}.xr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) auto;gap:20px;align-items:center;padding:16px 0;border-top:1px solid #ddd;text-decoration:none;color:inherit}"
@@ -307,19 +358,22 @@ GALLERY_CSS = (".xg{margin:var(--gap,24px) 0}.xr{display:grid;grid-template-colu
                ".xr p{margin:0;font-size:.85rem;color:#555;max-width:34ch}"
                ".xr .th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.xr .th img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;border-radius:8px;background:#e9e7e2}"
                ".xr .go{font-size:.85rem;white-space:nowrap}"
+               ".xb{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding:28px 0 12px}.xb span{background:var(--bc);color:var(--bi);border-radius:99px;padding:.35em 1em;font-weight:600;font-size:.9rem}.xb p{margin:0;font-size:.85rem;color:#555}"
                "@media (max-width:760px){.xr{grid-template-columns:1fr}.xr .go{justify-self:start}}")
 
 
 def write_home_gallery():
     """the home lists the eight themes as long rows: title, one line, four small good thumbnails, and a link to the theme page"""
     rows = ''
-    for t in THEMES:
-        th = ''.join(f'<img src="{src}" alt="" loading="lazy">' for src in ROW_THUMBS.get(t[0], []) if (ROOT / src).is_file())
-        rows += (f'<a class="xr" href="secciones/{t[0]}.html"><div><h3>{esc(t[1])}</h3><p>{esc(t[3])}</p></div>'
-                 f'<div class="th">{th}</div><span class="go">Ver todo →</span></a>')
+    for b in BRANDS:
+        rows += f'<div class="xb" style="--bc:{b[3]};--bi:{b[4]}"><span>{esc(b[1])}</span><p>{esc(b[5])}</p></div>'
+        for t in brand_themes(b):
+            th = ''.join(f'<img src="{src}" alt="" loading="lazy">' for src in ROW_THUMBS.get(t[0], []) if (ROOT / src).is_file())
+            rows += (f'<a class="xr" href="secciones/{t[0]}.html"><div><h3>{esc(t[1])}</h3><p>{esc(t[3])}</p></div>'
+                     f'<div class="th">{th}</div><span class="go">Ver todo →</span></a>')
     block = (f'<!-- sec:gallery -->\n<section class="sec xg" id="explora"><style>{GALLERY_CSS}</style>'
-             f'<div class="plate"><div class="top"><span class="idx">Todo lo que exploramos</span><span class="label">Ocho temas</span></div>'
-             f'<h2>Todo lo que exploramos</h2><p>Cada fila abre su página con todas las versiones.</p></div>{rows}</section>\n<!-- /sec:gallery -->')
+             f'<div class="plate"><div class="top"><span class="idx">Todo lo que exploramos</span><span class="label">Por marca</span></div>'
+             f'<h2>Todo lo que exploramos</h2><p>Primero la marca; cada fila abre su página con todas las versiones.</p></div>{rows}</section>\n<!-- /sec:gallery -->')
     idxf = ROOT / 'index.html'
     h = idxf.read_text(encoding='utf-8')
     if '<!-- sec:gallery -->' in h:
