@@ -572,3 +572,6 @@ body.full.past .hd,body.withann.past .hd{top:16px}
   .end.big .dog{margin-bottom:0}
 }
 @media (max-width:760px){.end.side.big h2,.end.big h2{font-size:19vw;line-height:.92}}
+
+/* owner 2026-12-02: colours show the real product photo (images/colores), as a rounded photo card */
+.bands img.ph{aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.18)}

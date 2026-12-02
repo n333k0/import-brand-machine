@@ -133,6 +133,22 @@ TINT_L = {'Rosa chicle': 'hue-rotate(105deg) saturate(1.3) brightness(1.25)', 'C
           'Ciruela': 'hue-rotate(100deg) saturate(.9) brightness(.6)', 'Cielo': 'hue-rotate(-28deg) saturate(.9) brightness(1.9)', 'Manteca': 'hue-rotate(-180deg) saturate(1.1) brightness(2.2)',
           'Mandarina': 'hue-rotate(-205deg) saturate(1.6) brightness(1.7)', 'Esmeralda': 'hue-rotate(-75deg) saturate(1.2) brightness(1.2)', 'Lila': 'hue-rotate(45deg) saturate(.7) brightness(1.9)',
           'Rojo': 'hue-rotate(130deg) saturate(1.7) brightness(1.2)'}
+def _cslug(n):
+    return re.sub(r'[^a-z]+', '-', n.lower()).strip('-')
+
+
+def leash_item(n):
+    """real photo for each colour (images/colores, cropped from the product shoots): (img, label, href, price).
+    There is no lime leash photographed yet, so lima shows the real lime collar and says so."""
+    if n == 'Lima':
+        return 'images/colores/correa-lima.jpg', 'Collar lima', 'web-producto-collar-trenzado.html?c=Lima', '$24.000'
+    return f'images/colores/correa-{_cslug(n)}.jpg', f'Correa {n.lower()}', f'web-producto-correa-soga.html?c={n}', '$54.000'
+
+
+def collar_item(n):
+    return f'images/colores/collar-{_cslug(n)}.jpg', f'Collar {n.lower()}', f'web-producto-collar-trenzado.html?c={n}', '$24.000'
+
+
 PRODUCTS = [('Correa de soga 1,8 m', 'Soga de escalada trenzada', '$54.000', 'images/_thumbs/42-product-coil-butter.jpg', 'Más vendida', ['#07399C', '#FF3EA5', '#D7F264', '#E1001A']),
             ('Collar trenzado', 'Hebilla de metal', '$24.000', 'images/_thumbs/44-product-collar-macro.jpg', '', ['#0E9F57', '#FF3EA5', '#07399C', '#C3A6E6']),
             ('Correa manos libres', 'Cruzada al pecho', '$55.000', 'images/_thumbs/46-product-crossbody-hook.jpg', '', ['#FF3EA5', '#07399C', '#D7F264']),
@@ -168,11 +184,11 @@ def story(p):
                    f'<div class="dots">{"".join(f"<i style=background:{c}></i>" for c in dots)}</div></a>' for n, d, pr, im, tag, dots in PRODUCTS)
     leash = p['n'] % 2 == 1 or p.get('focus') == 'correas'  # odd versions and the leash version show leashes
     if leash:
-        bands = ''.join(f'<div style="background:{c};color:{t}"><img class="leash" src="cutouts/products/42-product-coil-butter.webp" alt="Correa {esc(n.lower())}" loading="lazy" style="filter:{TINT_L[n]}">'
-                        f'<span>{esc(n)}</span><em><a href="web-producto-correa-soga.html?c={esc(n)}">Correa {esc(n.lower())} · $54.000 →</a></em></div>' for n, c, t in COLORS)
+        bands = ''.join(f'<div style="background:{c};color:{t}"><img class="leash ph" src="{leash_item(n)[0]}" alt="{esc(leash_item(n)[1])}" loading="lazy">'
+                        f'<span>{esc(n)}</span><em><a href="{esc(leash_item(n)[2])}">{esc(leash_item(n)[1])} · {leash_item(n)[3]} →</a></em></div>' for n, c, t in COLORS)
     else:
-        bands = ''.join(f'<div style="background:{c};color:{t}"><img src="cutouts/products/44-product-collar-macro.webp" alt="Collar {esc(n.lower())}" loading="lazy" style="filter:{TINT[n]}">'
-                        f'<span>{esc(n)}</span><em><a href="web-producto-collar-trenzado.html?c={esc(n)}">Collar {esc(n.lower())} · $24.000 →</a></em></div>' for n, c, t in COLORS)
+        bands = ''.join(f'<div style="background:{c};color:{t}"><img class="ph" src="{collar_item(n)[0]}" alt="{esc(collar_item(n)[1])}" loading="lazy">'
+                        f'<span>{esc(n)}</span><em><a href="{esc(collar_item(n)[2])}">{esc(collar_item(n)[1])} · {collar_item(n)[3]} →</a></em></div>' for n, c, t in COLORS)
     if p['n'] % 4 == 0:
         stack = f'<section class="stack"><h2 class="anton">Los cuatro que más salen</h2>{cards}</section>'
     elif p['n'] % 4 == 2:
@@ -428,7 +444,7 @@ def build():
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=82"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=83"></head>
 <body class="{'full' if p.get('full') else ''}{' withann' if p.get('ann') and not p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>

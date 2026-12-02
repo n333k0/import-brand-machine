@@ -218,3 +218,6 @@ section.cols .g a.on .lp{transform:translate(-50%,-50%) scale(1) !important}
 @media (max-width:760px){.hn.solid{top:10px;width:calc(100vw - 20px);padding:8px 8px 8px 18px}}
 /* questions centred, the list stays readable */
 .faq{text-align:center}.faq .l{margin-left:auto;margin-right:auto;text-align:left}
+
+/* owner 2026-12-02: colours show the real product photo (images/colores), as a rounded photo card */
+section .g a img.lp.ph{aspect-ratio:1/1 !important;height:auto !important;object-fit:cover;border-radius:20px !important;box-shadow:0 12px 30px rgba(0,0,0,.18) !important}

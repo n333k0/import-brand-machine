@@ -217,3 +217,6 @@ section.cols .g a.on .lp{transform:translate(-50%,-50%) scale(1) !important}
 .barrios a.bt figure{transition:transform .4s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover){.barrios a.bt:hover figure{transform:translateY(-6px)}}
 .barrios figcaption span{display:block;margin-top:6px;font-weight:600;font-size:.82rem;color:var(--plum)}
+
+/* owner 2026-12-02: colours show the real product photo (images/colores), as a rounded photo card */
+section .g a img.lp.ph{aspect-ratio:1/1 !important;height:auto !important;object-fit:cover;border-radius:20px !important;box-shadow:0 12px 30px rgba(0,0,0,.18) !important}

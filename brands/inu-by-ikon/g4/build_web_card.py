@@ -5,7 +5,7 @@ and the campaign's content, on cream (anything white becomes a lighter cream).
 Shared: web/card.css + web/shop.js (cart, home memory). Run through build_web.py, or alone."""
 import os
 from PIL import Image
-from build_web import BRAND, LK, COLORS, BEHIND, FAQ, esc, no_white, TINT_L, subl, sentences
+from build_web import BRAND, LK, COLORS, BEHIND, FAQ, esc, no_white, TINT_L, leash_item, subl, sentences
 from build_web_shop import CATALOG, BY_SLUG, money, vers, CART_ICON, WA, FOOT
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -51,9 +51,9 @@ def build():
     frases = ''.join(f'<figure class="frase" style="--pb:{pbg(k)};--pi:{ink(pbg(k))}"><img src="{T}{k}.jpg" alt="" loading="lazy"><figcaption>{esc(t)}</figcaption></figure>'
                      for k, t in FRASES)
     behind = ''.join(f'<div><i>{n}</i><b>{esc(t)}</b><p>{esc(d)}</p></div>' for n, t, d in BEHIND)
-    cols = ''.join(f'<a href="web-producto-correa-soga.html?c={esc(n)}" style="--c:{h}"><i></i><span>{esc(n)}</span>'
-                   f'<img class="lp" src="cutouts/products/42-product-coil-butter.webp" alt="Correa {esc(n.lower())}" loading="lazy" style="filter:{TINT_L[n]}">'
-                   f'<em>Correa {esc(n.lower())} · Ver →</em></a>' for n, h, _ in COLORS)
+    cols = ''.join(f'<a href="{esc(leash_item(n)[2])}" style="--c:{h}"><i></i><span>{esc(n)}</span>'
+                   f'<img class="lp ph" src="{leash_item(n)[0]}" alt="{esc(leash_item(n)[1])}" loading="lazy">'
+                   f'<em>{esc(leash_item(n)[1])} · Ver →</em></a>' for n, h, _ in COLORS)
     barrios = ''.join(f'<a class="bt" href="web-producto-collar-trenzado.html?c={esc(b)}"><figure><img src="{T}{k}.jpg" alt="Collar {esc(b)}" loading="lazy"><figcaption><small>Collar trenzado</small><b>{b}</b><span>Ver collar →</span></figcaption></figure></a>' for k, d, b in BARRIOS)
     revs = ''.join(f'<article><div class="st">★★★★★</div><p>{esc(t)}</p><b>{esc(w)}</b><small>{esc(dd)}</small></article>' for t, w, dd in REVS)
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>' for q, r in FAQ)
@@ -61,7 +61,7 @@ def build():
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v22 · Tienda editorial · Manos libres</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/card.css?v=15"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/card.css?v=16"></head>
 <body class="card">
 <div class="ann" aria-label="Avisos"><div><span>Envío gratis en CABA desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span><span>Envío gratis en CABA desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span></div></div>
 <header class="top"><a class="logo" href="#top" aria-label="INU by ikon">{LK}</a><nav>{nav}</nav>{CART_ICON}</header>

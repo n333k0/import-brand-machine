@@ -297,3 +297,6 @@ section.cols2 .g a.on .lp{transform:translate(-50%,-50%) scale(1) !important}
   section.cols2 .g a .lp{top:calc(min(96vw,420px) / 2) !important;width:56vw !important}
   section.cols2 .g a em{bottom:18px !important;font-size:.85rem}
 }
+
+/* owner 2026-12-02: colours show the real product photo (images/colores), as a rounded photo card */
+section .g a img.lp.ph{aspect-ratio:1/1 !important;height:auto !important;object-fit:cover;border-radius:20px !important;box-shadow:0 12px 30px rgba(0,0,0,.18) !important}

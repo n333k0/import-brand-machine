@@ -4,7 +4,7 @@ condensed capitals or lowercase with Instrument Serif italics, flat colour panel
 in that line, on cream, with new motion (words rising, slow push-in on photos, a running band, cards that swap photo on
 hover, a lookbook you can drag). Shared: web/line.css + web/shop.js. Run through build_web.py, or alone."""
 import os
-from build_web import BRAND, LK, COLORS, BEHIND, FAQ, esc, no_white, TINT_L, subl, sentences
+from build_web import BRAND, LK, COLORS, BEHIND, FAQ, esc, no_white, TINT_L, leash_item, subl, sentences
 from build_web_shop import CATALOG, BY_SLUG, money, vers, CART_ICON, WA, FOOT
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -50,9 +50,9 @@ def best(title, bg, fg, btn):
 
 
 def colours():
-    cols = ''.join(f'<a href="web-producto-correa-soga.html?c={esc(n)}" style="--c:{h}"><i></i><span>{esc(n)}</span>'
-                   f'<img class="lp" src="cutouts/products/42-product-coil-butter.webp" alt="Correa {esc(n.lower())}" loading="lazy" style="filter:{TINT_L[n]}">'
-                   f'<em>Correa {esc(n.lower())} · Ver →</em></a>' for n, h, _ in COLORS)
+    cols = ''.join(f'<a href="{esc(leash_item(n)[2])}" style="--c:{h}"><i></i><span>{esc(n)}</span>'
+                   f'<img class="lp ph" src="{leash_item(n)[0]}" alt="{esc(leash_item(n)[1])}" loading="lazy">'
+                   f'<em>{esc(leash_item(n)[1])} · Ver →</em></a>' for n, h, _ in COLORS)
     return f'<section class="cols" id="colores"><h2 class="fx">Diez colores</h2><p><span class="se">con nombre de barrio.</span> Tocá uno para ver la correa.</p><div class="g">{cols}</div></section>'
 
 
@@ -78,7 +78,7 @@ def page(n, name, body, dark_header):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{n} · {esc(name)}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/line.css?v=13"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/line.css?v=14"></head>
 <body class="line">
 <div class="ann" aria-label="Avisos"><div>{'<span>Envío gratis desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span>' * 2}</div></div>
 {header(dark_header)}
