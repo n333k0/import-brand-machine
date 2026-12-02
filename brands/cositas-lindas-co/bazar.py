@@ -153,7 +153,7 @@ def home():
             '<form><input type="email" required placeholder="tu mail" aria-label="Tu mail"><button class="btn" type="submit">Quiero mi 10%</button></form><p class="done" aria-live="polite"></p></section>\n')
     end = ('<section class="end"><div class="et"><h2 data-rise>llevate una<br>cosita linda</h2><p data-rise>El calor llega igual. Que te encuentre con una cosita linda cerca.</p>'
            '<a class="btn" href="#tienda">Ver las cositas</a></div><div class="endv ph4"><img src="media/fotos/peluqueria.jpg" alt="Una señora lee bajo el secador de pelo, con un ventilador en un carrito al lado" loading="lazy"></div></section>\n')
-    return (head('Cositas Lindas Co. · Aire lindo a precio de bazar', 'Cositas Lindas Co.: ventiladores sin cable y cositas lindas para la casa, desde $9.900. Primera tanda: cinco cositas.')
+    return (head('Cositas Lindas Co. · Aire lindo a precio de bazar', 'Cositas Lindas Co.: ventiladores sin cable y cositas lindas para la casa, desde $9.900. Primera tanda: cinco cositas.', 'og/home.jpg?v=1', 'Cositas Lindas Co.: aire lindo a precio de bazar, desde $9.900')
             + preloader() + ann() + header() + '<main>\n' + hero() + shop() + combos() + words + mani + fav() + gift + revs + ben + faq + club + end + '</main>\n' + foot() + tail())
 
 
@@ -163,7 +163,7 @@ def product(p):
             f'<section class="fsec"><div class="faq ficha"><div><span class="mono kk">Ficha</span><h2>todo sobre<br>{p["name"]}</h2></div>'
             f'<div><table class="tabl">{specs}</table><form class="ship" style="margin-top:28px"><input inputmode="numeric" maxlength="4" placeholder="Tu código postal" aria-label="Código postal"><button class="btn light" type="submit">Calcular envío</button></form>'
             f'<p class="shipr" aria-live="polite"></p></div></div></section>\n')
-    return (head(f'{p["short"]} · {p["kind"]} · Cositas Lindas Co.', f'{p["short"]}: {p["kind"].lower()}, recargable por USB-C. {p["line"]}')
+    return (head(f'{p["short"]} · {p["kind"]} · Cositas Lindas Co.', f'{p["short"]}: {p["kind"].lower()}, recargable por USB-C. {p["line"]}', f'og/{p["id"]}.jpg?v=1', f'{p["short"]}: {p["kind"].lower()} · Cositas Lindas Co.')
             + ann() + header() + '<main>\n' + main + more(p) + '</main>\n' + foot(p) + tail(p))
 
 

@@ -37,14 +37,16 @@ NAV = [('Tienda', 'index.html#tienda'), ('El Brisa', 'web-v001.html'), ('Combos'
 CART_N = '<b data-n>0</b>'
 
 
-def head(title, desc):
+def head(title, desc, og='og.jpg?v=2', alt='Cositas Lindas Co.: el Brisa, ventilador retro sin cable, con su caja'):
+    """og: each page shares its own thumbnail (media/og/<slug>.jpg, made by og.py); the Brisa pages keep media/og.jpg"""
+    img = f'https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/{og}'
     return (f'<!doctype html>\n<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="noindex">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Cositas Lindas Co."><meta property="og:locale" content="es_AR">'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
-            f'<meta property="og:image" content="https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
-            f'<meta property="og:image:alt" content="Cositas Lindas Co.: el Brisa, ventilador retro sin cable, con su caja">'
-            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og.jpg?v=2">'
+            f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image:alt" content="{esc(alt)}">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{img}">'
             f'<meta name="theme-color" content="#F2BD1D">{FONTS}<link rel="stylesheet" href="site/clc.css?v={V}"></head>\n<body class="clc">\n')
 
 
@@ -256,7 +258,7 @@ def cartpage():
             '<form class="code"><input placeholder="Código de descuento" aria-label="Código de descuento"><button class="btn ghost" type="submit">Usar</button></form><p class="codem mono" aria-live="polite"></p>'
             '<button class="btn pay" type="button" style="width:100%;height:58px;background:var(--pasto)">Pagar con Mercado Pago</button><p class="paym demo" aria-live="polite"></p>'
             '<p class="demo cnote">3 cuotas sin interés · cambios gratis por&nbsp;30&nbsp;días</p></aside></div></section>\n')
-    return (head('Carrito · Cositas Lindas Co.', 'Tu carrito de Cositas Lindas Co.') + ann() + header() + '<main>\n' + main + '</main>\n' + foot() + tail())
+    return (head('Carrito · Cositas Lindas Co.', 'Tu carrito de Cositas Lindas Co.', 'og/home.jpg?v=1', 'Cositas Lindas Co.: aire lindo a precio de bazar') + ann() + header() + '<main>\n' + main + '</main>\n' + foot() + tail())
 
 
 def write(name, s):

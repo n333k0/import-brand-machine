@@ -185,6 +185,10 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
 - Badges ("nuevo nuevito") big enough to breathe; decorative symbols next to text (manifesto flower) stay small.
 - Brighter brand yellow when it looks dull; the share image (`og.jpg`) is re-shot whenever colours or the logo change,
   with a `?v=` bump in the meta tag.
+- Different link, different thumbnail (owner, 2026-12-02): every page that can be shared has its OWN share card
+  (1200×630) that says what that page is: home, each product, research, manual. Same family (logo top left, colour panel,
+  big balanced title, one line, photo right, flower badge), a different colour and photo each. Cositas: `og.py` writes
+  `media/og/<slug>.jpg`; `head(title, desc, og, alt)` picks it. A new page gets a new card before it is shared.
 - Mockups in brand manuals: photographic blank photos (Codex image generation), the real logo composited on top.
 - Code: page JS lives in one scope, so every block uses unique names or its own IIFE (name clashes silently killed
   the word strip); bump the cache version (`V` in the builder) whenever the CSS or JS changes, then rebuild.

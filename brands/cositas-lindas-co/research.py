@@ -202,7 +202,7 @@ def page():
     import json
     from catalog import js_products
     data = {'free': 50000, 'products': js_products()}
-    return (head('Por qué estas cinco · Cositas Lindas Co.', 'Por qué Cositas Lindas Co. trae estos cinco productos: ventas afuera, Mercado Libre Argentina y números.')
+    return (head('Por qué estas cinco · Cositas Lindas Co.', 'Por qué Cositas Lindas Co. trae estos cinco productos: ventas afuera, Mercado Libre Argentina y números.', 'og/estudio.jpg?v=1', 'Por qué estas cinco: el estudio de mercado de Cositas Lindas Co.')
             + ann() + header() + '<main class="rp">\n' + main + dialogs + '</main>\n' + foot() +
             f'<script>window.CLC={json.dumps(data, ensure_ascii=False)}</script><script src="site/clc.js?v={V}"></script>{js}\n'
             '<script src="../../hub/nav.js?v=5" data-pos="bottom" data-min="1" defer></script>\n</body></html>\n')

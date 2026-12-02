@@ -209,6 +209,6 @@ def page():
            '<h2 style="margin:.3em 0 .3em">la tienda<br>de lanzamiento</h2><p style="max-width:46ch;margin:0 auto 1.6em;font-size:1.15rem">Una tienda de un solo producto, armada para vender: el Brisa en el tercer bloque, '
            'colores, detalles en video, regalo, reseñas, preguntas, Club Cosita y carrito con descuentos.</p>'
            '<a class="btn light" href="web-v001.html">Abrir la tienda</a></section>')
-    return (head('Cositas Lindas Co. · Manual de marca v001', 'Manual de marca de Cositas Lindas Co.: idea, nombre, logo, color, tipografía, gráfica, tono de voz, el primer producto y la marca en el mundo.').replace('</head>', CSS + '</head>')
+    return (head('Cositas Lindas Co. · Manual de marca v001', 'Manual de marca de Cositas Lindas Co.: idea, nombre, logo, color, tipografía, gráfica, tono de voz, el primer producto y la marca en el mundo.', 'og/manual.jpg?v=1', 'Manual de marca de Cositas Lindas Co.').replace('</head>', CSS + '</head>')
             + '<main class="mn">' + cover + idea + nombre + logo + color + typ + graf + tone + foto + brisa + mundo + web + '</main>\n'
             + '<script src="../../hub/nav.js?v=6" data-pos="bottom" data-min="1" defer></script>\n</body></html>\n')
