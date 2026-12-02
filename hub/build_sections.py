@@ -174,16 +174,15 @@ THEMES = [
 ]
 
 
+# Only two brands (owner 2026-12-02: "Marcas solo tendría INU y Cositas"; each brand keeps its own studies).
 # Brand first (owner 2026-12-02: "en el brand machine puedas elegir la marca también... con color"). Every theme
 # belongs to one brand; the menus show the brand selector first and then only that brand's themes.
 # (brand id, name, short name, colour, ink on the colour, one line, [theme ids], flat: list every page in the pill)
 BRANDS = [
-    ('inu', 'INU by ikon', 'INU', '#7B93FF', '#0B0B2A', 'Correas y paseo: marca, campañas, redes, fotos, web y negocio.',
-     ['marca', 'campanas', 'redes', 'fotos', 'web', 'negocio'], False),
+    ('inu', 'INU by ikon', 'INU', '#7B93FF', '#0B0B2A', 'Correas y paseo: marca, campañas, redes, fotos, web, negocio y sus estudios.',
+     ['marca', 'campanas', 'redes', 'fotos', 'web', 'negocio', 'herramientas', 'otras'], False),
     ('cositas', 'Cositas Lindas Co.', 'Cositas', '#EA7FA8', '#2A0716', 'Objetos lindos: estudio de mercado, tienda y marca.',
      ['cositas-mercado', 'cositas-tienda', 'cositas-marca'], True),
-    ('estudio', 'Estudio', 'Estudio', '#7FD8B0', '#05281A', 'Lo que sirve a todas las marcas: herramientas y las próximas marcas.',
-     ['herramientas', 'otras'], False),
 ]
 THEME_BY_ID = {t[0]: t for t in THEMES}
 BRAND_OF = {tid: b for b in BRANDS for tid in b[6]}

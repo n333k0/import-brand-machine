@@ -8,14 +8,16 @@ window.HUB_SITE = {
    "short": "INU",
    "color": "#7B93FF",
    "ink": "#0B0B2A",
-   "line": "Correas y paseo: marca, campañas, redes, fotos, web y negocio.",
+   "line": "Correas y paseo: marca, campañas, redes, fotos, web, negocio y sus estudios.",
    "groups": [
     "marca",
     "campanas",
     "redes",
     "fotos",
     "web",
-    "negocio"
+    "negocio",
+    "herramientas",
+    "otras"
    ]
   },
   {
@@ -29,18 +31,6 @@ window.HUB_SITE = {
     "cositas-mercado",
     "cositas-tienda",
     "cositas-marca"
-   ]
-  },
-  {
-   "id": "estudio",
-   "label": "Estudio",
-   "short": "Estudio",
-   "color": "#7FD8B0",
-   "ink": "#05281A",
-   "line": "Lo que sirve a todas las marcas: herramientas y las próximas marcas.",
-   "groups": [
-    "herramientas",
-    "otras"
    ]
   }
  ],
@@ -76,6 +66,16 @@ window.HUB_SITE = {
    "brand": "inu"
   },
   {
+   "id": "herramientas",
+   "label": "Herramientas",
+   "brand": "inu"
+  },
+  {
+   "id": "otras",
+   "label": "Próximas marcas",
+   "brand": "inu"
+  },
+  {
    "id": "cositas-mercado",
    "label": "Estudio de mercado",
    "brand": "cositas"
@@ -89,16 +89,6 @@ window.HUB_SITE = {
    "id": "cositas-marca",
    "label": "Marca",
    "brand": "cositas"
-  },
-  {
-   "id": "herramientas",
-   "label": "Herramientas",
-   "brand": "estudio"
-  },
-  {
-   "id": "otras",
-   "label": "Próximas marcas",
-   "brand": "estudio"
   }
  ],
  "pages": [
@@ -1048,141 +1038,6 @@ window.HUB_SITE = {
    "menu": false
   },
   {
-   "id": "tema-cositas-mercado",
-   "href": "secciones/cositas-mercado.html",
-   "label": "Estudio de mercado · ver todo",
-   "group": "cositas-mercado",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-mercado-estudio-0",
-   "href": "brands/cositas-lindas-co/proximos-productos-v002.html",
-   "label": "Por qué estas cinco · estudio de mercado (v002)",
-   "group": "cositas-mercado",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-mercado-estudio-1",
-   "href": "brands/cositas-lindas-co/proximos-productos-v001.html",
-   "label": "Qué traer después (v001)",
-   "group": "cositas-mercado",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "tema-cositas-tienda",
-   "href": "secciones/cositas-tienda.html",
-   "label": "Tienda · ver todo",
-   "group": "cositas-tienda",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-tienda-tienda-0",
-   "href": "brands/cositas-lindas-co/index.html",
-   "label": "Home de la tienda",
-   "group": "cositas-tienda",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-tienda-tienda-1",
-   "href": "brands/cositas-lindas-co/web-v002.html",
-   "label": "Tienda bazar, primer borrador (v002)",
-   "group": "cositas-tienda",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-tienda-landing-0",
-   "href": "brands/cositas-lindas-co/web-v001.html",
-   "label": "Landing del Brisa (v001)",
-   "group": "cositas-tienda",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-tienda-productos-0",
-   "href": "brands/cositas-lindas-co/web-producto.html",
-   "label": "El Brisa",
-   "group": "cositas-tienda",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-tienda-productos-1",
-   "href": "brands/cositas-lindas-co/web-producto-brisita.html",
-   "label": "El Brisita",
-   "group": "cositas-tienda",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-tienda-productos-2",
-   "href": "brands/cositas-lindas-co/web-producto-cuellito.html",
-   "label": "El Cuellito",
-   "group": "cositas-tienda",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-tienda-productos-3",
-   "href": "brands/cositas-lindas-co/web-producto-pinzita.html",
-   "label": "La Pinzita",
-   "group": "cositas-tienda",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-tienda-productos-4",
-   "href": "brands/cositas-lindas-co/web-producto-llaverito.html",
-   "label": "El Llaverito",
-   "group": "cositas-tienda",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-tienda-carrito-0",
-   "href": "brands/cositas-lindas-co/web-carrito.html",
-   "label": "Carrito",
-   "group": "cositas-tienda",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "tema-cositas-marca",
-   "href": "secciones/cositas-marca.html",
-   "label": "Marca · ver todo",
-   "group": "cositas-marca",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
-   "id": "cositas-marca-manual-0",
-   "href": "brands/cositas-lindas-co/manual-v001.html",
-   "label": "Manual de marca",
-   "group": "cositas-marca",
-   "stop": 0,
-   "exists": true,
-   "menu": true
-  },
-  {
    "id": "tema-herramientas",
    "href": "secciones/herramientas.html",
    "label": "Herramientas · ver todo",
@@ -1334,6 +1189,141 @@ window.HUB_SITE = {
    "stop": 0,
    "exists": true,
    "menu": false
+  },
+  {
+   "id": "tema-cositas-mercado",
+   "href": "secciones/cositas-mercado.html",
+   "label": "Estudio de mercado · ver todo",
+   "group": "cositas-mercado",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-mercado-estudio-0",
+   "href": "brands/cositas-lindas-co/proximos-productos-v002.html",
+   "label": "Por qué estas cinco · estudio de mercado (v002)",
+   "group": "cositas-mercado",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-mercado-estudio-1",
+   "href": "brands/cositas-lindas-co/proximos-productos-v001.html",
+   "label": "Qué traer después (v001)",
+   "group": "cositas-mercado",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "tema-cositas-tienda",
+   "href": "secciones/cositas-tienda.html",
+   "label": "Tienda · ver todo",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-tienda-tienda-0",
+   "href": "brands/cositas-lindas-co/index.html",
+   "label": "Home de la tienda",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-tienda-tienda-1",
+   "href": "brands/cositas-lindas-co/web-v002.html",
+   "label": "Tienda bazar, primer borrador (v002)",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-tienda-landing-0",
+   "href": "brands/cositas-lindas-co/web-v001.html",
+   "label": "Landing del Brisa (v001)",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-tienda-productos-0",
+   "href": "brands/cositas-lindas-co/web-producto.html",
+   "label": "El Brisa",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-tienda-productos-1",
+   "href": "brands/cositas-lindas-co/web-producto-brisita.html",
+   "label": "El Brisita",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-tienda-productos-2",
+   "href": "brands/cositas-lindas-co/web-producto-cuellito.html",
+   "label": "El Cuellito",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-tienda-productos-3",
+   "href": "brands/cositas-lindas-co/web-producto-pinzita.html",
+   "label": "La Pinzita",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-tienda-productos-4",
+   "href": "brands/cositas-lindas-co/web-producto-llaverito.html",
+   "label": "El Llaverito",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-tienda-carrito-0",
+   "href": "brands/cositas-lindas-co/web-carrito.html",
+   "label": "Carrito",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "tema-cositas-marca",
+   "href": "secciones/cositas-marca.html",
+   "label": "Marca · ver todo",
+   "group": "cositas-marca",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-marca-manual-0",
+   "href": "brands/cositas-lindas-co/manual-v001.html",
+   "label": "Manual de marca",
+   "group": "cositas-marca",
+   "stop": 0,
+   "exists": true,
+   "menu": true
   }
  ],
  "journey": [
