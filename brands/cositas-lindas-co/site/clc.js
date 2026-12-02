@@ -117,7 +117,7 @@
   var buy = $('.buy');
   if (buy && D.colors) {
     var cur = Math.max(0, D.colors.findIndex(function (c) { return c.id === Q.get('c'); }));
-    var q = 1, main = $('.gal .main', buy), view = 'c34';
+    var q = 1, main = $('.gal .main', buy), view = 'caja';
     var paint = function () {
       var c = D.colors[cur];
       $$('.sw button', buy).forEach(function (b, k) { b.classList.toggle('on', k === cur); });
@@ -169,7 +169,7 @@
       if (!c.length) { list.innerHTML = '<div class="empty"><h2 style="font-size:2.6rem">tu carrito está vacío</h2><p style="margin:1em 0 1.4em">Todavía no elegiste tu color.</p><a class="btn" href="web-producto.html">Elegí tu Brisa</a></div>'; }
       else list.innerHTML = c.map(function (it, k) {
         var col = D.colors.find(function (x) { return x.id === it.c; }) || D.colors[0]; sub += D.price * it.q; n += it.q;
-        return '<div class="it"><div class="im" style="background:' + col.bg + '"><img class="cut" src="media/fan/fan-34-' + col.id + '.webp" alt=""></div><div><b>Brisa ' + col.name.toLowerCase() + '</b><small>Ventilador retro sin cable · ' + money(D.price) + '</small><br><button class="rm" data-k="' + k + '">Sacar</button></div>'
+        return '<div class="it"><div class="im"><img src="media/fotos/blanco.jpg" alt=""></div><div><b>Brisa ' + col.name.toLowerCase() + '</b><small>Ventilador retro sin cable · ' + money(D.price) + '</small><br><button class="rm" data-k="' + k + '">Sacar</button></div>'
           + '<div class="qty"><button data-k="' + k + '" data-d="-1" aria-label="Uno menos">−</button><span>' + it.q + '</span><button data-k="' + k + '" data-d="1" aria-label="Uno más">+</button></div></div>';
       }).join('');
       var two = Math.floor(n / 2) * 2 * D.price * .15, cd = code ? (sub - two) * .1 : 0, total = sub - two - cd, ship = total >= D.free || !n ? 0 : 4900;

@@ -411,3 +411,8 @@ html.noanim .rise{opacity:1;transform:none}
 @media (max-width:900px){.pays{justify-content:center}.hero .pays{margin:.1em auto 0}.pays > div{font-size:.95rem}.pays b{font-size:.95rem}}
 /* desktop: the purchase note appears centred, right above the centred buy pill */
 @media (min-width:1100px){.toast{left:0;right:0;margin:0 auto;width:max-content;max-width:520px;bottom:94px !important}}
+
+/* real lifestyle photos (portrait 4:5): gift block and the closing photo; faces stay in frame */
+.gift .ph{aspect-ratio:4/5}.gift .ph img{object-position:50% 30%}
+.endv.ph4{aspect-ratio:4/5;max-width:520px}.endv.ph4 img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .th{grid-template-columns:repeat(5,minmax(0,1fr))}
