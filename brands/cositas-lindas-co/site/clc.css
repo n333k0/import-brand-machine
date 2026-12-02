@@ -15,7 +15,7 @@ a{color:inherit}
 h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.045em;line-height:.93;text-transform:lowercase}
 p{margin:0 0 1em}
 .mono{font:500 .74rem/1.3 var(--m);letter-spacing:.08em;text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;cursor:pointer;padding:1.05em 2.1em;border-radius:99px;font:700 1.02rem/1 var(--f);letter-spacing:-.01em;text-decoration:none;background:var(--tinta);color:var(--crema);transition:background-color .2s,color .2s,box-shadow .2s,transform .12s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;cursor:pointer;padding:1.05em 2.1em;border-radius:99px;font:700 1.02rem/1 var(--f);letter-spacing:-.01em;text-decoration:none;background:var(--tinta);color:#F7E2BC;transition:background-color .2s,color .2s,box-shadow .2s,transform .12s}
 .btn:hover{background:var(--uva);color:var(--crema)}.btn:active{transform:scale(.97)}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.ghost:hover{background:var(--tinta);color:var(--crema);box-shadow:inset 0 0 0 2px var(--tinta)}
 .btn.light{background:var(--crema);color:var(--tinta)}.btn.light:hover{background:var(--mostaza);color:var(--tinta)}
@@ -63,13 +63,13 @@ p{margin:0 0 1em}
 html.noload .pre{display:none}
 
 /* hero: two rounded blocks, the title panel and the fan that changes colour */
-.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;padding:96px var(--g) 88px;height:calc(100svh - 34px);min-height:680px;max-height:1160px}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;padding:96px var(--g) var(--g);height:calc(100svh - 34px);min-height:680px;max-height:1160px}
 .hero .pn{background:var(--mostaza);border-radius:var(--r);padding:clamp(28px,6vh,64px) clamp(28px,4vw,70px);display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,30px);position:relative;overflow:hidden}
 .hero h1{font-size:min(10.5vw,19vh);line-height:.84}
 .hero h1 .ln{display:block;overflow:hidden;padding:.04em .08em .12em;margin:0 -.08em -.12em}
 .hero h1 .ln > span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.22,1,.36,1);transition-delay:var(--d)}
 body.ready .hero h1 .ln > span{transform:none}
-.hero .sb{font:500 clamp(1.05rem,1.35vw,1.35rem)/1.4 var(--f);max-width:30ch;margin:0}
+.hero .sb{font:500 clamp(1.05rem,1.35vw,1.35rem)/1.4 var(--f);max-width:30ch;margin:0;text-wrap:balance}
 .hero .btns{display:flex;gap:10px;flex-wrap:wrap}
 .hero .fx{border-radius:var(--r);background:var(--bgc,var(--pileta));transition:background-color .7s;position:relative;overflow:hidden;display:grid;place-items:center}
 .hero .fx video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
@@ -82,8 +82,10 @@ body.ready .hero h1 .ln > span{transform:none}
 .hero .badge{right:clamp(18px,3vw,44px);top:clamp(18px,3vw,44px)}
 
 /* sections */
-main > section{padding:clamp(70px,12vh,140px) var(--g)}
-main > section.hero{padding-bottom:88px}
+main > section{padding:clamp(50px,8vh,100px) var(--g)}
+main > .hero + section{padding-top:0 !important}
+.nw{white-space:nowrap}
+main > section.hero{padding-bottom:var(--g)}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-bottom:clamp(28px,5vh,56px)}
 .sh h2{font-size:clamp(2.6rem,6.4vw,6.2rem)}
 .sh p{max-width:38ch;margin:0;font-size:1.12rem}
@@ -105,6 +107,7 @@ main > section.hero{padding-bottom:88px}
 .price b{font:800 clamp(2rem,3vw,2.6rem)/1 var(--f);letter-spacing:-.04em}.price s{color:#7c7075}
 .off{display:inline-flex;align-items:center;height:1.9em;padding:.1em .8em 0;border-radius:99px;background:var(--chicle);color:var(--tinta);font:800 .95rem/1 var(--f);letter-spacing:-.01em;transform:rotate(-4deg);align-self:center}
 /* hero price: the deal is the first thing you read after the title */
+.hero .hr i,.hero .hr em{font-style:normal}
 .hero .hr{display:inline-flex;align-items:center;gap:.35em;flex-wrap:wrap;text-decoration:none;font:500 .98rem/1.2 var(--f)}.hero .hr span{color:var(--tinta);letter-spacing:.08em}
 .hero .hp{display:grid;gap:.45em}.hero .hp .row{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
 .hero .hp .row b{font:800 clamp(2.6rem,3.8vw,3.8rem)/1 var(--f);letter-spacing:-.045em}
@@ -164,7 +167,7 @@ main > section.hero{padding-bottom:88px}
 .mani p{font:700 clamp(1.7rem,3.6vw,3.4rem)/1.08 var(--f);letter-spacing:-.035em;margin:0 0 .7em}
 .mani p .w{opacity:.18;transition:opacity .35s}.mani p .w.lit{opacity:1}
 .mani .sig{display:flex;align-items:center;gap:14px;margin-top:3vh;font-size:1.6rem}
-.mani .sig .flor{width:2.4em;height:2.4em;color:var(--chicle)}
+.mani .sig .flor{width:1.25em;height:1.25em;color:var(--chicle)}
 html.noanim .mani p .w{opacity:1}
 
 /* detail clips */
@@ -220,7 +223,7 @@ main > section.gift{padding-top:12px;padding-bottom:12px}
 .club form{display:flex;gap:8px;max-width:600px;margin:0 auto;background:var(--crema);border-radius:99px;padding:8px}
 .club input{flex:1;min-width:0;height:60px;border:0;background:none;padding:0 22px;font:500 1.1rem var(--f);color:var(--tinta);outline:none}
 .club .btn{background:var(--mostaza);color:var(--tinta)}.club .btn:hover{background:var(--chicle);color:var(--tinta)}
-.club .done{font:700 1.2rem var(--f);margin-top:18px;min-height:1.4em}
+.club .done{font:700 1.2rem var(--f);margin-top:18px}.club .done:empty{display:none}
 
 /* closing: the seven fans in a row */
 .end{text-align:center;background:var(--mostaza)}
@@ -280,6 +283,8 @@ html.noanim .rise{opacity:1;transform:none}
   .hero .pn{padding:40px 24px 44px;text-align:center;align-items:center}
   .hero h1{font-size:19vw}
   .hero .sb{max-width:26ch}
+  .hero .pn{gap:12px}.hero .pn .sb{margin-top:-4px}
+  .hero .hr{display:block;text-align:center;line-height:1.45}.hero .hr .wl{display:none}.hero .hr .wt{display:block}
   .hero .btns{flex-direction:column;width:100%}.hero .btns .btn{width:100%}
   .hero .badge{top:auto;bottom:56px;right:12px;width:112px}
   .cg .nm{flex-direction:column;align-items:flex-start;gap:4px;left:14px;bottom:12px}.cg .nm span br{display:none}
@@ -296,7 +301,7 @@ html.noanim .rise{opacity:1;transform:none}
   .specs .g{grid-template-columns:1fr 1fr}
   .soon .g{grid-template-columns:1fr}
   .ft{grid-template-columns:1fr 1fr}.ft > div:first-child{grid-column:1/-1}.ft .lgb{font-size:clamp(2rem,9.5vw,2.6rem)}
-  main > section{padding:64px var(--g)}
+  main > section{padding:44px var(--g)}
   main > section.gift{padding:12px var(--g)}
   .mani p{font-size:7.4vw}
   .wa{width:54px;height:54px;right:16px;bottom:16px}
@@ -312,6 +317,7 @@ html.noanim .rise{opacity:1;transform:none}
   .ben .g{grid-template-columns:1fr 1fr}
   .perks{grid-template-columns:1fr}
   .it{grid-template-columns:80px minmax(0,1fr)}.it .im{width:80px;height:80px}.it .qty{grid-column:2}
+  .end{padding-bottom:var(--g) !important}.endv{margin-top:36px}
   .club form{flex-direction:column;border-radius:24px;padding:8px}.club input{flex:none;height:60px;font-size:1.1rem}
   .gal .th{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 }

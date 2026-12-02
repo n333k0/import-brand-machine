@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '14'  # bump when site/clc.css or site/clc.js change
+V = '15'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -141,8 +141,8 @@ def home():
     ims = ''.join(f'<video class="seq{" on" if k == 0 else ""}" src="media/clips/{c}.mp4" poster="media/clips/{c}.jpg" muted loop playsinline'
                   f'{" autoplay" if k == 0 else ""} preload="{"auto" if k == 0 else "none"}"></video>' for k, c in enumerate(['tilt', 'press', 'sleep']))
     hero = (f'<section class="hero" id="top"><div class="pn"><h1><span class="ln"><span style="--d:.05s">viento</span></span><span class="ln"><span style="--d:.15s">a favor</span></span></h1>'
-            f'<p class="sb">El ventilador retro sin cable: se carga por USB-C y se siente como los 80.</p>'
-            f'<a class="hr" href="#resenas"><span>★★★★★</span><b>{RATING}</b> · {NREV} reseñas · <b>+600</b> en la lista de espera</a>'
+            f'<p class="sb">El ventilador retro sin cable: se carga por <span class="nw">USB-C</span> y se siente como los 80.</p>'
+            f'<a class="hr" href="#resenas"><span>★★★★★</span> <b>{RATING}</b> · {NREV} reseñas<i class="wl"> · </i><em class="wt"><b>+600</b> en la lista de espera</em></a>'
             f'<div class="hp"><div class="row"><b>{money(PRICE)}</b><s>{money(WAS)}</s><span class="off">{OFF}% off</span></div>'
             f'<small><b>{money(PRICE * .9)}</b> por transferencia · 3 cuotas sin interés de <b>{money(PRICE / 3)}</b></small></div>'
             f'<div class="btns"><a class="btn" href="#comprar">Elegí tu color</a><a class="btn ghost" href="web-producto.html">Conocé el Brisa</a></div></div>'

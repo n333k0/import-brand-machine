@@ -35,13 +35,8 @@
   var fb = $('.fbuy'), bx = $('.buy');
   if (fb) {
     if (bx) fb.setAttribute('href', '#comprar-ya');
-    // it comes in as soon as the price on screen has gone up under the header, and steps aside while the buy box price is in view
-    var pz = $('.hero .hp .row'), bp = $('.buy .price'), upd = function () {
-      var top = hd ? hd.getBoundingClientRect().bottom : 0, gone = function (e) { return e.getBoundingClientRect().bottom < top; };
-      var see = bp && !gone(bp) && bp.getBoundingClientRect().top < innerHeight;
-      fb.classList.toggle('on', (pz ? gone(pz) : scrollY > innerHeight * .4) && !see);
-    };
-    addEventListener('scroll', upd, { passive: true }); upd();
+    // always there, so 'Comprar' is one tap away on every screen (not on the cart page, where you are already buying)
+    if (!$('.cartp')) fb.classList.add('on');
     fb.addEventListener('click', function (e) { if (bx) { e.preventDefault(); bx.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } });
   }
 
