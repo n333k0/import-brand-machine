@@ -20,6 +20,12 @@ FAQ = [('¿Cuánto dura la batería?', 'Depende de la cosita y la velocidad: el 
        ('¿Y si no me gusta el color?', 'Lo cambiás gratis dentro de los 30 días, sin vueltas. Escribinos por WhatsApp.')]
 
 
+HOME_MANI = ['Cositas Lindas es una manera de mirar la casa.',
+             'Creemos que un objeto chiquito puede cambiarte la tarde: el ventilador que suena a verano en lo de la abuela, la taza que elegiste por el color.',
+             'Las buscamos por el mundo, las traemos de a tandas y les ponemos nombre. Que el escritorio sea un lugar lindo para estar. Que el calor se pase con estilo. Que regalar sea fácil.',
+             'Cositas lindas, para darse gustos chiquitos todos los días.']
+
+
 def collage():
     """slide 1: four real photos (the sharpest of the catalog), rounded, with round price stickers"""
     tiles = [(BY_ID['llaverito'], 'media/productos/llaverito-mochila.jpg', 'var(--mostaza)', -8),
@@ -118,7 +124,7 @@ def fav():
     return ('<section class="fav fav2" data-rise>'
             + one(1, br, 'media/fotos/par.jpg', 'El Brisa en verde y en beige, en una mesa al aire libre', 'favorito', 'var(--uva)', 'var(--mostaza)',
                   'El ventilador retro de escritorio, con teclas de máquina de escribir. En beige o verde.', f'<a class="btn ghost" href="{br["landing"]}">Su historia</a>')
-            + one(2, cu, 'media/productos/cuellito-verde.jpg', 'El Cuellito en blanco, beige y verde', 'manos<br>libres', 'var(--chicle)', 'var(--pileta)',
+            + one(2, cu, 'media/productos/cuellito-blanco.jpg', 'El Cuellito colgado del cuello', 'manos<br>libres', 'var(--chicle)', 'var(--pileta)',
                   'Se cuelga del cuello y te tira aire en la cara. Para el colectivo, el subte o la fila del banco.', '')
             + '</section>\n')
 
@@ -128,6 +134,8 @@ def home():
     w1 = ''.join(f'<span{" class=br" if t[0].isupper() else ""}>{ic}{t}</span>' for t in ['Cositas Lindas', 'aire a precio de bazar', 'cinco cositas', 'sin cable'] * 2)
     w2 = ''.join(f'<span>{ic}{t}</span>' for t in ['para el escritorio', 'para la cartera', 'para el cuello', 'para la mochila'] * 2)
     words = f'<section class="words" aria-hidden="true"><div class="row">{w1}</div><div class="row">{w2}</div></section>\n'
+    mani = ('<section class="mani" id="manifiesto"><div class="in">' + ''.join(f'<p>{esc(p)}</p>' for p in HOME_MANI)
+            + f'<div class="sig">{flor()}{LOGO}</div></div></section>\n')
     gift = ('<section class="gift" id="regalo" data-rise><div class="ph"><img src="media/mockups/card.jpg" alt="Una caja de regalo con papel de seda amarillo y una tarjetita" loading="lazy"></div>'
             '<div class="tx"><span class="mono">Para regalar</span><h2>regalos<br>que dan aire</h2><p>Cada cosita viene en su caja con el cable USB-C. Si es para regalar, le sumamos una tarjetita escrita a mano.</p>'
             '<ul><li>Desde $9.900, para quedar bien sin gastar de más</li><li>Combo de 3: 10% off en todo</li><li>Tarjetita escrita a mano, gratis</li></ul>'
@@ -144,9 +152,9 @@ def home():
             '<p>Te avisamos antes que a nadie cuando llega una tanda nueva y te regalamos 10% en tu primera compra.</p>'
             '<form><input type="email" required placeholder="tu mail" aria-label="Tu mail"><button class="btn" type="submit">Quiero mi 10%</button></form><p class="done" aria-live="polite"></p></section>\n')
     end = ('<section class="end"><div class="et"><h2 data-rise>llevate una<br>cosita linda</h2><p data-rise>El calor llega igual. Que te encuentre con una cosita linda cerca.</p>'
-           '<a class="btn" href="#tienda">Ver las cositas</a></div><div class="endv ph4"><img src="media/mockups/bag.jpg" alt="Una bolsa de regalo rosa sobre fondo amarillo" loading="lazy"></div></section>\n')
+           '<a class="btn" href="#tienda">Ver las cositas</a></div><div class="endv ph4"><img src="media/fotos/peluqueria.jpg" alt="Una señora lee bajo el secador de pelo, con un ventilador en un carrito al lado" loading="lazy"></div></section>\n')
     return (head('Cositas Lindas Co. · Aire lindo a precio de bazar', 'Cositas Lindas Co.: ventiladores sin cable y cositas lindas para la casa, desde $9.900. Primera tanda: cinco cositas.')
-            + preloader() + ann() + header() + '<main>\n' + hero() + shop() + combos() + words + fav() + gift + revs + ben + faq + club + end + '</main>\n' + foot() + tail())
+            + preloader() + ann() + header() + '<main>\n' + hero() + shop() + combos() + words + mani + fav() + gift + revs + ben + faq + club + end + '</main>\n' + foot() + tail())
 
 
 def product(p):

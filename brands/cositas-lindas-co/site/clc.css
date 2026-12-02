@@ -787,3 +787,12 @@ body:not(:has(.fbuy)) .toast{bottom:20px !important}
 .hs .full.card .btn.ghost{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 2px var(--crema)}
 .hs .full.card .btn.ghost:hover{background:var(--crema);color:var(--uva);box-shadow:inset 0 0 0 2px var(--crema)}
 @media (max-width:900px){.hs .full.card .pn{background:var(--uva)}}
+
+/* favourites round 3 (owner, 2026-12-02): the photo fills its block's height so it has the same margin left, top and
+   bottom; the struck price sits on the vertical middle of the big price */
+.fav2 .in{align-items:stretch}
+.fav2 .ph{aspect-ratio:auto;height:auto;min-height:260px}
+.fav2 .ph img{position:absolute;inset:0}
+.fav2 .tx{justify-content:center}
+.fav .price{align-items:center}.fav .price s{position:relative;top:-.12em}
+@media (max-width:900px){.fav2 .ph{aspect-ratio:1;min-height:0}}

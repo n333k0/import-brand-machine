@@ -80,7 +80,7 @@
     setTimeout(function () { showT(); setInterval(showT, 24000); }, 9000);
   }
 
-  // home slider: swipe, arrows or dots; it moves on its own every 5 s (time to read title + price; e-commerce guidance is 5-7 s) and picks up again 8 s after you touch it
+  // home slider: swipe, arrows or dots; it moves on its own every 4 s (owner asked a bit faster than 5 s) and picks up again 8 s after you touch it
   (function () {
     var hs = $('.hs'); if (!hs) return;
     var trk = $('.trk', hs), sl = $$('.sl', hs), dt = $$('.dts button', hs), cur = 0, last = 0;
@@ -93,7 +93,7 @@
     $('.nx', hs).addEventListener('click', function () { touch(); go(cur + 1); });
     dt.forEach(function (d, i) { d.addEventListener('click', function () { touch(); go(i); }); });
     var hov = false; trk.addEventListener('mouseenter', function () { hov = true; }); trk.addEventListener('mouseleave', function () { hov = false; });
-        if (!reduce) setInterval(function () { if (!hov && !document.hidden && Date.now() - last > 8000) go(cur + 1); }, 5000);
+        if (!reduce) setInterval(function () { if (!hov && !document.hidden && Date.now() - last > 8000) go(cur + 1); }, 4000);
   })();
 
   // hero: real clips of the fan cross-fade
