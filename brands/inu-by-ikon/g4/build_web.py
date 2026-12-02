@@ -40,9 +40,18 @@ def lines(ls):
     return ''.join(f'<span class="ln">{esc(l)}</span>' for l in ls)
 
 
+def subl(t):
+    """hero line: on phones it breaks after its first comma or colon, so it reads as two centred lines"""
+    for sep in ('. ', ', ', ': '):
+        if sep in t:
+            a, b = t.split(sep, 1)
+            return f'{esc(a)}{sep.strip()}<br class="mbr"> {esc(b)}'
+    return esc(t)
+
+
 def hero(h):
     k = h['kind']; f = h.get('font', 'anton'); fg = h['fg']
-    foot = f'<div class="foot{" up" if h.get("up") else ""}"><p>{esc(h.get("sub", ""))}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div>'
+    foot = f'<div class="foot{" up" if h.get("up") else ""}"><p>{subl(h.get("sub", ""))}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div>'
     if k == 'clip':
         c = h['clip']
         sc = f' style="height:{h["scale"] * 100:.0f}%"' if h.get('scale') else ''
@@ -71,18 +80,18 @@ def hero(h):
         btn = f'<a class="btn" style="background:{h.get("btn", fg)};color:{h.get("btnfg", "#111")}" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a>'
         if 'mid' in lay.split() or 'left' in lay.split():  # one block: title, line and button together (centred in the frame, or bottom left)
             return (f'<section class="hero bleed {lay}" style="--bg:#111;--fg:{fg}">{m}{dim}<div class="box"><h1 class="tb {f} split">{lines(h["title"])}</h1>'
-                    f'<p>{esc(h["sub"])}</p>{btn}</div></section>')
+                    f'<p>{subl(h["sub"])}</p>{btn}</div></section>')
         return (f'<section class="hero bleed {lay}" style="--bg:#111;--fg:{fg}">{m}{dim}<h1 class="tb {f} split {h.get("at", "")}">{lines(h["title"])}</h1>'
-                f'<div class="foot"><p>{esc(h["sub"])}</p>{btn}</div></section>')
+                f'<div class="foot"><p>{subl(h["sub"])}</p>{btn}</div></section>')
     if k == 'splitp':
         m = (f'<video src="{h["video"]}" poster="{h.get("poster", "")}" muted loop playsinline autoplay preload="metadata" style="object-position:{h.get("pos", "50% 50%")}"></video>'
              if h.get('video') else f'<img src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")};transform:scale({h.get("zoom", 1)});transform-origin:{h.get("origin", "50% 100%")}">')
         return (f'<section class="hero splitp mtop" style="--bg:{h["bg"]};--fg:{fg};--pw:{h.get("pw", "46vw")}"><div class="panel"><h1 class="{f} split">{lines(h["title"])}</h1>'
-                f'<p>{esc(h["sub"])}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div><div class="ph">{m}</div></section>')
+                f'<p>{subl(h["sub"])}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div><div class="ph">{m}</div></section>')
     if k == 'box':  # flat colour, the clip inside a rounded box on the right, text on the left
         c = h['clip']
         return (f'<section class="hero boxh" style="--bg:{h["bg"]};--fg:{fg}"><div class="tx"><h1 class="{f} split">{lines(h["title"])}</h1>'
-                f'<p>{esc(h["sub"])}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div>'
+                f'<p>{subl(h["sub"])}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div>'
                 f'<div class="bx"><video src="videos/anim-{c}.mp4" poster="fotos-v3/_thumbs/poster-anim-{c}.jpg" muted loop playsinline autoplay preload="metadata"></video></div></section>')
     raise ValueError(k)
 
@@ -384,12 +393,12 @@ def build():
     check()
     for p in PAGES:
         msg = '<span>Envío gratis desde $60.000</span><span>6 cuotas sin interés</span><span>Cambio de talle sin vueltas</span><span>10% en tu primera compra</span>'
-        ac = p.get('ann', ('#111', '#FBEAD0'))
+        ac = p.get('ann', ('#6A3FA0', '#D7F264'))  # violet and lime by default (owner 2026-12-02)
         ann = f'<div class="ann" style="background:{ac[0]};color:{ac[1]}" aria-label="Avisos"><div>{msg * 4}</div></div>' if p.get('full') else ''
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=55"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=60"></head>
 <body class="{'full' if p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>

@@ -397,3 +397,28 @@ html,body{overflow-x:clip}
   .hero.bleed.mid.cap .box{top:auto;bottom:40px;transform:none}
   .hero.bleed.mid.cap .box p{margin-top:.5em}
 }
+/* hero lines break after their first comma on phones only */
+.mbr{display:none}
+@media (max-width:760px){
+  .mbr{display:inline}
+  /* v17 on phones: photo anchored at the bottom and a little bigger, so the dogs' collars rise above the text block;
+     title bigger with a hair of air between its lines; the block ends above the presentation bar */
+  .hero.bleed.mid.cap .media{top:-13%;height:113%;object-position:43% 50% !important}
+  .hero.bleed.mid.cap .box{bottom:96px}
+  .hero.bleed.mid.cap .tb{font-size:14.6vw;line-height:1.02;margin-bottom:.12em}
+  .hero.bleed.mid.cap .box p{font-size:1rem;margin:.3em 0 1em}
+}
+@media (max-width:760px){
+  /* every full-photo hero with a centred block: on phones the block sits low, above the presentation bar, off the faces and collars */
+  .hero.bleed.mid .box{top:auto;bottom:96px;transform:none}
+  .hero.bleed.mid .tb{line-height:1.02;margin-bottom:.12em}
+}
+/* more air between every hero title and its line (owner 2026-12-02) */
+.hero .box .tb,.hero.bleed.mid .tb{margin-bottom:.38em}
+.hero.splitp .panel h1{margin-bottom:.45em}
+.hero .box p,.hero .panel p{margin-top:.2em}
+@media (max-width:760px){
+  .hero.bleed.mid .tb,.hero.bleed.mid.cap .tb{margin-bottom:.34em}
+  .hero.mstack .foot{margin-top:26px}
+  .hero.splitp .panel h1{margin-bottom:.4em}
+}
