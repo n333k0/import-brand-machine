@@ -200,8 +200,8 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
   bottom centre of the slider, above where the purchase notes come in (phones: at the bottom of the photo, with no
   price sticker under them); autoplay keeps going and picks up again a few seconds after you touch it.
   Hero titles in TWO lines on desktop (shrink until they fit; never three lines or clipped at the top); phones may stack big.
-- Slider timing (owner's call, 2026-12-02, like Mercado Libre): 4 s per slide (3 s felt too fast), ALWAYS; touching an
-  arrow or swiping only restarts the 4 s, it never stops the slider. Arrow hover: black circle, cream arrow (no yellow).
+- Slider timing (owner's call, 2026-12-02): 5 s per slide (3 s and 4 s felt too fast), ALWAYS; touching an
+  arrow or swiping only restarts the 5 s, it never stops the slider. Arrow hover: black circle, cream arrow (no yellow).
 - Calm colour (owner, 2026-12-02: "menos cambalache"): big content cards in light boxes (reviews on papel with a hairline);
   the colour goes to SMALL pieces (the four benefits: envío, cuotas, 10% off, cambios). Payment pills (cuotas,
   transferencia): "3 cuotas sin interés" KEEPS its green pill (the owner likes that colour); "$X por transferencia" is TEXT
