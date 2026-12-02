@@ -50,7 +50,7 @@ def hero(h):
         if h.get('box'):  # same layout, the clip inside a rounded box on a flat colour
             return (f'<section class="hero cbox" style="--bg:{h["bg"]};--fg:{fg}">{vw(c)}'
                     f'<h1 class="t2 {f} split">{lines(h["title"])}</h1>{foot}</section>')
-        return (f'<section class="hero" style="--bg:{VBG[c]["edge_side"]};--fg:{fg}"><div class="wall" style="{wall(c)}">{clipdiv}</div>'
+        return (f'<section class="hero{" mstack" if h.get("mstack") else ""}{" mlow" if h.get("mlow") else ""}" style="--bg:{VBG[c]["edge_side"]};--fg:{fg}"><div class="wall" style="{wall(c)}">{clipdiv}</div>'
                 f'<h1 class="t2 {f} split">{lines(h["title"])}</h1>{foot}</section>')
     if k == 'slider':
         sl = ''
@@ -312,11 +312,11 @@ PAGES = [
          mani='Cada barrio huele distinto y ellos lo saben. Diez colores de soga, uno por barrio, para que el paseo también se vea.',
          big=None, steps=('#FED968', '#07399C'), stream=('#07399C', '#FED968'), end=(['Olé, olé,', 'a pasear.'], 'Elegí el color de tu barrio.', '#FED968', '#07399C', 'serif', '86-golden-bandana-cobalt')),
     dict(n=12, name='Chau, me voy', note='Portada con el shiba que saluda.',
-         hero=dict(kind='clip', clip='09-shiba-wave', title=['chau,', 'me voy'], font='anton', fg='#D7F264', sub='Correa cruzada: manos libres para el mate.', cta='Ver manos libres'),
+         hero=dict(kind='clip', clip='09-shiba-wave', mstack=True, title=['chau,', 'me voy'], font='anton', fg='#D7F264', sub='Correa cruzada: manos libres para el mate.', cta='Ver manos libres'),
          mani='Hay perros que avisan que se van. Saludan, agarran la soga y esperan en la puerta. A esos hay que seguirlos.',
          big=None, steps=('#4B0233', '#D7F264'), stream=('#FBEAD0', '#4B0233'), end=(['Nos vemos', 'en la plaza.'], 'La soga ya está elegida. Falta el horario.', '#D7F264', '#4B0233', 'anton', '36-shiba-highfive-plum')),
     dict(n=13, name='Rey de la vereda', note='Portada con el chihuahua en su trono.',
-         hero=dict(kind='clip', clip='19-chihuahua-trono', scale=.8, title=['rey de', 'la vereda'], font='anton', fg='#FFD43B', sub='Una soga de cada color, para cada día.', cta='Ver la gama'),
+         hero=dict(kind='clip', clip='19-chihuahua-trono', mstack=True, mlow=True, scale=.8, title=['rey de', 'la vereda'], font='anton', fg='#FFD43B', sub='Una soga de cada color, para cada día.', cta='Ver la gama'),
          mani='Mide veinte centímetros y manda en toda la cuadra. Para él, una soga de cada color: una por día y tres de repuesto.',
          big=None, steps=('#FD107A', '#FFD43B'), stream=('#FBEAD0', '#FD107A'), end=(['Larga vida', 'al rey.'], 'Diez colores para elegir. Él ya eligió todos.', '#FFD43B', '#B0145E', 'anton', '33-pug-pink')),
     dict(n=14, name='La vereda es la pasarela', note='Foto a pantalla completa, texto abajo a la izquierda.',
@@ -389,7 +389,7 @@ def build():
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=51"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=55"></head>
 <body class="{'full' if p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>

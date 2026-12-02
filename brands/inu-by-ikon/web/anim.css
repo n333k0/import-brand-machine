@@ -383,3 +383,17 @@ html,body{overflow-x:clip}
 @media (max-width:760px){.hero.splitp.mtop .panel h1.anton,.hero.splitp.mtop .panel h1.futura{line-height:.98}}
 /* phones, split heroes: the photo runs from the very top, behind the menu pill (no colour bar above it) */
 @media (max-width:760px){.hero.splitp.mtop{padding-top:0}.hero.splitp.mtop .ph{aspect-ratio:auto;height:min(118vw,60svh)}}
+/* phones: hero titles were left at 24px by desktop rules written later; big again, and in v12/v13 the line and button sit right under the title (owner) */
+@media (max-width:760px){
+  .hero .t2{font-size:15vw}
+  .hero.bleed.mid.cap .tb{font-size:13vw}
+  .hero.mstack{display:flex;flex-direction:column;align-items:center}
+  .hero.mstack .t2{position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;margin:118px 0 0;font-size:16vw;line-height:.92;text-align:center}
+  .hero.mstack .foot{position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;margin-top:14px;padding:0 6vw;text-align:center}
+}
+@media (max-width:760px){
+  .hero.mlow .vw{height:60% !important}
+  /* v17: the text block sits low, over the red car, never on a face */
+  .hero.bleed.mid.cap .box{top:auto;bottom:40px;transform:none}
+  .hero.bleed.mid.cap .box p{margin-top:.5em}
+}
