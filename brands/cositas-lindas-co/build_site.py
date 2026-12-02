@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '32'  # bump when site/clc.css or site/clc.js change
+V = '36'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -66,8 +66,7 @@ def header():
 
 
 def foot():
-    return (f'<footer class="ft"><div><div class="lgb">{LOGO}</div><small>Objetos lindos para la casa y el escritorio, traídos de a tandas y con nombre propio. '
-            f'Tienda de ejemplo de Brand Machine: precios, envíos y reseñas son de muestra.</small></div>'
+    return (f'<footer class="ft"><div><div class="lgb">{LOGO}</div><small>Objetos lindos para la casa y el escritorio, traídos de a tandas y con nombre propio.</small></div>'
             f'<div><h4>Tienda</h4><a href="web-producto.html">El Brisa</a><a href="web-v001.html#colores">Los siete colores</a><a href="web-v001.html#regalo">Para regalar</a><a href="web-carrito.html">Carrito</a></div>'
             f'<div><h4>Ayuda</h4><a href="web-v001.html#ayuda">Preguntas</a><a href="web-v001.html#ayuda">Envíos y cambios</a><a href="https://wa.me/?text=Hola%20Cositas%20Lindas" target="_blank" rel="noopener">WhatsApp</a></div>'
             f'<div><h4>La marca</h4><a href="manual-v001.html">Manual de marca</a><a href="web-v001.html#club">Club Cosita</a><a href="web-v001.html#manifiesto">Manifiesto</a></div></footer>\n'
@@ -107,9 +106,12 @@ def pays():
 
 
 def buybox(h='h2', intro=True):
-    th = [('caja', 'media/fotos/caja.jpg', 'media/fotos/caja.jpg'), ('foto', 'media/fotos/blanco.jpg', 'media/fotos/blanco.jpg'), ('press', 'media/clips/press.jpg', 'media/clips/press.mp4'),
+    c0 = COLORS[0][0]  # the first two photos follow the chosen colour (like a marketplace listing)
+    th = [('c34', f'media/fan/fan-34-{c0}.webp', 'media/fan/fan-34-{c}.webp'), ('cfr', f'media/fan/fan-frente-{c0}.webp', 'media/fan/fan-frente-{c}.webp'),
+          ('caja', 'media/fotos/caja.jpg', 'media/fotos/caja.jpg'), ('press', 'media/clips/press.jpg', 'media/clips/press.mp4'),
           ('tilt', 'media/clips/tilt.jpg', 'media/clips/tilt.mp4'), ('sleep', 'media/clips/sleep.jpg', 'media/clips/sleep.mp4')]
-    thumbs = ''.join(f'<button type="button" data-v="{v}" data-full="{full}" aria-label="Ver foto {k + 1}"><img src="{src}" alt="" loading="lazy"></button>'
+    ct = lambda full: ' class="ct"' if '{c}' in full else ''
+    thumbs = ''.join(f'<button type="button" data-v="{v}" data-full="{full}"{ct(full)} aria-label="Ver foto {k + 1}"><img src="{src}" alt="" loading="lazy"></button>'
                      for k, (v, src, full) in enumerate(th))
     sw = ''.join(f'<button type="button" style="--c:{s}" aria-label="Color {n}" title="{n}"></button>' for i, n, s, b, _ in COLORS)
     return (f'<div class="buy"><div class="gal"><div class="main"></div><div class="th">{thumbs}</div></div>'
@@ -118,7 +120,7 @@ def buybox(h='h2', intro=True):
             + ('<p style="font-size:1.12rem;max-width:40ch">El ventilador retro sin cable. Se carga como el celu y se siente como los 80: oscila solo y tiene teclas de máquina de escribir. Ponelo donde quieras: no busca enchufe.</p>' if intro else '') +
             f'<div class="price"><b>{money(PRICE)}</b><s>{money(WAS)}</s><span class="off">{OFF}% off</span></div>'
             + pays() +
-            f'<div class="sw">{sw}</div><p class="cname">Color: <b>Chicle</b></p><p class="pnote">En las fotos, el Brisa nube. Las fotos de cada color llegan con la primera tanda.</p>'
+            f'<div class="sw">{sw}</div><p class="cname">Color: <b>Chicle</b></p><p class="pnote">Cada color, en vista digital hasta que lleguen las fotos de la primera tanda.</p>'
             f'<div class="stock"><span>Quedan pocos de la primera tanda</span><div class="bar"><i style="--w:28%"></i></div></div>'
             f'<div class="addrow"><div class="qty"><button type="button" data-d="-1" aria-label="Uno menos">−</button><span>1</span><button type="button" data-d="1" aria-label="Uno más">+</button></div>'
             f'<button type="button" class="btn add">Agregar al carrito</button></div>'
@@ -169,7 +171,7 @@ def home():
     w1 = ''.join(f'<span{" class=br" if t[0].isupper() else ""}>{ic}{t}</span>' for t in ['Cositas Lindas', 'viento a favor', 'siesta con timer', 'teclas de antes'] * 2)
     w2 = ''.join(f'<span>{ic}{t}</span>' for t in ['sin cable', 'siete colores', 'para regalar', 'chiquito y poderoso'] * 2)
     words = f'<section class="words" aria-hidden="true"><div class="row">{w1}</div><div class="row">{w2}</div></section>\n'
-    mani = ('<section class="mani" id="manifiesto"><div class="in"><span class="mono kk" style="color:var(--mostaza)">Manifiesto</span>'
+    mani = ('<section class="mani" id="manifiesto"><div class="in">'
             + ''.join(f'<p>{esc(p)}</p>' for p in MANI) + f'<div class="sig">{flor()}{LOGO}</div></div></section>\n')
     det = ''.join(f'<figure style="--bg:{bg};--fg:{fg}"><video src="media/clips/{c}.mp4" poster="media/clips/{c}.jpg" muted loop playsinline preload="none" data-auto></video>'
                   f'<figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for c, t, d, bg, fg in DET)
@@ -183,7 +185,7 @@ def home():
             '<a class="btn" href="#comprar" style="align-self:flex-start">Regalar un Brisa</a></div></section>\n')
     revs = ''.join(f'<article style="--bg:{bg};--fg:{fg}"><div>★★★★★</div><p>{esc(t)}</p><small>{w} · {c}</small></article>' for t, w, c, bg, fg in REVS)
     revs = (f'<section class="revs" id="resenas"><div class="sh" data-rise><h2>lo que dicen<br>en casa</h2><p><b>★★★★★ {RATING} de 5</b> en {NREV} reseñas. Acá van algunas.</p></div>'
-            f'<div class="g" data-rise>{revs}</div><span class="mono ex">Reseñas de ejemplo para la tienda de muestra</span></section>\n')
+            f'<div class="g" data-rise>{revs}</div></section>\n')
     ben = ''.join(f'<div><b>{a}</b>{b}</div>' for a, b in [('envío gratis', f'Desde {money(FREE)} a todo el país.'), ('3 cuotas', 'Sin interés con todas las tarjetas.'),
                                                            ('10% off', 'Pagando por transferencia.'), ('cambios', 'Gratis por 30 días.')])
     ben = f'<section class="ben" data-rise><div class="g">{ben}</div></section>\n'
@@ -207,8 +209,8 @@ def product():
     soon = ''.join(f'<div style="--bg:{bg};--fg:{fg}"><span class="mono">Cosita Nº {n} · pronto</span><b>{t}</b></div>' for n, t, bg, fg in
                    [(2, 'una taza que da ganas', 'var(--chicle)', 'var(--tinta)'), (3, 'una lámpara para prender de día', 'var(--pileta)', 'var(--tinta)'), (4, 'un reloj que no apura', 'var(--uva)', 'var(--crema)')])
     main = (f'<section class="pg"><div class="crumbs mono"><a href="web-v001.html">Inicio</a> / El Brisa</div>{buybox("h1")}</section>\n'
-            f'<section style="background:var(--papel)"><div class="faq ficha"><div><span class="mono kk">Ficha</span><h2>todo sobre<br>el brisa</h2></div>'
-            f'<div><table class="tabl">{specs}</table><form class="ship" style="margin-top:28px"><input inputmode="numeric" maxlength="4" placeholder="Tu código postal" aria-label="Código postal"><button class="btn" type="submit">Calcular envío</button></form>'
+            f'<section class="fsec"><div class="faq ficha"><div><span class="mono kk">Ficha</span><h2>todo sobre<br>el brisa</h2></div>'
+            f'<div><table class="tabl">{specs}</table><form class="ship" style="margin-top:28px"><input inputmode="numeric" maxlength="4" placeholder="Tu código postal" aria-label="Código postal"><button class="btn light" type="submit">Calcular envío</button></form>'
             f'<p class="shipr" aria-live="polite"></p><p class="demo">Colores: vista digital del modelo blanco hasta tener las fotos de cada color de la primera tanda.</p></div></div></section>\n'
             f'<section class="soon"><div class="sh"><h2>lo que viene</h2><p>Cositas Lindas va a tener más cositas. Estas son las próximas tandas que estamos buscando.</p></div><div class="g">{soon}</div></section>\n')
     return (head('El Brisa · Ventilador retro sin cable · Cositas Lindas Co.', 'El Brisa: ventilador retro sin cable, recargable por USB-C, en siete colores.')
@@ -223,7 +225,7 @@ def cartpage():
             '<div class="l t"><span>Total</span><span class="s-tot"></span></div><div class="l"><span>Por transferencia (10% off)</span><b class="s-tr"></b></div>'
             '<form class="code"><input placeholder="Código de descuento" aria-label="Código de descuento"><button class="btn ghost" type="submit">Usar</button></form><p class="codem mono" aria-live="polite"></p>'
             '<button class="btn pay" type="button" style="width:100%;height:58px;background:var(--pasto)">Pagar con Mercado Pago</button><p class="paym demo" aria-live="polite"></p>'
-            '<p class="demo">Tienda de ejemplo: no se cobra nada. 3 cuotas sin interés · cambios gratis por 30 días.</p></aside></div></section>\n')
+            '<p class="demo cnote">3 cuotas sin interés · cambios gratis por&nbsp;30&nbsp;días</p></aside></div></section>\n')
     return (head('Carrito · Cositas Lindas Co.', 'Tu carrito de Cositas Lindas Co.') + ann() + header() + '<main>\n' + main + '</main>\n' + foot() + tail())
 
 

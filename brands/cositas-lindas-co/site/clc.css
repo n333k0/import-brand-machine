@@ -374,3 +374,31 @@ html.noanim .rise{opacity:1;transform:none}
 .mani .sig .flor{width:1.2em;height:1.2em;animation:spin 9s linear infinite,sigc 10s ease-in-out infinite}
 @keyframes sigc{0%,100%{color:var(--chicle)}20%{color:var(--mostaza)}40%{color:var(--pileta)}60%{color:var(--pasto)}80%{color:var(--mandarina)}}
 @media (prefers-reduced-motion:reduce){.mani .sig .flor{animation:none}}
+
+/* manifesto, round 3: no label; on desktop the text is centred and balanced (no word left alone), signature centred */
+.mani p{text-wrap:balance}
+@media (min-width:901px){.mani .in{margin:0 auto;text-align:center}.mani .sig{justify-content:center}}
+
+/* cart: on desktop the left box is as tall as the summary; an empty cart is a yellow block, not a white one */
+@media (min-width:901px){.cartp{align-items:stretch}.cartp .sum{align-self:start}}
+.cartp .items{align-content:stretch}
+.empty{background:var(--mostaza);display:grid;place-content:center;justify-items:center;min-height:260px}
+.cnote{text-align:center;text-wrap:balance}
+
+/* product page: 'todo sobre el brisa' inverted, cream on black */
+.fsec{background:var(--tinta);color:var(--crema)}
+.fsec .kk{color:var(--mostaza)}
+.fsec .tabl td{border-bottom-color:rgba(255,243,224,.18)}
+.fsec .ship input{border-color:var(--crema);color:var(--crema)}
+.fsec .ship input::placeholder{color:rgba(255,243,224,.6)}
+.fsec .demo{color:rgba(255,243,224,.6)}
+@media (max-width:900px){
+  .fsec .ficha .tabl{background:#231e23}
+  .fsec .ficha .tabl tr{border-bottom-color:rgba(255,243,224,.14)}
+  .fsec .ficha .tabl td:first-child{color:var(--mostaza)}
+}
+
+/* colour photos: the fan in the chosen colour, whole, on that colour's block */
+.gal .main{transition:background-color .35s}
+.gal .main img.cut,.gal .th button.ct img,.it .im img.cut{object-fit:contain;padding:9%}
+.gal .th{grid-template-columns:repeat(6,minmax(0,1fr))}

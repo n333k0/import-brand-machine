@@ -117,18 +117,21 @@
   var buy = $('.buy');
   if (buy && D.colors) {
     var cur = Math.max(0, D.colors.findIndex(function (c) { return c.id === Q.get('c'); }));
-    var q = 1, main = $('.gal .main', buy), view = 'caja';
+    var q = 1, main = $('.gal .main', buy), view = 'c34';
     var paint = function () {
       var c = D.colors[cur];
       $$('.sw button', buy).forEach(function (b, k) { b.classList.toggle('on', k === cur); });
       $('.cname b', buy).textContent = c.name;
+      // the colour photos (thumbs marked .ct) switch to the chosen colour, on that colour's block
+      $$('.th button.ct', buy).forEach(function (b) { $('img', b).src = b.dataset.full.replace('{c}', c.id); b.style.background = c.bg; });
       render();
     };
     var render = function () {
       var c = D.colors[cur], b = $('.th button[data-v="' + view + '"]', buy) || $('.th button', buy);
       $$('.th button', buy).forEach(function (x) { x.classList.toggle('on', x === b); });
-      var src = b.dataset.full;
-      main.innerHTML = /\.mp4$/.test(src) ? '<video src="' + src + '" muted loop playsinline autoplay></video>' : '<img src="' + src + '" alt="Ventilador Brisa, foto del producto">';
+      var src = b.dataset.full.replace('{c}', c.id), ct = b.classList.contains('ct');
+      main.style.background = ct ? c.bg : '';
+      main.innerHTML = /\.mp4$/.test(src) ? '<video src="' + src + '" muted loop playsinline autoplay></video>' : '<img' + (ct ? ' class="cut"' : '') + ' src="' + src + '" alt="Ventilador Brisa ' + c.name.toLowerCase() + '">';
     };
     $$('.sw button', buy).forEach(function (b, k) { b.addEventListener('click', function () { cur = k; paint(); }); });
     $$('.th button', buy).forEach(function (b) { b.addEventListener('click', function () { view = b.dataset.v; render(); }); });
@@ -166,7 +169,7 @@
       if (!c.length) { list.innerHTML = '<div class="empty"><h2 style="font-size:2.6rem">tu carrito está vacío</h2><p style="margin:1em 0 1.4em">Todavía no elegiste tu color.</p><a class="btn" href="web-producto.html">Elegí tu Brisa</a></div>'; }
       else list.innerHTML = c.map(function (it, k) {
         var col = D.colors.find(function (x) { return x.id === it.c; }) || D.colors[0]; sub += D.price * it.q; n += it.q;
-        return '<div class="it"><div class="im"><img src="media/fotos/blanco.jpg" alt=""></div><div><b>Brisa ' + col.name.toLowerCase() + '</b><small>Ventilador retro sin cable · ' + money(D.price) + '</small><br><button class="rm" data-k="' + k + '">Sacar</button></div>'
+        return '<div class="it"><div class="im" style="background:' + col.bg + '"><img class="cut" src="media/fan/fan-34-' + col.id + '.webp" alt=""></div><div><b>Brisa ' + col.name.toLowerCase() + '</b><small>Ventilador retro sin cable · ' + money(D.price) + '</small><br><button class="rm" data-k="' + k + '">Sacar</button></div>'
           + '<div class="qty"><button data-k="' + k + '" data-d="-1" aria-label="Uno menos">−</button><span>' + it.q + '</span><button data-k="' + k + '" data-d="1" aria-label="Uno más">+</button></div></div>';
       }).join('');
       var two = Math.floor(n / 2) * 2 * D.price * .15, cd = code ? (sub - two) * .1 : 0, total = sub - two - cd, ship = total >= D.free || !n ? 0 : 4900;
@@ -186,7 +189,7 @@
       if (v === 'CLUB10' || v === 'LINDAS10') { code = v; m.textContent = 'Código ' + v + ' aplicado: 10% off.'; } else { code = ''; m.textContent = 'Ese código no existe (probá CLUB10).'; }
       draw();
     });
-    $('.pay', cp).addEventListener('click', function () { $('.paym', cp).textContent = 'Esto es una tienda de ejemplo: no se cobra nada. En la real, acá sigue Mercado Pago.'; });
+    $('.pay', cp).addEventListener('click', function () { $('.paym', cp).textContent = 'El pago con Mercado Pago se habilita cuando llega la primera tanda. Te avisamos por mail.'; });
     draw();
   }
 })();
