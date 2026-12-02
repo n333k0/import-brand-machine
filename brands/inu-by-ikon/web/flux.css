@@ -222,3 +222,12 @@ body.onhero .vlogo{background:transparent;box-shadow:none}
 @media (max-width:860px){.vlogo{top:0;height:76px}.vlogo .lk{font-size:30px}}
 .vlogo .lk{font-size:52px}.vlogo{height:56px;top:22px}
 @media (max-width:860px){.vlogo{top:0;height:76px}.vlogo .lk{font-size:34px}}
+/* nothing may push the page sideways on phones */
+html,body.flux{overflow-x:clip}
+/* page a shade deeper than the cream bar, so the menu reads while scrolling (owner 2026-12-01) */
+body.flux{background:#F4DFC0}
+.revs2 article,.pc .im{background:#FBEAD0}
+@media (max-width:860px){
+  .news2 form{flex-direction:column;align-items:stretch}
+  .news2 button{width:100%;text-align:center}
+}
