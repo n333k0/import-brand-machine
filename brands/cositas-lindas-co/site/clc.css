@@ -336,3 +336,6 @@ html.noanim .rise{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.rise{opacity:1;transform:none}}
 
 @media (max-width:389px){.fbuy{gap:6px}.fbuy .fc{padding:0 13px}.fbuy .fp{gap:.35em}}
+
+/* header logo: the cap height (not the line box) sits on the vertical middle of the buttons */
+.hd .logo-w{position:relative;top:.11em}
