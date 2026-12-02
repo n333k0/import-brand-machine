@@ -48,7 +48,7 @@
     document.head.appendChild(n);
   };
 
-  load('link', { rel: 'stylesheet', href: ROOT + 'hub/nav.css' });
+  load('link', { rel: 'stylesheet', href: ROOT + 'hub/nav.css?v=3' });
   if (window.HUB_SITE) ready(build); else load('script', { src: ROOT + 'hub/site.js' }, function () { ready(build); });
 
   function ready(fn) {
@@ -186,6 +186,22 @@
     var bottom = forced ? forced === 'bottom' : hasTopBar();
     nav.classList.add(bottom ? 'bm-bottom' : 'bm-top');
     document.body.appendChild(nav);
+
+    // the whole pill can be tucked into a small tab on the left edge, to see the page clean; remembered in this browser
+    var hideBtn = el('button', 'bm-pn bm-hidebtn', '×');
+    hideBtn.type = 'button'; hideBtn.title = 'Esconder'; hideBtn.setAttribute('aria-label', 'Esconder el menú Brand Machine');
+    bar.appendChild(hideBtn);
+    var tab = el('button', 'bm-tab', 'Brand Machine');
+    tab.type = 'button'; tab.setAttribute('aria-label', 'Mostrar el menú Brand Machine');
+    document.body.appendChild(tab);
+    var setMin = function (m) {
+      nav.classList.toggle('bm-min', m); tab.hidden = !m;
+      try { localStorage.setItem('bmMin', m ? '1' : ''); } catch (e) {}
+    };
+    hideBtn.addEventListener('click', function () { close(); setMin(true); });
+    tab.addEventListener('click', function () { setMin(false); });
+    var wasMin = false; try { wasMin = localStorage.getItem('bmMin') === '1'; } catch (e) {}
+    setMin(wasMin);
 
     // the way back, unmissable: a fixed "← Brand Machine" at the top-left when the page has no
     // bar of its own up there; otherwise the pill's own button gets bigger.

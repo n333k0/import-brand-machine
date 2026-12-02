@@ -510,3 +510,5 @@ body.full.past .hd,body.withann.past .hd{top:16px}
   .hero.cbox .t2 .ln{display:inline-block;width:auto}
   .hero.cbox .foot{bottom:96px;top:auto}
 }
+/* v19 phones, half and half: blue clip on the top half, the text package centred in the pink half (owner 2026-12-02) */
+@media (max-width:760px){.hero.cbox .vw{height:50%}.hero.cbox .t2{top:calc(75% - 104px);bottom:auto}.hero.cbox .foot{top:calc(75% - 34px);bottom:auto}}

@@ -230,7 +230,7 @@ def theme_page(t):
 {body}
 <footer>Cada tema junta sus páginas: nada se borró, solo se ordenó. Las páginas viejas siguen abiertas desde acá.</footer>
 </div>
-<script>{JS}</script><script src="{up}hub/nav.js" data-pos="bottom" defer></script></body></html>"""
+<script>{JS}</script><script src="{up}hub/nav.js?v=2" data-pos="bottom" defer></script></body></html>"""
     (OUT / f'{tid}.html').write_text(doc, encoding='utf-8')
     return f'secciones/{tid}.html'
 

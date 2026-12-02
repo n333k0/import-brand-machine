@@ -42,5 +42,5 @@ h2{font-family:Futura,Jost,sans-serif;font-size:clamp(1.8rem,4vw,3.4rem);letter-
 (function(){function fit(){document.querySelectorAll('.vp').forEach(function(v){var w=+v.dataset.w,h=+v.dataset.h,s=v.clientWidth/w;v.style.height=(h*s)+'px';var f=v.querySelector('iframe');f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+s+')'})}
 fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);})();
 </script>
-<script src="../../hub/nav.js" data-pos="bottom" defer></script>
+<script src="../../hub/nav.js?v=2" data-pos="bottom" defer></script>
 </body></html>

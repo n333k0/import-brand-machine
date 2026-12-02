@@ -63,3 +63,13 @@
 .bm-back:focus-visible { outline: 2px solid #3F57D8; outline-offset: 2px; }
 @media (max-width: 1100px) { .bm-back { display: none; } }
 @media print { .bm-nav, .bm-back { display: none !important; } }
+
+/* tuck away: the pill slides out to the left and leaves a small tab on the left edge to bring it back */
+.bm-nav { transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .3s ease-out; }
+.bm-nav.bm-min { transform: translateX(-110%); opacity: 0; }
+.bm-nav.bm-min .bm-bar { pointer-events: none; }
+.bm-nav .bm-hidebtn { font-size: 16px; color: #6E6E6E; }
+.bm-tab { position: fixed; z-index: 2147483000; left: 0; bottom: max(96px, calc(env(safe-area-inset-bottom) + 84px)); writing-mode: vertical-rl; transform: rotate(180deg); padding: 14px 7px; border: 0; border-radius: 0 12px 12px 0; border-radius: 12px 0 0 12px; background: #141414; color: #F3F3F3; font: 400 11px/1 "BM Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.bm-tab:hover { padding-left: 10px; }
+.bm-tab[hidden] { display: none; }
+.bm-tab { padding: 12px 5px; font-size: 10px; opacity: .9; }

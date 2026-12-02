@@ -47,7 +47,7 @@ def page(fname, title, h1, lead, body, chips=()):
 <header class="intro"><h1>{h1}</h1><p>{lead}</p><div class="chips">{ch}</div></header>
 {body}
 <footer>Borradores para presentar · diciembre 2026. Las fotos son generadas con IA; los perros recortados en la compu con el recorte de macOS. Tipografía, colores y logo en código, con el archivo real de ikon.</footer></div>
-<script src="g4/fit.js?v=20261201e" defer></script><script src="../../hub/nav.js" data-pos="bottom" defer></script></body></html>"""
+<script src="g4/fit.js?v=20261201e" defer></script><script src="../../hub/nav.js?v=2" data-pos="bottom" defer></script></body></html>"""
     open(os.path.join(BRAND, fname), 'w').write(doc)
     print('wrote', fname, len(doc) // 1024, 'KB')
 
