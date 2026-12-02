@@ -318,22 +318,22 @@ def anim():
     ('La soga en casa', '#FFD43B', [
         m_story('video', '13-puppy-rope-nest', ['mi primera', 'soga'], '#7B2FBE', '#FF3EA5', cls='g-cond', fit=80),
         m_story('video', '19-chihuahua-trono', ['rey de la', 'vereda'], '#FFD43B', '#0E9F57', cls='g-cond', fit=80, width=82),
-        m_story('video', '22-cucha', ['casa', 'nueva'], '#07399C', '#FF3EA5', width=86, head=-10)]),
+        m_story('video', '22-cucha', ['casa', 'nueva'], '#07399C', '#FF3EA5', width=86, head=-10, patch=(26, 44.5, 48, 9.5, 'linear-gradient(90deg,#1F4594,#0F3888)'))]),
     ('Hecha para tironear', '#07399C', [
-        m_story('video', '02-tug-of-war', ['hecha para', 'tironear'], '#FBEAD0', '#07399C', cls='g-heavy', fit=82),
-        m_story('video', '03-samoyed-tangled', ['me', 'enredé'], '#07399C', '#FF3EA5', width=86),
+        m_story('video', '02-tug-of-war', ['hecha para', 'tironear'], '#FBEAD0', '#07399C', cls='g-heavy', fit=82, lift=20, bx=5, by=11),
+        m_story('video', '03-samoyed-tangled', ['me', 'enredé'], '#07399C', '#FF3EA5', width=86, bx=6, by=11),
         m_story('video', '05-collie-upside-down', ['patas', 'arriba'], '#FBEAD0', '#7B2FBE', cls='g-heavy', fit=82)]),
     ('Caras', '#D7F264', [
-        m_story('video', '07-pug-tilt', ['¿¿y el', 'paseo??'], '#FBEAD0', '#07399C', width=86),
-        m_story('video', '14-boxer-sniff', ['huele a', 'plaza'], '#D7F264', '#FF8FC0', cls='g-cond', fit=76, width=84),
-        m_story('video', '09-shiba-wave', ['¡chau,', 'me voy!'], '#FFD43B', '#FF8FC0', width=88)]),
+        m_story('video', '07-pug-tilt', ['¿¿y el', 'paseo??'], '#FBEAD0', '#07399C', width=86, bx=2, by=8),
+        m_story('video', '14-boxer-sniff', ['huele a', 'plaza'], '#D7F264', '#FF8FC0', cls='g-cond', fit=76, width=84, bx=13),
+        m_story('video', '09-shiba-wave', ['¡chau,', 'me voy!'], '#FFD43B', '#FF8FC0', width=88, bx=3, by=8)]),
 ]
 
 def futura():
   return [
-    m_story('video', '10-corgi-wiggle', ['meneo', 'con estilo'], '#FBEAD0', '#07399C', cls='g-futura', fit=76, width=86),
-    m_story('video', '11-saint-bernard-hat', ['dos', 'pisos'], '#FFD43B', '#FF3EA5', cls='g-futura', fit=70, width=78, fade=0),
-    m_story('video', '06-sheepdog-stack', ['todos', 'los', 'colores'], '#07399C', '#FF3EA5', cls='g-futura', fit=66, lead=.86, width=86),
+    m_story('video', '10-corgi-wiggle', ['meneo', 'con estilo'], '#FBEAD0', '#07399C', cls='g-futura', fit=76, width=86, bx=3, by=12),
+    m_story('video', '11-saint-bernard-hat', ['dos', 'pisos'], '#FFD43B', '#FF3EA5', cls='g-futura', fit=70, width=78, fade=0, arch='#7B2FBE', lift=-10, bx=6, by=-6),
+    m_story('video', '06-sheepdog-stack', ['todos', 'los', 'colores'], '#07399C', '#FF3EA5', cls='g-futura', fit=66, lead=.86, width=86, bx=-1, by=26),
 ]
 
 def zoomsets():
@@ -624,7 +624,7 @@ def hub_inject():
   <div style="{G};margin-top:var(--gap,24px)"><div>{we_art}</div>
   <div><p style="font-size:1.05rem;max-width:52ch;margin:0 0 10px">Tres reglas para elegir una marca nueva: <b>sale a la calle</b> (se usa afuera y se ve), <b>es un ritual</b> (se usa todos los días o todas las semanas, así que se gasta, se repone y se regala) y <b>hoy se vende sin diseño</b> (un objeto de fábrica al que le falta color, nombre y una marca que se pueda contar).</p>
   <ul style="list-style:none;padding:0;margin:0 0 14px">{brands}</ul>
-  <a style="{btn}" href="{B}brand-kit-v002.html#walking-economy">Walking economy en el brand kit</a><a style="{btn};background:#E1001A" href="company/proximas-marcas-v001.html">Próximas marcas</a></div></div>
+  <a style="{btn};background:#E1001A" href="company/proximas-marcas-v001.html">Próximas marcas</a></div></div>
 </section>"""
     marca = f"""<div class="g4band" style="margin-top:var(--gap,24px)">
   <div class="plate inu-plate on-light" style="--pc:#FBEAD0"><div class="top"><span class="idx">01 · Marca · Gráfica v4</span><span class="label">Nuevo · diciembre</span></div>

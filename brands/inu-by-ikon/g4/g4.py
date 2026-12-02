@@ -469,7 +469,8 @@ LK_TOP = 28  # lockup below the Instagram top safe zone (about 250 px of 1920 = 
 
 
 def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=None, word2=None, copy=None,
-            bg=None, width=100, on=1, badge_on=True, lk_color=None, maxs=None, lead=None, pos='50% 50%', zoom=1.0, drop=None, at='top', head=0, fade=None):
+            bg=None, width=100, on=1, badge_on=True, lk_color=None, maxs=None, lead=None, pos='50% 50%', zoom=1.0, drop=None, at='top', head=0, fade=None,
+            lift=0, bx=0, by=0, arch=None, patch=None):
     """9:16 story: lockup just below the IG safe zone, the title right under it, the clip below the title.
     The title is sized to the space that is left above the clip, so it never sits on the dog's head."""
     bg = bg or (VBG[name].get('edge_top', VBG[name]['bg']) if kind == 'video' else photo_bg(name))
@@ -498,16 +499,23 @@ def m_story(kind, name, lines, ink, acc='#FFD43B', cls='g-round', fit=86, top=No
         else:
             t = big(lines, cls=cls, top=t0, fit=fit, color=ink, uniform=True, maxs=round(mx, 1), extra=f'line-height:{lead};z-index:3')
     fd = fade if fade is not None else (0 if kind == 'photo' else 12)  # no fade when a head reaches the top edge of the clip
-    m = media(kind, name, -drop, width, pos=pos if kind == 'photo' else None, zoom=zoom, fade=fd)  # wall plate above matches the clip's top edge
+    # lift: raise the clip without changing the title size · arch: the clip inside a portal (round top) on a wall of that colour
+    ex = f'border-radius:{width / 2:.1f}cqw {width / 2:.1f}cqw 0 0;overflow:hidden;' if arch else ''
+    m = media(kind, name, -drop + lift, width, pos=pos if kind == 'photo' else None, zoom=zoom, fade=0 if arch else fd, extra=ex)
+    if patch:  # (left, top, width, height, colour) in % of the clip: paints over something printed in the clip (e.g. a logo on a prop)
+        pl_, pt_, pw_, ph_, pc_ = patch
+        m = m.replace('</div>', f'<i style="position:absolute;left:{pl_}%;top:{pt_}%;width:{pw_}%;height:{ph_}%;background:{pc_};border-radius:1.2cqw;z-index:2"></i></div>', 1)
     cp = (f'<span class="cta" style="bottom:7cqw;z-index:4;background:{ink};color:{bg};font-size:3.4cqw;padding:2.2cqw 4.6cqw">'
           f'{esc(copy)}</span>') if copy else ''
     # the badge sits at the right where the dog starts, so title, dog and badge read as one block
     # the badge sits at the right, stepping a little onto the last line of the title (owner's rule)
-    bpos = {'top': f'right:4cqw;top:{max(ptop - 15, 44):.1f}cqw;' if at != 'bottom' else '', 'bottom': 'right:4cqw;bottom:34cqw;',
+    bpos = {'top': f'right:{4 + bx}cqw;top:{max(ptop - 15, 44) - by:.1f}cqw;' if at != 'bottom' else '', 'bottom': 'right:4cqw;bottom:34cqw;',
             'above': f'right:4cqw;top:{ptop - 15:.1f}cqw;'}[at]
     b = badge(bc=acc, bt=bg, size=15 if at == 'above' else 19, pos=bpos) if badge_on else ''
     lk = lockup(lk_color or ink, 5.6, f'left:50%;transform:translateX(-50%);top:{LK_TOP}cqw;')
-    pl = f';background:{plate(name, "s")},{bg}' if (kind == 'video' or name in PHOTO_PLATES) else ''
+    pl = f';background:{plate(name, "s")},{bg}' if (kind == 'video' or name in PHOTO_PLATES) and not arch else ''
+    if arch:
+        bg = arch
     return art(story_top(color=ink, on=on) + m + t + cp + b + lk, 'company', 'r916 round',
                label=' '.join(lines), extra=f'--bg:{bg}{pl}')
 
