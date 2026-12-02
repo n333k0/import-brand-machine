@@ -83,7 +83,7 @@ def hero():
               '<a class="tl one" href="web-producto-llaverito.html"><img src="media/productos/llaverito-cuatro.jpg" alt="El Llaverito en verde, rosa, blanco y naranja"></a>', 'solo')]
     dots = ''.join(f'<button type="button" aria-label="Ir a la {k + 1}"{" class=on" if k == 0 else ""}></button>' for k in range(len(slides)))
     return (f'<section class="hero bz hs" id="top" aria-roledescription="carrusel" aria-label="Lo nuevo de Cositas Lindas"><div class="trk">{"".join(slides)}</div>'
-            f'<div class="ctl"><button type="button" class="pv" aria-label="Anterior">←</button><div class="dts">{dots}</div><button type="button" class="nx" aria-label="Siguiente">→</button></div></section>\n')
+            f'<div class="ctl"><button type="button" class="pv" aria-label="Anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dts">{dots}</div><button type="button" class="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>\n')
 
 
 def shop():

@@ -774,3 +774,16 @@ body:not(:has(.fbuy)) .toast{bottom:20px !important}
 }
 @media (max-width:900px){.hs .sl .pn{justify-content:center}} /* equal air above and below inside the box */
 @media (max-width:900px){.hs .full .pn .sb{display:block}} /* a slide without a price keeps its line */
+
+/* home slider round 5 (owner, 2026-12-02): arrows higher so the purchase note never covers them, icons centred in their
+   circles; the "fresquita" card plays with colour (purple card, yellow title, cream text, yellow button) over the pink photo */
+.hs .ctl > button{display:grid;place-items:center;padding:0}
+.hs .ctl > button svg{display:block}
+@media (min-width:901px){.hs .ctl{bottom:calc(140px - var(--g))}}
+.hs .full.card .pn{background:var(--uva);color:var(--crema)}
+.hs .full.card .tt{color:var(--mostaza)}
+.hs .full.card .mono{color:var(--crema);opacity:.85}
+.hs .full.card .btn{background:var(--mostaza);color:var(--tinta)}.hs .full.card .btn:hover{background:var(--chicle);color:var(--tinta)}
+.hs .full.card .btn.ghost{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 2px var(--crema)}
+.hs .full.card .btn.ghost:hover{background:var(--crema);color:var(--uva);box-shadow:inset 0 0 0 2px var(--crema)}
+@media (max-width:900px){.hs .full.card .pn{background:var(--uva)}}
