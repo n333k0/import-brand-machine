@@ -525,6 +525,10 @@ def plate(name, kind='h'):
     return f"url('{PRE}plates/{name}-{kind}.png') 0 0/100% 100% no-repeat"
 
 
+# web heroes: where the small line goes for clips whose bottom centre is a face or a dark prop · (bottom in cqw, colour)
+SUB_SPOT = {'22-cucha': (27.6, '#FBEAD0')}  # on the blue front of the doghouse, above the arch, in cream
+
+
 def web_hero(kind, name, left_word, right_word, sub, cta, ink, acc='#FFD43B', bg=None, cls='g-cond', url='inu.ikon.com.ar',
              layout='split', shift=0, scale=1.0, side=30, fade=20):
     """browser mockup on a full-screen studio wall (the wall plate matches the clip's edges, so the clip fuses in).
@@ -579,7 +583,8 @@ def web_hero(kind, name, left_word, right_word, sub, cta, ink, acc='#FFD43B', bg
         hx = f'left:{colc:.2f}cqw;transform:translateX(-50%);'
     else:
         hx = 'left:50%;transform:translateX(-50%);'
-    s = (f'<div style="position:absolute;{hx}bottom:8.6cqw;z-index:3;text-align:center;white-space:nowrap;font:500 1.45cqw/1.3 Poppins;color:{ink}">{esc(sub)}</div>')
+    sb, sc = SUB_SPOT.get(name, (8.6, ink))  # some clips need the line elsewhere (never over a face, always readable)
+    s = (f'<div style="position:absolute;{hx}bottom:{sb}cqw;z-index:3;text-align:center;white-space:nowrap;font:500 1.45cqw/1.3 Poppins;color:{sc}">{esc(sub)}</div>')
     c = (f'<span class="cta fill" style="{hx}bottom:3.4cqw;font-size:1.4cqw;padding:1cqw 2.6cqw;--cb:{ink};--ct:{bg};z-index:4">{esc(cta)}</span>')
     bar = (f'<div class="wb-bar"><i></i><i></i><i></i><span>{esc(url)}</span></div>')
     frame = art(m + nav + w + s + c, 'company', 'r169', label=f'{left_word} {right_word}',
