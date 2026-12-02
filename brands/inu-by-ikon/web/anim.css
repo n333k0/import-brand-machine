@@ -503,3 +503,10 @@ body.full.past .hd,body.withann.past .hd{top:16px}
 .end .dog,.end.side .dog{margin-bottom:7vh}
 .end.lift .dog{margin-bottom:12vh}
 @media (max-width:760px){.end .dog,.end.side .dog{margin-bottom:6vh}.end.lift .dog{margin-bottom:8vh}}
+/* v19 on phones: the clip big at the top (full width, from the top edge, behind the menu), the title on one line under it, then line and button above the bar */
+@media (max-width:760px){
+  .hero.cbox .vw{top:0;bottom:auto;left:0;right:0;width:100%;height:calc(100% - 340px);aspect-ratio:auto;transform:none;border-radius:0 0 30px 30px}
+  .hero.cbox .t2{top:auto;bottom:250px;left:0;right:0;font-size:12.6vw;flex-direction:row;justify-content:center;gap:.24em;white-space:nowrap;margin:0}
+  .hero.cbox .t2 .ln{display:inline-block;width:auto}
+  .hero.cbox .foot{bottom:96px;top:auto}
+}
