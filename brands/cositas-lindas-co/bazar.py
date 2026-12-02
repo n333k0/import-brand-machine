@@ -1,7 +1,7 @@
 """Cositas Lindas Co. · index.html: the main home (web-v002.html is its frozen first draft), a bazaar with the whole first batch (five cositas), plus one product page
 per new product (web-producto-<id>.html). The Brisa keeps its own landing (web-v001.html) and product page (web-producto.html).
 Run through build_site.py (it calls build())."""
-from build_site import (head, ann, header, foot, tail, buybox, card, more, preloader, flor, badge, pays, money, esc, LOGO, RATING, NREV, FREE)
+from build_site import (head, ann, header, foot, tail, buybox, card, more, preloader, flor, badge, pays, money, esc, LOGO, RATING, NREV, FREE, SHOW_COMBOS, SHOW_FAVS)
 from catalog import PRODUCTS, BY_ID
 
 CHIPS = [('todo', 'Todo'), ('escritorio', 'Para el escritorio'), ('cartera', 'Para la cartera'), ('cuello', 'Para el cuello'), ('mochila', 'Para la mochila'), ('regalo', 'Para regalar')]
@@ -105,8 +105,8 @@ def combos():
     for t, d, ids, bg, fg in COMBOS:
         ps = [BY_ID[i] for i in ids]
         full = sum(p['price'] for p in ps)
-        # names as stickers (the photos are already in the grid above: no photo twice on a page)
-        ims = ''.join(f'<a href="{p["page"]}" style="--k:{k}">{p["short"]}<small>{money(p["price"])}</small></a>' for k, p in enumerate(ps))
+        # each cosita as a sticker with its little round photo, so you see what you take (owner, 2026-12-02)
+        ims = ''.join(f'<a href="{p["page"]}" style="--k:{k}"><img src="{p["card"]}" alt="" loading="lazy">{p["short"]}<small>{money(p["price"])}</small></a>' for k, p in enumerate(ps))
         out += (f'<article style="--bg:{bg};--fg:{fg}"><h3>{t}</h3><p>{d}</p><div class="ims">{ims}</div>'
                 f'<div class="cp"><b>{money(full * .9)}</b><s>{money(full)}</s></div><button type="button" class="btn light" data-combo="{",".join(ids)}">Llevar el combo</button></article>')
     return (f'<section class="combo" id="combo"><div class="sh" data-rise><h2>armá<br>tu combo</h2><p>Llevando 3 cositas distintas te descontamos 10% en todo. Estos ya vienen armados; '
@@ -116,8 +116,8 @@ def combos():
 def fav():
     """two favourites side by side, each a small block (the catalog photos are not big enough to fill half the screen)"""
     def one(n, p, img, alt, bdg, bc, bg, line, b2):
-        return (f'<div class="in" style="--bg:{bg}"><div class="ph"><img src="{img}" alt="{alt}" loading="lazy">{badge(bdg, bc)}</div>'
-                f'<div class="tx"><span class="mono">Cosita Nº {n}</span><h2>{p["name"]}</h2><p>{line}</p>'
+        return (f'<div class="in" style="--bg:{bg}"><div class="ph"><img src="{img}" alt="{alt}" loading="lazy"></div>'
+                f'<div class="tx"><span class="mono">Cosita favorita</span><h2>{p["name"]}</h2><p>{line}</p>'
                 f'<div class="price"><b>{money(p["price"])}</b><s>{money(p["was"])}</s></div>'
                 f'<div class="btns"><a class="btn" href="{p["page"]}">Comprar el {p["short"]}</a>{b2}</div></div></div>')
     br, cu = BY_ID['brisa'], BY_ID['cuellito']
@@ -153,8 +153,12 @@ def home():
             '<form><input type="email" required placeholder="tu mail" aria-label="Tu mail"><button class="btn" type="submit">Quiero mi 10%</button></form><p class="done" aria-live="polite"></p></section>\n')
     end = ('<section class="end"><div class="et"><h2 data-rise>llevate una<br>cosita linda</h2><p data-rise>El calor llega igual. Que te encuentre con una cosita linda cerca.</p>'
            '<a class="btn" href="#tienda">Ver las cositas</a></div><div class="endv ph4"><img src="media/fotos/peluqueria.jpg" alt="Una señora lee bajo el secador de pelo, con un ventilador en un carrito al lado" loading="lazy"></div></section>\n')
-    return (head('Cositas Lindas Co. · Aire lindo a precio de bazar', 'Cositas Lindas Co.: ventiladores sin cable y cositas lindas para la casa, desde $9.900. Primera tanda: cinco cositas.', 'og/home.jpg?v=1', 'Cositas Lindas Co.: aire lindo a precio de bazar, desde $9.900')
-            + preloader() + ann() + header() + '<main>\n' + hero() + shop() + combos() + words + mani + fav() + gift + revs + ben + faq + club + end + '</main>\n' + foot() + tail())
+    page = (head('Cositas Lindas Co. · Aire lindo a precio de bazar', 'Cositas Lindas Co.: ventiladores sin cable y cositas lindas para la casa, desde $9.900. Primera tanda: cinco cositas.', 'og/home.jpg?v=1', 'Cositas Lindas Co.: aire lindo a precio de bazar, desde $9.900')
+            + preloader() + ann() + header() + '<main>\n' + hero() + shop() + (fav() if SHOW_FAVS else '') + (combos() if SHOW_COMBOS else '') + words + mani + gift + revs + ben + faq + club + end + '</main>\n' + foot() + tail())
+    if not SHOW_COMBOS:  # the combos block is hidden: its buttons go to the shop
+        page = (page.replace('<a class="btn" href="#combo">Ver los combos</a><a class="btn ghost" href="#tienda">Armar el mío</a>', '<a class="btn" href="#tienda">Armar el mío</a>')
+                .replace('<a class="btn ghost" href="#combo">Armá tu combo</a>', '').replace('href="#combo" style="align-self:flex-start">Ver los combos', 'href="#tienda" style="align-self:flex-start">Ver las cositas'))
+    return page
 
 
 def product(p):

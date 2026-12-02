@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '66'  # bump when site/clc.css or site/clc.js change
+V = '67'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -33,7 +33,10 @@ def flor(cls='flor', fill='currentColor'):
 
 LOGO = '<span class="logo-w"><span class="k">C</span>ositas Lindas <span class="k">C</span>o.</span>'  # C and o kerned closer
 # the main home is index.html (the bazaar with every product; web-v002.html is its frozen first draft); web-v001.html is the Brisa's own landing
-NAV = [('Tienda', 'index.html#tienda'), ('El Brisa', 'web-v001.html'), ('Combos', 'index.html#combo'), ('Para regalar', 'index.html#regalo'), ('Ayuda', 'index.html#ayuda')]
+# owner, 2026-12-02: combos hidden for now (kept in bazar.py, switch back on here); the two favourites take their place, without badges
+SHOW_COMBOS = False
+SHOW_FAVS = True
+NAV = [('Tienda', 'index.html#tienda'), ('El Brisa', 'web-v001.html')] + ([('Combos', 'index.html#combo')] if SHOW_COMBOS else []) + [('Para regalar', 'index.html#regalo'), ('Ayuda', 'index.html#ayuda')]
 CART_N = '<b data-n>0</b>'
 
 

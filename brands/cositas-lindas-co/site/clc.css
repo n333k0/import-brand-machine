@@ -796,3 +796,8 @@ body:not(:has(.fbuy)) .toast{bottom:20px !important}
 .fav2 .tx{justify-content:center}
 .fav .price{align-items:center}.fav .price s{position:relative;top:-.12em}
 @media (max-width:900px){.fav2 .ph{aspect-ratio:1;min-height:0}}
+
+/* combos round 2 (owner, 2026-12-02): each sticker carries the cosita's little round photo */
+.combo .ims a{align-items:center;padding:.3em 1em .3em .3em}
+.combo .ims a img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:var(--papel)}
+.fav .tx p{text-wrap:balance}
