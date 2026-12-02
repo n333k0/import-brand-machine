@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '80'  # bump when site/clc.css or site/clc.js change
+V = '81'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -76,7 +76,7 @@ def header():
 def foot(p=None):
     shop = ''.join(f'<a href="{x["page"]}">{x["name"].capitalize()}</a>' for x in PRODUCTS)
     if p:
-        pill = (f'<a class="fbuy" href="{p["page"]}#comprar" aria-label="Comprar {p["name"]}"><img src="{p["card"]}" alt="">'
+        pill = (f'<a class="fbuy" href="{p["page"]}" aria-label="Comprar {p["name"]}"><img src="{p["card"]}" alt="">'
                 f'<span class="fp"><b>{money(p["price"])}</b><s>{money(p["was"])}</s><i class="fo">{round((p["was"] - p["price"]) / p["was"] * 100)}% off</i></span>'
                 f'<span class="fpay"><span class="q"><b>3 cuotas sin interés</b> de {money(p["price"] / 3)}</span><span class="t"><b>{money(p["price"] * .9)}</b> por transferencia</span></span>'
                 f'<span class="fc">Comprar</span></a>')
@@ -180,12 +180,12 @@ def home():
             f'<a class="hr" href="#resenas"><span>★★★★★</span> <b>{RATING}</b> · {NREV} reseñas<i class="wl"> · </i><em class="wt"><b>+600</b> en la lista de espera</em></a>'
             f'<div class="hp"><div class="row"><b>{money(PRICE)}</b><s>{money(WAS)}</s><span class="off">{OFF}% off</span></div>'
             + '</div>' + pays() +
-            f'<div class="btns"><a class="btn" href="web-producto.html#comprar">Comprar el Brisa</a><a class="btn ghost" href="#detalles">Ver los detalles</a></div></div>'
+            f'<div class="btns"><a class="btn" href="web-producto.html">Comprar el Brisa</a><a class="btn ghost" href="#detalles">Ver los detalles</a></div></div>'
             f'<div class="fx" aria-label="El Brisa en uso">{ims}{badge("nuevo<br>nuevito")}</div></section>\n')
     buy = f'<section id="comprar" data-rise>{buybox()}</section>\n'
     cards = ''.join(f'<a class="pc" href="web-producto.html?c={i}" style="--bg:{sw};--fg:var(--tinta)"><img src="media/fotos/color-{i}.jpg" alt="El Brisa en {n.lower()}" loading="lazy">'
                     f'<div class="nm"><b>{n.lower()}</b><span>Brisa <br>{money(PRICE)}</span></div></a>' for i, n, sw, b, fg in COLORS)
-    cards += f'<a class="cta" href="web-producto.html#comprar"><b>¿cuál es<br>el tuyo?</b><span>Dos colores, una sola tanda. Cuando se terminan, se terminan.</span><span class="btn light">Elegir color</span></a>'
+    cards += f'<a class="cta" href="web-producto.html"><b>¿cuál es<br>el tuyo?</b><span>Dos colores, una sola tanda. Cuando se terminan, se terminan.</span><span class="btn light">Elegir color</span></a>'
     cols = (f'<section class="cols" id="colores"><div class="sh" data-rise><h2>beige<br>o verde</h2><p>Dos colores suaves, como los ventiladores de antes. '
             f'Elegí uno para tu escritorio y otro para regalar.</p></div><div class="cg two" data-rise>{cards}</div></section>\n')
     ic = flor('ic')
@@ -203,7 +203,7 @@ def home():
     # the long story (owner, 2026-12-02): the box shot and the keys detail clip, big, the things he likes most
     unbox = ('<section class="unbox" id="caja"><div class="tx" data-rise><span class="mono">Lo que viene</span><h2>abrí<br>la caja</h2>'
              '<p>El Brisa, su cable USB-C y el manual, en una caja blanca que ya parece regalo. Si es para alguien, sumamos la tarjetita escrita a mano.</p>'
-             '<a class="btn" href="web-producto.html#comprar">Comprar el Brisa</a></div>'
+             '<a class="btn" href="web-producto.html">Comprar el Brisa</a></div>'
              '<figure class="ph" data-rise><img src="media/fotos/caja.jpg" alt="El Brisa blanco junto a su caja, el cable USB-C y el manual" loading="lazy">'
              '<figcaption>todo lo que viene</figcaption></figure>'
              '<figure class="ph" data-rise><video src="media/clips/keys.mp4" poster="media/clips/keys.jpg" muted loop playsinline preload="none" data-auto></video>'
@@ -211,7 +211,7 @@ def home():
     gift = ('<section class="gift" id="regalo" data-rise><div class="ph"><img src="media/fotos/te.jpg" alt="Una señora con anteojos de sol sirve té en una cafetería pastel, con el Brisa en la mesa" loading="lazy"></div>'
             '<div class="tx"><span class="mono">Para regalar</span><h2>un regalo<br>que da aire</h2><p>Viene en su caja con el cable USB-C. Si es para regalar, le sumamos una tarjetita escrita a mano con lo que quieras decir.</p>'
             '<ul><li>Llevando 2, el segundo con 15% off</li><li>Tarjetita escrita a mano, gratis</li><li>Cambio de color sin vueltas</li></ul>'
-            '<a class="btn" href="web-producto.html#comprar" style="align-self:flex-start">Regalar un Brisa</a></div></section>\n')
+            '<a class="btn" href="web-producto.html" style="align-self:flex-start">Regalar un Brisa</a></div></section>\n')
     revs = ''.join(f'<article style="--bg:{bg};--fg:{fg}"><div>★★★★★</div><p>{esc(t)}</p><small>{w} · {c}</small></article>' for t, w, c, bg, fg in REVS)
     revs = (f'<section class="revs" id="resenas"><div class="sh" data-rise><h2>lo que dicen<br>en casa</h2><p><b>★★★★★ {RATING} de 5</b> en {NREV} reseñas. Acá van algunas.</p></div>'
             f'<div class="g" data-rise>{revs}</div></section>\n')
@@ -225,7 +225,7 @@ def home():
             '<form><input type="email" required placeholder="tu mail" aria-label="Tu mail"><button class="btn" type="submit">Quiero mi 10%</button></form><p class="done" aria-live="polite"></p></section>\n')
     parade = '<div class="endv ph4"><img src="media/fotos/peluqueria.jpg" alt="Una señora lee bajo el secador de pelo, con el Brisa en un carrito al lado" loading="lazy"></div>'
     end = (f'<section class="end"><div class="et"><h2 data-rise>llevate<br>uno lindo</h2><p data-rise>El calor llega igual. Que te encuentre con un Brisa en el escritorio.</p>'
-           f'<a class="btn" href="web-producto.html#comprar">Elegí tu color</a></div>{parade}</section>\n')
+           f'<a class="btn" href="web-producto.html">Elegí tu color</a></div>{parade}</section>\n')
     PARTS.update(words=words, dets=dets, specs=specs, revs=revs, ben=ben)
     body = (head('Cositas Lindas Co. · El Brisa, ventilador retro sin cable', 'Cositas Lindas Co.: objetos lindos para la casa. Primera tanda: el Brisa, ventilador retro sin cable en beige y verde.')
             + preloader() + ann() + header() + '<main>\n' + hero + dets + specs + unbox + cols + revs + ben + words + mani + gift + faq + club + end + more(PRODUCTS[0]) + '</main>\n' + foot(PRODUCTS[0]) + tail(PRODUCTS[0]))

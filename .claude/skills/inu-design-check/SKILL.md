@@ -209,6 +209,10 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
   Text cards over photos use a pair already in the site (light lilac #C9B3E2 + black), not a new loud mix. Combos: soft
   tints (lilac, sky, peach) with photos of the three cositas.
 - Spacing between a block and a full-width band (purple word strip, dark manifesto) = the side margin (--g), measured.
+- Every "Comprar" button that goes to the buy page from ANOTHER page links to the page itself (no `#comprar` anchor): the
+  buy page always opens at the very top, with the price and photo on the first screen (owner, 2026-12-02).
+- "$X por transferencia" is a bit bigger than the cuotas pill text (about 1.2rem vs ~1rem). Secondary offers such as
+  "Llevate 2 con 15% off" are plain text: no capsule, no outline, underline only on hover.
 - The benefits row (envío gratis, 3 cuotas, 10% off, cambios; black tiles) ALWAYS sits right under the reviews ("lo que dicen
   en casa"), on every page that has both, one side margin below the review cards (owner, 2026-12-02).
 - Product with a landing AND a buy page: the landing tells the story (hero, details, "chiquito y poderoso", colours,

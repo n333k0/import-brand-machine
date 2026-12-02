@@ -869,3 +869,7 @@ main > section.shop:has(+ .ben){padding-bottom:0}
 main > section.det:has(+ .ben){padding-bottom:0}
 /* the benefits always sit right under the reviews, on every page that has both (owner, 2026-12-02) */
 main > section.revs:has(+ .ben){padding-bottom:0 !important}
+/* owner, 2026-12-02: "$X por transferencia" a bit bigger; "Llevate 2 con 15% off" as plain text, no pill, no outline */
+.pays .t{font-size:1.2rem}
+.buy .two,.buy .two:hover{background:transparent;box-shadow:none;color:var(--tinta);height:auto;padding:.2em 0;font-size:1.08rem}
+.buy .two:hover{text-decoration:underline;text-underline-offset:.2em}
