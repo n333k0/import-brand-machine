@@ -28,6 +28,19 @@ preview, older ones as archive), the home's top menu and theme strip, and feeds 
 `hub/build_hub_data.py`. A new page is added to THEMES in its theme/category (newest first) — never as a new menu
 link. Then run `python3 hub/build_sections.py && python3 hub/build_hub_data.py`.
 
+## What the machine is for, and the base theme
+The owner sends a product link + photos, or a Pinterest board / ideas, and the machine makes everything together: the
+web (shop), the campaigns and the Instagram posts/stories, under one brand. Each web is a "theme"; themes vary in look,
+but every one starts at the level of the Cositas Lindas Co. shop (`brands/cositas-lindas-co/build_site.py`,
+`site/clc.css`, `site/clc.js`), which is the BASE. A new web is never simpler than that. It always includes:
+announcement strip with the brand symbol; header that shrinks into a floating pill and moves up when the strip leaves;
+logo centred on the buttons by its letters; cart with a centred count; animated phone menu (burger → X, links stagger
+in, Instagram + Contacto); selling hero (big price, struck price, discount chip, payments, stars + reviews); floating
+buy pill always visible; WhatsApp button; purchase toasts with faces; product grid with colours; lazy word strip with
+inertia; manifesto that lights up as you read; reviews; FAQ and a specs card; club/newsletter; closing video;
+footer; product and cart pages; share image; Brand Machine tab. Then `tools/shop-check.js` at 1500/390/375 = 0 issues,
+and the skill's section 9 by eye. Campaigns and posts for the same brand follow the skill's sections 1–8.
+
 ## Build and validate
 ```
 python3 brands/inu-by-ikon/g4/build_g4.py      # all g4 pages + home blocks
