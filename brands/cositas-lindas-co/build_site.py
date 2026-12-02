@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '37'  # bump when site/clc.css or site/clc.js change
+V = '38'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through

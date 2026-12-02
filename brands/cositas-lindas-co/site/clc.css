@@ -409,3 +409,5 @@ html.noanim .rise{opacity:1;transform:none}
 .pays b{font:800 1.02rem/1.1 var(--f);letter-spacing:-.01em;margin:0}
 .hero .pays{margin:.1em 0 0}
 @media (max-width:900px){.pays{justify-content:center}.hero .pays{margin:.1em auto 0}.pays > div{font-size:.95rem}.pays b{font-size:.95rem}}
+/* desktop: the purchase note appears centred, right above the centred buy pill */
+@media (min-width:1100px){.toast{left:0;right:0;margin:0 auto;width:max-content;max-width:520px;bottom:94px !important}}
