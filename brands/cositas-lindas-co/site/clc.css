@@ -435,3 +435,16 @@ html.noanim .rise{opacity:1;transform:none}
    and glide up above it once the pill appears */
 .toast{transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s,bottom .45s cubic-bezier(.22,1,.36,1)}
 @media (min-width:901px){body.fb-off .toast{bottom:24px !important}}
+/* phones: in the buy box the text is left-aligned, so the payment pills are too (the hero stays centred) */
+@media (max-width:900px){.buy .pays{justify-content:flex-start}}
+/* cart with products: the list sits on the same yellow block as the empty cart; cream item cards on it */
+.cartp .items:has(.it){background:var(--mostaza);border-radius:var(--r);padding:clamp(10px,1.4vw,16px);align-content:start}
+/* quantity stepper in the cart: compact, never stretched; − 2 + evenly spaced */
+.it .qty{justify-self:start;width:max-content;height:46px;padding:0 6px;gap:4px}
+.it .qty button{width:40px}.it .qty span{min-width:34px}
+@media (min-width:901px){.it .qty{justify-self:end}}
+.cartp .items:has(.it){align-self:start} /* with products the yellow block hugs them (no big empty yellow) */
+/* phone menu: links centred both ways; Instagram + Contacto as plain black words pinned to the bottom, centred */
+.mnav{align-items:center;text-align:center}
+.mnav .mx{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));margin:0;justify-content:center;gap:36px}
+.mnav .mx a{background:none;color:var(--tinta);padding:.4em .2em;border-radius:0;font:700 1.05rem/1 var(--f)}
