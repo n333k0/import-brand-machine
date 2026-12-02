@@ -372,3 +372,8 @@ body.full .hero{height:calc(100svh - 34px);min-height:600px}
 .hero .foot.up .btn{padding:1.35em 3.2em}
 .hero.cbox .foot .btn{font-size:.95rem;padding:1.35em 3em}
 html,body{overflow-x:clip}
+/* v19 on phones: title under the menu, the clip box below it, line and button at the bottom (the desktop sizes above must not apply) */
+@media (max-width:760px){
+  .hero.cbox .vw{top:250px;bottom:auto;height:auto;width:min(66vw,calc((100svh - 470px) * .75));transform:translateX(-50%)}
+}
+@media (max-width:760px){.hero.cbox .vw{top:264px;width:min(62vw,calc((100svh - 490px) * .75))}}

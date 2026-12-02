@@ -526,7 +526,8 @@ def plate(name, kind='h'):
 
 
 # web heroes: where the small line goes for clips whose bottom centre is a face or a dark prop · (bottom in cqw, colour)
-SUB_SPOT = {'22-cucha': (27.6, '#FBEAD0')}  # on the blue front of the doghouse, above the arch, in cream
+SUB_SPOT = {'22-cucha': (24.6, '#FBEAD0')}
+HERO_SCALE = {'22-cucha': .89}  # the beagle on the doghouse clears the menu  # on the blue front of the doghouse, above the arch, in cream
 
 
 def web_hero(kind, name, left_word, right_word, sub, cta, ink, acc='#FFD43B', bg=None, cls='g-cond', url='inu.ikon.com.ar',
@@ -537,6 +538,8 @@ def web_hero(kind, name, left_word, right_word, sub, cta, ink, acc='#FFD43B', bg
     bg = bg or VBG.get(name, {}).get('edge_side', '#ddd')
     v = VBG.get(name, {'w': 4, 'h': 5, 'top': 0, 'bot': 0})
     ar = v['w'] / (v['h'] - v['top'] - v['bot'])
+    if scale == 1.0 and name in HERO_SCALE:  # clips whose top dog would sit under the menu: a bit smaller, so it comes down
+        scale = HERO_SCALE[name]
     if layout == 'top' and scale == 1.0:
         scale = .74  # smaller dog, so the title line never sits on a face
     vh = 56.25 * scale
