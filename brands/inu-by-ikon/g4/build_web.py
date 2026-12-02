@@ -59,9 +59,11 @@ def lines(ls):
 def subl(t):
     """hero line: on phones it breaks after its first comma or colon, so it reads as two centred lines"""
     for sep in ('. ', ', ', ': '):
-        if sep in t:
-            a, b = t.split(sep, 1)
-            return f'{esc(a)}{sep.strip()}<br class="mbr"> {esc(b)}'
+        parts = t.split(sep)
+        for n in range(1, len(parts)):  # first cut of this kind that leaves more than one word before it
+            a, b = sep.join(parts[:n]), sep.join(parts[n:])
+            if len(a.split()) > 1:
+                return f'{esc(a)}{sep.strip()}<br class="mbr"> {esc(b)}'
     return esc(t)
 
 

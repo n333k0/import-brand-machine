@@ -78,7 +78,7 @@ def page(n, name, body, dark_header):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{n} · {esc(name)}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/line.css?v=10"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/line.css?v=12"></head>
 <body class="line">
 <div class="ann" aria-label="Avisos"><div>{'<span>Envío gratis desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span>' * 2}</div></div>
 {header(dark_header)}
@@ -128,7 +128,7 @@ def v23():
             + f'<section class="cats"><h2 class="fx">Para cada <span class="se">paseo</span></h2><div class="g">{tiles}</div></section>'
             + split(P + '75-golden-nariz.jpg', '50% 45%', cobalt, '#FBEAD0', 'Collar trenzado · 10 barrios', 'olfato<br><span class="se">de barrio.</span>', 'fu lo', 'Collar de soga de escalada con chapita. Desde $24.000 o 6 × $4.000.', 'Comprar collar', 'web-producto-collar-trenzado.html', rev=True)
             + colours()
-            + split(P + '79-chihuahua-cartera.jpg', '50% 45%', '#FF3EA5', '#FBEAD0', 'Todo lo que cuelga', 'TODO LO<br>QUE CUELGA.', 'fx', 'Collares, correas, chapitas y alguna cosa que no cuelga.', 'Ver la línea', 'web-tienda.html')
+            + split(P + '79-chihuahua-cartera.jpg', '50% 45%', '#FF3EA5', '#FBEAD0', 'Collares y chapitas', 'TODO LO<br>QUE CUELGA.', 'fx', 'Collares, correas, chapitas y alguna cosa que no cuelga.', 'Ver la línea', 'web-tienda.html')
             + common_tail(plum, yellow)
             + split(P + '80-collie-medialuna.jpg', '50% 100%', yellow, red, 'Desayuno con correa', 'LA MEDIALUNA<br>ESPERA.<br><span class="se">Vos también.</span>', 'fx', 'El collar se queda puesto. La medialuna, no se sabe.', 'Ver collares', 'web-tienda.html#collares', rev=True))
     page(23, 'Perro boca abajo · Tienda de colores', body, dark_header=True)
@@ -149,7 +149,7 @@ def v24():
     shop = ''.join(f'<a class="sl" href="web-producto-{s}.html"><img src="{BY_SLUG[s][4][0]}" alt="" loading="lazy"><div><b>{esc(BY_SLUG[s][1])}</b><small>{money(BY_SLUG[s][3])}</small></div><span>Ver</span></a>'
                    for s in ('correa-manos-libres', 'collar-trenzado', 'chapita-grabada'))
     body = (hero
-            + f'<section class="state"><p class="fu lo">un paseo es lo más lindo del día. <span class="se">que se note en la mano.</span></p></section>'
+            + f'<section class="state"><p class="fu lo">un paseo es lo más lindo del día.<br class="mbr"> <span class="se">que se note en la mano.</span></p></section>'
             + f'<section class="look"><div class="hd"><h2 class="fx">El lookbook</h2><p><span class="se">Arrastrá</span> para ver cada paseo. Tocá uno para ver su correa.</p></div><div class="g drag">{look}</div></section>'
             + best('Los más elegidos', '#FBEAD0', '#111', plum)
             + f'<section class="stl split rv"><div class="ph kb"><img src="{T}83-mujer-terranova-plum.jpg" alt="" loading="lazy" style="object-position:40% 35%"></div>'

@@ -17,7 +17,7 @@
 
    Placement: top-centre, or bottom-centre when the page already has its own sticky or
    fixed bar at the top, so it never sits on a page's own menu. Force a side with
-   data-pos="top" or data-pos="bottom" on the script tag.
+   data-pos="top" or data-pos="bottom" on the script tag; data-min="1" starts the bar tucked away (shop sites).
    Keyboard: Tab to reach it, Enter/Space opens a group, arrow keys move inside it, Esc closes.
    It is hidden in print, and does not render inside an iframe (the hub's live previews).
    On pages that overlay the INU lockup on photos it also loads hub/logo-toggle.js. */
@@ -195,7 +195,7 @@
     var tab = el('button', 'bm-tab', 'Brand Machine');
     tab.type = 'button'; tab.setAttribute('aria-label', 'Mostrar el menú Brand Machine');
     document.body.appendChild(tab);
-    var isWeb = /\/(web-animada-|web-tienda|web-producto-|web-carrito|web-ayuda)|\/store(-v\d)?\//.test(location.pathname);  // the shop sites
+    var isWeb = me.getAttribute('data-min') === '1' || /\/(web-animada-|web-tienda|web-producto-|web-carrito|web-ayuda)|\/store(-v\d)?\//.test(location.pathname);  // the shop sites
     var KEY = isWeb ? 'bmMinWeb' : 'bmMin';
     var setMin = function (m) {
       nav.classList.toggle('bm-min', m); tab.hidden = !m; document.body.classList.toggle('bm-hidden', m);

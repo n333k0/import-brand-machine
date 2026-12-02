@@ -210,3 +210,4 @@ section.cols .g a.on .lp{transform:translate(-50%,-50%) scale(1) !important}
   section.cols .g a em{bottom:18px !important;font-size:.85rem}
 }
 @media (min-width:761px){.hero br.mbr{display:none}}
+@media (max-width:760px){.end .tx h2{margin-bottom:22px}}
