@@ -54,14 +54,14 @@ def build():
     cols = ''.join(f'<a href="web-producto-correa-soga.html?c={esc(n)}" style="--c:{h}"><i></i><span>{esc(n)}</span>'
                    f'<img class="lp" src="cutouts/products/42-product-coil-butter.webp" alt="Correa {esc(n.lower())}" loading="lazy" style="filter:{TINT_L[n]}">'
                    f'<em>Correa {esc(n.lower())} · Ver →</em></a>' for n, h, _ in COLORS)
-    barrios = ''.join(f'<figure><img src="{T}{k}.jpg" alt="" loading="lazy"><figcaption><small>{d}</small><b>{b}</b></figcaption></figure>' for k, d, b in BARRIOS)
+    barrios = ''.join(f'<a class="bt" href="web-producto-collar-trenzado.html?c={esc(b)}"><figure><img src="{T}{k}.jpg" alt="Collar {esc(b)}" loading="lazy"><figcaption><small>Collar trenzado</small><b>{b}</b><span>Ver collar →</span></figcaption></figure></a>' for k, d, b in BARRIOS)
     revs = ''.join(f'<article><div class="st">★★★★★</div><p>{esc(t)}</p><b>{esc(w)}</b><small>{esc(dd)}</small></article>' for t, w, dd in REVS)
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>' for q, r in FAQ)
     red, cobalt = '#C00615', '#07399C'
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v22 · Tienda editorial · Manos libres</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/card.css?v=14"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/card.css?v=15"></head>
 <body class="card">
 <div class="ann" aria-label="Avisos"><div><span>Envío gratis en CABA desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span><span>Envío gratis en CABA desde $60.000</span><span>6 cuotas sin interés</span><span>Cambios gratis por 30 días</span><span>10% en tu primera compra</span></div></div>
 <header class="top"><a class="logo" href="#top" aria-label="INU by ikon">{LK}</a><nav>{nav}</nav>{CART_ICON}</header>
@@ -73,11 +73,11 @@ def build():
 <p>Soga de escalada de 10 mm, mosquetones de metal y diez colores con nombre de barrio, para que el paseo de las ocho deje de ser un malabar.</p>
 <a class="btn dark" href="web-producto-correa-manos-libres.html">Ver la correa manos libres</a></div><div class="ph"><img src="{T}58-manos-ocupadas-mate-sage.jpg" alt="Mate en una mano, la correa cruzada y el perro saltando" loading="lazy"></div></section>
 <section class="best"><h2>Los más elegidos</h2><div class="g">{best}</div><a class="btn dark" href="web-tienda.html">Ver toda la tienda</a></section>
-<section class="posters"><div class="hd"><h2>Los afiches</h2><p>El texto va directo sobre el color de la foto. A la calle, a las historias y a la puerta de la veterinaria.</p></div><div class="g">{posters}</div></section>
+<section class="posters"><div class="g">{posters}</div></section>
 <section class="behind"><h2>Lo que hay detrás de cada soga</h2><div class="g">{behind}</div></section>
-<section class="frases"><div class="hd"><h2>Cuatro frases</h2><p>Cuando el perro ocupa toda la foto, la frase baja a una franja del mismo color.</p></div><div class="g">{frases}</div></section>
+<section class="frases"><div class="g">{frases}</div></section>
 <section class="cols" id="colores"><h2>Diez colores, diez barrios</h2><p>Tocá uno para ver la correa en ese color.</p><div class="g">{cols}</div></section>
-<section class="barrios"><div class="hd"><h2>Un barrio por día</h2><p>La semana previa sale un retrato por día, sin nombre de producto. El que adivina el barrio se lleva el primer aviso.</p></div><div class="g">{barrios}</div></section>
+<section class="barrios"><div class="hd"><h2>Un collar por barrio</h2><p>Misma soga de escalada, un color para cada barrio. Elegí el tuyo.</p></div><div class="g">{barrios}</div></section>
 <section class="pase"><div class="ph"><img src="{T}68-six-dogs-behind-red.jpg" alt="Seis perros con las correas de colores" loading="lazy"></div><div class="tx"><small>En la calle</small><h2>Los paseadores estrenan primero</h2>
 <p>Cinco paseadores de Palermo, Villa Crespo y Colegiales salen cada mañana con el set completo. Si ves ocho perros combinados en una sola mano, ya sabés de dónde vienen las correas.</p>
 <p>También van treinta kits de regalo a perros del barrio, cada uno en el color de su cuadra, con un solo pedido: filmar el primer paseo.</p><a class="btn dark" href="web-tienda.html#kits">Ver los kits</a></div></section>

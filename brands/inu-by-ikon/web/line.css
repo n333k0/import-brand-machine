@@ -205,3 +205,16 @@ section.cols .g a.on .lp{transform:translate(-50%,-50%) scale(1) !important}
 @media (max-width:760px){.state p{font-size:8vw}.state .se{white-space:nowrap}}
 @media (min-width:761px){.state br.mbr{display:none}}
 .state p{text-wrap:balance}
+
+/* owner 2026-12-02 */
+/* ticker band: the words sit exactly in the middle of the band (trimmed to the capitals) */
+.band{padding:24px 0 !important}
+.band>div{display:flex !important;align-items:center;width:max-content}
+.band>div>*{text-box:trim-both cap alphabetic;line-height:1}
+@media (max-width:760px){.band{padding:16px 0 !important}}
+/* menu: on scroll it shrinks into a centred, rounded, floating pill */
+.hn{margin:0 auto;width:100%;transition:top .5s cubic-bezier(.65,0,.35,1),width .5s cubic-bezier(.65,0,.35,1),border-radius .5s,background-color .35s,box-shadow .35s,color .35s,padding .5s}
+.hn.solid{top:12px;width:min(1120px,94vw);border-radius:99px;padding:10px 12px 10px 28px;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+@media (max-width:760px){.hn.solid{top:10px;width:calc(100vw - 20px);padding:8px 8px 8px 18px}}
+/* questions centred, the list stays readable */
+.faq{text-align:center}.faq .l{margin-left:auto;margin-right:auto;text-align:left}

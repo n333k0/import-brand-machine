@@ -211,3 +211,9 @@ section.cols .g a.on .lp{transform:translate(-50%,-50%) scale(1) !important}
 }
 @media (min-width:761px){.hero br.mbr{display:none}}
 @media (max-width:760px){.end .tx h2{margin-bottom:22px}}
+/* owner 2026-12-02: e-commerce, not brand manual — posters and lines stand alone; barrios are collar cards that link to the product */
+.posters,.frases{padding-top:4vh}
+.barrios a.bt{text-decoration:none;color:inherit;display:block}
+.barrios a.bt figure{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.barrios a.bt:hover figure{transform:translateY(-6px)}}
+.barrios figcaption span{display:block;margin-top:6px;font-weight:600;font-size:.82rem;color:var(--plum)}

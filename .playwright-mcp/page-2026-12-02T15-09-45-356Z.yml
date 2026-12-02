@@ -1,0 +1,207 @@
+- generic [active] [ref=f6e1]:
+  - generic "Avisos" [ref=f6e2]:
+    - generic [ref=f6e3]:
+      - generic [ref=f6e4]: Primera tanda · siete colores
+      - text: "Envío gratis desde $50.0003 cuotas sin interés10% off pagando por transferenciaLlevando 2: 15% offCambios gratis por 30 días"
+      - generic [ref=f6e5]: Primera tanda · siete colores
+      - text: "Envío gratis desde $50.0003 cuotas sin interés10% off pagando por transferenciaLlevando 2: 15% offCambios gratis por 30 días"
+  - banner [ref=f6e6]:
+    - link "Cositas Lindas Co., inicio" [ref=f6e7] [cursor=pointer]:
+      - /url: web-v001.html
+      - generic [ref=f6e8]: Cositas Lindas Co.
+    - navigation "Principal" [ref=f6e9]:
+      - link "El Brisa" [ref=f6e10] [cursor=pointer]:
+        - /url: web-producto.html
+      - link "Colores" [ref=f6e11] [cursor=pointer]:
+        - /url: web-v001.html#colores
+      - link "Para regalar" [ref=f6e12] [cursor=pointer]:
+        - /url: web-v001.html#regalo
+      - link "Club Cosita" [ref=f6e13] [cursor=pointer]:
+        - /url: web-v001.html#club
+      - link "Ayuda" [ref=f6e14] [cursor=pointer]:
+        - /url: web-v001.html#ayuda
+    - link "Carrito 0" [ref=f6e16] [cursor=pointer]:
+      - /url: web-carrito.html
+      - text: Carrito
+      - generic [ref=f6e17]: "0"
+  - main [ref=f6e18]:
+    - generic [ref=f6e19]:
+      - generic [ref=f6e20]:
+        - link "Inicio" [ref=f6e21] [cursor=pointer]:
+          - /url: web-v001.html
+        - text: / El Brisa
+      - generic [ref=f6e22]:
+        - generic [ref=f6e23]:
+          - img "Ventilador Brisa, foto del producto" [ref=f6e25]
+          - generic [ref=f6e26]:
+            - button "Ver foto 1" [ref=f6e27] [cursor=pointer]
+            - button "Ver foto 2" [ref=f6e28] [cursor=pointer]
+            - button "Ver foto 3" [ref=f6e29] [cursor=pointer]
+            - button "Ver foto 4" [ref=f6e30] [cursor=pointer]
+            - button "Ver foto 5" [ref=f6e31] [cursor=pointer]
+        - generic [ref=f6e32]:
+          - generic [ref=f6e33]: Cosita Nº 1 · Primera tanda
+          - heading "el brisa" [level=1] [ref=f6e34]
+          - generic [ref=f6e35]: ★★★★★ 4,9 · reseñas de ejemplo
+          - paragraph [ref=f6e36]: "El ventilador retro sin cable. Se carga como el celu, oscila solo y tiene teclas de máquina de escribir. Ponelo donde quieras: no busca enchufe."
+          - generic [ref=f6e37]:
+            - generic [ref=f6e38]: $44.900
+            - generic [ref=f6e39]: $54.900
+          - generic [ref=f6e40]:
+            - generic [ref=f6e41]:
+              - generic [ref=f6e42]: "%"
+              - generic [ref=f6e43]: $40.410
+              - text: pagando por transferencia
+            - generic [ref=f6e44]:
+              - generic [ref=f6e45]: "3"
+              - text: 3 cuotas sin interés de
+              - generic [ref=f6e46]: $14.967
+          - generic [ref=f6e47]:
+            - button "Color Chicle" [ref=f6e48] [cursor=pointer]
+            - button "Color Manteca" [ref=f6e49] [cursor=pointer]
+            - button "Color Pileta" [ref=f6e50] [cursor=pointer]
+            - button "Color Menta" [ref=f6e51] [cursor=pointer]
+            - button "Color Lavanda" [ref=f6e52] [cursor=pointer]
+            - button "Color Mandarina" [ref=f6e53] [cursor=pointer]
+            - button "Color Nube" [ref=f6e54] [cursor=pointer]
+          - paragraph [ref=f6e55]: "Color: Chicle"
+          - paragraph [ref=f6e56]: En las fotos, el Brisa nube. Las fotos de cada color llegan con la primera tanda.
+          - generic [ref=f6e57]: Quedan pocos de la primera tanda
+          - generic [ref=f6e61]:
+            - generic [ref=f6e62]:
+              - button "Uno menos" [ref=f6e63] [cursor=pointer]: −
+              - generic [ref=f6e64]: "1"
+              - button "Uno más" [ref=f6e65] [cursor=pointer]: +
+            - button "Agregar al carrito" [ref=f6e66] [cursor=pointer]
+          - 'button "Llevate 2 con 15% off: uno para regalar" [ref=f6e67] [cursor=pointer]'
+          - paragraph [ref=f6e68]
+          - generic [ref=f6e69]:
+            - generic [ref=f6e70]:
+              - generic [ref=f6e71]: Envío gratis
+              - text: desde $50.000 a todo el país
+            - generic [ref=f6e72]:
+              - generic [ref=f6e73]: Cambios gratis
+              - text: por 30 días, sin vueltas
+            - generic [ref=f6e74]:
+              - generic [ref=f6e75]: Garantía
+              - text: de 6 meses en el motor y la batería
+            - generic [ref=f6e76]:
+              - generic [ref=f6e77]: Para regalar
+              - text: con tarjetita escrita a mano
+    - generic [ref=f6e79]:
+      - generic [ref=f6e80]:
+        - generic [ref=f6e81]: Ficha
+        - heading "todo sobre el brisa" [level=2] [ref=f6e82]: todosobre el brisa
+      - generic [ref=f6e83]:
+        - table [ref=f6e84]:
+          - rowgroup [ref=f6e85]:
+            - row [ref=f6e86]:
+              - cell "Modelo" [ref=f6e87]
+              - cell "Brisa (F17)" [ref=f6e88]
+            - row [ref=f6e89]:
+              - cell "Velocidades" [ref=f6e90]
+              - cell "4, con teclas mecánicas" [ref=f6e91]
+            - row [ref=f6e92]:
+              - cell "Oscilación" [ref=f6e93]
+              - cell "Automática, de lado a lado" [ref=f6e94]
+            - row [ref=f6e95]:
+              - cell "Inclinación" [ref=f6e96]
+              - cell "Cabezal regulable a mano" [ref=f6e97]
+            - row [ref=f6e98]:
+              - cell "Timer" [ref=f6e99]
+              - cell "1, 2, 3 o 4 horas" [ref=f6e100]
+            - row [ref=f6e101]:
+              - cell "Batería" [ref=f6e102]
+              - cell "4000 mAh, recargable" [ref=f6e103]
+            - row [ref=f6e104]:
+              - cell "Carga" [ref=f6e105]
+              - cell "USB-C (cable incluido)" [ref=f6e106]
+            - row [ref=f6e107]:
+              - cell "En la caja" [ref=f6e108]
+              - cell "Ventilador, cable USB-C y manual" [ref=f6e109]
+            - row [ref=f6e110]:
+              - cell "Garantía" [ref=f6e111]
+              - cell "6 meses" [ref=f6e112]
+        - generic [ref=f6e113]:
+          - textbox "Código postal" [ref=f6e114]:
+            - /placeholder: Tu código postal
+          - button "Calcular envío" [ref=f6e115] [cursor=pointer]
+        - paragraph [ref=f6e116]
+        - paragraph [ref=f6e117]: "Colores: vista digital del modelo blanco hasta tener las fotos de cada color de la primera tanda."
+    - generic [ref=f6e118]:
+      - generic [ref=f6e119]:
+        - heading "lo que viene" [level=2] [ref=f6e120]
+        - paragraph [ref=f6e121]: Cositas Lindas va a tener más cositas. Estas son las próximas tandas que estamos buscando.
+      - generic [ref=f6e122]:
+        - generic [ref=f6e123]:
+          - generic [ref=f6e124]: Cosita Nº 2 · pronto
+          - generic [ref=f6e125]: una taza que da ganas
+        - generic [ref=f6e126]:
+          - generic [ref=f6e127]: Cosita Nº 3 · pronto
+          - generic [ref=f6e128]: una lámpara para prender de día
+        - generic [ref=f6e129]:
+          - generic [ref=f6e130]: Cosita Nº 4 · pronto
+          - generic [ref=f6e131]: un reloj que no apura
+  - contentinfo [ref=f6e132]:
+    - generic [ref=f6e133]:
+      - generic [ref=f6e134]: Cositas Lindas Co.
+      - generic [ref=f6e135]: "Objetos lindos para la casa y el escritorio, traídos de a tandas y con nombre propio. Tienda de ejemplo de Brand Machine: precios, envíos y reseñas son de muestra."
+    - generic [ref=f6e136]:
+      - heading "Tienda" [level=4] [ref=f6e137]
+      - link "El Brisa" [ref=f6e138] [cursor=pointer]:
+        - /url: web-producto.html
+      - link "Los siete colores" [ref=f6e139] [cursor=pointer]:
+        - /url: web-v001.html#colores
+      - link "Para regalar" [ref=f6e140] [cursor=pointer]:
+        - /url: web-v001.html#regalo
+      - link "Carrito" [ref=f6e141] [cursor=pointer]:
+        - /url: web-carrito.html
+    - generic [ref=f6e142]:
+      - heading "Ayuda" [level=4] [ref=f6e143]
+      - link "Preguntas" [ref=f6e144] [cursor=pointer]:
+        - /url: web-v001.html#ayuda
+      - link "Envíos y cambios" [ref=f6e145] [cursor=pointer]:
+        - /url: web-v001.html#ayuda
+      - link "WhatsApp" [ref=f6e146] [cursor=pointer]:
+        - /url: https://wa.me/?text=Hola%20Cositas%20Lindas
+    - generic [ref=f6e147]:
+      - heading "La marca" [level=4] [ref=f6e148]
+      - link "Manual de marca" [ref=f6e149] [cursor=pointer]:
+        - /url: manual-v001.html
+      - link "Club Cosita" [ref=f6e150] [cursor=pointer]:
+        - /url: web-v001.html#club
+      - link "Manifiesto" [ref=f6e151] [cursor=pointer]:
+        - /url: web-v001.html#manifiesto
+  - link "Escribinos por WhatsApp" [ref=f6e152] [cursor=pointer]:
+    - /url: https://wa.me/?text=Hola%20Cositas%20Lindas%2C%20quiero%20consultar%20por%20el%20Brisa
+  - navigation "Brand Machine":
+    - generic:
+      - link "Volver al hub Brand Machine":
+        - /url: http://localhost:4191/index.html
+        - generic: ←
+        - generic: Brand Machine
+      - generic:
+        - generic:
+          - button "Marca"
+        - generic:
+          - button "Campañas"
+        - generic:
+          - button "Redes"
+        - generic:
+          - button "Fotos y videos"
+        - generic:
+          - button "Web y tienda"
+        - generic:
+          - button "Negocio"
+        - generic:
+          - button "Herramientas"
+        - generic:
+          - button "Otras marcas"
+      - generic:
+        - generic [aria-hidden]: ‹
+        - generic "Recorrido para presentar": ·/8
+        - 'link "Siguiente: parada 1, La máquina"':
+          - /url: http://localhost:4191/index.html#cover
+          - text: ›
+      - button "Esconder el menú Brand Machine": ×
+  - button "Mostrar el menú Brand Machine" [ref=f6e155] [cursor=pointer]: Brand Machine
