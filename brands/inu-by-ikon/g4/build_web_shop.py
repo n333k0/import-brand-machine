@@ -119,7 +119,7 @@ def page(title, body, desc=''):
     doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · {esc(title)}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=82"><link rel="stylesheet" href="web/shop.css?v=11"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=82"><link rel="stylesheet" href="web/shop.css?v=13"></head>
 <body class="inner">
 {header()}
 <main>{body}</main>
@@ -182,7 +182,7 @@ def product_page(c):
 
 def cart_page():
     best = ''.join(card(BY_SLUG[s]) for s in ('correa-soga', 'collar-trenzado', 'correa-manos-libres', 'kit-correa-collar'))
-    body = ('<section class="cartp"><p class="crumb"><a data-home href="web-animada-v016.html">Inicio</a> / Carrito</p><h1 class="anton">Tu carrito</h1>'
+    body = ('<section class="cartp"><p class="crumb"><a data-home href="web-animada-v016.html">Inicio</a> / Carrito</p><h1 class="anton">Tu próximo paseo</h1>'
             '<div class="cols"><div class="items" data-items></div><aside class="sum" data-sum hidden>'
             '<div class="bar"><p data-free></p><i><b data-freebar></b></i></div>'
             '<div class="ln"><span>Subtotal</span><span data-sub></span></div><div class="ln"><span>Envío</span><span data-ship></span></div>'
@@ -190,7 +190,7 @@ def cart_page():
             '<button type="button" class="btn go" data-go>Finalizar compra</button>'
             '<p class="done" data-done hidden>Esto es un borrador: acá seguiría el pago con Mercado Pago o tarjeta. No se cobró nada.</p>'
             '<a class="more" href="web-tienda.html">Seguir comprando</a></aside></div>'
-            '<div class="empty" data-empty hidden><p>Tu carrito está vacío. Elegí una soga para empezar.</p><a class="btn" href="web-tienda.html">Ir a la tienda</a></div></section>'
+            '<div class="empty" data-empty hidden><p>Todavía no hay nada para salir. Elegí una soga y arrancamos.</p><a class="btn" href="web-tienda.html">Ir a la tienda</a></div></section>'
             f'<section class="rel shop"><div class="hdr"><h2 class="anton">Los más elegidos</h2><p><a href="web-tienda.html">Ver toda la tienda →</a></p></div><div class="grid">{best}</div></section>')
     write('web-carrito.html', page('Carrito', body))
 
