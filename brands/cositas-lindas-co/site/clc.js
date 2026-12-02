@@ -7,6 +7,15 @@
   var Q = new URLSearchParams(location.search), AT = Q.get('at');
   var money = function (n) { return '$' + Math.round(n).toLocaleString('es-AR'); };
   var KEY = 'clc-cart';
+  var PR = {}; (D.products || []).forEach(function (p) { PR[p.id] = p; });
+  var prod = function (id) { return PR[id || 'brisa'] || PR.brisa || (D.products || [])[0]; };
+  var colOf = function (p, id) { return p.colors.find(function (c) { return c.id === id; }) || p.colors[0]; };
+  // adds n of a product in a colour; returns the line added
+  var addLine = function (pid, cid, n) {
+    var c = cart(), f = c.find(function (x) { return (x.p || 'brisa') === pid && x.c === cid; });
+    if (f) f.q += n; else c.push({ p: pid, c: cid, q: n });
+    save(c);
+  };
   var cart = function () { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   var save = function (c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} count(); };
   function count() { var n = cart().reduce(function (a, b) { return a + b.q; }, 0); $$('[data-n]').forEach(function (b) { b.textContent = n; }); }
@@ -58,13 +67,14 @@
   }
 
   // social proof: a small note about a recent purchase now and then (demo data, like the reviews)
-  var T = [['Sofi', 'Rosario', 'beige', 1], ['Juan', 'Palermo, CABA', 'verde', 2], ['Meli', 'Córdoba', 'verde', 3], ['Tomi', 'La Plata', 'beige', 4],
-           ['Caro', 'Mendoza', 'verde', 5], ['Nico', 'Mar del Plata', 'beige', 6], ['Agus', 'Tucumán', 'verde', 7], ['Marta', 'San Isidro', 'beige', 8]];
-  if (D.colors && $('.buy') && !reduce) {
+  var T = [['Sofi', 'Rosario', 1], ['Juan', 'Palermo, CABA', 2], ['Meli', 'Córdoba', 3], ['Tomi', 'La Plata', 4],
+           ['Caro', 'Mendoza', 5], ['Nico', 'Mar del Plata', 6], ['Agus', 'Tucumán', 7], ['Marta', 'San Isidro', 8]];
+  if (D.products && ($('.buy') || $('.shop')) && !reduce) {
     var to = document.createElement('div'); to.className = 'toast'; to.setAttribute('aria-live', 'polite'); document.body.appendChild(to);
     var tk = 0, showT = function () {
-      var t = T[tk++ % T.length], col = D.colors.find(function (c) { return c.id === t[2]; }) || D.colors[0];
-      to.innerHTML = '<i style="background-image:url(media/caras/' + t[3] + '.jpg);--c:' + col.sw + ';--k:' + col.sw + '"></i><div><b>' + t[0] + '</b> de ' + t[1] + ' se llevó un Brisa ' + t[2] + '<small>hace ' + (4 + tk * 7 % 40) + ' minutos</small></div>';
+      // on a product page the notes talk about that product; on the home they go round the whole batch
+      var t = T[tk % T.length], pp = D.pid ? prod(D.pid) : D.products[tk % D.products.length], col = pp.colors[tk % pp.colors.length]; tk++;
+      to.innerHTML = '<i style="background-image:url(media/caras/' + t[2] + '.jpg);--c:' + col.sw + ';--k:' + col.sw + '"></i><div><b>' + t[0] + '</b> de ' + t[1] + ' se llevó un ' + pp.name + ' ' + col.name.toLowerCase() + '<small>hace ' + (4 + tk * 7 % 40) + ' minutos</small></div>';
       to.classList.add('on'); setTimeout(function () { to.classList.remove('on'); }, 5200);
     };
     setTimeout(function () { showT(); setInterval(showT, 24000); }, 9000);
@@ -138,22 +148,45 @@
       var c = D.colors[cur], b = $('.th button[data-v="' + view + '"]', buy) || $('.th button', buy);
       $$('.th button', buy).forEach(function (x) { x.classList.toggle('on', x === b); });
       var src = b.dataset.full.replace('{c}', c.id);
-      main.innerHTML = /\.mp4$/.test(src) ? '<video src="' + src + '" muted loop playsinline autoplay></video>' : '<img src="' + src + '" alt="Ventilador Brisa ' + c.name.toLowerCase() + '">';
+      main.innerHTML = /\.mp4$/.test(src) ? '<video src="' + src + '" muted loop playsinline autoplay></video>' : '<img src="' + src + '" alt="' + (D.name || 'Brisa') + ' ' + c.name.toLowerCase() + '">';
     };
     $$('.sw button', buy).forEach(function (b, k) { b.addEventListener('click', function () { cur = k; paint(); }); });
     $$('.th button', buy).forEach(function (b) { b.addEventListener('click', function () { view = b.dataset.v; render(); }); });
     var qn = $('.qty span', buy);
     $$('.qty button', buy).forEach(function (b) { b.addEventListener('click', function () { q = Math.max(1, q + (+b.dataset.d)); qn.textContent = q; }); });
     var add = function (n) {
-      var c = cart(), id = D.colors[cur].id, f = c.find(function (x) { return x.c === id; });
-      if (f) f.q += n; else c.push({ c: id, q: n });
-      save(c);
-      var ok = $('.ok', buy); ok.textContent = '¡Listo! Sumaste ' + n + ' ' + (n > 1 ? 'Brisas' : 'Brisa') + ' ' + D.colors[cur].name.toLowerCase() + ' al carrito.';
+      addLine(D.pid || 'brisa', D.colors[cur].id, n);
+      var nm = D.name || 'Brisa', ok = $('.ok', buy); ok.textContent = '¡Listo! Sumaste ' + n + ' ' + nm + (n > 1 ? 's' : '') + ' ' + D.colors[cur].name.toLowerCase() + ' al carrito.';
     };
     $('.add', buy).addEventListener('click', function () { add(q); });
     var two = $('.two', buy); if (two) two.addEventListener('click', function () { add(2); });
     paint();
   }
+
+  // product cards: 'Agregar' adds one in the first colour; the button says so for a moment
+  $$('.qa').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pp = prod(b.dataset.p); addLine(pp.id, pp.colors[0].id, 1);
+      b.textContent = '¡Sumado!'; b.classList.add('done');
+      setTimeout(function () { b.textContent = 'Agregar'; b.classList.remove('done'); }, 1600);
+    });
+  });
+  // combos: three different cositas at once (the cart takes 10% off when there are 3 different ones)
+  $$('[data-combo]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.dataset.combo.split(',').forEach(function (id) { var pp = prod(id); addLine(pp.id, pp.colors[0].id, 1); });
+      b.textContent = '¡Combo en el carrito!'; b.classList.add('done');
+      setTimeout(function () { b.textContent = 'Llevar el combo'; b.classList.remove('done'); }, 1800);
+    });
+  });
+  var chips = $$('.chips button');
+  if (chips.length) chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.toggle('on', x === b); });
+      var f = b.dataset.f;
+      $$('.shop .pcard').forEach(function (c) { c.classList.toggle('off', f !== 'todo' && (' ' + c.dataset.tags + ' ').indexOf(' ' + f + ' ') < 0); });
+    });
+  });
 
   // club: the code appears (demo, nothing is sent)
   var cf = $('.club form');
@@ -169,19 +202,24 @@
 
   // cart page
   var cp = $('.cartp');
-  if (cp && D.colors) {
+  if (cp && D.products) {
     var code = '';
     var draw = function () {
       var c = cart(), list = $('.items', cp), sub = 0, n = 0;
-      if (!c.length) { list.innerHTML = '<div class="empty"><h2 style="font-size:2.6rem">tu carrito está vacío</h2><p style="margin:1em 0 1.4em">Todavía no elegiste tu color.</p><a class="btn" href="web-producto.html">Elegí tu Brisa</a></div>'; }
+      var per = {};
+      if (!c.length) { list.innerHTML = '<div class="empty"><h2 style="font-size:2.6rem">tu carrito está vacío</h2><p style="margin:1em 0 1.4em">Todavía no elegiste ninguna cosita.</p><a class="btn" href="web-v002.html#tienda">Ver las cositas</a></div>'; }
       else list.innerHTML = c.map(function (it, k) {
-        var col = D.colors.find(function (x) { return x.id === it.c; }) || D.colors[0]; sub += D.price * it.q; n += it.q;
-        return '<div class="it"><div class="im"><img src="media/fotos/color-' + col.id + '.jpg" alt=""></div><div><b>Brisa ' + col.name.toLowerCase() + '</b><small>Ventilador retro sin cable · ' + money(D.price) + '</small><br><button class="rm" data-k="' + k + '">Sacar</button></div>'
+        var pp = prod(it.p), col = colOf(pp, it.c); sub += pp.price * it.q; n += it.q; per[pp.id] = (per[pp.id] || 0) + it.q;
+        return '<div class="it"><div class="im"><img src="' + pp.img.replace('{c}', col.id) + '" alt=""></div><div><b>' + pp.name + ' ' + col.name.toLowerCase() + '</b><small>' + pp.kind + ' · ' + money(pp.price) + '</small><br><button class="rm" data-k="' + k + '">Sacar</button></div>'
           + '<div class="qty"><button data-k="' + k + '" data-d="-1" aria-label="Uno menos">−</button><span>' + it.q + '</span><button data-k="' + k + '" data-d="1" aria-label="Uno más">+</button></div></div>';
       }).join('');
-      var two = Math.floor(n / 2) * 2 * D.price * .15, cd = code ? (sub - two) * .1 : 0, total = sub - two - cd, ship = total >= D.free || !n ? 0 : 4900;
+      // two of the same product: 15% off both; three different products or more: 10% off what is left
+      var two = Object.keys(per).reduce(function (a, id) { return a + Math.floor(per[id] / 2) * 2 * prod(id).price * .15; }, 0);
+      var combo = Object.keys(per).length >= 3 ? (sub - two) * .1 : 0;
+      var cd = code ? (sub - two - combo) * .1 : 0, total = sub - two - combo - cd, ship = total >= D.free || !n ? 0 : 4900;
       $('.s-sub', cp).textContent = money(sub);
       $('.s-two', cp).textContent = two ? '−' + money(two) : '—';
+      var sc = $('.s-combo', cp); if (sc) sc.textContent = combo ? '−' + money(combo) : '—';
       $('.s-code', cp).textContent = cd ? '−' + money(cd) : '—';
       $('.s-ship', cp).textContent = !n ? '—' : ship ? money(ship) + ' (CABA)' : 'Gratis';
       $('.s-tot', cp).textContent = money(total + ship);

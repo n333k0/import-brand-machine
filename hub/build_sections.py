@@ -123,7 +123,8 @@ THEMES = [
             ('Checklist de lanzamiento', B + 'launch-kit-v001.html#checklist', 'Lo que falta para salir.'),
             ('Preguntas del socio', 'company/preguntas-socio-v001.html', 'Las preguntas y sus respuestas.')]),
         ('mercado', 'Mercado', [
-            ('Cositas Lindas Co. · qué traer después', 'brands/cositas-lindas-co/proximos-productos-v001.html', 'Catálogo de GZ Yunmai contra el mercado argentino: la familia beige y verde del Brisa y los cuatro modelos a sumar.'),
+            ('Cositas Lindas Co. · por qué estas cinco (v002)', 'brands/cositas-lindas-co/proximos-productos-v002.html', 'Para el socio: por qué traemos cada producto, con los números de Mercado Libre y de afuera en un pop-up.'),
+            ('Cositas Lindas Co. · qué traer después (v001)', 'brands/cositas-lindas-co/proximos-productos-v001.html', 'Catálogo de GZ Yunmai contra el mercado argentino: la familia beige y verde del Brisa y los cuatro modelos a sumar.'),
             ('Competencia', B + 'competencia-v001.html', '35 marcas comparadas.')]),
         ('importacion', 'Importación', [
             ('Reglas de importación', 'index.html#import', 'Cómo se importa, paso a paso.')]),
@@ -141,10 +142,15 @@ THEMES = [
     ]),
     ('otras', 'Otras marcas', 'Otras marcas', 'Cositas Lindas Co., la marca #2, las próximas y el research de productos.', 'otras', [
         ('cositas', 'Cositas Lindas Co. · objetos lindos', [
-            ('Cositas Lindas Co. · tienda de lanzamiento', 'brands/cositas-lindas-co/web-v001.html', 'El Brisa, ventilador retro sin cable: tienda de un solo producto con descuentos, cuotas y carrito.'),
+            ('Cositas Lindas Co. · tienda bazar (v002)', 'brands/cositas-lindas-co/web-v002.html', 'La home principal: cinco cositas desde $9.900, filtros por uso, combos de 3 con 10% off y carrito para todo.'),
+            ('Cositas Lindas Co. · landing del Brisa (v001)', 'brands/cositas-lindas-co/web-v001.html', 'El Brisa, ventilador retro sin cable en beige y verde: su propia página de venta.'),
             ('Cositas Lindas Co. · manual de marca', 'brands/cositas-lindas-co/manual-v001.html', 'Idea, nombre, logo, color, tipografía, gráfica, tono de voz y el primer producto.'),
             ('Cositas Lindas Co. · página del Brisa', 'brands/cositas-lindas-co/web-producto.html', 'La ficha del producto con fotos y videos reales.'),
-            ('Cositas Lindas Co. · carrito', 'brands/cositas-lindas-co/web-carrito.html', 'Carrito de muestra: 2 unidades con 15% off, códigos y envío gratis.'),
+            ('Cositas Lindas Co. · carrito', 'brands/cositas-lindas-co/web-carrito.html', 'Carrito para todas las cositas: 2 iguales con 15% off, combo de 3 con 10% off, códigos y envío gratis.'),
+            ('Cositas Lindas Co. · el Brisita', 'brands/cositas-lindas-co/web-producto-brisita.html', 'Ventilador plegable de mano y de mesa.'),
+            ('Cositas Lindas Co. · el Cuellito', 'brands/cositas-lindas-co/web-producto-cuellito.html', 'Ventilador de cuello con placa fría.'),
+            ('Cositas Lindas Co. · la Pinzita', 'brands/cositas-lindas-co/web-producto-pinzita.html', 'Ventilador con clip.'),
+            ('Cositas Lindas Co. · el Llaverito', 'brands/cositas-lindas-co/web-producto-llaverito.html', 'Mini ventilador con mosquetón.'),
             ('Cositas Lindas Co. · qué traer después', 'brands/cositas-lindas-co/proximos-productos-v001.html', 'Investigación de mercado y los próximos productos del proveedor.')]),
         ('asado', 'Asado · marca #2', [
             ('Asado · caso completo', 'brands/asado-kit/caso-asado-v001.html', 'Marca #2 desde cero.')]),
