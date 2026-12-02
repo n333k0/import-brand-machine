@@ -35,20 +35,24 @@
   var fb = $('.fbuy'), bx = $('.buy');
   if (fb) {
     if (bx) fb.setAttribute('href', '#comprar-ya');
-    var bxIn = false, upd = function () { fb.classList.toggle('on', scrollY > innerHeight * .8 && !bxIn); };
-    if (bx && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { bxIn = es[0].isIntersecting; upd(); }, { threshold: .15 }).observe(bx);
+    // it comes in as soon as the price on screen has gone up under the header, and steps aside while the buy box price is in view
+    var pz = $('.hero .hp .row'), bp = $('.buy .price'), upd = function () {
+      var top = hd ? hd.getBoundingClientRect().bottom : 0, gone = function (e) { return e.getBoundingClientRect().bottom < top; };
+      var see = bp && !gone(bp) && bp.getBoundingClientRect().top < innerHeight;
+      fb.classList.toggle('on', (pz ? gone(pz) : scrollY > innerHeight * .4) && !see);
+    };
     addEventListener('scroll', upd, { passive: true }); upd();
     fb.addEventListener('click', function (e) { if (bx) { e.preventDefault(); bx.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } });
   }
 
   // social proof: a small note about a recent purchase now and then (demo data, like the reviews)
-  var T = [['Sofi', 'Rosario', 'manteca'], ['Juan', 'Palermo, CABA', 'pileta'], ['Meli', 'Córdoba', 'chicle'], ['Tomi', 'La Plata', 'menta'],
-           ['Caro', 'Mendoza', 'lavanda'], ['Nico', 'Mar del Plata', 'mandarina'], ['Agus', 'Tucumán', 'nube']];
+  var T = [['Sofi', 'Rosario', 'manteca', 1], ['Juan', 'Palermo, CABA', 'pileta', 2], ['Meli', 'Córdoba', 'chicle', 3], ['Tomi', 'La Plata', 'menta', 4],
+           ['Caro', 'Mendoza', 'lavanda', 5], ['Nico', 'Mar del Plata', 'mandarina', 6], ['Agus', 'Tucumán', 'nube', 7], ['Marta', 'San Isidro', 'chicle', 8]];
   if (D.colors && $('.buy') && !reduce) {
     var to = document.createElement('div'); to.className = 'toast'; to.setAttribute('aria-live', 'polite'); document.body.appendChild(to);
     var tk = 0, showT = function () {
       var t = T[tk++ % T.length], col = D.colors.find(function (c) { return c.id === t[2]; }) || D.colors[0];
-      to.innerHTML = '<i style="--c:' + col.sw + '"></i><div><b>' + t[0] + '</b> de ' + t[1] + ' se llevó un Brisa ' + t[2] + '<small>hace ' + (4 + tk * 7 % 40) + ' minutos</small></div>';
+      to.innerHTML = '<i style="background-image:url(media/caras/' + t[3] + '.jpg);--c:' + col.sw + ';--k:' + col.sw + '"></i><div><b>' + t[0] + '</b> de ' + t[1] + ' se llevó un Brisa ' + t[2] + '<small>hace ' + (4 + tk * 7 % 40) + ' minutos</small></div>';
       if (fb && fb.classList.contains('on') && innerWidth > 900) to.style.bottom = '20px';
       to.classList.add('on'); setTimeout(function () { to.classList.remove('on'); }, 5200);
     };

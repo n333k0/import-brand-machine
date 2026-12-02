@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '12'  # bump when site/clc.css or site/clc.js change
+V = '14'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
@@ -19,7 +19,7 @@ COLORS = [('chicle', 'Chicle', '#F6A9C8', '#22A84E', '#FFF3E0'), ('manteca', 'Ma
           ('pileta', 'Pileta', '#9FD3F0', '#EB7A2F', '#141114'), ('menta', 'Menta', '#A8E2BE', '#EA7FA8', '#141114'),
           ('lavanda', 'Lavanda', '#C9B5F0', '#141114', '#FFF3E0'), ('mandarina', 'Mandarina', '#F7B07A', '#4C9DCC', '#141114'),
           ('nube', 'Nube', '#F4F1EC', '#D9A08F', '#141114')]
-PAL = [('Mostaza', '#E3AE0B', 'el color de la marca'), ('Chicle', '#EA7FA8', 'ofertas y regalos'), ('Pileta', '#4C9DCC', 'aire y verano'),
+PAL = [('Mostaza', '#F2BD1D', 'el color de la marca'), ('Chicle', '#EA7FA8', 'ofertas y regalos'), ('Pileta', '#4C9DCC', 'aire y verano'),
        ('Pasto', '#22A84E', 'beneficios, todo bien'), ('Mandarina', '#EB7A2F', 'detalles y estrellas'), ('Uva', '#7B4ECB', 'el Club Cosita'),
        ('Durazno', '#D9A08F', 'fondo suave'), ('Tinta', '#141114', 'texto y manifiesto'), ('Crema', '#FFF3E0', 'el papel de todo')]
 
@@ -43,7 +43,7 @@ def head(title, desc):
             f'<meta property="og:image" content="https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta property="og:image:alt" content="Cositas Lindas Co.: el Brisa, ventilador retro sin cable, con su caja">'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og.jpg">'
-            f'<meta name="theme-color" content="#E3AE0B">{FONTS}<link rel="stylesheet" href="site/clc.css?v={V}"></head>\n<body class="clc">\n')
+            f'<meta name="theme-color" content="#F2BD1D">{FONTS}<link rel="stylesheet" href="site/clc.css?v={V}"></head>\n<body class="clc">\n')
 
 
 def ann():
@@ -103,7 +103,7 @@ def buybox(h='h2', intro=True):
     return (f'<div class="buy"><div class="gal"><div class="main"></div><div class="th">{thumbs}</div></div>'
             f'<div class="info"><span class="mono kk">Cosita Nº 1 · Primera tanda</span><{h}>el brisa</{h}>'
             f'<a class="stars" href="web-v001.html#resenas">★★★★★ <small>{RATING} · {NREV} reseñas</small></a>'
-            + ('<p style="font-size:1.12rem;max-width:40ch">El ventilador retro sin cable. Se carga como el celu, oscila solo y tiene teclas de máquina de escribir. Ponelo donde quieras: no busca enchufe.</p>' if intro else '') +
+            + ('<p style="font-size:1.12rem;max-width:40ch">El ventilador retro sin cable. Se carga como el celu y se siente como los 80: oscila solo y tiene teclas de máquina de escribir. Ponelo donde quieras: no busca enchufe.</p>' if intro else '') +
             f'<div class="price"><b>{money(PRICE)}</b><s>{money(WAS)}</s><span class="off">{OFF}% off</span></div>'
             f'<div class="pays"><span><i>%</i><b>{money(PRICE * .9)}</b>&nbsp;pagando por transferencia</span><span><i>3</i>3 cuotas sin interés de&nbsp;<b>{money(PRICE / 3)}</b></span></div>'
             f'<div class="sw">{sw}</div><p class="cname">Color: <b>Chicle</b></p><p class="pnote">En las fotos, el Brisa nube. Las fotos de cada color llegan con la primera tanda.</p>'
@@ -124,7 +124,7 @@ DET = [('press', 'teclas de antes', 'Cuatro teclas como las de una máquina de e
        ('sleep', 'siesta con timer', 'Programalo de 1 a 4 horas y dormite tranqui: se apaga solo.', 'var(--uva)', 'var(--crema)'),
        ('grille', 'se limpia en un minuto', 'La rejilla de adelante sale entera para sacarle el polvo.', 'var(--pasto)', 'var(--crema)')]
 SPECS = [('4', 'velocidades con teclas de clic'), ('180°', 'oscila solo, de lado a lado'), ('1–4 h', 'timer para la siesta'), ('4000', 'mAh de batería recargable'),
-         ('USB-C', 'se carga como el celu'), ('0', 'cables mientras lo usás')]
+         ('USB-C', 'se carga como hoy, se siente como los 80'), ('0', 'cables mientras lo usás')]
 REVS = [('Lo tengo en el escritorio y todos me preguntan de dónde es. Encima no hace ruido.', 'Martina', 'Brisa chicle', 'var(--chicle)', 'var(--tinta)'),
         ('Me lo llevo del living a la pieza sin buscar enchufe. Las teclas son lo más.', 'Juan', 'Brisa pileta', 'var(--pileta)', 'var(--tinta)'),
         ('Lo compré para regalar y terminé comprando otro para mí. El manteca es divino.', 'Sofi', 'Brisa manteca', 'var(--mostaza)', 'var(--tinta)'),
@@ -141,7 +141,7 @@ def home():
     ims = ''.join(f'<video class="seq{" on" if k == 0 else ""}" src="media/clips/{c}.mp4" poster="media/clips/{c}.jpg" muted loop playsinline'
                   f'{" autoplay" if k == 0 else ""} preload="{"auto" if k == 0 else "none"}"></video>' for k, c in enumerate(['tilt', 'press', 'sleep']))
     hero = (f'<section class="hero" id="top"><div class="pn"><h1><span class="ln"><span style="--d:.05s">viento</span></span><span class="ln"><span style="--d:.15s">a favor</span></span></h1>'
-            f'<p class="sb">El ventilador retro sin cable: se carga como el celu y viene en siete colores.</p>'
+            f'<p class="sb">El ventilador retro sin cable: se carga por USB-C y se siente como los 80.</p>'
             f'<a class="hr" href="#resenas"><span>★★★★★</span><b>{RATING}</b> · {NREV} reseñas · <b>+600</b> en la lista de espera</a>'
             f'<div class="hp"><div class="row"><b>{money(PRICE)}</b><s>{money(WAS)}</s><span class="off">{OFF}% off</span></div>'
             f'<small><b>{money(PRICE * .9)}</b> por transferencia · 3 cuotas sin interés de <b>{money(PRICE / 3)}</b></small></div>'

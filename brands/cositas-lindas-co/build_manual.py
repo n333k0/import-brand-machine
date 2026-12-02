@@ -6,13 +6,14 @@ from build_site import COLORS, PAL, LOGO, flor, head, money, PRICE, V, esc
 
 CSS = """<style>
 .mn section{padding:clamp(60px,11vh,130px) var(--g)}
-.mn .cover{min-height:100svh;background:var(--mostaza);display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(28px,5vh,48px)}
-.mn .cover .big{font-size:clamp(3.6rem,13.5vw,15rem);line-height:.9}
+.mn .cover{min-height:100svh;background:var(--mostaza);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(20px,4vh,44px);position:relative;padding-top:clamp(28px,5vh,48px);padding-bottom:clamp(90px,12vh,130px)}
+.mn .cover > .row:first-child{position:absolute;top:clamp(28px,5vh,48px);left:var(--g);right:var(--g)}
+.mn .cover .big{font-size:min(calc((100vw - 2 * var(--g)) / 7.4),15rem);line-height:.9;white-space:nowrap}
 .mn .cover .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .mn h2{font-size:clamp(2.8rem,7vw,6.6rem);margin-bottom:.35em}
 .mn h3{font-size:clamp(1.6rem,2.4vw,2.3rem);margin-bottom:.4em}
 .mn .lead{font:600 clamp(1.3rem,2.2vw,2rem)/1.2 var(--f);letter-spacing:-.025em;max-width:30ch;margin:0 0 1.2em}
-.mn .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.mn .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .mn .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .mn .card{border-radius:var(--r);background:var(--bg,var(--papel));color:var(--fg,var(--tinta));padding:clamp(22px,2.6vw,40px)}
 .mn .card p:last-child{margin:0}
@@ -24,7 +25,7 @@ CSS = """<style>
 .mn .lg .mono{position:absolute;left:18px;bottom:14px;opacity:.7}
 .mn .mono-mark{width:min(60%,260px);aspect-ratio:1;position:relative;display:grid;place-items:center}
 .mn .mono-mark svg{position:absolute;inset:0;width:100%;height:100%}
-.mn .mono-mark b{position:relative;font:800 clamp(3rem,7vw,6rem)/1 var(--f);letter-spacing:-.06em;color:var(--fg2)}
+.mn .mono-mark b{position:relative;font:800 clamp(3rem,6vw,5.4rem)/1 var(--f);letter-spacing:-.01em;color:var(--fg2);padding-top:.08em}
 .mn .sws{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
 .mn .sws div{border-radius:20px;background:var(--c);color:var(--i);aspect-ratio:1/1.5;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
 .mn .sws b{font:800 1.3rem/1 var(--f);letter-spacing:-.04em;text-transform:lowercase}.mn .sws span{font:500 .66rem/1.35 var(--m);letter-spacing:.05em;text-transform:uppercase}
@@ -70,13 +71,12 @@ CSS = """<style>
 .mn .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:2vh}.mn .toc a{text-decoration:none;border-radius:99px;box-shadow:inset 0 0 0 2px var(--tinta);padding:.45em 1em;font-weight:600}
 .mn .note{font:500 .72rem/1.5 var(--m);letter-spacing:.05em;text-transform:uppercase;color:#7c7075;margin-top:14px}
 @media (max-width:900px){
-  .mn .two,.mn .rules,.mn .say{grid-template-columns:1fr}
+  .mn .duo,.mn .rules,.mn .say{grid-template-columns:1fr}
   .mn .rules.r4,.mn .real{grid-template-columns:1fr}
   .mn .four,.mn .posters,.mn .photo,.mn .pairs{grid-template-columns:1fr 1fr}
   .mn .sws{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mn .fans{grid-template-columns:repeat(4,minmax(0,1fr))}
   .mn .stick{grid-template-columns:1fr 1fr}
-  .mn .cover .big{font-size:15vw}
 }
 </style>"""
 
@@ -103,10 +103,10 @@ def page():
                 ('para quién', 'Gente de 20 a 40 que arma su espacio con cariño, regala cosas lindas y sube la foto de su escritorio.', 'var(--pileta)', 'var(--tinta)'),
                 ('cuánto', 'Un pequeño lujo: lo que pagás por darte un gusto o por un regalo que no hay que pensar mucho. El Brisa sale ' + money(PRICE) + '.', 'var(--pasto)', 'var(--crema)'),
                 ('cómo', 'De a tandas: cada objeto en varios colores, en cantidades chicas, por avión. Cuando una tanda se termina, llega la próxima cosita.', 'var(--uva)', 'var(--crema)')])
-            + '</div><div class="two" style="margin-top:12px"><div class="card"><h3>al lado de INU</h3><p>INU by ikon habla de perros, paseos y barrio, con emoción. '
+            + '</div><div class="duo" style="margin-top:12px"><div class="card"><h3>al lado de INU</h3><p>INU by ikon habla de perros, paseos y barrio, con emoción. '
               'Cositas Lindas habla de la casa y de los gustos chiquitos, con humor tierno. Comparten la forma de trabajar de Brand Machine (producto importado, marca propia, tienda cuidada) y nada más: '
               'otros colores, otra voz, otro público.</p></div><div class="card"><h3>la promesa</h3><p>Cada cosita es linda de mirar, útil de verdad y fácil de regalar. Si no cumple las tres, no entra.</p></div></div></section>')
-    nombre = ('<section id="nombre" style="background:var(--papel)"><div class="chap"><span class="mono">02</span><h2>el nombre</h2></div><div class="two"><div>'
+    nombre = ('<section id="nombre" style="background:var(--papel)"><div class="chap"><span class="mono">02</span><h2>el nombre</h2></div><div class="duo"><div>'
               '<p class="lead">Cositas Lindas Co. dice exactamente lo que vende, en el idioma de todos los días.</p></div><div><p>"Cositas" es cariñoso y chiquito, como los objetos. "Lindas" es la vara: si no es linda, no la traemos. '
               '"Co." le da aire de marca, de compañía, de cosa con oficio, y deja que el nombre crezca más allá del ventilador.</p>'
               '<p>Se escribe siempre así, con mayúsculas y punto: <b>Cositas Lindas Co.</b> En el logo, en los textos y en las redes. De forma corta, entre nosotros: "Cositas".</p>'
@@ -114,9 +114,9 @@ def page():
     lgs = ''.join(f'<div class="lg" style="--bg:{bg};--fg:{fg}">{LOGO}<span class="mono">{t}</span></div>' for bg, fg, t in
                   [('var(--crema)', 'var(--tinta)', 'Sobre crema'), ('var(--tinta)', 'var(--crema)', 'Sobre tinta'), ('var(--mostaza)', 'var(--tinta)', 'Sobre mostaza'), ('var(--chicle)', 'var(--tinta)', 'Sobre chicle')])
     logo = (f'<section id="logo"><div class="chap"><span class="mono">03</span><h2>logo</h2></div><p class="lead">Cositas Lindas Co., con mayúsculas, en una sola línea y sin adornos: ni subrayado, ni sombra, ni contorno. '
-            f'La gracia la ponen el color de fondo y la flor que la acompaña.</p><div class="two">{lgs}'
+            f'La gracia la ponen el color de fondo y la flor que la acompaña.</p><div class="duo">{lgs}'
             f'<div class="lg" style="--bg:#333;--fg:var(--crema)"><img src="media/clips/keys.jpg" alt="" style="filter:brightness(.72)">{LOGO}<span class="mono" style="color:var(--crema)">Sobre foto, oscurecida pareja</span></div>'
-            f'<div class="lg" style="--bg:var(--uva);--fg:var(--crema)"><div class="mono-mark" style="--fg2:var(--tinta)">{flor("", "var(--mostaza)")}<b>cl</b></div><span class="mono">El monograma: cl en la flor</span></div></div>'
+            f'<div class="lg" style="--bg:var(--uva);--fg:var(--crema)"><div class="mono-mark" style="--fg2:var(--tinta)">{flor("", "var(--mostaza)")}<b>CL</b></div><span class="mono">El monograma: CL en la flor</span></div></div>'
             '<div class="rules" style="margin-top:12px"><div><b>aire</b>Alrededor del logo, como mínimo el alto de la "c". En la web, nunca más chico que 18 px de alto de letra.</div>'
             '<div><b>colores</b>Tinta sobre colores claros, crema sobre tinta, uva y pasto. Nunca blanco puro, nunca con sombra ni brillo.</div>'
             '<div><b>no tocar</b>No se estira, no se inclina, no se cambia de tipografía, no se subraya ninguna palabra ni se parte en dos líneas.</div></div></section>')
@@ -127,7 +127,7 @@ def page():
              f'Bloques de color lleno con esquinas redondeadas, sin degradés ni sombras.</p><div class="sws">{sws}</div>'
              f'<h3 style="margin-top:6vh">pares que funcionan</h3><p style="max-width:60ch">Dos colores fuertes que se pelean un poco y quedan bien juntos. Un bloque nunca va al lado de otro del mismo color.</p><div class="pairs">{pairs}</div></section>')
     typ = ('<section id="tipo" class="type"><div class="chap"><span class="mono">05</span><h2>tipografía</h2></div>'
-           '<div class="two"><div class="spec"><div class="aa">Aa</div><h3 style="margin-top:.6em">league spartan</h3><p>Nuestra Futura: geométrica, redonda y con peso. Títulos en 800, en minúscula y apretados '
+           '<div class="duo"><div class="spec"><div class="aa">Aa</div><h3 style="margin-top:.6em">league spartan</h3><p>Nuestra Futura: geométrica, redonda y con peso. Títulos en 800, en minúscula y apretados '
            '(interletrado −4,5%, interlineado 0,9). Textos en 400 y 500.</p><p class="note">Google Fonts, libre. Si se compra Futura PT, la reemplaza sin cambiar nada más.</p></div>'
            '<div class="spec"><div class="mm">dm mono<br>para las<br>etiquetas</div><p style="margin-top:1.4em">Solo para cosas chiquitas: precios de ejemplo, números de tanda, notas al pie, la barra de avisos. Siempre en mayúscula y con aire entre letras.</p></div></div>'
            '<div class="spec"><p style="font:800 clamp(2.4rem,6vw,5.6rem)/.9 var(--f);letter-spacing:-.05em;margin:0">viento a favor</p>'
@@ -147,7 +147,7 @@ def page():
             '<p class="lead">Tierna, un poco poética y bien de acá. Habla como una amiga que tiene buen ojo: te muestra una cosita y te dice por qué te va a cambiar la tarde.</p>'
             '<div class="card t1" style="margin-bottom:12px"><p>Lindo es una manera de mirar la casa. Una tarde de calor con el escritorio ordenado, el ventilador girando despacito y la ventana abierta. '
             'Que cada cosa que tocás todos los días te haga un poquito más feliz. Llenemos la casa de cositas que valgan la pena.</p></div>'
-            '<div class="two"><div class="card t2"><p>Regalar es el arte de mirar al otro y adivinar qué lo haría sonreír un martes cualquiera. Por eso traemos cositas que se regalan solas.</p></div>'
+            '<div class="duo"><div class="card t2"><p>Regalar es el arte de mirar al otro y adivinar qué lo haría sonreír un martes cualquiera. Por eso traemos cositas que se regalan solas.</p></div>'
             '<div class="card t3"><p>Somos las que buscan cositas.<br><br>Recorremos fábricas y catálogos del mundo para traer de a poco lo más lindo.<br><br>Tandas chiquitas, colores grandes, '
             'cariño en cada caja.</p></div></div>'
             '<div class="rules" style="margin-top:12px"><div><b>tierna</b>Diminutivos con medida: cosita, tarjetita, nuevito. Uno por frase, como mucho.</div>'

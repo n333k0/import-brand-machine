@@ -49,7 +49,7 @@
     document.head.appendChild(n);
   };
 
-  load('link', { rel: 'stylesheet', href: ROOT + 'hub/nav.css?v=5' });
+  load('link', { rel: 'stylesheet', href: ROOT + 'hub/nav.css?v=7' });
   if (window.HUB_SITE) ready(build); else load('script', { src: ROOT + 'hub/site.js' }, function () { ready(build); });
 
   function ready(fn) {
