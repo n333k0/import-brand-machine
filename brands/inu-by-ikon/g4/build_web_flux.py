@@ -72,7 +72,7 @@ def build_one(n):
     def vid(k, i):
         m = bg.get(k, dict(h=1664, top=56, bot=56)); vis = m['h'] - m['top'] - m['bot']  # the clip without its black bars
         return (f'<video class="{"on" if i == 0 else ""}" muted playsinline loop preload="{"auto" if i == 0 else "none"}" poster="videos/_posters/anim-{k}.jpg"{" autoplay" if i == 0 else ""}'
-                f' style="height:{m["h"] / vis * 100 + 1:.2f}%;top:{-m["top"] / vis * 100 - .5:.2f}%"><source src="videos/anim-{k}.mp4" type="video/mp4"></video>')
+                f' style="height:{m["h"] / vis * 100 + 1:.2f}%;top:{-m["top"] / vis * 100 - .5:.2f}%"><source src="videos/anim-{k}.mp4?v=2" type="video/mp4"></video>')
     if n == 20:
         hero = '<div class="sl">' + ''.join(f'<div class="sd{" on" if i == 0 else ""}">' + ''.join(
             f'<img src="{IMG[k]}" alt="" {"" if i == 0 else "loading=lazy "}>' for k in trio) + '</div>' for i, trio in enumerate(SLIDES)) + '</div>'

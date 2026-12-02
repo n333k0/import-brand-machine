@@ -33,7 +33,7 @@ def wall(clip):
 
 def vw(clip, auto=True):
     a = ' autoplay' if auto else ''
-    return (f'<div class="vw"><video src="videos/anim-{clip}.mp4" poster="fotos-v3/_thumbs/poster-anim-{clip}.jpg" muted loop playsinline{a} preload="metadata"></video></div>')
+    return (f'<div class="vw"><video src="videos/anim-{clip}.mp4?v=2" poster="fotos-v3/_thumbs/poster-anim-{clip}.jpg?v=2" muted loop playsinline{a} preload="metadata"></video></div>')
 
 
 def barcut(c):
@@ -98,7 +98,7 @@ def hero(h):
         m = (f'<video class="media" src="{h["video"]}" poster="{h["poster"]}" muted loop playsinline autoplay preload="metadata" style="object-position:{h.get("pos", "50% 50%")}"></video>'
              if h.get('video') else '' if h.get('seq') else f'<img class="media" src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")}">')
         if h.get('seq'):  # a sequence of full-width clips that cross-fade behind the same title
-            m = ''.join('<video class="media seq' + (' on' if i == 0 else '') + '" src="videos/anim-' + c + '.mp4" poster="fotos-v3/_thumbs/poster-anim-' + c + '.jpg" muted loop playsinline'
+            m = ''.join('<video class="media seq' + (' on' if i == 0 else '') + '" src="videos/anim-' + c + '.mp4?v=2" poster="fotos-v3/_thumbs/poster-anim-' + c + '.jpg?v=2" muted loop playsinline'
                         + (' autoplay' if i == 0 else '') + ' preload="metadata" style="object-position:' + pos + ';' + barcut(c) + '"></video>' for i, (c, pos) in enumerate(h['seq']))
         dim = f'<div style="position:absolute;inset:0;background:rgba(0,0,0,{h.get("dim", 0)})"></div>' if h.get('dim') else ''
         lay = h.get('lay', '')
@@ -117,7 +117,7 @@ def hero(h):
         c = h['clip']
         return (f'<section class="hero boxh" style="--bg:{h["bg"]};--fg:{fg}"><div class="tx"><h1 class="{f} split">{lines(h["title"])}</h1>'
                 f'<p>{subl(h["sub"])}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div>'
-                f'<div class="bx"><video src="videos/anim-{c}.mp4" poster="fotos-v3/_thumbs/poster-anim-{c}.jpg" muted loop playsinline autoplay preload="metadata"></video></div></section>')
+                f'<div class="bx"><video src="videos/anim-{c}.mp4?v=2" poster="fotos-v3/_thumbs/poster-anim-{c}.jpg?v=2" muted loop playsinline autoplay preload="metadata"></video></div></section>')
     raise ValueError(k)
 
 

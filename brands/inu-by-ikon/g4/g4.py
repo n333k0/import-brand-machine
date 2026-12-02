@@ -435,7 +435,7 @@ def media(kind, name, bottom=0, width=100, left=None, fade=14, extra='', pos=Non
         H = v['h'] - v['top'] - v['bot'] - 2 * pad if v['top'] or v['bot'] else v['h']
         ar = f'{v["w"]}/{H}'
         mt = f'margin-top:{-(v["top"] + (pad if v["top"] else 0)) / v["w"] * 100:.3f}%'
-        el = (f'<video src="{PRE}videos/anim-{name}.mp4" poster="{PRE}fotos-v3/_thumbs/poster-anim-{name}.jpg" '
+        el = (f'<video src="{PRE}videos/anim-{name}.mp4?v=2" poster="{PRE}fotos-v3/_thumbs/poster-anim-{name}.jpg?v=2" '
               f'autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;{mt}"></video>')
     else:
         ar = '4/5'
@@ -457,7 +457,7 @@ def full(kind, name, pos='50% 50%', zoom=1.0):
         v = VBG[name]
         bar = (max(v['top'], v['bot']) + 6) / v['h']
         e = bar / (1 - 2 * bar) * 100 if v['top'] or v['bot'] else 0
-        el = (f'<video src="{PRE}videos/anim-{name}.mp4" poster="{PRE}fotos-v3/_thumbs/poster-anim-{name}.jpg" autoplay muted loop playsinline '
+        el = (f'<video src="{PRE}videos/anim-{name}.mp4?v=2" poster="{PRE}fotos-v3/_thumbs/poster-anim-{name}.jpg?v=2" autoplay muted loop playsinline '
               f'preload="metadata" style="position:absolute;left:0;width:100%;top:{-e:.2f}%;height:{100 + 2 * e:.2f}%;object-fit:cover;object-position:{pos}"></video>')
     else:
         el = (f'<img src="{PRE}{src_of(name)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;'
