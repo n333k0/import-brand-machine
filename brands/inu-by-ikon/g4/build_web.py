@@ -36,6 +36,16 @@ def vw(clip, auto=True):
     return (f'<div class="vw"><video src="videos/anim-{clip}.mp4" poster="fotos-v3/_thumbs/poster-anim-{clip}.jpg" muted loop playsinline{a} preload="metadata"></video></div>')
 
 
+def barcut(c):
+    """the studio clips carry black bars at the top and bottom: make the video taller than its box so the bars fall outside"""
+    v = VBG.get(c)
+    if not v or not (v['top'] or v['bot']):
+        return ''
+    bar = (max(v['top'], v['bot']) + 6) / v['h']
+    e = bar / (1 - 2 * bar) * 100
+    return f'top:{-e:.2f}%;height:{100 + 2 * e:.2f}%'
+
+
 def lines(ls):
     return ''.join(f'<span class="ln">{esc(l)}</span>' for l in ls)
 
@@ -74,7 +84,7 @@ def hero(h):
              if h.get('video') else '' if h.get('seq') else f'<img class="media" src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")}">')
         if h.get('seq'):  # a sequence of full-width clips that cross-fade behind the same title
             m = ''.join('<video class="media seq' + (' on' if i == 0 else '') + '" src="videos/anim-' + c + '.mp4" poster="fotos-v3/_thumbs/poster-anim-' + c + '.jpg" muted loop playsinline'
-                        + (' autoplay' if i == 0 else '') + ' preload="metadata" style="object-position:' + pos + '"></video>' for i, (c, pos) in enumerate(h['seq']))
+                        + (' autoplay' if i == 0 else '') + ' preload="metadata" style="object-position:' + pos + ';' + barcut(c) + '"></video>' for i, (c, pos) in enumerate(h['seq']))
         dim = f'<div style="position:absolute;inset:0;background:rgba(0,0,0,{h.get("dim", 0)})"></div>' if h.get('dim') else ''
         lay = h.get('lay', '')
         btn = f'<a class="btn" style="background:{h.get("btn", fg)};color:{h.get("btnfg", "#111")}" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a>'
@@ -398,7 +408,7 @@ def build():
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=60"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=62"></head>
 <body class="{'full' if p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>

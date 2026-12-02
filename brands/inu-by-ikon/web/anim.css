@@ -422,3 +422,8 @@ html,body{overflow-x:clip}
   .hero.mstack .foot{margin-top:26px}
   .hero.splitp .panel h1{margin-bottom:.4em}
 }
+@media (max-width:760px){
+  /* v10 on phones: title bigger and lower, close to the puppy; the clip's top edge melts into the wall (short fade, above the head) */
+  .hero:has(.foot.up) .t2{font-size:20.5vw;top:178px}
+  .hero:has(.foot.up) .vw{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 9%);-webkit-mask-composite:source-in;mask-composite:intersect}
+}
