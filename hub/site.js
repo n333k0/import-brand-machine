@@ -956,6 +956,15 @@ window.HUB_SITE = {
   },
   {
    "id": "negocio-mercado-0",
+   "href": "brands/cositas-lindas-co/proximos-productos-v001.html",
+   "label": "Cositas Lindas Co. · qué traer después",
+   "group": "negocio",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "negocio-mercado-1",
    "href": "brands/inu-by-ikon/competencia-v001.html",
    "label": "Competencia",
    "group": "negocio",
@@ -1120,6 +1129,15 @@ window.HUB_SITE = {
    "id": "otras-cositas-3",
    "href": "brands/cositas-lindas-co/web-carrito.html",
    "label": "Cositas Lindas Co. · carrito",
+   "group": "otras",
+   "stop": 0,
+   "exists": true,
+   "menu": false
+  },
+  {
+   "id": "otras-cositas-4",
+   "href": "brands/cositas-lindas-co/proximos-productos-v001.html",
+   "label": "Cositas Lindas Co. · qué traer después",
    "group": "otras",
    "stop": 0,
    "exists": true,

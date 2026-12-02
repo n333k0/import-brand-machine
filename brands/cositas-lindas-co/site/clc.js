@@ -58,8 +58,8 @@
   }
 
   // social proof: a small note about a recent purchase now and then (demo data, like the reviews)
-  var T = [['Sofi', 'Rosario', 'manteca', 1], ['Juan', 'Palermo, CABA', 'pileta', 2], ['Meli', 'Córdoba', 'chicle', 3], ['Tomi', 'La Plata', 'menta', 4],
-           ['Caro', 'Mendoza', 'lavanda', 5], ['Nico', 'Mar del Plata', 'mandarina', 6], ['Agus', 'Tucumán', 'nube', 7], ['Marta', 'San Isidro', 'chicle', 8]];
+  var T = [['Sofi', 'Rosario', 'beige', 1], ['Juan', 'Palermo, CABA', 'verde', 2], ['Meli', 'Córdoba', 'verde', 3], ['Tomi', 'La Plata', 'beige', 4],
+           ['Caro', 'Mendoza', 'verde', 5], ['Nico', 'Mar del Plata', 'beige', 6], ['Agus', 'Tucumán', 'verde', 7], ['Marta', 'San Isidro', 'beige', 8]];
   if (D.colors && $('.buy') && !reduce) {
     var to = document.createElement('div'); to.className = 'toast'; to.setAttribute('aria-live', 'polite'); document.body.appendChild(to);
     var tk = 0, showT = function () {
@@ -124,21 +124,21 @@
   var buy = $('.buy');
   if (buy && D.colors) {
     var cur = Math.max(0, D.colors.findIndex(function (c) { return c.id === Q.get('c'); }));
-    var q = 1, main = $('.gal .main', buy), view = 'caja';
-    var paint = function () {
+    var q = 1, main = $('.gal .main', buy), view = 'color';
+    var painted = false, paint = function () {
       var c = D.colors[cur];
       $$('.sw button', buy).forEach(function (b, k) { b.classList.toggle('on', k === cur); });
       $('.cname b', buy).textContent = c.name;
-      // the colour photos (thumbs marked .ct) switch to the chosen colour, on that colour's block
-      $$('.th button.ct', buy).forEach(function (b) { $('img', b).src = b.dataset.full.replace('{c}', c.id); b.style.background = c.bg; });
+      // the colour photo (thumb marked .ct, a real photo of each colour) switches to the chosen colour and comes to the front
+      $$('.th button.ct', buy).forEach(function (b) { $('img', b).src = b.dataset.full.replace('{c}', c.id); });
+      if (painted) view = 'color'; painted = true;
       render();
     };
     var render = function () {
       var c = D.colors[cur], b = $('.th button[data-v="' + view + '"]', buy) || $('.th button', buy);
       $$('.th button', buy).forEach(function (x) { x.classList.toggle('on', x === b); });
-      var src = b.dataset.full.replace('{c}', c.id), ct = b.classList.contains('ct');
-      main.style.background = ct ? c.bg : '';
-      main.innerHTML = /\.mp4$/.test(src) ? '<video src="' + src + '" muted loop playsinline autoplay></video>' : '<img' + (ct ? ' class="cut"' : '') + ' src="' + src + '" alt="Ventilador Brisa ' + c.name.toLowerCase() + '">';
+      var src = b.dataset.full.replace('{c}', c.id);
+      main.innerHTML = /\.mp4$/.test(src) ? '<video src="' + src + '" muted loop playsinline autoplay></video>' : '<img src="' + src + '" alt="Ventilador Brisa ' + c.name.toLowerCase() + '">';
     };
     $$('.sw button', buy).forEach(function (b, k) { b.addEventListener('click', function () { cur = k; paint(); }); });
     $$('.th button', buy).forEach(function (b) { b.addEventListener('click', function () { view = b.dataset.v; render(); }); });
@@ -176,7 +176,7 @@
       if (!c.length) { list.innerHTML = '<div class="empty"><h2 style="font-size:2.6rem">tu carrito está vacío</h2><p style="margin:1em 0 1.4em">Todavía no elegiste tu color.</p><a class="btn" href="web-producto.html">Elegí tu Brisa</a></div>'; }
       else list.innerHTML = c.map(function (it, k) {
         var col = D.colors.find(function (x) { return x.id === it.c; }) || D.colors[0]; sub += D.price * it.q; n += it.q;
-        return '<div class="it"><div class="im"><img src="media/fotos/blanco.jpg" alt=""></div><div><b>Brisa ' + col.name.toLowerCase() + '</b><small>Ventilador retro sin cable · ' + money(D.price) + '</small><br><button class="rm" data-k="' + k + '">Sacar</button></div>'
+        return '<div class="it"><div class="im"><img src="media/fotos/color-' + col.id + '.jpg" alt=""></div><div><b>Brisa ' + col.name.toLowerCase() + '</b><small>Ventilador retro sin cable · ' + money(D.price) + '</small><br><button class="rm" data-k="' + k + '">Sacar</button></div>'
           + '<div class="qty"><button data-k="' + k + '" data-d="-1" aria-label="Uno menos">−</button><span>' + it.q + '</span><button data-k="' + k + '" data-d="1" aria-label="Uno más">+</button></div></div>';
       }).join('');
       var two = Math.floor(n / 2) * 2 * D.price * .15, cd = code ? (sub - two) * .1 : 0, total = sub - two - cd, ship = total >= D.free || !n ? 0 : 4900;

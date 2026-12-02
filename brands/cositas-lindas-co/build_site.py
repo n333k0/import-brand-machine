@@ -8,17 +8,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(s, quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-V = '48'  # bump when site/clc.css or site/clc.js change
+V = '50'  # bump when site/clc.css or site/clc.js change
 
 PRICE, FREE = 44900, 50000
 WAS = 54900  # list price shown struck through
 RATING, NREV = '4,9', 128  # demo social proof (the footer says reviews are samples)
 OFF = round((WAS - PRICE) / WAS * 100)
 # id, name shown, plastic colour (swatch), block colour behind it, ink on that block
-COLORS = [('chicle', 'Chicle', '#F6A9C8', '#22A84E', '#FFF3E0'), ('manteca', 'Manteca', '#F7DF8C', '#7B4ECB', '#FFF3E0'),
-          ('pileta', 'Pileta', '#9FD3F0', '#EB7A2F', '#141114'), ('menta', 'Menta', '#A8E2BE', '#EA7FA8', '#141114'),
-          ('lavanda', 'Lavanda', '#C9B5F0', '#141114', '#FFF3E0'), ('mandarina', 'Mandarina', '#F7B07A', '#4C9DCC', '#141114'),
-          ('nube', 'Nube', '#F4F1EC', '#D9A08F', '#141114')]
+# the fan exists in beige and green only (supplier catalog GZ Yunmai, model YMF-052, 2026-12-02): real photos of each
+# colour in media/fotos/color-<id>.jpg, cut from the supplier catalog (_src/catalogo-yunmai/)
+# id, name shown, plastic colour (swatch), block colour behind it, ink on that block
+COLORS = [('beige', 'Beige', '#D6C2AE', '#F2BD1D', '#141114'), ('verde', 'Verde', '#A4A88A', '#EA7FA8', '#141114')]
 PAL = [('Mostaza', '#F2BD1D', 'el color de la marca'), ('Chicle', '#EA7FA8', 'ofertas y regalos'), ('Pileta', '#4C9DCC', 'aire y verano'),
        ('Pasto', '#22A84E', 'beneficios, todo bien'), ('Mandarina', '#EB7A2F', 'detalles y estrellas'), ('Uva', '#7B4ECB', 'el Club Cosita'),
        ('Durazno', '#D9A08F', 'fondo suave'), ('Tinta', '#141114', 'texto y manifiesto'), ('Crema', '#FFF3E0', 'el papel de todo')]
@@ -47,7 +47,7 @@ def head(title, desc):
 
 
 def ann():
-    items = ['<b>Primera tanda</b> · siete colores', 'Envío gratis desde $50.000', '3 cuotas sin interés', '10% off pagando por transferencia',
+    items = ['<b>Primera tanda</b> · beige y verde', 'Envío gratis desde $50.000', '3 cuotas sin interés', '10% off pagando por transferencia',
              'Llevando 2: 15% off', 'Cambios gratis por 30 días']
     s = ''.join(f'<span>{t}</span>{flor("af", c)}' for t, c in zip(items, ['var(--chicle)', 'var(--mostaza)', 'var(--pileta)', 'var(--pasto)', 'var(--mandarina)', 'var(--durazno)']))
     return f'<div class="ann" aria-label="Avisos"><div>{s * 4}</div></div>\n'  # four copies: the strip never shows a gap
@@ -67,10 +67,10 @@ def header():
 
 def foot():
     return (f'<footer class="ft"><div><div class="lgb">{LOGO}</div><small>Objetos lindos para la casa y el escritorio, traídos de a tandas y con nombre propio.</small></div>'
-            f'<div><h4>Tienda</h4><a href="web-producto.html">El Brisa</a><a href="web-v001.html#colores">Los siete colores</a><a href="web-v001.html#regalo">Para regalar</a><a href="web-carrito.html">Carrito</a></div>'
+            f'<div><h4>Tienda</h4><a href="web-producto.html">El Brisa</a><a href="web-v001.html#colores">Beige y verde</a><a href="web-v001.html#regalo">Para regalar</a><a href="web-carrito.html">Carrito</a></div>'
             f'<div><h4>Ayuda</h4><a href="web-v001.html#ayuda">Preguntas</a><a href="web-v001.html#ayuda">Envíos y cambios</a><a href="https://wa.me/?text=Hola%20Cositas%20Lindas" target="_blank" rel="noopener">WhatsApp</a></div>'
             f'<div><h4>La marca</h4><a href="manual-v001.html">Manual de marca</a><a href="web-v001.html#club">Club Cosita</a><a href="web-v001.html#manifiesto">Manifiesto</a></div></footer>\n'
-            f'<a class="fbuy" href="web-producto.html#comprar" aria-label="Comprar el Brisa"><img src="media/fotos/caja.jpg" alt="">'
+            f'<a class="fbuy" href="web-producto.html#comprar" aria-label="Comprar el Brisa"><img src="media/fotos/color-beige.jpg" alt="">'
             f'<span class="fp"><b>{money(PRICE)}</b><s>{money(WAS)}</s><i class="fo">{OFF}% off</i></span>'
             f'<span class="fpay"><span class="q"><b>3 cuotas sin interés</b> de {money(PRICE / 3)}</span><span class="t"><b>{money(PRICE * .9)}</b> por transferencia</span></span>'
             f'<span class="fc">Comprar</span></a>'
@@ -91,7 +91,7 @@ def money(n):
 def preloader():
     name = 'Cositas Lindas Co.'
     sp = ''.join('<span class="sp"></span>' if ch == ' ' else f'<span style="--i:{k}">{esc(ch)}</span>' for k, ch in enumerate(name))
-    bars = ''.join(f'<i style="--i:{k};--c:{c[3]}"></i>' for k, c in enumerate(COLORS))
+    bars = ''.join(f'<i style="--i:{k};--c:{c[1]}"></i>' for k, c in enumerate(PAL[:7]))
     return f'<div class="pre" aria-hidden="true">{flor("fl")}<div class="nm">{sp}</div><div class="bars">{bars}</div></div>\n'
 
 
@@ -108,9 +108,9 @@ def pays():
 
 def buybox(h='h2', intro=True):
     # real photos only (tinted colour views were rejected): the box first, then the product and the clips
-    th = [('caja', 'media/fotos/caja.jpg', 'media/fotos/caja.jpg'), ('foto', 'media/fotos/blanco.jpg', 'media/fotos/blanco.jpg'),
-          ('macro', 'media/clips/macro.jpg', 'media/clips/macro.mp4'), ('tilt', 'media/clips/tilt.jpg', 'media/clips/tilt.mp4'),
-          ('sleep', 'media/clips/sleep.jpg', 'media/clips/sleep.mp4')]
+    th = [('color', 'media/fotos/color-beige.jpg', 'media/fotos/color-{c}.jpg'), ('par', 'media/fotos/par.jpg', 'media/fotos/par.jpg'),
+          ('caja', 'media/fotos/caja.jpg', 'media/fotos/caja.jpg'), ('tilt', 'media/clips/tilt.jpg', 'media/clips/tilt.mp4'),
+          ('macro', 'media/clips/macro.jpg', 'media/clips/macro.mp4')]
     ct = lambda full: ' class="ct"' if '{c}' in full else ''
     thumbs = ''.join(f'<button type="button" data-v="{v}" data-full="{full}"{ct(full)} aria-label="Ver foto {k + 1}"><img src="{src}" alt="" loading="lazy"></button>'
                      for k, (v, src, full) in enumerate(th))
@@ -121,7 +121,7 @@ def buybox(h='h2', intro=True):
             + ('<p style="font-size:1.12rem;max-width:40ch">El ventilador retro sin cable. Se carga como el celu y se siente como los 80: oscila solo y tiene teclas de máquina de escribir. Ponelo donde quieras: no busca enchufe.</p>' if intro else '') +
             f'<div class="price"><b>{money(PRICE)}</b><s>{money(WAS)}</s><span class="off">{OFF}% off</span></div>'
             + pays() +
-            f'<div class="sw">{sw}</div><p class="cname">Color: <b>Chicle</b></p><p class="pnote">En las fotos, el Brisa nube. Las fotos de cada color llegan con la primera tanda.</p>'
+            f'<div class="sw">{sw}</div><p class="cname">Color: <b>Beige</b></p>'
             f'<div class="stock"><span>Quedan pocos de la primera tanda</span><div class="bar"><i style="--w:28%"></i></div></div>'
             f'<div class="addrow"><div class="qty"><button type="button" data-d="-1" aria-label="Uno menos">−</button><span>1</span><button type="button" data-d="1" aria-label="Uno más">+</button></div>'
             f'<button type="button" class="btn add">Agregar al carrito</button></div>'
@@ -140,10 +140,10 @@ DET = [('macro', 'teclas de antes', 'Cuatro teclas como las de una máquina de e
        ('grille', 'se limpia en un minuto', 'La rejilla de adelante sale entera para sacarle el polvo.', 'var(--pasto)', 'var(--crema)')]
 SPECS = [('4', 'velocidades con teclas de clic'), ('180°', 'oscila solo, de lado a lado'), ('1–4 h', 'timer para la siesta'), ('4000', 'mAh de batería recargable'),
          ('USB-C', 'se carga como hoy, se siente como los 80'), ('0', 'cables mientras lo usás')]
-REVS = [('Lo tengo en el escritorio y todos me preguntan de dónde es. Encima no hace ruido.', 'Martina', 'Brisa chicle', 'var(--chicle)', 'var(--tinta)'),
-        ('Me lo llevo del living a la pieza sin buscar enchufe. Las teclas son lo más.', 'Juan', 'Brisa pileta', 'var(--pileta)', 'var(--tinta)'),
-        ('Lo compré para regalar y terminé comprando otro para mí. El manteca es divino.', 'Sofi', 'Brisa manteca', 'var(--mostaza)', 'var(--tinta)'),
-        ('El timer de la siesta me cambió el verano. Llegó en dos días a Rosario.', 'Lucas', 'Brisa menta', 'var(--pasto)', 'var(--crema)')]
+REVS = [('Lo tengo en el escritorio y todos me preguntan de dónde es. Encima no hace ruido.', 'Martina', 'Brisa verde', 'var(--chicle)', 'var(--tinta)'),
+        ('Me lo llevo del living a la pieza sin buscar enchufe. Las teclas son lo más.', 'Juan', 'Brisa beige', 'var(--pileta)', 'var(--tinta)'),
+        ('Lo compré para regalar y terminé comprando otro para mí. El verde es divino.', 'Sofi', 'Brisa beige', 'var(--mostaza)', 'var(--tinta)'),
+        ('El timer de la siesta me cambió el verano. Llegó en dos días a Rosario.', 'Lucas', 'Brisa verde', 'var(--pasto)', 'var(--crema)')]
 FAQ = [('¿Cuánto dura la batería?', 'Tiene 4000 mAh. Rinde más en la velocidad baja que en la alta; con la primera tanda publicamos la medición real de cada velocidad.'),
        ('¿Cómo se carga?', 'Con el cable USB-C que viene en la caja, en cualquier cargador de celu o en la compu. Mientras carga lo podés usar.'),
        ('¿Hace ruido?', 'Es muy silencioso en las velocidades bajas, pensado para dormir la siesta al lado.'),
@@ -163,14 +163,14 @@ def home():
             f'<div class="btns"><a class="btn" href="#comprar">Elegí tu color</a><a class="btn ghost" href="web-producto.html">Conocé el Brisa</a></div></div>'
             f'<div class="fx" aria-label="El Brisa en uso">{ims}{badge("nuevo<br>nuevito")}</div></section>\n')
     buy = f'<section id="comprar" data-rise>{buybox()}</section>\n'
-    cards = ''.join(f'<a href="web-producto.html?c={i}" style="--bg:{sw};--fg:var(--tinta)"><span class="fl">{flor("", b)}</span>'
+    cards = ''.join(f'<a class="pc" href="web-producto.html?c={i}" style="--bg:{sw};--fg:var(--tinta)"><img src="media/fotos/color-{i}.jpg" alt="El Brisa en {n.lower()}" loading="lazy">'
                     f'<div class="nm"><b>{n.lower()}</b><span>Brisa <br>{money(PRICE)}</span></div></a>' for i, n, sw, b, fg in COLORS)
-    cards += f'<a class="cta" href="#comprar"><b>¿cuál es el tuyo?</b><span>Siete colores, una sola tanda. Cuando se terminan, se terminan.</span><span class="btn light">Elegir</span></a>'
-    cols = (f'<section class="cols" id="colores"><div class="sh" data-rise><h2>siete colores<br>para elegir</h2><p>Cada Brisa tiene nombre de cosa linda del verano. '
-            f'Elegí uno para tu escritorio y otro para regalar.</p></div><div class="cg" data-rise>{cards}</div></section>\n')
+    cards += f'<a class="cta" href="#comprar"><b>¿cuál es el tuyo?</b><span>Dos colores, una sola tanda. Cuando se terminan, se terminan.</span><span class="btn light">Elegir</span></a>'
+    cols = (f'<section class="cols" id="colores"><div class="sh" data-rise><h2>beige<br>o verde</h2><p>Dos colores suaves, como los ventiladores de antes. '
+            f'Elegí uno para tu escritorio y otro para regalar.</p></div><div class="cg two" data-rise>{cards}</div></section>\n')
     ic = flor('ic')
     w1 = ''.join(f'<span{" class=br" if t[0].isupper() else ""}>{ic}{t}</span>' for t in ['Cositas Lindas', 'viento a favor', 'siesta con timer', 'teclas de antes'] * 2)
-    w2 = ''.join(f'<span>{ic}{t}</span>' for t in ['sin cable', 'siete colores', 'para regalar', 'chiquito y poderoso'] * 2)
+    w2 = ''.join(f'<span>{ic}{t}</span>' for t in ['sin cable', 'beige o verde', 'para regalar', 'chiquito y poderoso'] * 2)
     words = f'<section class="words" aria-hidden="true"><div class="row">{w1}</div><div class="row">{w2}</div></section>\n'
     mani = ('<section class="mani" id="manifiesto"><div class="in">'
             + ''.join(f'<p>{esc(p)}</p>' for p in MANI) + f'<div class="sig">{flor()}{LOGO}</div></div></section>\n')
@@ -198,7 +198,7 @@ def home():
     parade = '<div class="endv ph4"><img src="media/fotos/peluqueria.jpg" alt="Una señora lee bajo el secador de pelo, con el Brisa en un carrito al lado" loading="lazy"></div>'
     end = (f'<section class="end"><div class="et"><h2 data-rise>llevate<br>uno lindo</h2><p data-rise>El calor llega igual. Que te encuentre con un Brisa en el escritorio.</p>'
            f'<a class="btn" href="#comprar">Elegí tu color</a></div>{parade}</section>\n')
-    body = (head('Cositas Lindas Co. · El Brisa, ventilador retro sin cable', 'Cositas Lindas Co.: objetos lindos para la casa. Primera tanda: el Brisa, ventilador retro sin cable en siete colores.')
+    body = (head('Cositas Lindas Co. · El Brisa, ventilador retro sin cable', 'Cositas Lindas Co.: objetos lindos para la casa. Primera tanda: el Brisa, ventilador retro sin cable en beige y verde.')
             + preloader() + ann() + header() + '<main>\n' + hero + buy + cols + words + mani + dets + specs + gift + revs + ben + faq + club + end + '</main>\n' + foot() + tail())
     return body
 
@@ -212,9 +212,9 @@ def product():
     main = (f'<section class="pg"><div class="crumbs mono"><a href="web-v001.html">Inicio</a> / El Brisa</div>{buybox("h1")}</section>\n'
             f'<section class="fsec"><div class="faq ficha"><div><span class="mono kk">Ficha</span><h2>todo sobre<br>el brisa</h2></div>'
             f'<div><table class="tabl">{specs}</table><form class="ship" style="margin-top:28px"><input inputmode="numeric" maxlength="4" placeholder="Tu código postal" aria-label="Código postal"><button class="btn light" type="submit">Calcular envío</button></form>'
-            f'<p class="shipr" aria-live="polite"></p><p class="demo">Colores: vista digital del modelo blanco hasta tener las fotos de cada color de la primera tanda.</p></div></div></section>\n'
+            f'<p class="shipr" aria-live="polite"></p></div></div></section>\n'
             f'<section class="soon"><div class="sh"><h2>lo que viene</h2><p>Cositas Lindas va a tener más cositas. Estas son las próximas tandas que estamos buscando.</p></div><div class="g">{soon}</div></section>\n')
-    return (head('El Brisa · Ventilador retro sin cable · Cositas Lindas Co.', 'El Brisa: ventilador retro sin cable, recargable por USB-C, en siete colores.')
+    return (head('El Brisa · Ventilador retro sin cable · Cositas Lindas Co.', 'El Brisa: ventilador retro sin cable, recargable por USB-C, en beige y verde.')
             + ann() + header() + '<main>\n' + main + '</main>\n' + foot() + tail())
 
 

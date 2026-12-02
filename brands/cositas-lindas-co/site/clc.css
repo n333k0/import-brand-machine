@@ -400,7 +400,7 @@ html.noanim .rise{opacity:1;transform:none}
 
 /* colour photos: the fan in the chosen colour, whole, on that colour's block */
 .gal .main{transition:background-color .35s}
-.gal .main img.cut,.gal .th button.ct img,.it .im img.cut{object-fit:contain;padding:9%}
+.gal .main img.cut,.it .im img.cut{object-fit:contain;padding:9%}
 .gal .th{grid-template-columns:repeat(6,minmax(0,1fr))}
 
 /* payment pills, round 2: one line each, side by side, wrapping (centred) on narrow screens */
@@ -448,3 +448,15 @@ html.noanim .rise{opacity:1;transform:none}
 .mnav{align-items:center;text-align:center}
 .mnav .mx{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));margin:0;justify-content:center;gap:36px}
 .mnav .mx a{background:none;color:var(--tinta);padding:.4em .2em;border-radius:0;font:700 1.05rem/1 var(--f)}
+
+/* colours: two real photos (beige, verde) + the call to choose, in three columns; the name sits on a block under the photo */
+.cg.two{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cg a.pc{aspect-ratio:auto;display:flex;flex-direction:column;background:var(--bg)}
+.cg a.pc img{display:block;width:100%;aspect-ratio:1;object-fit:cover;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.cg.two a.cta{aspect-ratio:auto}
+.cg a.pc .nm{position:static;padding:18px 20px;flex:1;align-items:center;background:var(--bg)}
+@media (max-width:900px){
+  .cg.two{grid-template-columns:1fr 1fr}
+  .cg.two a.pc .nm{padding:12px 14px}
+  .cg.two a.cta{grid-column:1/-1;aspect-ratio:auto;min-height:0}
+}

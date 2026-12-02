@@ -9,7 +9,8 @@ CUT = os.path.join(HERE, 'media', 'cut')
 OUT = os.path.join(HERE, 'media', 'fan')
 SRC = {'34': '002-H7219313.png', 'frente': 'front-9.6.pn.png'}
 # colour name: plastic colour (the name is what the shop shows)
-COLORS = {'nube': None, 'manteca': '#F7DF8C', 'chicle': '#F6A9C8', 'pileta': '#9FD3F0', 'menta': '#A8E2BE', 'lavanda': '#C9B5F0', 'mandarina': '#F7B07A'}
+COLORS = {'nube': None, 'manteca': '#F7DF8C', 'chicle': '#F6A9C8', 'pileta': '#9FD3F0', 'menta': '#A8E2BE', 'lavanda': '#C9B5F0', 'mandarina': '#F7B07A',
+          'beige': '#D6C2AE', 'verde': '#A4A88A'}  # the two colours sold (2026-12-02); tints only for graphics, never shop photos
 
 
 def tint(im, hexc):

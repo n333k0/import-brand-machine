@@ -150,14 +150,14 @@ def page():
            '(interletrado −4,5%, interlineado 0,9). Textos en 400 y 500.</p><p class="note">Google Fonts, libre. Si se compra Futura PT, la reemplaza sin cambiar nada más.</p></div>'
            '<div class="spec"><div class="mm">dm mono<br>para las<br>etiquetas</div><p style="margin-top:1.4em">Solo para cosas chiquitas: precios de ejemplo, números de tanda, notas al pie, la barra de avisos. Siempre en mayúscula y con aire entre letras.</p></div></div>'
            '<div class="spec"><p style="font:800 clamp(2.4rem,6vw,5.6rem)/.9 var(--f);letter-spacing:-.05em;margin:0">viento a favor</p>'
-           '<p style="font:500 1.3rem/1.4 var(--f);max-width:40ch;margin:.8em 0">El ventilador retro sin cable: se carga por USB-C y se siente como los 80.</p><span class="mono">Primera tanda · siete colores</span></div></section>')
+           '<p style="font:500 1.3rem/1.4 var(--f);max-width:40ch;margin:.8em 0">El ventilador retro sin cable: se carga por USB-C y se siente como los 80.</p><span class="mono">Primera tanda · beige y verde</span></div></section>')
     stick = (f'<div class="stick">{pin("tranqui", "var(--pileta)", "var(--tinta)")}<div class="pin c" style="--bgp:var(--mostaza)"><b style="color:var(--uva)">CL</b></div>'
              f'{pin("qué<br>lindo", "var(--chicle)", "var(--tinta)")}<div style="display:grid;place-items:center;width:100%">{arrow(0)}</div>'
              f'<div class="pin tag">{LOGO}</div>{pin("aire<br>lindo", "var(--pasto)", "var(--crema)")}<div class="pin c" style="--bgp:var(--uva)"><b style="color:var(--mostaza)">Co.</b></div></div>')
     posters = ''.join(f'<div class="poster" style="--bg:{bg};--fg:{fg};--band:{band}"><div class="band"></div><div class="top">{LOGO}<span class="mono">{n}</span></div><h4>{t}</h4>'
                       f'<img src="media/fan/fan-34-{c}.webp" alt=""></div>' for bg, fg, band, n, t, c in
-                      [('var(--pileta)', 'var(--tinta)', 'var(--chicle)', 'Nº 1', 'viento<br>a favor', 'manteca'), ('var(--mostaza)', 'var(--tinta)', 'var(--uva)', 'Siesta', 'dormite,<br>yo te<br>aviso', 'chicle'),
-                       ('var(--pasto)', 'var(--crema)', 'var(--mostaza)', 'Regalo', 'un regalo<br>que da<br>aire', 'lavanda'), ('var(--uva)', 'var(--crema)', 'var(--pileta)', 'Club', 'sin cable,<br>con onda', 'mandarina')])
+                      [('var(--pileta)', 'var(--tinta)', 'var(--chicle)', 'Nº 1', 'viento<br>a favor', 'beige'), ('var(--mostaza)', 'var(--tinta)', 'var(--uva)', 'Siesta', 'dormite,<br>yo te<br>aviso', 'verde'),
+                       ('var(--pasto)', 'var(--crema)', 'var(--mostaza)', 'Regalo', 'un regalo<br>que da<br>aire', 'beige'), ('var(--uva)', 'var(--crema)', 'var(--pileta)', 'Club', 'sin cable,<br>con onda', 'verde')])
     graf = (f'<section id="grafica"><div class="chap"><span class="mono">Capítulo 06</span><h2>gráfica</h2></div><p class="lead">La flor de cinco pétalos, las flechas gordas y las chapitas. '
             f'Todo lleno de color, como stickers pegados en la tapa de una compu.</p>{stick}'
             f'<h3 style="margin-top:7vh">afiches y posteos</h3><p style="max-width:62ch">Una franja de color arriba con el logo chico, el título grande en minúscula y el producto entrando por la esquina, '
@@ -180,7 +180,7 @@ def page():
             '<figure style="--bg:var(--pileta)"><video src="media/clips/sleep.mp4" poster="media/clips/sleep.jpg" muted loop playsinline autoplay></video><figcaption>El objeto en su lugar de la casa.</figcaption></figure>'
             '<figure style="--bg:var(--chicle)"><img src="media/fotos/caja.jpg" alt="Ventilador Brisa con su caja"><figcaption>Con su caja, para regalo y para el carrito.</figcaption></figure></div>'
             '<div class="rules r4" style="margin-top:12px"><div><b>de dónde salen</b>Hoy: las fotos y el video del proveedor, recortados para que no quede ningún texto en chino ni en inglés.</div>'
-            '<div><b>lo que falta</b>Una sesión propia con los siete colores reales sobre fondos de la paleta, o un PNG limpio del proveedor. Hasta entonces la tienda muestra el modelo nube.</div><div><b>recortes teñidos</b>Solo en gráfica (afiches, stickers, posteos). Nunca como foto de producto en la tienda ni en un aviso de venta.</div>'
+            '<div><b>lo que falta</b>Una sesión propia en beige y verde sobre fondos de la paleta, o un PNG limpio del proveedor. Hasta entonces la tienda usa las fotos del catálogo de cada color.</div><div><b>recortes teñidos</b>Solo en gráfica (afiches, stickers, posteos). Nunca como foto de producto en la tienda ni en un aviso de venta.</div>'
             '<div><b>nunca</b>Fondos con degradé, sombras falsas, textos de la fábrica, fotos de stock genéricas.</div></div></section>')
     fans = ''.join(f'<div style="--bg:{s};--fg:var(--tinta)"><span class="fl">{flor("", b)}</span><b>{n.lower()}</b></div>' for i, n, s, b, fg in COLORS)
     brisa = (f'<section id="brisa" style="background:var(--papel)"><div class="chap"><span class="mono">Capítulo 09</span><h2>cosita nº 1:<br>el brisa</h2></div>'
