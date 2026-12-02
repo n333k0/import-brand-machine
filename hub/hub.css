@@ -450,3 +450,4 @@ main { padding: 0 var(--g); }
   #walking a[style*="border-radius:99px"],section a[style*="border-radius:99px"]{display:block !important;text-align:center;font-size:1rem !important;padding:1em 1.3em !important;margin:0 0 10px !important}
   section p{font-size:max(15px,1em)}
 }
+@media (max-width:760px){.hd .brand img{height:1.75rem}}

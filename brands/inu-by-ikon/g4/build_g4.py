@@ -43,7 +43,7 @@ def page(fname, title, h1, lead, body, chips=()):
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · {title}</title><meta name="robots" content="noindex">{FONTS}
 <link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="g4/g4.css?v=20261201e"><style>{PAGE_CSS}</style></head>
-<body>{blob_defs()}<div class="wrap"><div class="pg-top">{lockup('#111', 1.6, 'position:static;font-size:1.6rem')}<span class="v">{title}</span></div>
+<body>{blob_defs()}<div class="wrap"><div class="pg-top">{lockup('#111', 1.6, 'position:static;font-size:1.8rem;')}<span class="v">{title}</span></div>
 <header class="intro"><h1>{h1}</h1><p>{lead}</p><div class="chips">{ch}</div></header>
 {body}
 <footer>Borradores para presentar · diciembre 2026. Las fotos son generadas con IA; los perros recortados en la compu con el recorte de macOS. Tipografía, colores y logo en código, con el archivo real de ikon.</footer></div>
@@ -318,7 +318,7 @@ def anim():
     ('La soga en casa', '#FFD43B', [
         m_story('video', '13-puppy-rope-nest', ['mi primera', 'soga'], '#7B2FBE', '#FF3EA5', cls='g-cond', fit=80),
         m_story('video', '19-chihuahua-trono', ['rey de la', 'vereda'], '#FFD43B', '#0E9F57', cls='g-cond', fit=80, width=82),
-        m_story('video', '22-cucha', ['casa', 'nueva'], '#07399C', '#FF3EA5', width=86, head=-10, patch=(26, 44.5, 48, 9.5, 'linear-gradient(90deg,#1F4594,#0F3888)'))]),
+        m_story('video', '22-cucha', ['casa', 'nueva'], '#07399C', '#FF3EA5', width=86, head=-10)]),
     ('Hecha para tironear', '#07399C', [
         m_story('video', '02-tug-of-war', ['hecha para', 'tironear'], '#FBEAD0', '#07399C', cls='g-heavy', fit=82, lift=20, bx=5, by=11),
         m_story('video', '03-samoyed-tangled', ['me', 'enredé'], '#07399C', '#FF3EA5', width=86, bx=6, by=11),
@@ -640,7 +640,8 @@ def hub_inject():
     items = [(t, board(p, c)) for t, c, p in anim()] + [('Tipografía futura', board(futura(), '#111'))]
     items += [(t, board(p, c)) for t, c, p in zoomsets()]
     items += [('Zoom recortado', zoom_trio()), ('Mmm, ñam, ¡hola!', zoom_trio2()), ('El mimado de la clase', mimado()),
-              ('En el teléfono', f'<div class="board" style="--fb:#FBEAD0">{phone(anim()[0][2][0])}{phone(futura()[2])}{phone(zoomsets()[0][2][0])}</div>')]
+              ('En el teléfono', f'<div class="board" style="--fb:#FBEAD0">{phone(anim()[0][2][0])}{phone(futura()[2])}{phone(zoomsets()[0][2][0])}</div>'),
+              ('En el teléfono · otras', f'<div class="board" style="--fb:#C3A6E6">{phone(anim()[1][2][2])}{phone(anim()[3][2][1])}{phone(futura()[1])}</div>')]
     st = ''.join('<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:6px">'
                  + ''.join(f'<div>{sub(t)}{h}</div>' for t, h in items[i:i + 2]) + '</div>' for i in range(0, len(items), 2))
     # heroes four per block, two columns, so the home stays short

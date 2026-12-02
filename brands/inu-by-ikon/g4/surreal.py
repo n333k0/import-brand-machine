@@ -105,8 +105,12 @@ def sky(k, lines, line, ink='#FBEAD0', ratio='', pos=None, title_top=30, story=F
         dog_top = off + y0 * disp_h
         free = max(12, dog_top - top0 - 3)
         n = len(lines)
-        t = big(lines, cls=cls, top=top0 + free / 2, fit=80, color=ink, uniform=True, maxs=round(free * .8 / n, 1),
-                extra='transform:translateY(-50%);line-height:.84;z-index:3')
+        if free * .8 / n >= 10:
+            t = big(lines, cls=cls, top=top0 + free / 2, fit=80, color=ink, uniform=True, maxs=round(free * .8 / n, 1),
+                    extra='transform:translateY(-50%);line-height:.84;z-index:3')
+        else:  # too little sky above the head for a readable title: big and centred on the piece (owner 2026-12-01)
+            t = big(lines, cls=cls, top=H / 2, fit=86, color=ink, uniform=True, maxs=22,
+                    extra='transform:translateY(-50%);line-height:.84;z-index:3')
         pos = f'50% {posy:.1f}%'
     elif rk == 'r169':
         t = split_words(lines[0], lines[1], ink, cls)
