@@ -380,3 +380,6 @@ html,body{overflow-x:clip}
 /* split heroes flagged mtop: on phones the photo goes first and the title under it (owner, v7) */
 @media (max-width:760px){.hero.splitp.mtop{grid-template-rows:auto auto}.hero.splitp.mtop .ph{order:-1;margin-top:var(--hdh,0)}.hero.splitp.mtop .panel{padding:6vh 6vw 7vh}}
 @media (max-width:760px){.hero.splitp.mtop{padding-top:92px;min-height:0}.hero.splitp.mtop .ph{aspect-ratio:1/1;margin-top:0}.hero.splitp.mtop .panel{padding:4.5vh 6vw 6vh}.hero.splitp.mtop .panel h1{font-size:12vw}}
+@media (max-width:760px){.hero.splitp.mtop .panel h1.anton,.hero.splitp.mtop .panel h1.futura{line-height:.98}}
+/* phones, split heroes: the photo runs from the very top, behind the menu pill (no colour bar above it) */
+@media (max-width:760px){.hero.splitp.mtop{padding-top:0}.hero.splitp.mtop .ph{aspect-ratio:auto;height:min(118vw,60svh)}}
