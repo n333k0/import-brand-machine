@@ -48,7 +48,7 @@
     document.head.appendChild(n);
   };
 
-  load('link', { rel: 'stylesheet', href: ROOT + 'hub/nav.css?v=3' });
+  load('link', { rel: 'stylesheet', href: ROOT + 'hub/nav.css?v=4' });
   if (window.HUB_SITE) ready(build); else load('script', { src: ROOT + 'hub/site.js' }, function () { ready(build); });
 
   function ready(fn) {

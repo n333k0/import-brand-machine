@@ -73,3 +73,4 @@
 .bm-tab:hover { padding-left: 10px; }
 .bm-tab[hidden] { display: none; }
 .bm-tab { padding: 12px 5px; font-size: 10px; opacity: .9; }
+.bm-nav.bm-bottom { bottom: max(4px, env(safe-area-inset-bottom)); }

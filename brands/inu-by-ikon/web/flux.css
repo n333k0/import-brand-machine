@@ -238,3 +238,6 @@ body.flux{background:#F4DFC0}
 .cols2 a.on span{font-weight:600;font-size:1rem}
 .cols2 a.on .lp{display:block;flex:0 0 100%;width:auto;max-width:min(62vw,300px);height:auto;margin:4px auto 0}
 .cols2 a.on em{display:block;flex:0 0 100%;text-align:center;font:600 .95rem Poppins;font-style:normal;text-decoration:underline}
+/* WhatsApp button a little lower (owner 2026-12-02); on phones it stays just above the presentation bar */
+.wa{bottom:16px}
+@media (max-width:860px){.wa{bottom:64px}}

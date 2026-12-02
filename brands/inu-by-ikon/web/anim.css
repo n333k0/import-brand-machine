@@ -520,3 +520,6 @@ body.full.past .hd,body.withann.past .hd{top:16px}
   .hero.cbox .t2{top:calc(92px + var(--bh) + 20px);bottom:auto}
   .hero.cbox .foot{top:calc(92px + var(--bh) + 86px);bottom:auto}
 }
+/* WhatsApp button a little lower (owner 2026-12-02); on phones it stays just above the presentation bar */
+.wa{bottom:16px}
+@media (max-width:860px){.wa{bottom:64px}}
