@@ -446,6 +446,8 @@ def build():
     _S().build_shop()
     import build_web_flux
     build_web_flux.build()
+    import build_web_card
+    build_web_card.build()
 
 
 if __name__ == '__main__':

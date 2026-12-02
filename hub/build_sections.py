@@ -77,6 +77,7 @@ THEMES = [
     ]),
     ('web', 'Web y tienda', 'Web y tienda', 'La web es la tienda: todas las versiones juntas, los heroes y las piezas sueltas.', 'tienda', [
         ('webs', 'Webs', [
+            ('Tienda editorial · Manos libres', B + 'web-animada-v022.html', 'Tienda completa con la portada partida de la campaña Manos libres, sobre crema.'),
             ('Tienda calma · Videos', B + 'web-animada-v021.html', 'La v20 con tres columnas de videos de estudio en la portada, en lugar del slider de fotos.'),
             ('Tienda calma · Correas', B + 'web-animada-v020.html', 'Home de tienda calma y editorial con slider de fotos de estudio, todo lo de la v19 y botón de WhatsApp.'),
             ('Tienda completa · Correas', B + 'web-animada-v019.html', 'La versión enfocada en las correas, con una landing por correa.'),
