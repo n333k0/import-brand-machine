@@ -77,7 +77,7 @@ def hero(h):
     if k == 'splitp':
         m = (f'<video src="{h["video"]}" poster="{h.get("poster", "")}" muted loop playsinline autoplay preload="metadata" style="object-position:{h.get("pos", "50% 50%")}"></video>'
              if h.get('video') else f'<img src="{h["img"]}" alt="" style="object-position:{h.get("pos", "50% 50%")};transform:scale({h.get("zoom", 1)});transform-origin:{h.get("origin", "50% 100%")}">')
-        return (f'<section class="hero splitp" style="--bg:{h["bg"]};--fg:{fg};--pw:{h.get("pw", "46vw")}"><div class="panel"><h1 class="{f} split">{lines(h["title"])}</h1>'
+        return (f'<section class="hero splitp{" mtop" if h.get("mtop") else ""}" style="--bg:{h["bg"]};--fg:{fg};--pw:{h.get("pw", "46vw")}"><div class="panel"><h1 class="{f} split">{lines(h["title"])}</h1>'
                 f'<p>{esc(h["sub"])}</p><a class="btn" href="{cta_href(h["cta"])}">{esc(h["cta"])}</a></div><div class="ph">{m}</div></section>')
     if k == 'box':  # flat colour, the clip inside a rounded box on the right, text on the left
         c = h['clip']
@@ -285,7 +285,7 @@ PAGES = [
          big=('09-shiba-wave', ['chau, me voy'], 'Correa cruzada al pecho.', '#D7F264', 'anton'),
          steps=('#C00615', '#FED968'), stream=('#FED968', '#C00615'), end=(['El café', 'se enfría.'], 'Agarrá la soga y andá. La medialuna se come caminando.', '#07399C', '#FED968', 'anton', '14-frenchie-red')),
     dict(n=7, name='Perro boca abajo', note='Portada en dos mitades, foto entera.',
-         hero=dict(kind='splitp', img='pinterest/_thumbs/77-yoga-beagle.jpg', bg='#C3A6E6', fg='#4A1332', pw='52vw', title=['perro', 'boca abajo.'], font='bagel',
+         hero=dict(kind='splitp', img='pinterest/_thumbs/77-yoga-beagle.jpg', bg='#C3A6E6', fg='#4A1332', pw='52vw', mtop=True, title=['perro', 'boca abajo.'], font='bagel',
                    sub='Después de la clase, la vuelta larga. Sogas que acompañan.', cta='Ver sogas'),
          mani='Estirar, respirar, salir. El perro ya sabe la rutina de memoria y espera al lado de la puerta, con la soga en la boca.',
          big=('05-collie-upside-down', ['patas arriba'], 'Diez colores para elegir con calma.', '#FBEAD0', 'bagel'),
@@ -389,7 +389,7 @@ def build():
         doc = f"""<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INU by ikon · Web animada v{p['n']} · {esc(p['name'])}</title><meta name="robots" content="noindex">{FONTS}
-<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=47"></head>
+<link rel="stylesheet" href="store/lockup.css"><link rel="stylesheet" href="web/anim.css?v=49"></head>
 <body class="{'full' if p.get('full') else ''}">
 {ann}<div class="pre" aria-hidden="true"><svg viewBox="0 0 400 140"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
 <g filter="url(#goo)"><circle class="g" cx="60" cy="70" r="34" fill="#FF3EA5"/><circle class="g" cx="160" cy="70" r="34" fill="#07399C"/><circle class="g" cx="250" cy="70" r="34" fill="#D7F264"/><circle class="g" cx="340" cy="70" r="34" fill="#70D0F8"/></g></svg><span class="cnt">0%</span></div>

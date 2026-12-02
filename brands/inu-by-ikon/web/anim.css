@@ -377,3 +377,6 @@ html,body{overflow-x:clip}
   .hero.cbox .vw{top:250px;bottom:auto;height:auto;width:min(66vw,calc((100svh - 470px) * .75));transform:translateX(-50%)}
 }
 @media (max-width:760px){.hero.cbox .vw{top:264px;width:min(62vw,calc((100svh - 490px) * .75))}}
+/* split heroes flagged mtop: on phones the photo goes first and the title under it (owner, v7) */
+@media (max-width:760px){.hero.splitp.mtop{grid-template-rows:auto auto}.hero.splitp.mtop .ph{order:-1;margin-top:var(--hdh,0)}.hero.splitp.mtop .panel{padding:6vh 6vw 7vh}}
+@media (max-width:760px){.hero.splitp.mtop{padding-top:92px;min-height:0}.hero.splitp.mtop .ph{aspect-ratio:1/1;margin-top:0}.hero.splitp.mtop .panel{padding:4.5vh 6vw 6vh}.hero.splitp.mtop .panel h1{font-size:12vw}}
