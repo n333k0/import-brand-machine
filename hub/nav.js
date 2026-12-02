@@ -26,6 +26,7 @@
   if (window.__bmNav) return;
   window.__bmNav = true;
   try { if (window.self !== window.top) return; } catch (e) { return; }
+  if (/[?&]shot=1/.test(location.search)) return;   // clean captures for the hub thumbnails
 
   var me = document.currentScript || (function () {
     var s = document.querySelectorAll('script[src*="hub/nav.js"]');

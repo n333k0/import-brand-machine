@@ -448,6 +448,8 @@ def build():
     build_web_flux.build()
     import build_web_card
     build_web_card.build()
+    import build_web_line
+    build_web_line.build()
 
 
 if __name__ == '__main__':
