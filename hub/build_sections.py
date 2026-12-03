@@ -164,6 +164,8 @@ THEMES = [
             ('Carrito', 'brands/cositas-lindas-co/web-carrito.html', 'Carrito para todas las cositas: 2 iguales con 15% off, combo de 3 con 10% off, códigos y envío gratis.')]),
     ]),
     ('cositas-redes', 'Redes y newsletter', 'Redes y newsletter', 'Cositas Lindas Co.: el kit de lanzamiento con las fotos nuevas. Newsletter, feeds de Instagram, historias y destacadas, anuncios y headers para la web.', 'otras', [
+        ('socio', 'Para el socio', [
+            ('El lanzamiento, todo junto (v001)', 'brands/cositas-lindas-co/socio-v001.html', 'Presentación para el socio: la tienda en video, la estrategia, siete feeds, historias, seis anuncios, seis mails, headers y la puerta falsa, en teléfonos y compu.')]),
         ('kit', 'Kit de lanzamiento', [
             ('Newsletter · seis mails (v001)', 'brands/cositas-lindas-co/newsletter-v001.html', 'Lanzamiento, campaña, reservas de enero, regalos, bienvenida al club y última llamada, en la compu y en el teléfono.'),
             ('Instagram · siete feeds (v001)', 'brands/cositas-lindas-co/instagram-v001.html', 'Siete grids de doce posts en el perfil, con el orden de publicación, cuatro carruseles y posts sueltos.'),
