@@ -6,7 +6,7 @@ Re-capture the screens after the kit changes (scratchpad scripts cap.js, shop.js
 from build_site import flor, esc, FONTS, write
 import socio_drops
 
-V = '5'  # bump when site/socio.css changes
+V = '10'  # bump when site/socio.css changes
 LOGO = '<span class="lw"><span class="k">C</span>ositas Lindas <span class="k">C</span>o.</span>'
 S = 'media/socio/'
 
@@ -114,7 +114,7 @@ def build():
           '<div class="trio3">' + ''.join(f'<figure>{phone(still(i, web=True))}<figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for i, t, d in [
               ('shop-home.jpg', 'la home', 'slider vendedor, las cinco con precio, combos'), ('shop-producto.jpg', 'el producto', 'galería, colores, cuotas y la píldora de compra'),
               ('shop-carrito.jpg', 'el carrito', 'descuentos por cantidad y envío gratis desde $50.000')]) + '</div>'
-          '<div class="lk"><a href="index.html">Abrir la tienda</a><a href="web-producto.html">El Brisa</a><a href="web-carrito.html">El carrito</a></div>')
+          '<div class="lk"><a href="index.html">Abrir la tienda</a><a href="web-producto.html">El Brisa</a><a href="web-carrito.html">El carrito</a><a href="drop-v001.html">La tienda de drops</a></div>')
     body += sec('tienda', 2, 'la web', 'la tienda ya está andando',
                 'Así se ve hoy, en la compu y en el teléfono: el video es la tienda real scrolleada de arriba a abajo. Cuotas, transferencia, WhatsApp, avisos de compra y carrito; falta conectar el cobro.',
                 s2, 'tinta', 'dark')
@@ -158,8 +158,10 @@ def build():
         f'{phone(still(f"ad-{i}-story.jpg"), "", False)}</div>'
         f'{cap(f"anuncio {i:02d} · feed y historia", n, d)}<p class="aud"><span class="mn">público</span>{a}<span class="mn">prueba</span>USD 100 a 250 · 5 a 7 días</p></figure>'
         for i, (n, d, a, f) in enumerate(A, 1)) + '</div><a class="bt1" href="ads-v001.html">Ver los anuncios con el texto, el título y el botón</a>'
-    body += sec('anuncios', 5, 'meta ads', 'seis anuncios para probar',
-                'Cada camino viene en feed, historia y cuadrado. En la prueba van todos contra público frío; los que pasan el 1% de clic y el 5% de carrito siguen con más plata.',
+    s5 += ('<h3 class="sub">doce más, para cada drop</h3><p class="sub-l">Ocho en el feed (con su texto y su botón) y cuatro en historias. '
+           'Se prueban de a cuatro, contra el mismo público, con USD 15 por día cada uno; el que gana sigue.</p>' + socio_drops.sec_ads(None))
+    body += sec('anuncios', 5, 'meta ads', 'dieciocho anuncios para probar',
+                'Seis caminos para abrir, en feed, historia y cuadrado, y doce más para cada drop. Los que pasan el 1% de clic y el 5% de carrito siguen con más plata.',
                 s5, 'tinta', 'dark')
 
     # 06 newsletter
@@ -171,8 +173,10 @@ def build():
          (6, 'última llamada', 'Quedan 12 cuellitos', 'La primera tanda se termina el domingo')]
     s6 = ('<div class="g3">' + ''.join(f'<figure>{phone(roll(f"nl-{i}.jpg", top=mail_top(esc(s), esc(p))))}{cap(f"mail {i:02d}", n, s)}</figure>' for i, n, s, p in N)
           + '</div><a class="bt1" href="newsletter-v001.html">Ver los mails en la compu y en el teléfono</a>')
-    body += sec('newsletter', 6, 'club cosita', 'seis mails',
-                'Lanzamiento, campaña, reservas de enero, regalos, bienvenida automática y última llamada. El teléfono los muestra como llegan, y se leen solos.',
+    s6 += ('<h3 class="sub">doce más: las secuencias de cada drop</h3><p class="sub-l">Bienvenida, drop, carrito y después de comprar, y los mails de campaña. '
+           'Cortos, con la cosita en foto y un solo botón.</p>' + socio_drops.sec_mails(None))
+    body += sec('newsletter', 6, 'club cosita', 'dieciocho mails',
+                'Seis para el lanzamiento (campaña, reservas, regalos, bienvenida, última llamada) y doce para cada drop. El teléfono los muestra como llegan, y se leen solos.',
                 s6, 'menta')
 
     # 07 web headers
@@ -180,8 +184,8 @@ def build():
          (3, 'tríptico', 'tres fotos, tres cositas'), (4, 'palabra gigante', 'el nombre enorme y las cinco con precio abajo'),
          (5, 'drop 02, reservas', 'el header de la puerta falsa con cuenta regresiva'), (6, 'slider de drops', 'tres héroes que pasan solos cada 5 segundos')]
     s7 = ('<div class="g2">' + ''.join(f'<figure class="wv">{window(f"head-{i}.jpg")}{phone(still(f"head-{i}-m.jpg", web=True), "wv-p")}{cap(f"header {i:02d}", n, d)}</figure>'
-                                   for i, n, d in H) + '</div><a class="bt1" href="headers-v001.html">Ver los headers en grande</a>')
-    body += sec('web', 7, 'el principio de la tienda', 'seis headers con las fotos nuevas',
+                                   for i, n, d in H) + socio_drops.headers2(cap) + '</div><a class="bt1" href="headers-v001.html">Ver los primeros seis en grande</a>')
+    body += sec('web', 7, 'el principio de la tienda', 'doce headers con las fotos nuevas',
                 'Solo diseño: cómo se vería la primera pantalla con la campaña nueva, en compu y en teléfono. Elegimos uno y se arma en la tienda.', s7, 'crema')
 
     # 08 reservas
@@ -204,7 +208,7 @@ def build():
     s9 = ('<div class="dc">' + ''.join(f'<label><input type="checkbox" data-d="{k}"><span></span><div><b>{a}</b><p>{b}</p></div></label>' for k, (a, b) in enumerate(D))
           + '</div><p class="dc-n">Las marcas que pongas quedan guardadas en este navegador.</p>')
     body += socio_drops.all_sections(sec)
-    body += sec('decidir', 16, 'para la reunión', 'qué decidimos juntos', 'Ocho decisiones para pasar del diseño a la apertura.', s9, 'mostaza')
+    body += sec('decidir', 14, 'para la reunión', 'qué decidimos juntos', 'Ocho decisiones para pasar del diseño a la apertura.', s9, 'mostaza')
 
     foot = ('<footer class="ft"><div>' + flor('ft-f', 'var(--mostaza)') + LOGO + '<p>El lanzamiento, todo junto · 3 de diciembre de 2026</p></div><nav>'
             + ''.join(f'<a href="{h}">{t}</a>' for h, t in [('estrategia-v001.html', 'Estrategia'), ('index.html', 'Tienda'), ('instagram-v001.html', 'Instagram'),

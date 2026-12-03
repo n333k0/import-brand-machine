@@ -1351,6 +1351,15 @@ window.HUB_SITE = {
   },
   {
    "id": "cositas-redes-socio-0",
+   "href": "brands/cositas-lindas-co/drop-v001.html",
+   "label": "La tienda de drops (v001)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-1",
    "href": "brands/cositas-lindas-co/socio-v001.html",
    "label": "El lanzamiento, todo junto (v001)",
    "group": "cositas-redes",

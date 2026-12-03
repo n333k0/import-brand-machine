@@ -17,39 +17,18 @@ def v(bg):
 
 # ======================================================================================== drawn products (fake doors: no photos yet)
 def flip_svg(body='lila', cards='crema', ink='tinta', t=('09', '41')):
-    """the pastel flip clock, drawn (illustration until the samples arrive)"""
-    c, k, i = f'var(--{body})', f'var(--{cards})', f'var(--{ink})'
-    def card(x, d):
-        return (f'<rect x="{x}" y="70" width="118" height="132" rx="16" fill="{k}"/><rect x="{x}" y="134" width="118" height="4" fill="{c}"/>'
-                f'<text x="{x + 59}" y="172" text-anchor="middle" font-family="League Spartan,sans-serif" font-weight="800" font-size="80" fill="{i}" letter-spacing="-2">{d}</text>'
-                f'<rect x="{x - 4}" y="128" width="8" height="16" rx="3" fill="{i}"/><rect x="{x + 114}" y="128" width="8" height="16" rx="3" fill="{i}"/>')
-    return (f'<svg class="drw" viewBox="0 0 320 260" aria-label="Reloj flip pastel, ilustración"><rect x="20" y="40" width="280" height="190" rx="46" fill="{c}"/>'
-            f'<rect x="20" y="40" width="280" height="190" rx="46" fill="none" stroke="{i}" stroke-opacity=".12" stroke-width="3"/>'
-            + card(38, t[0]) + card(164, t[1]) +
-            f'<rect x="60" y="226" width="44" height="16" rx="8" fill="{i}"/><rect x="216" y="226" width="44" height="16" rx="8" fill="{i}"/>'
-            f'<circle cx="270" cy="56" r="0"/></svg>')
+    """the pastel flip clock: a real photo (owner, 2026-12-03: no drawn products anywhere). Name kept so every caller gets the photo."""
+    src = 'media/socio/p/flip-1.jpg' if body == 'rb' else 'media/socio/p/flip-2.jpg'
+    return f'<img class="drw real" src="{src}" alt="Reloj flip pastel" loading="lazy">'
 
 
 def mirror_svg(frame='chicle', glass='cielo', base='mostaza'):
-    """the wavy tabletop mirror, drawn (illustration until the samples arrive)"""
-    pts = []
-    for k in range(181):
-        a = 2 * math.pi * k / 180
-        r = 1 + .07 * math.sin(6 * a)
-        pts.append(f'{160 + 112 * r * math.cos(a):.1f},{150 + 132 * r * math.sin(a):.1f}')
-    pin = []
-    for k in range(181):
-        a = 2 * math.pi * k / 180
-        r = 1 + .07 * math.sin(6 * a)
-        pin.append(f'{160 + 92 * r * math.cos(a):.1f},{150 + 112 * r * math.sin(a):.1f}')
-    return (f'<svg class="drw" viewBox="0 0 320 330" aria-label="Espejito ondulado de mesa, ilustración">'
-            f'<rect x="110" y="270" width="100" height="40" rx="14" fill="var(--{base})"/>'
-            f'<polygon points="{" ".join(pts)}" fill="var(--{frame})"/><polygon points="{" ".join(pin)}" fill="var(--{glass})"/>'
-            f'<clipPath id="mg{frame}"><polygon points="{" ".join(pin)}"/></clipPath><g clip-path="url(#mg{frame})" fill="var(--crema)" fill-opacity=".55">'
-            f'<rect x="90" y="-40" width="26" height="400" transform="rotate(28 160 150)"/><rect x="134" y="-40" width="10" height="400" transform="rotate(28 160 150)"/></g></svg>')
+    """the wavy tabletop mirror: a real photo (owner, 2026-12-03: never the illustrated mirror)"""
+    src = 'media/socio/p/espejo-4.jpg' if frame == 'rb' else 'media/socio/p/espejo-1.jpg'
+    return f'<img class="drw real" src="{src}" alt="Espejito ondulado de mesa" loading="lazy">'
 
 
-def t_door(kind, title, bg='lila', ratio='4/5', small='drop 02 · enero · ilustración'):
+def t_door(kind, title, bg='lila', ratio='4/5', small='drop 02 · enero · foto del proveedor'):
     art = flip_svg() if kind == 'flip' else mirror_svg()
     return (f'<div class="tl tdr" style="aspect-ratio:{ratio};{v(bg)}"><div class="tdr-a">{art}</div><b>{title}</b><small>{small}</small></div>')
 
@@ -170,8 +149,8 @@ def newsletter():
                           e_blk('la de la peluca', 'El Llaverito, el aire más chiquito. $9.900', 'uva', btn='Ver el Llaverito', size='10cqw'),
                           e_ben(), e_ft()], 'chicle'))
     # 3 · fake door: reservá enero
-    door = (f'<div class="e-door">{flip_svg()}<span class="mn">ilustración · las fotos llegan con las muestras</span></div>')
-    door2 = (f'<div class="e-door" style="--b:var(--menta)">{mirror_svg()}<span class="mn">ilustración · las fotos llegan con las muestras</span></div>')
+    door = (f'<div class="e-door">{flip_svg()}<span class="mn">foto del proveedor · llega en enero</span></div>')
+    door2 = (f'<div class="e-door" style="--b:var(--menta)">{mirror_svg()}<span class="mn">foto del proveedor · llega en enero</span></div>')
     pl.append(nl_path(3, 'reservá enero', 'La puerta falsa: dos cositas que todavía no trajimos. Se reserva gratis; si llegamos a 60 reservas por cosita, '
                       'abrimos la preventa y las traemos en enero. Mide interés de verdad antes de pagarle al proveedor.',
                       'Lo próximo lo elegís vos', 'Reservá gratis el reloj flip o el espejito ondulado para enero', [
@@ -550,8 +529,8 @@ def hero(kind):
         return (f'<div class="hx hx5"><div class="hx-pan" style="{v("uva")}"><span class="mn">drop 02 · enero</span><h2>lo próximo lo elegís vos</h2>'
                 f'<p>Reservá gratis el reloj flip o el espejito. Si llegamos a 60 reservas, los traemos.</p>'
                 f'<div class="hx-cd"><span><b>18</b>días</span><span><b>04</b>horas</span><span><b>51</b>min</span></div>{btns("Reservar sin pagar", "Cómo funciona")}</div>'
-                f'<div class="hx-art" style="{v("lila")}">{flip_svg()}<small>ilustración · fotos reales con las muestras</small></div>'
-                f'<div class="hx-art" style="{v("menta")}">{mirror_svg()}<small>ilustración · fotos reales con las muestras</small></div></div>')
+                f'<div class="hx-art" style="{v("lila")}">{flip_svg()}<small>foto del proveedor · llega en enero</small></div>'
+                f'<div class="hx-art" style="{v("menta")}">{mirror_svg()}<small>foto del proveedor · llega en enero</small></div></div>')
     if kind == 'slider':
         sl = []
         for slug, pos, kick, title, price, bg in [('llaverito-club-de-los-pines-h', '58% 40%', 'el llaverito', 'el aire más chiquito', '$9.900', 'lila'),
@@ -577,7 +556,7 @@ def headers():
           m_hero('cuellito-aerobics-lunar-v', '50% 35%', 'verano 2027', 'aire para llevar', 'En la mano, en el cuello o enganchado.', 'desde $19.900', 'chicle'), 'chicle'),
          ('gigante', 'palabra gigante', 'El nombre enorme y los cinco con precio debajo: la tienda entera en la primera pantalla.',
           m_hero('cinco-en-la-vidriera-v', '50% 60%', 'cinco cositas', 'cositas lindas', 'Ventiladores sin cable.', 'desde $9.900', 'pileta'), 'crema'),
-         ('reserva', 'drop 02, reservas', 'El header para la puerta falsa: cuenta regresiva, las dos ilustraciones y un solo botón.',
+         ('reserva', 'drop 02, reservas', 'El header para la puerta falsa: cuenta regresiva, las dos fotos y un solo botón.',
           m_hero('llaverito-joyero-v', '50% 50%', 'drop 02 · enero', 'lo próximo lo elegís vos', 'Reservá gratis el reloj flip o el espejito.', 'sin pagar', 'uva', 'Reservar'), 'uva'),
          ('slider', 'slider de drops', 'Tres héroes que pasan solos cada 5 segundos, con flechas. Cada uno con su tarjeta de color.',
           m_hero('llaverito-club-de-los-pines-h', '58% 40%', 'el llaverito', 'el aire más chiquito', 'Se engancha en la mochila.', '$9.900', 'lila', 'Comprar'), 'pileta')]
@@ -634,7 +613,7 @@ def reserva(key):
     body = (ann() + header() +
             f'<main class="rv" style="--rb:var(--{r["colors"][0][0]})">'
             f'<section class="rv-hero"><div class="rv-art" style="--b:var(--{r["art"]})"><span class="rv-chip">drop 02 · enero</span>{art}'
-            f'<small class="mono">ilustración · las fotos reales llegan con las muestras</small></div>'
+            f'<small class="mono">foto del proveedor · las nuestras llegan con las muestras</small></div>'
             f'<div class="rv-box"><span class="mono">{r["kind"]}</span><h1>reservá {r["name"]}</h1><p class="rv-l">{r["line"]}</p><p>{r["intro"]}</p>'
             f'<div class="rv-pr"><span><small class="mono">precio estimado</small><b>{money(r["price"])}</b></span><span><small class="mono">preventa para quien reserva</small>'
             f'<b>{money(round(r["price"] * .85 / 100) * 100)}</b></span></div>'
@@ -659,7 +638,7 @@ def reserva(key):
           'f.querySelector(".rv-n").textContent="No pudimos guardar la reserva. Probá de nuevo o escribinos por WhatsApp.";});});})();</script>')
     h = head(f'Reservá {r["name"]} · Cositas Lindas Co.', f'{r["kind"]} para enero. Reservá gratis, sin pagar: si llegamos a 60 reservas, lo traemos.', 'og/estudio-v3.jpg?v=1',
              f'Cositas Lindas Co.: reservá {r["name"]}')
-    h = h.replace('</head>', '<link rel="stylesheet" href="site/reserva.css?v=2"></head>')
+    h = h.replace('</head>', '<link rel="stylesheet" href="site/reserva.css?v=3"></head>')
     write(r['file'], h + body + tail(extra=js))
 
 

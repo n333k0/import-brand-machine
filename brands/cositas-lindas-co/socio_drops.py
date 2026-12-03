@@ -89,18 +89,25 @@ def fig(screen, n, name, line, cls=''):
 
 
 # ---------------------------------------------------------------- 1 · drop stories (the NUEVO DROP system)
-def s_nuevo(pid, drop, day, bg, fg='tinta', k=0, pos='50% 50%', photo='card'):
+def flor_ph(pid, k=0, pos='50% 50%', cls='spin'):
+    """the product inside the brand's five-petal flower; with 'spin' the flower turns and the photo stays upright"""
+    return f'<div class="zflor {cls}"><div>{pimg(pid, k, pos=pos)}</div></div>'
+
+
+def s_nuevo(pid, drop, day, bg, fg='tinta', k=0, pos='50% 50%', photo='card', sky=None):
     name, short, price, _ = PR[pid]
-    ph = (f'<div class="zph {photo}">{pimg(pid, k, pos=pos)}</div>')
-    return (f'<div class="z" style="--b:var(--{bg});--f:var(--{fg})">{st_top()}<div class="zc-in">{logo()}'
+    ph = flor_ph(pid, k, pos) if photo == 'flor' else f'<div class="zph {photo}">{pimg(pid, k, pos=pos)}</div>'
+    sk = f'<img class="zbgp" src="{S}{sky}.jpg" alt="" loading="lazy">' if sky else ''
+    return (f'<div class="z{" sky" if sky else ""}" style="--b:var(--{bg});--f:var(--{fg})">{sk}{st_top()}<div class="zc-in">{logo()}'
             f'<p class="zk1">drop {drop}</p><h4 class="zdrop">nuevo<br>drop</h4>{ph}'
             f'<p class="zname">{esc(name)}</p><p class="zpr">{money(price)}</p>{chip(day, "dk")}</div></div>')
 
 
-def s_cuenta(pid, drop, bg, fg='crema'):
-    return (f'<div class="z" style="--b:var(--{bg});--f:var(--{fg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">drop {drop} · faltan</p>'
-            f'{count()}<div class="zph round">{pimg(pid)}</div><p class="zname">{esc(PR[pid][0])}</p>'
-            f'<div class="zrem"><small>DROP {drop}</small><b>jueves 10 h</b><span>recordármelo</span></div></div></div>')
+def s_cuenta(pid, drop, bg, fg='crema', k=1, pos='50% 50%'):
+    """the countdown sits on a big photo, so the cosita is the first thing you see"""
+    return (f'<div class="z" style="--b:var(--{bg});--f:var(--{fg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">drop {drop} · abre en</p>'
+            f'<div class="zph tall cnt">{pimg(pid, k, pos=pos)}{count()}</div><p class="zname">{esc(PR[pid][0])}</p>'
+            f'{link_st("recordármelo · jueves 10 h")}</div></div>')
 
 
 def s_quedan(pid, n, bg, fg='tinta'):
@@ -122,10 +129,18 @@ def s_volvio(pid, bg, fg='tinta'):
             f'{link_st("comprar")}</div></div>')
 
 
-def s_club(pid, bg, fg='crema'):
+def s_club(pid, bg, fg='crema', k=0, pos='50% 50%'):
+    """24 h antes: the cosita inside the turning flower"""
     return (f'<div class="z" style="--b:var(--{bg});--f:var(--{fg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">solo club cosita</p>'
-            f'<h4 class="zbig">24 h<br>antes</h4><div class="zph round">{pimg(pid)}</div>'
-            f'<p class="zsm">el drop abre mañana para el club; para el resto, el jueves</p><div class="zcode">código <b>CLUB24</b></div></div></div>')
+            f'<h4 class="zbig">24 h<br>antes</h4>{flor_ph(pid, k, pos)}'
+            f'<p class="zsm">el club entra mañana; el resto, el jueves</p><div class="zcode">código <b>CLUB24</b></div></div></div>')
+
+
+def s_club_full(pid, bg, k=1, pos='50% 50%'):
+    """24 h antes, photo-led: the photo fills the story, the code sits in a card at the bottom"""
+    return (f'<div class="z full dim" style="--b:var(--{bg});--f:var(--crema)">{pimg(pid, k, "zbgp", pos)}{st_top()}<div class="zc-in top">{logo()}'
+            f'<p class="zk1">solo club cosita</p><h4 class="zbig">24 h<br>antes</h4></div>'
+            f'<div class="zcard"><small>tu código, vale 24 horas</small><b>CLUB24</b><span>el drop abre mañana a las 10 para el club</span></div></div>')
 
 
 def s_full(pid, drop, bg, fg='crema', k=1, pos='50% 40%'):
@@ -152,72 +167,80 @@ def burst(t, cls=''):
     return f'<span class="zburst {cls}"><svg viewBox="0 0 100 100"><polygon points="{" ".join(pts)}"/></svg><b>{t}</b></span>'
 
 
+def tv_live():
+    return '<span class="tv-live"><i></i>en vivo · canal cosita</span>'
+
+
 def c_tele(pid, k=0, head='¡llame ya!', sub='oferta de televisión', bg='pileta'):
     name, short, price, _ = PR[pid]
     return (f'<div class="z tv" style="--b:var(--{bg})">{st_top(ad=True)}<div class="tv-in"><p class="tv-k">{sub}</p><h4 class="tv-h">{head}</h4>'
             f'<div class="tv-ph">{pimg(pid, k)}{burst("¡nuevo!")}</div><p class="tv-n">{esc(short)}</p>'
-            f'<p class="tv-p"><s>{money(round(price * 1.4, -2))}</s><b>{money(price)}</b></p><div class="tv-0800"><small>llame ya</small><b>0800-COSITAS</b>'
-            f'<span>o escribinos por WhatsApp</span></div></div></div>')
+            f'<p class="tv-p"><s>{money(int(round(price * 1.4, -2)))}</s><b>{money(price)}</b></p><div class="tv-0800"><small>llame ya</small><b>0800-COSITAS</b>'
+            f'<span>o escribinos por WhatsApp</span></div></div>{tv_live()}</div>')
 
 
 def c_tele2(pid, bg='mostaza'):
     return (f'<div class="z tv" style="--b:var(--{bg})">{st_top(ad=True)}<div class="tv-in"><p class="tv-k">pero espere…</p><h4 class="tv-h">¡hay más!</h4>'
-            f'<div class="tv-two"><div>{pimg(pid)}</div><b>+</b><div>{pimg(pid)}</div></div><p class="tv-n">llévese el segundo</p>'
-            f'<p class="tv-p"><b>a mitad de precio</b></p>{burst("¡solo<br>hoy!", "r")}<div class="tv-0800"><small>no se vende en bazares</small><b>0800-COSITAS</b></div></div></div>')
+            f'<div class="tv-two"><div>{pimg(pid)}</div><b>+</b><div>{pimg(pid)}</div>{burst("¡solo<br>hoy!")}</div><p class="tv-n">llévese el segundo</p>'
+            f'<p class="tv-p"><b>a mitad de precio</b></p><div class="tv-0800"><small>no se vende en bazares</small><b>0800-COSITAS</b></div></div>{tv_live()}</div>')
 
 
 def c_tele3(pid, bg='uva'):
     return (f'<div class="z tv" style="--b:var(--{bg})">{st_top(ad=True)}<div class="tv-in"><p class="tv-k">¿le pasó esto?</p>'
             f'<div class="tv-bn"><span class="bw">{pimg(pid, 1)}<i>✕</i><small>calor en el colectivo</small></span>'
             f'<span>{pimg(pid, 1)}<i class="ok">✓</i><small>con el {esc(PR[pid][1].lower())}</small></span></div>'
-            f'<h4 class="tv-h sm">¡se terminó el sufrimiento!</h4><div class="tv-0800"><small>operadoras esperando</small><b>0800-COSITAS</b></div></div></div>')
+            f'<h4 class="tv-h sm">¡se terminó el sufrimiento!</h4><div class="tv-0800"><small>operadoras esperando</small><b>0800-COSITAS</b></div></div>{tv_live()}</div>')
 
 
 def c_bazar(pids, price_txt='$9.900', bg='mandarina', title='todo por<br>dos pesos*'):
-    ph = ''.join(f'<span class="bz-t" style="--r:{(-4, 3, -2, 5)[k % 4]}deg">{pimg(p)}<i>{esc(PR[p][1])}</i></span>' for k, p in enumerate(pids))
-    return (f'<div class="z bz" style="--b:var(--{bg})">{st_top(ad=True)}<div class="bz-in"><div class="bz-sign"><h4>{title}</h4>'
-            f'<p>*bueno, desde {price_txt}</p></div><div class="bz-g">{ph}</div><div class="bz-star">{burst("¡oferta!<br>3 x $25.000", "y")}</div>'
+    ph = ''.join(f'<span class="bz-t" style="--r:{(-4, 3, -2, 5)[k % 4]}deg">{pimg(p)}<i>{esc(PR[p][1])} · {money(PR[p][2])}</i></span>' for k, p in enumerate(pids))
+    return (f'<div class="z bz" style="--b:var(--{bg})">{st_top(ad=True)}<div class="bz-in"><div class="bz-sign">{logo()}<h4>{title}</h4>'
+            f'<p>*bueno, desde {price_txt}</p></div><div class="bz-g">{ph}</div><div class="bz-star">{burst("3 x<br>$25.000", "y")}</div>'
             f'<p class="bz-f">liquidación de esquina · hasta agotar</p></div></div>')
 
 
 def c_cartel(pid, line1, price, bg='pasto'):
-    return (f'<div class="z bz kraft">{st_top(ad=True)}<div class="bz-in"><div class="bz-fluo" style="--b:var(--{bg})"><small>oferta</small><h4>{line1}</h4>'
-            f'<b>{price}</b><span>c/u</span></div><span class="bz-t big" style="--r:-3deg">{pimg(pid)}</span>'
+    return (f'<div class="z bz kraft">{st_top(ad=True)}<div class="bz-in"><div class="bz-fluo" style="--b:var(--{bg})"><small>¡oferta!</small><h4>{line1}</h4>'
+            f'<b>{price}</b><span>cada uno · en 3 cuotas</span></div><span class="bz-t big" style="--r:-3deg">{pimg(pid)}</span>'
             f'<p class="bz-f">cositas lindas · abierto de 10 a 22 · se aceptan cuotas</p></div></div>')
 
 
 def c_clasif(items):
-    rows = ''.join(f'<div class="cl-i"><b>{esc(t)}.</b> {esc(d)} <em>{money(PR[p][2])}</em>{pimg(p, 0, "cl-ph")}</div>' for p, t, d in items)
-    return (f'<div class="z cl">{st_top()}<div class="cl-in"><div class="cl-m"><b>CLASIFICADOS</b><span>jueves 11 de diciembre · cositas lindas</span></div>'
-            f'<div class="cl-c">{rows}</div><p class="cl-f">Atención por WhatsApp de 10 a 22. Envíos a todo el país.</p></div></div>')
+    rows = ''.join(f'<div class="cl-i{" hit" if k == 0 else ""}"><b>{esc(t)}.</b> {esc(d)} <em>{money(PR[p][2])}</em>{pimg(p, 0, "cl-ph")}'
+                   f'{"<span class=cl-x>¡este!</span>" if k == 0 else ""}</div>' for k, (p, t, d) in enumerate(items))
+    return (f'<div class="z cl">{st_top()}<div class="cl-in"><div class="cl-m"><span>el diario de las cositas · jueves 11 de diciembre</span><b>clasificados</b></div>'
+            f'<div class="cl-c">{rows}</div><p class="cl-f">Atención por WhatsApp de 10 a 22. Envíos a todo el país. 3 cuotas.</p></div></div>')
 
 
-def c_pron(pid, bg='cielo'):
-    days = [('jue', '34°', '☀'), ('vie', '37°', '☀'), ('sáb', '38°', '🔥'), ('dom', '31°', '⛅')]
-    d = ''.join(f'<span><small>{a}</small><i>{c}</i><b>{t}</b></span>' for a, t, c in days)
-    return (f'<div class="z pr" style="--b:var(--{bg})">{st_top(ad=True)}<div class="zc-in">{logo()}<p class="zk1">pronóstico extendido</p>'
-            f'<div class="pr-d">{d}</div><h4 class="zbig sm">alerta<br>naranja</h4><p class="zsm">sensación térmica: necesitás un {esc(PR[pid][1].lower())}</p>'
-            f'<div class="zph card sm">{pimg(pid)}</div>{link_st("ver los ventiladores")}</div></div>')
+def c_pron(pid, sky='cielo-azul', k=0, temp='38°', day='sábado'):
+    days = [('jue', '34°'), ('vie', '37°'), ('sáb', '38°'), ('dom', '31°')]
+    d = ''.join(f'<span{" class=on" if a[:2] == day[:2] else ""}><small>{a}</small><b>{t}</b></span>' for a, t in days)
+    return (f'<div class="z pr sky" style="--f:var(--crema)"><img class="zbgp" src="{S}{sky}.jpg" alt="" loading="lazy">{st_top(ad=True)}'
+            f'<div class="pr-al">alerta naranja por calor</div><div class="zc-in">{logo()}<p class="zk1">pronóstico extendido · {day}</p>'
+            f'<h4 class="pr-t">{temp}</h4><div class="pr-d">{d}</div><div class="zph card sm">{pimg(pid, k)}</div>'
+            f'<p class="zsm">sensación térmica: necesitás {esc(PR[pid][0])}</p>{link_st("ver los ventiladores")}</div></div>')
 
 
-def c_busca(pid, bg='mostaza'):
-    return (f'<div class="z bq">{st_top()}<div class="bq-in" style="--b:var(--{bg})"><h4>se busca</h4><div class="bq-ph">{pimg(pid)}</div>'
+def c_busca(pid, bg='mostaza', k=0):
+    return (f'<div class="z bq" style="--b:var(--{bg})">{st_top()}<div class="bq-in"><i class="bq-tape a"></i><i class="bq-tape b"></i><h4>se busca</h4>'
+            f'<p class="bq-s">en caja o con moño</p><div class="bq-ph">{pimg(pid, k)}</div>'
             f'<p class="bq-n">{esc(PR[pid][0])}</p><p class="bq-t">Visto por última vez en Pinterest. En Mercado Libre no lo encontró nadie.</p>'
             f'<div class="bq-r"><small>recompensa</small><b>15% off</b><span>para quien lo reserve primero</span></div></div></div>')
 
 
-def c_ticket(pid, bg='chicle'):
-    return (f'<div class="z tk" style="--b:var(--{bg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">tu lugar en la fila</p>'
-            f'<div class="tk-t"><small>drop 02 · {esc(PR[pid][1].lower())}</small><b>#0214</b><span>invitá a 3 amigas y subís 50 lugares</span>'
-            f'<i class="tk-bar"></i></div><div class="zph round sm">{pimg(pid)}</div>{link_st("pasarle el link a una amiga")}</div></div>')
+def c_ticket(pid, bg='chicle', k=0, pos='50% 50%'):
+    return (f'<div class="z full dim tk" style="--b:var(--{bg});--f:var(--crema)">{pimg(pid, k, "zbgp", pos)}{st_top()}<div class="zc-in">{logo()}'
+            f'<p class="zk1">tu lugar en la fila</p><div class="tk-t"><small>drop 02 · {esc(PR[pid][1].lower())}</small><b>#0214</b>'
+            f'<span>invitá a 3 amigas y subís 50 lugares</span><i class="tk-bar"></i></div>{link_st("pasarle el link a una amiga")}</div></div>')
 
 
-def c_ruleta(bg='uva'):
+def c_ruleta(bg='uva', photo='media/s/cinco-en-el-cielo-v.jpg', pos='50% 100%'):
     sl = ['10%', 'envío', '15%', 'pinzas', '5%', 'caja', '20%', 'otra']
     seg = ''.join(f'<i style="--k:{k}"><b>{t}</b></i>' for k, t in enumerate(sl))
-    return (f'<div class="z rl" style="--b:var(--{bg});--f:var(--crema)">{st_top()}<div class="zc-in">{logo()}<p class="zk1">girá y ganá</p>'
-            f'<div class="rl-w"><div class="rl-d">{seg}</div><span class="rl-p"></span></div><p class="zsm">dejá tu WhatsApp y girá una vez; el premio te llega al toque</p>'
-            f'<div class="zin"><span>+54 9 11 ····</span><b>girar</b></div></div></div>')
+    return (f'<div class="z full rl" style="--b:var(--{bg});--f:var(--crema)"><img class="zbgp" src="{photo}" alt="" loading="lazy" style="object-position:{pos}">'
+            f'{st_top()}<div class="zc-in top">{logo()}<p class="zk1">girá y ganá · todos ganan</p>'
+            f'<div class="rl-w"><div class="rl-d">{seg}</div><span class="rl-p"></span></div></div>'
+            f'<div class="zin rl-in"><span>tu WhatsApp</span><b>girar</b></div></div>')
 
 
 def c_quiz(bg='menta'):
@@ -237,9 +260,10 @@ def c_guia(bg='chicle'):
 
 def c_sorteo(pids, bg='mostaza'):
     ph = ''.join(f'<div class="zph card xs">{pimg(p)}</div>' for p in pids)
-    return (f'<div class="z" style="--b:var(--{bg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">sorteo · cierra el domingo</p>'
-            f'<h4 class="zdrop sm">ganate<br>el drop</h4><div class="zrow">{ph}</div>'
-            f'<ol class="zsteps"><li>seguinos</li><li>guardá este post</li><li>etiquetá a quien se lo regalarías</li></ol></div></div>')
+    return (f'<div class="z so" style="--b:var(--{bg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">sorteo · cierra el domingo</p>'
+            f'<h4 class="zdrop">ganate<br>el drop</h4><div class="zrow big">{ph}</div>'
+            f'<p class="so-w">¿no ganaste? <b>15% igual</b></p>'
+            f'<ol class="zsteps big"><li>seguinos</li><li>guardá este post</li><li>etiquetá a quien se lo regalarías</li></ol></div></div>')
 
 
 def c_wall(pid, bg='lila'):
@@ -269,6 +293,13 @@ def q_photo(pid, line, bg, k=1, pos='50% 40%'):
 def q_tele(pid, bg='pileta'):
     return (f'<div class="q tvq" style="--b:var(--{bg})"><p class="tv-k">oferta de televisión</p><h5>¡llame ya!</h5><div class="q-ph">{pimg(pid)}</div>'
             f'{burst(money(PR[pid][2]), "qb")}<b class="q-0800">0800-COSITAS</b></div>')
+
+
+def q_quiero(pid, bg='menta', k=0):
+    """the click-to-WhatsApp creative: the word to write is the headline"""
+    return (f'<div class="q qq" style="--b:var(--{bg})"><span class="q-k">y te guardamos uno 24 h</span><h5>escribí<br><em>QUIERO</em></h5>'
+            f'<div class="qq-r"><div class="q-ph">{pimg(pid, k)}</div><div class="qq-b">QUIERO<small>10:02 ✓✓</small></div></div>'
+            f'<span class="q-n">{esc(PR[pid][0])} · {money(PR[pid][2])}</span></div>')
 
 
 def q_vs(pid, bg='menta'):
@@ -352,8 +383,8 @@ def sec_drops(sec):
         for n, m, t, d, ps, bg in cal) + '</div>'
     st = [
         fig(s_nuevo('espejo', '02', 'jueves 15 · 10 h', 'chicle'), 'historia 1', 'nuevo drop', 'el anuncio: grande, centrado, en mayúscula, y la cosita con su precio'),
-        fig(s_cuenta('flip', '02', 'tinta'), 'historia 2', 'la cuenta regresiva', 'con el sticker de recordatorio: el que lo toca recibe el aviso de Instagram'),
-        fig(s_club('espejo', 'uva'), 'historia 3', 'acceso anticipado', 'el club entra 24 horas antes; así crece la lista'),
+        fig(s_club('espejo', 'uva'), 'historia 2', '24 horas antes', 'el club entra primero: el espejito gira dentro de la flor del logo'),
+        fig(s_cuenta('flip', '02', 'tinta'), 'historia 3', 'la cuenta regresiva', 'sobre la foto grande, con el recordatorio de Instagram'),
         fig(s_line(['flip', 'espejo', 'rulos', 'neceser'], '02', 'lo que trae', 'crema'), 'historia 4', 'todo el drop', 'las cuatro cositas con precio, para que nadie pregunte'),
         fig(s_quedan('espejo', 14, 'mostaza'), 'historia 5', 'quedan 14', 'el número real, actualizado: el apuro es verdad'),
         fig(s_agotado('cuellito', 'menta'), 'historia 6', 'agotado', 'se festeja y se pasa a la lista de la vuelta'),
@@ -361,15 +392,19 @@ def sec_drops(sec):
         fig(s_full('brisita', '01', 'tinta', k=1, pos='50% 45%'), 'historia 8', 'foto entera', 'la foto de campaña manda y "nuevo drop" va en la pared libre'),
     ]
     st2 = [
+        fig(s_nuevo('espejo', '02', 'jueves 15 · 10 h', 'chicle', 'crema', 0, photo='flor', sky='cielo-rosa'), 'drop 02', 'en la flor, con cielo', 'el espejito dentro de la flor del logo, sobre el cielo de las fotos de campaña'),
         fig(s_nuevo('camara', '03', 'jueves 12 de febrero', 'pileta', 'tinta'), 'drop 03', 'nuevo drop · camarita', 'la vuelta al escritorio'),
+        fig(s_nuevo('flip', '02', 'jueves 15 · 10 h', 'menta', 'tinta', 1, photo='flor'), 'drop 02', 'en la flor · reloj flip', 'la flor gira; la foto queda derecha'),
         fig(s_nuevo('teclado', '03', 'jueves 12 de febrero', 'mostaza'), 'drop 03', 'nuevo drop · teclado', 'el Brisa del escritorio'),
-        fig(s_nuevo('lavamini', '06', 'preventa hasta el 30/4', 'lila'), 'drop 06', 'nuevo drop · lava mini', 'va por barco: se reserva con seña'),
-        fig(s_nuevo('flip', '02', 'jueves 15 · 10 h', 'menta'), 'drop 02', 'nuevo drop · reloj flip', 'el de los setenta, en pastel'),
+        fig(s_nuevo('lavamini', '06', 'preventa hasta el 30/4', 'lila', 'crema', 0, photo='flor', sky='cielo-lila'), 'drop 06', 'en la flor · lava mini', 'va por barco: se reserva con seña'),
+        fig(s_club_full('espejo', 'uva', 2), 'drop 02', '24 horas antes, foto grande', 'la foto entera manda; el código, en una tarjeta abajo'),
+        fig(s_nuevo('medusa', '06', 'preventa hasta el 30/4', 'pileta', 'crema', 0, photo='flor', sky='cielo-azul'), 'drop 06', 'en la flor · medusa', 'el cielo azul de la campaña del Brisa'),
+        fig(s_nuevo('espejo', '02', 'jueves 15 · 10 h', 'lila', 'tinta', 1, photo='tall'), 'drop 02', 'nuevo drop · foto alta', 'la foto de ambiente, en alto, para ver el espejito puesto'),
     ]
     sq = [q_drop('espejo', '02', 'chicle'), q_drop('flip', '02', 'menta'), q_drop('camara', '03', 'pileta'), q_drop('medusa', '06', 'uva', 'crema'),
           q_count('espejo'), q_photo('cuellito', 'se fueron en<br>41 horas', 'tinta'), q_drop('neceser', '04', 'lila'), q_drop('hongovidrio', '06', 'mostaza')]
     sqh = '<div class="qg">' + ''.join(f'<div class="qw">{q}</div>' for q in sq) + '</div>'
-    body = (intro + '<h3 class="sub">el calendario: un drop por mes</h3>' + calh +
+    body = (intro + '<div class="lk"><a href="drop-v001.html">Abrir la tienda de drops</a></div>' + '<h3 class="sub">el calendario: un drop por mes</h3>' + calh +
             '<h3 class="sub">las ocho historias de cada drop</h3><div class="g4">' + ''.join(st) + '</div>'
             '<h3 class="sub">"nuevo drop", con cada cosita</h3><div class="g4">' + ''.join(st2) + '</div>'
             '<h3 class="sub">y en el feed</h3>' + sqh)
@@ -389,14 +424,14 @@ def sec_campanas(sec):
                     ('camara', 'CAMARITA', 'Saca fotos con grano. No las podés editar, y está bien.'), ('neceser', 'NECESER nube', 'Entra todo. Se aplasta en la valija.')]),
           c_busca('espejo'), c_busca('lavamini', 'lila')]),
         ('pronóstico extendido', 'el clima vende', 'Los días de calor fuerte (más de 32°) se prenden solos los anuncios de ventiladores, con el pronóstico como pieza.', 'cielo',
-         [c_pron('cuellito'), c_pron('brisita', 'mostaza'), c_pron('pinzita', 'menta')]),
+         [c_pron('cuellito'), c_pron('brisita', 'cielo-rosa', 0, '37°', 'viernes'), c_pron('pinzita', 'cielo-lila', 0, '34°', 'jueves')]),
     ]
     out = ''
     for k, (t, kick, d, bg, pcs) in enumerate(C, 1):
         out += (f'<article class="cmp" style="--fb:var(--{bg})"><div class="cmp-h"><span class="mn">campaña {k:02d} · {kick}</span><b>{t}</b><p>{d}</p></div>'
                 f'<div class="tr">' + ''.join(phone(p) for p in pcs) + '</div></article>')
     sq = [q_tele('brisa'), q_tele('cuellito', 'chicle'), q_vs('brisita'), q_review('espejo', 'me lo regalaron y ahora me miro más', 'Cami, Rosario'),
-          q_review('cuellito', 'en el subte sos la persona más fresca', 'Flor, CABA', 'mostaza'), q_photo('brisa', 'teclas de antes,<br>batería de ahora', 'tinta', 1, '50% 40%'), q_tele('llaverito', 'mandarina'), q_photo('llaverito', 'chiquito,<br>pero sopla', 'pileta', 1, '50% 45%')]
+          q_review('cuellito', 'en el subte sos la persona más fresca', 'Flor, CABA', 'mostaza'), q_photo('brisa', 'teclas<br>de antes', 'tinta', 1, '50% 40%'), q_tele('llaverito', 'mandarina'), q_photo('llaverito', 'chiquito,<br>pero sopla', 'pileta', 1, '50% 30%')]
     out += '<h3 class="sub">las mismas campañas, en cuadrado</h3><div class="qg">' + ''.join(f'<div class="qw">{q}</div>' for q in sq) + '</div>'
     return sec('campanas', 11, 'campañas creativas', 'llame ya: 0800-cositas',
                'Cuatro campañas con chiste, para que la gente las comparta. Toman formas que todo el mundo conoce: el infomercial, el cartel del bazar, '
@@ -412,7 +447,7 @@ def sec_imanes(sec):
         (c_sorteo(['flip', 'espejo', 'camara']), 'el sorteo del drop', 'Se sortea el drop entero entre quienes siguen, guardan y etiquetan. Al que no gana le llega un 15% por 48 horas.', 'una vez por trimestre: deja seguidores, contactos y ventas'),
         (c_wall('cuellito'), 'fondos de pantalla', 'Las fotos de campaña como fondo de pantalla, gratis, a cambio del mail.', 'barato de hacer: las fotos ya las tenemos'),
         (c_caja(), 'armá tu caja', 'Elegís tres y pagás dos, con moño y tarjeta. Sube el ticket y se convierte en el regalo fácil.', 'el promedio de compra pasa de una a tres cositas'),
-        (s_club('flip', 'pasto', 'crema'), 'el club cosita', 'El club entra antes a cada drop y tiene 10% en la primera compra. Es la base de todo.', 'meta: 1.000 del club antes del drop 03'),
+        (s_club_full('espejo', 'pasto', 2), 'el club cosita', 'El club entra antes a cada drop y tiene 10% en la primera compra. Es la base de todo.', 'meta: 1.000 del club antes del drop 03'),
     ]
     g = '<div class="g4">' + ''.join(f'<figure>{phone(p)}<div class="cp"><span class="mn">imán {k:02d}</span><b>{t}</b><p>{d}</p><p class="cp-n">{n}</p></div></figure>'
                                      for k, (p, t, d, n) in enumerate(L, 1)) + '</div>'
@@ -501,9 +536,7 @@ def sec_mails(sec):
     flows = [('bienvenida', '3 mails en 7 días', 'código, historia, el próximo drop'), ('cada drop', '6 mails en 17 días', 'pista, club, nuevo drop, quedan, agotado, la vuelta'),
              ('carrito', '2 mails en 24 horas', '1 hora y 22 horas; sin descuento la primera vez'), ('después de comprar', '3 mails en 30 días', 'cómo cuidarla, la reseña, la próxima')]
     fl = '<div class="ml-fl">' + ''.join(f'<div><span class="mn">{b}</span><b>{a}</b><p>{c}</p></div>' for a, b, c in flows) + '</div>'
-    return sec('mails', 14, 'mails, ronda 2', 'doce mails que venden el drop',
-               'Las cuatro secuencias automáticas (bienvenida, drop, carrito, después de comprar) y los mails de campaña. Cortos, con la cosita en foto y un solo botón.',
-               fl + g, 'lila')
+    return fl + g   # lives inside section 06 (newsletter) since 2026-12-03: one mails section
 
 
 def sec_ads(sec):
@@ -521,11 +554,9 @@ def sec_ads(sec):
     g = '<div class="g4">' + ''.join(f'<figure>{phone(ad_feed(q, t, c), "", True)}<div class="cp"><span class="mn">anuncio {k:02d} · {a}</span><b>{esc(t.split(".")[0])}</b></div></figure>'
                                      for k, (q, t, c, a) in enumerate(A, 1)) + '</div>'
     S2 = [(c_tele('pinzita', 0, '¡llame ya!', 'oferta de televisión', 'chicle'), 'historia · llame ya'), (c_bazar(['llaverito', 'pinzita', 'brisita', 'cuellito'], '$9.900', 'pasto'), 'historia · bazar'),
-          (s_nuevo('camara', '03', 'jueves 12 · 10 h', 'pileta'), 'historia · nuevo drop'), (c_pron('cuellito', 'mostaza'), 'historia · calor')]
+          (s_nuevo('camara', '03', 'jueves 12 · 10 h', 'pileta'), 'historia · nuevo drop'), (c_pron('brisa', 'cielo-azul'), 'historia · calor')]
     g2 = '<div class="g4">' + ''.join(f'<figure>{phone(p)}<div class="cp"><span class="mn">anuncio en historias</span><b>{t}</b></div></figure>' for p, t in S2) + '</div>'
-    return sec('ads2', 15, 'anuncios, ronda 2', 'doce anuncios más',
-               'Ocho en el feed (con su texto y su botón) y cuatro en historias. Se prueban de a cuatro, contra el mismo público, con USD 15 por día cada uno; el que gana sigue.',
-               g + '<h3 class="sub">en historias</h3>' + g2, 'tinta', 'dark')
+    return g + '<h3 class="sub">y en historias</h3>' + g2   # lives inside section 05 (anuncios) since 2026-12-03: one ads section
 
 
 # ---------------------------------------------------------------- 5 · direct messages (Instagram DMs and WhatsApp: the story asks, the chat answers)
@@ -551,9 +582,9 @@ def s_trigger(pid, word, line, bg, fg='tinta', k=0):
 
 
 def s_guess(pid, bg='tinta'):
-    return (f'<div class="z" style="--b:var(--{bg});--f:var(--crema)">{st_top()}<div class="zc-in">{logo()}<p class="zk1">drop 03 · adiviná</p>'
+    return (f'<div class="z gs" style="--b:var(--{bg});--f:var(--crema)">{st_top()}<div class="zc-in">{logo()}<p class="zk1">drop 03 · adiviná</p>'
             f'<h4 class="zbig sm">¿qué<br>es?</h4><div class="zph round sil">{pimg(pid)}</div>'
-            f'<p class="zsm">si adivinás, 10% off; si no, 5% igual</p><div class="zin"><span>tu respuesta…</span><b>enviar</b></div></div></div>')
+            f'<p class="zsm">si adivinás, 10% off; si no, 5% igual</p></div><div class="zin gs-in"><span>tu respuesta…</span><b>enviar</b></div></div>')
 
 
 def s_poll(pid, a, b, bg='crema'):
@@ -597,7 +628,7 @@ def sec_dm(sec):
                     ('us', 'Te mandamos el link el miércoles. ¿Querés que te guardemos uno?'), ('me', 'sí'), ('btn', 'Guardarme uno sin pagar')]),
          'la fila de reservas es el pedido a la fábrica'),
         ('escribí QUIERO', 'Un anuncio que abre WhatsApp. El que escribe QUIERO recibe la cosita guardada 24 horas, y queda como público para los próximos anuncios.',
-         ad_feed(q_drop('flip', '02', 'menta'), 'Escribí QUIERO y te guardamos uno 24 horas, sin pagar.', 'Enviar mensaje'),
+         ad_feed(q_quiero('flip', 'menta', 1), 'Escribí QUIERO por WhatsApp y te guardamos un reloj flip 24 horas, sin pagar nada.', 'Enviar mensaje', 'WhatsApp'),
          dm_screen([('me', 'QUIERO'), ('us', 'Hola 🌼 Te guardamos un <b>reloj flip</b> hasta mañana a las 10. ¿De qué color?'),
                     ('me', 'manteca'), ('us', 'Listo. Pagás con 3 cuotas sin interés o 10% off por transferencia. Te paso el link'), ('btn', 'Pagar el reloj flip')], 'wa', 'Cositas Lindas Co.'),
          'el anuncio más barato para vender: la conversación cierra la venta'),
@@ -621,7 +652,64 @@ def sec_dm(sec):
 
 
 def all_sections(sec):
-    return sec_drops(sec) + sec_dm(sec) + sec_campanas(sec) + sec_imanes(sec) + sec_gtm(sec) + sec_mails(sec) + sec_ads(sec)
+    return sec_drops(sec) + sec_dm(sec) + sec_campanas(sec) + sec_imanes(sec) + sec_gtm(sec)
 
 
-NAV = [('drops', 'Drops'), ('mensajes', 'Mensajes'), ('campanas', 'Campañas'), ('imanes', 'Contactos'), ('mercado', 'Plan'), ('mails', 'Mails 2'), ('ads2', 'Anuncios 2')]
+NAV = [('drops', 'Drops'), ('mensajes', 'Mensajes'), ('campanas', 'Campañas'), ('imanes', 'Contactos'), ('mercado', 'Plan')]
+
+
+# ---------------------------------------------------------------- 6 · more web headers (section 07), drawn live with the newest shoots (tandas 06 and 07)
+def nh_nav():
+    return (f'<div class="nh-an">envío gratis desde $50.000 · 3 cuotas sin interés · drop 02 el jueves 15</div>'
+            f'<div class="nh-nv">{logo("nh-lg")}<span>Tienda · Drops · Combos · Para regalar · Ayuda</span><b>Carrito <i>0</i></b></div>')
+
+
+def nh_m_nav():
+    return f'<div class="nh-mn">{logo("nh-lg")}<b><i>0</i></b><b class="bg">≡</b></div>'
+
+
+def nh_text(kick, title, line, price, bg, fg='tinta', btn='Comprar'):
+    pr = f'<p class="nh-pr"><b>{money(price)}</b><span>3 cuotas sin interés</span></p>' if price else ''
+    return (f'<div class="nh-tx" style="--b:var(--{bg});--f:var(--{fg})"><span class="nh-k">{kick}</span><h3>{title}</h3><p>{line}</p>{pr}'
+            f'<span class="nh-bt">{btn}</span></div>')
+
+
+HEADS2 = [
+    # n, kind, photo, desk pos, phone pos, kicker, title, line, price, panel, fg, name, note
+    (7, 'card', 'verano', '60% 50%', '50% 45%', 'el brisa', 'verano eléctrico', 'teclas de antes, batería de ahora', 44900, 'crema', 'tinta',
+     'foto y tarjeta, de noche', 'el neón de la tanda 07 a todo lo ancho; la tarjeta crema en la pared libre'),
+    (8, 'split', 'motel', '50% 50%', '50% 40%', 'el llaverito', 'el aire más chiquito', 'cabe en la llave del hotel y en la tuya', 9900, 'lila', 'tinta',
+     'motel lavanda', 'panel lila con el precio, la foto del neón a la derecha'),
+    (9, 'split r', 'cabina', '45% 40%', '50% 30%', 'la pinzita', 'abierto todo el verano', 'se engancha en la remera y te sigue a la pileta', 29900, 'pileta', 'crema',
+     'la cabina de pileta', 'la foto a la izquierda, el panel celeste a la derecha'),
+    (10, 'drop', None, '', '', 'drop 02 · jueves 15', 'nuevo drop', 'cuatro fotos, cinco cositas, desde $9.900', 0, 'papel', 'tinta',
+     'nuevo drop, en grande', 'la palabra en Jost, centrada, y las fotos en miniatura abajo'),
+    (11, 'card', 'solarium', '78% 60%', '50% 55%', 'vacaciones en miniatura', 'tomá sol en tu escritorio', 'el brisa sopla; la bañista no se queja', 44900, 'chicle', 'tinta',
+     'solarium en miniatura', 'la tarjeta rosa a la izquierda; la cosita y la bañista enteras a la derecha'),
+    (12, 'card r', 'portera', '35% 50%', '45% 50%', 'el brisa', 'apretá el botón naranja', 'tres velocidades y una portera que te abre', 44900, 'mostaza', 'tinta',
+     'tarjeta a la derecha', 'la foto manda y la tarjeta amarilla tapa solo la pared'),
+]
+
+
+def nh_desk(n, kind, ph, dpos, mpos, kick, title, line, price, bg, fg):
+    tx = nh_text(kick, title, line, price, bg, fg, 'Ver el drop' if kind == 'drop' else 'Comprar')
+    if kind == 'drop':
+        row = ''.join(f'<img src="{S}h/{k}-h.jpg" alt="" loading="lazy">' for k in ('equilibrio', 'patinadora', 'pileta', 'cuellito'))
+        hero = (f'<div class="nh-hero drop"><span class="nh-k">{kick}</span><h3>{title}</h3><p>{line}</p><div class="nh-row">{row}</div>'
+                f'<span class="nh-bt">Ver el drop</span></div>')
+    else:
+        hero = f'<div class="nh-hero {kind}"><img class="nh-ph" src="{S}h/{ph}-h.jpg" alt="" loading="lazy" style="object-position:{dpos}">{tx}</div>'
+    return f'<div class="dw"><div class="dw-b"><i></i><i></i><i></i><span>cositaslindas.co</span></div><div class="nh">{nh_nav()}{hero}</div></div>'
+
+
+def nh_phone(n, kind, ph, dpos, mpos, kick, title, line, price, bg, fg):
+    if kind == 'drop':
+        row = ''.join(f'<img src="{S}h/{k}-v.jpg" alt="" loading="lazy">' for k in ('equilibrio', 'patinadora', 'pileta', 'cuellito'))
+        body = f'<div class="nhm-drop"><span class="nh-k">{kick}</span><h3>{title}</h3><div class="nh-row">{row}</div><span class="nh-bt">Ver el drop</span></div>'
+    else:
+        body = f'<img class="nhm-ph" src="{S}h/{ph}-v.jpg" alt="" loading="lazy" style="object-position:{mpos}">{nh_text(kick, title, line, price, bg, fg)}'
+    return f'<div class="nhm">{nh_m_nav()}{body}</div>'
+
+
+def headers2(cap):
+    return ''.join(f'<figure class="wv">{nh_desk(*h[:11])}{phone(nh_phone(*h[:11]), "wv-p", True)}{cap(f"header {h[0]:02d}", h[11], h[12])}</figure>' for h in HEADS2)

@@ -392,3 +392,11 @@ img{display:block}
 .pa .calc+.note,.pa .tw-x+.note{color:inherit}
 @media (max-width:900px){.st-c,.st-c.st-4{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}}
 @media (max-width:560px){.st-c,.st-c.st-4{grid-template-columns:1fr}}
+/* real product photos where the drawings were (owner, 2026-12-03) */
+.drw.real{display:block;aspect-ratio:4/5;object-fit:cover;border-radius:4cqw;height:auto!important}
+.sx-art .drw.real{width:74%;max-height:100%}
+.sx-duo .drw.real{width:100%;aspect-ratio:4/5}
+.hx-art .drw.real{width:70%;border-radius:1.4cqw}
+/* air between mail blocks (owner, 2026-12-03): the block shorthands (margin:0 4cqw) used to cancel it; only the deliberate joins stay flush */
+.em.em>*+*{margin-top:3cqw}
+.em.em>.e-lg,.em.em>.e-nav,.em.em>.e-pre+.e-lg,.em.em>.e-blk+.e-pg,.em.em>.e-door+.e-blk{margin-top:0}

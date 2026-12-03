@@ -43,3 +43,4 @@
 @media (max-width:560px){.rv-steps ol,.rv-facts .g{grid-template-columns:1fr}.rv-box{text-align:left}.rv-pr{gap:18px}}
 .rv-ok[hidden],.rv-f[hidden]{display:none}
 .rv-faq details:not([open])>p{display:none}
+.rv-art .drw.real{display:block;width:80%;aspect-ratio:1;object-fit:cover;border-radius:24px;height:auto}

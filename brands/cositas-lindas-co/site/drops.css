@@ -318,3 +318,161 @@
 /* hero: the photo column is wider than the old device cluster, so the title is measured against its own column */
 /* (hero title size back to socio.css: the device cluster is back) */
 @media (min-width:901px){.hr-t h1{font-size:clamp(3.4rem,6.4vw,6.8rem)}}
+
+/* ================================================ round 3 (owner's notes, 2026-12-03) */
+.so{--flor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='26' r='25'/%3E%3Ccircle cx='72.8' cy='42.6' r='25'/%3E%3Ccircle cx='64.1' cy='69.4' r='25'/%3E%3Ccircle cx='35.9' cy='69.4' r='25'/%3E%3Ccircle cx='27.2' cy='42.6' r='25'/%3E%3Ccircle cx='50' cy='50' r='28'/%3E%3C/svg%3E")}
+/* the product inside the brand flower; .spin turns the flower, the photo counter-turns so it stays upright */
+.zflor{width:66cqw;aspect-ratio:1;flex:none;-webkit-mask:var(--flor) center/contain no-repeat;mask:var(--flor) center/contain no-repeat}
+.zflor>div{width:100%;height:100%}.zflor img{width:100%;height:100%;object-fit:cover;display:block}
+.zflor.spin{animation:zspin 24s linear infinite}.zflor.spin img{animation:zspin 24s linear infinite reverse;transform-origin:50% 50%}
+@keyframes zspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.zflor.spin,.zflor.spin img{animation:none}}
+/* sky stories: the sky of the campaign photos behind */
+.z.sky .zt,.z.sky .zl{color:var(--f)}
+.z.sky .zc{background:var(--crema);color:var(--tinta)}
+/* countdown on a big photo */
+.zph.cnt{width:66cqw}.zph.cnt .zk{position:absolute;left:0;right:0;bottom:3.4cqw}
+.zph.cnt .zk span{padding:1.8cqw 2.2cqw 1.6cqw;min-width:14cqw}.zph.cnt .zk b{font-size:8.6cqw}
+/* photo-led stories that need a deeper, even darkening so cream text reads (never a gradient band) */
+.z.full.dim::after{background:rgba(20,17,20,.3)}
+.z.full .zk1,.z.full .zbig{color:var(--crema)}
+.zcard{position:relative;z-index:2;margin:auto 7cqw 11cqw;background:var(--crema);color:var(--tinta);border-radius:4cqw;padding:4cqw;display:flex;flex-direction:column;align-items:center;gap:.8cqw}
+.zcard small{font:500 2.6cqw var(--m);letter-spacing:.1em;text-transform:uppercase}.zcard b{font:900 13cqw/1 var(--jo)}.zcard span{font-size:3.4cqw}
+
+/* llame ya: our Futura-like face, an old TV screen (scanlines + soft vignette) */
+.tv,.tvq{--tv:"Jost","Futura",sans-serif}
+.tv-k,.tv-h,.tv .zburst b,.tvq .zburst b,.tv-n,.tv-p b,.tv-0800 small,.tv-0800 b,.tv-two b,.tv-bn i,.tv-bn small,.q-0800,.tvq h5{font-weight:900!important;letter-spacing:-.01em}
+.tv-h{font-size:16cqw;line-height:.84}.tv-h.sm{font-size:10.4cqw;line-height:.88}.tvq h5{font-size:13cqw!important;line-height:.86}
+.tv-n{font-size:7.4cqw}
+.z.tv::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(20,17,20,.13) 0 .35cqw,transparent .35cqw 1.1cqw),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(20,17,20,.32) 100%);mix-blend-mode:multiply}
+.tvq::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(20,17,20,.11) 0 .3cqw,transparent .3cqw 1cqw),radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(20,17,20,.28) 100%);mix-blend-mode:multiply}
+.tv-in{padding:26cqw 6cqw 14cqw;gap:2.6cqw}
+.tv-two{position:relative}.tv-two .zburst{right:-9cqw;top:-11cqw;width:24cqw}
+.tv-live{position:absolute;z-index:3;left:6cqw;bottom:6cqw;display:flex;align-items:center;gap:1.4cqw;font:500 2.6cqw var(--m);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(20,17,20,.55);padding:1.2cqw 2.4cqw;border-radius:1cqw}
+.tv-live i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#FF3B30;animation:zblink 1.2s steps(2) infinite}
+@keyframes zblink{50%{opacity:0}}
+
+/* bazar and the fluo sign, in our type */
+.bz-sign{display:flex;flex-direction:column;align-items:center;gap:1.4cqw}
+.bz-sign .zl{font-size:3.6cqw}.bz-sign .zl-f{width:4cqw;height:4cqw}
+.bz-sign h4{font:900 11.4cqw/.86 var(--jo);letter-spacing:-.01em}
+.bz-t i{font:800 3.4cqw var(--ff);letter-spacing:-.02em;bottom:1.6cqw}
+.bz-fluo small{font:900 5.4cqw var(--jo);letter-spacing:.02em}
+.bz-fluo h4{font:900 9cqw/.88 var(--jo);letter-spacing:-.01em}
+.bz-fluo b{font:900 16cqw/1 var(--jo);letter-spacing:-.03em}.bz-fluo span{font:700 3.6cqw var(--ff);margin-top:0}
+.bz-f{font:700 3.4cqw/1.15 var(--ff)}
+
+/* clasificados: colour photos on newsprint, the first ad circled in marker */
+.cl{background:#F2ECDD repeating-linear-gradient(0deg,rgba(20,17,20,.025) 0 1px,transparent 1px 3px)}
+.cl-m{display:flex;flex-direction:column;gap:1cqw}
+.cl-m b{font:900 11cqw/.9 var(--jo);text-transform:uppercase;letter-spacing:-.01em}
+.cl-ph{filter:none;mix-blend-mode:normal;aspect-ratio:1;object-fit:cover}
+.cl-i{position:relative}.cl-i b{font:900 3.4cqw var(--jo);text-transform:uppercase}
+.cl-i.hit::before{content:"";position:absolute;inset:-2.4cqw -1.6cqw;border:.8cqw solid #D62A2A;border-radius:50%;transform:rotate(-4deg);pointer-events:none}
+.cl-x{position:absolute;right:-1cqw;top:-5cqw;font:400 6cqw var(--mk);color:#D62A2A;transform:rotate(8deg)}
+
+/* se busca: a cream poster taped on a colour wall */
+.bq{background:var(--b)}
+.bq-in{background:#F6EAD0;border:0;box-shadow:0 0 0 .4cqw rgba(20,17,20,.12);transform:rotate(-1.6deg);position:relative;gap:1.6cqw}
+.bq-in h4{font-size:15cqw;line-height:.86}
+.bq-s{font:500 2.8cqw var(--m);letter-spacing:.14em;text-transform:uppercase;margin-top:-1cqw}
+.bq-ph{width:62cqw;border:.8cqw solid var(--tinta)}.bq-ph img{filter:none}
+.bq-n{font:900 6.4cqw/1 var(--jo);text-transform:uppercase}
+.bq-tape{position:absolute;width:20cqw;height:6cqw;background:rgba(255,250,241,.7);box-shadow:0 0 0 .2cqw rgba(20,17,20,.06)}
+.bq-tape.a{top:-2.6cqw;left:-5cqw;transform:rotate(-32deg)}.bq-tape.b{top:-2.6cqw;right:-5cqw;transform:rotate(30deg)}
+.bq-r b{color:#D62A2A}
+
+/* pronóstico: the campaign sky, the orange alert band, the big temperature */
+.pr-al{position:absolute;z-index:3;left:0;right:0;top:25cqw;background:var(--mandarina);color:var(--tinta);font:900 4.4cqw/1 var(--jo);text-transform:uppercase;letter-spacing:.02em;padding:2.2cqw 0;white-space:nowrap}
+.pr-al::before{content:"⚠  "}
+.z.pr .zc-in{padding-top:36cqw;gap:2.2cqw}
+.pr-t{font:900 30cqw/.8 var(--jo);letter-spacing:-.05em;color:var(--crema)}
+.pr-d span{background:rgba(255,250,241,.9);color:var(--tinta)}.pr-d span.on{background:var(--mandarina)}
+.z.pr .zsm{color:var(--crema);font-weight:700}
+
+/* lead magnets: the queue ticket and the wheel over a photo */
+.tk .tk-t{width:74cqw}
+.rl .zc-in.top{padding-top:28cqw;gap:2.4cqw}
+.rl .rl-w{width:58cqw;margin-top:2cqw}
+.rl-in{position:absolute;z-index:3;left:50%;bottom:11cqw;transform:translateX(-50%)}
+/* sorteo, big enough to read in a story */
+.so .zrow.big{width:86cqw}
+.so-w{font:800 5.4cqw/1 var(--ff);letter-spacing:-.03em}.so-w b{background:var(--tinta);color:var(--crema);padding:.6cqw 2cqw;border-radius:99px;font-weight:800}
+.zsteps.big{font-size:4.6cqw;gap:2cqw}.zsteps.big li::before{width:7.4cqw;height:7.4cqw;font-size:4cqw}
+/* ¿qué es?: the circle on the middle of the story, the answer field at the bottom */
+.gs .zc-in{padding-bottom:28cqw}.gs .zph.round{width:56cqw}
+.gs-in{position:absolute;z-index:3;left:50%;bottom:11cqw;transform:translateX(-50%)}
+/* escribí QUIERO */
+.qq h5{font-size:12cqw}.qq h5 em{font-style:normal;display:block;color:#1F7A5C;font-size:1.18em}
+.qq-r{position:relative}.qq .q-ph{width:40cqw}
+.qq-b{position:absolute;right:-16cqw;bottom:-2cqw;background:#D7F8C4;color:var(--tinta);font:900 6cqw/1 var(--jo);padding:2.4cqw 3.4cqw 2cqw;border-radius:3cqw 3cqw .8cqw 3cqw;transform:rotate(-4deg);display:flex;flex-direction:column;align-items:flex-end;gap:.6cqw;box-shadow:0 0 0 .4cqw rgba(20,17,20,.08)}
+.qq-b small{font:500 2.4cqw var(--m);color:#1F7A5C}
+.zbig,.pr-t,.bq-in h4,.tv-h{margin:0}
+.zc-in{min-height:0}
+.z.bz:not(.kraft) .bz-g{width:68cqw;gap:2.4cqw}.z.bz:not(.kraft) .bz-in{gap:2.4cqw;padding-bottom:7cqw}
+.bz-sign{padding:2.6cqw 5cqw 2cqw}
+/* round 3 · second look */
+.tv-two .zburst{right:-4cqw;top:-15cqw;width:20cqw}
+.z.pr .zsm{background:var(--crema);color:var(--tinta);padding:1.6cqw 3.4cqw;border-radius:99px;max-width:72cqw}
+.zph.sil{background:#fff}.zph.sil img{filter:grayscale(1) contrast(8) brightness(.9) blur(.5cqw);opacity:1}
+.tv-two>b{font-size:12cqw}.tv-two .zburst b{font-size:3.8cqw;line-height:.95}
+/* Jost has overlapping contours: outline with shadows instead of text-stroke (no seams) */
+.tv-h,.tvq h5{-webkit-text-stroke:0!important;text-shadow:-.35cqw -.35cqw 0 var(--tinta),.35cqw -.35cqw 0 var(--tinta),-.35cqw .35cqw 0 var(--tinta),.35cqw .35cqw 0 var(--tinta),1.2cqw 1.2cqw 0 var(--tinta)!important}
+.tv-n,.tv-p{-webkit-text-stroke:0!important;text-shadow:-.25cqw -.25cqw 0 var(--tinta),.25cqw -.25cqw 0 var(--tinta),-.25cqw .25cqw 0 var(--tinta),.25cqw .25cqw 0 var(--tinta)}
+.tv-p b{text-shadow:-.3cqw -.3cqw 0 var(--tinta),.3cqw -.3cqw 0 var(--tinta),-.3cqw .3cqw 0 var(--tinta),.3cqw .3cqw 0 var(--tinta),.9cqw .9cqw 0 var(--tinta)}
+.zph.sil img{filter:grayscale(1) contrast(8) brightness(.9) blur(1.1cqw)}
+
+/* ------------------------------------------------ more headers (section 07), drawn live: everything in cqw of the window or phone */
+.nh{container-type:inline-size;background:var(--papel);color:var(--tinta);aspect-ratio:1280/725;display:flex;flex-direction:column;overflow:hidden}
+.nh-an{background:var(--mostaza);font:500 1cqw/1 var(--m);letter-spacing:.06em;text-transform:uppercase;padding:.9cqw;text-align:center;white-space:nowrap}
+.nh-nv{display:flex;align-items:center;justify-content:space-between;padding:1.4cqw 3cqw}
+.nh-nv .nh-lg{font-size:2.4cqw}.nh-lg .zl-f{width:2cqw;height:2cqw}
+.nh-nv span{font:600 1.1cqw var(--ff)}
+.nh-nv b{background:var(--tinta);color:var(--crema);border-radius:99px;padding:.8cqw 1.6cqw;font:700 1.1cqw var(--ff);display:flex;gap:.8cqw;align-items:center}
+.nh-nv b i{font-style:normal;background:var(--mostaza);color:var(--tinta);border-radius:50%;width:1.6cqw;height:1.6cqw;display:grid;place-items:center;font-size:.9cqw}
+.nh-hero{position:relative;flex:1;margin:0 1.6cqw 1.6cqw;border-radius:1.6cqw;overflow:hidden;display:flex;align-items:center}
+.nh-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nh-tx{position:relative;z-index:2;background:var(--b);color:var(--f);border-radius:1.4cqw;padding:3cqw;display:flex;flex-direction:column;align-items:flex-start;gap:1cqw;text-align:left;max-width:34cqw}
+.nh-k{font:500 1cqw var(--m);letter-spacing:.12em;text-transform:uppercase}
+.nh-tx h3{font:800 4.4cqw/.9 var(--ff);letter-spacing:-.05em;text-wrap:balance;margin:0}
+.nh-tx p{font:500 1.25cqw/1.3 var(--ff);margin:0;text-wrap:balance}
+.nh-pr{display:flex;align-items:center;gap:1cqw}.nh-pr b{font:900 2.8cqw/1 var(--jo)}.nh-pr span{background:var(--pasto);color:var(--crema);font:700 .9cqw var(--ff);padding:.5cqw 1cqw;border-radius:99px}
+.nh-bt{background:var(--tinta);color:var(--crema);border-radius:99px;padding:1.1cqw 2.2cqw;font:700 1.15cqw var(--ff);margin-top:.6cqw}
+.nh-hero.card .nh-tx{margin-left:3cqw}
+.nh-hero.card.r{justify-content:flex-end}.nh-hero.card.r .nh-tx{margin:0 3cqw 0 0}
+.nh-hero.split{display:grid;grid-template-columns:42% 58%;align-items:stretch}
+.nh-hero.split .nh-ph{position:static;grid-column:2;grid-row:1}
+.nh-hero.split .nh-tx{grid-column:1;grid-row:1;max-width:none;border-radius:0;justify-content:center;padding:4cqw}
+.nh-hero.split .nh-tx h3{font-size:5cqw}
+.nh-hero.split.r{grid-template-columns:58% 42%}.nh-hero.split.r .nh-ph{grid-column:1}.nh-hero.split.r .nh-tx{grid-column:2}
+.nh-hero.wall{align-items:flex-start;justify-content:center}
+.nh-hero.wall .nh-tx{background:none;align-items:center;text-align:center;max-width:60cqw;margin-top:3.4cqw;padding:0;gap:.8cqw}
+.nh-hero.wall .nh-tx h3{font-size:4.8cqw}
+.nh-hero.drop{flex-direction:column;justify-content:center;gap:1.2cqw;background:var(--chicle);text-align:center}
+.nh-hero.drop h3{font:900 9cqw/.84 var(--jo);text-transform:uppercase;margin:0}
+.nh-hero.drop p{font:600 1.3cqw var(--ff);margin:0}
+.nh-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw;width:78%}.nh-row img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:1cqw}
+/* phone */
+.nhm{position:absolute;inset:0;top:13cqw;background:var(--papel);color:var(--tinta);display:flex;flex-direction:column;overflow:hidden}
+.nh-mn{position:absolute;z-index:3;top:3cqw;left:3cqw;right:3cqw;display:flex;align-items:center;gap:2cqw;background:var(--papel);border-radius:99px;padding:2cqw 2cqw 2cqw 4cqw}
+.nh-mn .nh-lg{font-size:4.4cqw;flex:1}.nh-mn .zl-f{width:4.4cqw;height:4.4cqw}
+.nh-mn b{width:9cqw;height:9cqw;border-radius:50%;background:var(--tinta);color:var(--crema);display:grid;place-items:center;font-size:4cqw}
+.nh-mn b i{font-style:normal;background:var(--mostaza);color:var(--tinta);width:5cqw;height:5cqw;border-radius:50%;display:grid;place-items:center;font-size:3cqw}
+.nhm-ph{width:100%;aspect-ratio:4/5;object-fit:cover;flex:none}
+.nhm .nh-tx{max-width:none;border-radius:0;flex:1;padding:6cqw;gap:2.2cqw;align-items:center;text-align:center}
+.nhm .nh-k{font-size:2.8cqw}.nhm .nh-tx h3{font-size:11cqw}.nhm .nh-tx p{font-size:3.6cqw}
+.nhm .nh-pr b{font-size:7.4cqw}.nhm .nh-pr span{font-size:2.6cqw;padding:1.2cqw 2.4cqw}.nhm .nh-bt{font-size:3.6cqw;padding:3cqw 6cqw}
+.nhm-drop{flex:1;background:var(--chicle);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:20cqw 5cqw 8cqw;text-align:center}
+.nhm-drop h3{font:900 21cqw/.84 var(--jo);text-transform:uppercase;margin:0}.nhm-drop .nh-k{font-size:3cqw}
+.nhm-drop .nh-row{grid-template-columns:1fr 1fr;gap:2.4cqw;width:100%}.nhm-drop .nh-row img{aspect-ratio:4/5;border-radius:3cqw}
+.nhm-drop .nh-bt{font-size:3.6cqw;padding:3cqw 6cqw}
+.wv .wv-p{z-index:5}
+.nh-lg{display:flex;align-items:center;gap:.5em;font-family:var(--ff);font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.nh-lg .k{letter-spacing:-.085em}.nh-lg .zl-f{width:1.1em!important;height:1.1em!important}
+.nh-mn .nh-lg{font-size:5cqw}
+/* one mails section and one ads section (owner, 2026-12-03): the menu has 14 entries now, two rows of seven */
+@media (min-width:1101px){.ix-g{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.sub-l{max-width:720px;margin:-14px auto 32px;text-align:center;font-size:1.02rem;opacity:.85;text-wrap:balance}
+.nh-nv .nh-lg{font-size:2.4cqw}
+.sub-l{margin:-14px 0 32px;text-align:left;max-width:640px}
