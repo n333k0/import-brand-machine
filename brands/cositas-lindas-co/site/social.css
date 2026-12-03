@@ -373,3 +373,22 @@ img{display:block}
 .hx-art{color:var(--f)}
 .mh{display:flex;flex-direction:column;min-height:100%;padding-bottom:3cqw}.mh-ph{flex:1 0 auto;aspect-ratio:auto;min-height:60cqw}
 .mh-t{margin-bottom:0}
+/* ---------- strategy page ---------- */
+.st-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.st-c.st-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.st-c>div{background:var(--crema);color:var(--tinta);border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px}
+.st-c b{font:800 1.5rem/1.02 var(--ff);letter-spacing:-.03em;text-transform:lowercase;text-wrap:balance}.st-c p{margin:0;font-size:.96rem}
+.st-c .mn{opacity:.7}
+.tw-x{overflow-x:auto;border-radius:18px}
+.sem{font:500 .66rem/1 var(--m);letter-spacing:.06em;text-transform:uppercase;font-style:normal;border-radius:99px;padding:4px 8px 3px;margin-right:4px;display:inline-block}
+.sem.r{background:var(--mandarina);color:var(--tinta)}.sem.a{background:var(--mostaza);color:var(--tinta)}.sem.v{background:var(--pasto);color:var(--crema)}
+.nl-t th .sem{margin:0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.calc-in,.calc-out{background:var(--papel);color:var(--tinta);border-radius:18px;padding:22px;display:grid;gap:12px;align-content:start}
+.calc-in label{display:flex;flex-direction:column;gap:6px;font:500 .72rem/1.3 var(--m);letter-spacing:.05em;text-transform:uppercase}
+.calc-in input{border:2px solid transparent;background:var(--crema);border-radius:12px;padding:12px 14px;font:600 1.1rem var(--ff);color:var(--tinta);min-width:0}
+.calc-in input:focus{outline:none;border-color:var(--tinta)}
+.calc-out{background:var(--tinta);color:var(--crema)}.calc-out>div{display:flex;flex-direction:column;gap:4px;border-bottom:1px solid rgba(255,243,224,.15);padding-bottom:12px}
+.calc-out>div:last-child{border:0}.calc-out .mn{color:var(--mostaza)}.calc-out b{font:800 2rem/1 var(--ff);letter-spacing:-.03em}
+.pa .calc+.note,.pa .tw-x+.note{color:inherit}
+@media (max-width:900px){.st-c,.st-c.st-4{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}}
+@media (max-width:560px){.st-c,.st-c.st-4{grid-template-columns:1fr}}

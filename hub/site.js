@@ -1395,6 +1395,15 @@ window.HUB_SITE = {
    "menu": true
   },
   {
+   "id": "cositas-redes-estrategia-0",
+   "href": "brands/cositas-lindas-co/estrategia-v001.html",
+   "label": "Apertura, testeo y KPIs (v001)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
    "id": "tema-cositas-marca",
    "href": "secciones/cositas-marca.html",
    "label": "Marca · ver todo",

@@ -9,14 +9,14 @@ from build_site import flor, money, esc, FONTS, write
 from catalog import BY_ID
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SV = '7'  # bump when site/social.css changes
+SV = '8'  # bump when site/social.css changes
 LOGO = '<span class="lw"><span class="k">C</span>ositas Lindas <span class="k">C</span>o.</span>'
 C = dict(mostaza='#F2BD1D', chicle='#EA7FA8', pileta='#4C9DCC', pasto='#22A84E', mandarina='#EB7A2F', uva='#7B4ECB', durazno='#D9A08F',
          tinta='#141114', crema='#FFF3E0', papel='#FFFAF1', lila='#C9B3E2', cielo='#BFE0F2', menta='#BFE3CF')
 INK = dict(mostaza='tinta', chicle='tinta', pileta='tinta', pasto='crema', mandarina='tinta', uva='crema', durazno='tinta', tinta='crema',
            crema='tinta', papel='tinta', lila='tinta', cielo='tinta', menta='tinta')
 KIT = [('newsletter-v001.html', 'Newsletter'), ('instagram-v001.html', 'Instagram'), ('historias-v001.html', 'Historias'),
-       ('ads-v001.html', 'Ads'), ('headers-v001.html', 'Web'), ('reservar-reloj-flip.html', 'Reservas')]
+       ('ads-v001.html', 'Ads'), ('headers-v001.html', 'Web'), ('reservar-reloj-flip.html', 'Reservas'), ('estrategia-v001.html', 'Estrategia')]
 P = {k: BY_ID[k] for k in ('brisa', 'brisita', 'cuellito', 'pinzita', 'llaverito')}
 # the best photos of each product in the new batches (subject first: never two of the same scene in one piece)
 SHOTS = {'brisa': ['brisa-peluqueria-de-cinta-s', 'brisa-merienda-en-la-cancha-h', 'brisa-bajo-la-mesa-v', 'brisa-pronostico-en-el-living-v'],

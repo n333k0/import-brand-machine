@@ -170,6 +170,8 @@ THEMES = [
             ('Historias y destacadas (v001)', 'brands/cositas-lindas-co/historias-v001.html', 'Seis caminos de tres historias con stickers, y cinco juegos de tapas de destacadas hechas con la flor.'),
             ('Anuncios · seis caminos (v001)', 'brands/cositas-lindas-co/ads-v001.html', 'Feed, historia y cuadrado de cada anuncio, con texto, título, botón y público.'),
             ('Headers para la web (v001)', 'brands/cositas-lindas-co/headers-v001.html', 'Seis direcciones para el principio de la tienda, en compu y teléfono. Solo diseño.')]),
+        ('estrategia', 'Estrategia de apertura', [
+            ('Apertura, testeo y KPIs (v001)', 'brands/cositas-lindas-co/estrategia-v001.html', 'Para el socio: las cuatro semanas de apertura, la escalera de testeo, doce KPIs con umbrales, la cuenta de cuánto gastar y cómo recomprar rápido si un producto pica.')]),
     ]),
     ('cositas-marca', 'Marca', 'Marca', 'Cositas Lindas Co.: el manual de marca.', 'otras', [
         ('manual', 'Manual de marca', [
