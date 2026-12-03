@@ -1,7 +1,7 @@
 """Cositas Lindas Co. · launch kit pages (2026-12-03): newsletter, Instagram, stories + highlights, ads, web headers, and the two fake-door
 reservation pages (reloj flip, espejito). Pieces come from social.py; styles in site/social.css (boards) and site/reserva.css (fake doors).
 Run:  python3 social_pages.py"""
-import math
+import json, math
 from build_site import flor, money, esc, write, head, ann, header, foot, tail, V
 from social import (C, INK, LOGO, P, SHOTS, LINE, img, ph, m, t_photo, t_word, t_price, t_logo, t_quote, t_drop, t_split, t_frame, t_pano,
                     t_sticker, phone, story, ig_profile, ig_post, browser, intro, path, page, carousel)
@@ -594,6 +594,9 @@ def headers():
 
 
 # ======================================================================================== fake doors (real shop pages, nothing is charged)
+# Google Form that receives the reservations: 'action' is .../formResponse, the rest are its entry ids (entry.123…). Empty = only saved in the browser.
+GFORM = dict(action='https://docs.google.com/forms/d/e/1FAIpQLSdaAr9criVrgflDzybvUqlFm0lQfwe0L3On1kMeWy5gIWcJAA/formResponse',
+             producto='entry.1917022286', color='entry.1179647909', nombre='entry.1520944464', wa='entry.1316165595')
 RES = {
     'flip': dict(file='reservar-reloj-flip.html', name='el reloj flip', short='reloj flip', kind='Reloj flip pastel de mesa', price=39900,
                  line='las horas pasan como en los 70', intro='Un reloj de escritorio con tarjetas que se dan vuelta cada minuto, en colores pastel. '
@@ -645,12 +648,15 @@ def reserva(key):
             f'<section class="faq rv-faq"><h2>preguntas</h2><div>{faq}</div></section>'
             f'<section class="rv-next" style="--b:var(--{o["bg"]})"><span class="mono">también en el drop 02</span><h2>{o["name"]}</h2><p>{o["line"]}</p>'
             f'<a class="btn" href="{o["file"]}">Reservar {o["name"]}</a></section></main>' + foot())
-    js = ('<script>(function(){var f=document.querySelector(".rv-f"),m=document.querySelector(".rv");'
+    gf = json.dumps(GFORM if GFORM.get('action') else None)
+    js = ('<script>(function(){var G=' + gf + ',f=document.querySelector(".rv-f"),m=document.querySelector(".rv"),b=f.querySelector("button");'
           'f.addEventListener("change",function(e){if(e.target.name==="color")m.style.setProperty("--rb",e.target.dataset.c);});'
-          'f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),r={k:f.dataset.k,c:d.get("color"),n:d.get("nombre"),t:Date.now()};'
-          'try{var a=JSON.parse(localStorage.getItem("clc-reservas")||"[]");a.push(r);localStorage.setItem("clc-reservas",JSON.stringify(a));}catch(x){}'
-          'var ok=document.querySelector(".rv-ok");ok.querySelector("p").textContent="Reservaste el "+f.dataset.nm+" en "+r.c.toLowerCase()+", "+r.n+". Te escribimos por WhatsApp cuando abramos la preventa.";'
-          'f.hidden=true;ok.hidden=false;});})();</script>')
+          'function done(r){var ok=document.querySelector(".rv-ok");ok.querySelector("p").textContent="Reservaste el "+f.dataset.nm+" en "+r.c.toLowerCase()+", "+r.n+". Te escribimos por WhatsApp cuando abramos la preventa.";f.hidden=true;ok.hidden=false;}'
+          'f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),r={k:f.dataset.nm,c:d.get("color"),n:d.get("nombre"),w:d.get("wa"),t:Date.now()};'
+          'try{var a=JSON.parse(localStorage.getItem("clc-reservas")||"[]");a.push({k:r.k,c:r.c,n:r.n,t:r.t});localStorage.setItem("clc-reservas",JSON.stringify(a));}catch(x){}'
+          'if(!G){done(r);return;}b.disabled=true;b.textContent="Reservando…";var q=new URLSearchParams();q.append(G.producto,r.k);q.append(G.color,r.c);q.append(G.nombre,r.n);q.append(G.wa,r.w);'
+          'fetch(G.action,{method:"POST",mode:"no-cors",body:q}).then(function(){done(r)}).catch(function(){b.disabled=false;b.textContent="Reservar sin pagar";'
+          'f.querySelector(".rv-n").textContent="No pudimos guardar la reserva. Probá de nuevo o escribinos por WhatsApp.";});});})();</script>')
     h = head(f'Reservá {r["name"]} · Cositas Lindas Co.', f'{r["kind"]} para enero. Reservá gratis, sin pagar: si llegamos a 60 reservas, lo traemos.', 'og/estudio-v3.jpg?v=1',
              f'Cositas Lindas Co.: reservá {r["name"]}')
     h = h.replace('</head>', '<link rel="stylesheet" href="site/reserva.css?v=2"></head>')
