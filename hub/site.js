@@ -1351,6 +1351,186 @@ window.HUB_SITE = {
   },
   {
    "id": "cositas-redes-socio-0",
+   "href": "brands/cositas-lindas-co/drop-v022.html",
+   "label": "cuatro vidrieras (drop v022, clásica)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-1",
+   "href": "brands/cositas-lindas-co/drop-v021.html",
+   "label": "¿cuál me llevo? (drop v021, clásica)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-2",
+   "href": "brands/cositas-lindas-co/drop-v020.html",
+   "label": "precios de bazar (drop v020, clásica)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-3",
+   "href": "brands/cositas-lindas-co/drop-v019.html",
+   "label": "el verano se agota (drop v019, clásica)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-4",
+   "href": "brands/cositas-lindas-co/drop-v018.html",
+   "label": "el verano en tres fotos (drop v018, clásica)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-5",
+   "href": "brands/cositas-lindas-co/drop-v017.html",
+   "label": "dilapido mi sueldo (drop v017, clásica)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-6",
+   "href": "brands/cositas-lindas-co/drop-v016.html",
+   "label": "la tienda entera en una pantalla (drop v016, clásica)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-7",
+   "href": "brands/cositas-lindas-co/drop-v015.html",
+   "label": "regalos para toda tu gente (drop v015, clásica)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-8",
+   "href": "brands/cositas-lindas-co/drop-v014.html",
+   "label": "el ticket de la vergüenza (drop v014, clásica)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-9",
+   "href": "brands/cositas-lindas-co/drop-v013.html",
+   "label": "el brisa en el cielo (drop v013, clásica)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-10",
+   "href": "brands/cositas-lindas-co/drop-v012.html",
+   "label": "la botellita (drop v012, juego)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-11",
+   "href": "brands/cositas-lindas-co/drop-v011.html",
+   "label": "compra en grupo (drop v011, juego)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-12",
+   "href": "brands/cositas-lindas-co/drop-v010.html",
+   "label": "plinko cosita (drop v010, juego)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-13",
+   "href": "brands/cositas-lindas-co/drop-v009.html",
+   "label": "el precio justo (drop v009, juego)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-14",
+   "href": "brands/cositas-lindas-co/drop-v008.html",
+   "label": "relámpago hasta las 00 h (drop v008, juego)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-15",
+   "href": "brands/cositas-lindas-co/drop-v007.html",
+   "label": "abrí la cajita (drop v007, juego)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-16",
+   "href": "brands/cositas-lindas-co/drop-v006.html",
+   "label": "memoria de cositas (drop v006, juego)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-17",
+   "href": "brands/cositas-lindas-co/drop-v005.html",
+   "label": "bingo de cositas (drop v005, juego)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-18",
+   "href": "brands/cositas-lindas-co/drop-v004.html",
+   "label": "la grúa de cositas (drop v004, juego)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-19",
+   "href": "brands/cositas-lindas-co/drop-v003.html",
+   "label": "raspá y ganá (drop v003, juego)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-socio-20",
    "href": "brands/cositas-lindas-co/drop-v002.html",
    "label": "La tienda que es un juego (drop v002)",
    "group": "cositas-redes",
@@ -1359,7 +1539,7 @@ window.HUB_SITE = {
    "menu": true
   },
   {
-   "id": "cositas-redes-socio-1",
+   "id": "cositas-redes-socio-21",
    "href": "brands/cositas-lindas-co/drop-v001.html",
    "label": "La tienda de drops (v001)",
    "group": "cositas-redes",
@@ -1368,7 +1548,7 @@ window.HUB_SITE = {
    "menu": true
   },
   {
-   "id": "cositas-redes-socio-2",
+   "id": "cositas-redes-socio-22",
    "href": "brands/cositas-lindas-co/socio-v001.html",
    "label": "El lanzamiento, todo junto (v001)",
    "group": "cositas-redes",
@@ -1423,6 +1603,15 @@ window.HUB_SITE = {
   },
   {
    "id": "cositas-redes-estrategia-0",
+   "href": "brands/cositas-lindas-co/plan-v001.html",
+   "label": "Plan para vender ya (v001)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-estrategia-1",
    "href": "brands/cositas-lindas-co/estrategia-v001.html",
    "label": "Apertura, testeo y KPIs (v001)",
    "group": "cositas-redes",

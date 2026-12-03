@@ -193,19 +193,19 @@ def c_tele3(pid, bg='uva'):
 
 
 def c_bazar(pids, price_txt='$9.900', bg='mandarina', title='todo por<br>dos pesos*'):
-    """the corner bazaar: a fluo sign, the small print right under it, and the cositas on a shelf with hanging price tags"""
-    item = lambda k, p: (f'<span class="b2-p" style="--r:{(-3, 4, 2, -4)[k % 4]}deg"><span class="b2-ph">{pimg(p)}</span>'
-                         f'<i class="b2-tag">{esc(PR[p][1])}<b>{money(PR[p][2])}</b></i></span>')
-    shelf = lambda ps, k0: '<div class="b2-sh">' + ''.join(item(k0 + k, p) for k, p in enumerate(ps)) + '</div>'
-    return (f'<div class="z b2" style="--b:var(--{bg})">{st_top(ad=True)}<div class="b2-in"><div class="b2-sign">{logo()}<h4>{title}</h4>'
-            f'<p>*bueno, desde {price_txt}</p></div>{shelf(pids[:2], 0)}{shelf(pids[2:4], 2)}'
-            f'<div class="b2-star">{burst("3 x<br>$25.000", "y")}</div><p class="b2-f">cositaslindas.co · liquidación de esquina</p></div></div>')
+    """the corner bazaar, back to basics (owner 2026-12-03): flat colour with a dot texture, straight title, the small print right
+    under it, four cositas in cream cards, a round 3x badge stepping onto the title"""
+    cards = ''.join(f'<div class="b3z-c"><span class="b3z-ph">{pimg(p)}</span><span class="b3z-n">{esc(PR[p][1])}<b>{money(PR[p][2])}</b></span></div>' for p in pids[:4])
+    return (f'<div class="z b3z dots" style="--b:var(--{bg})">{st_top(ad=True)}<div class="zc-in">{logo()}'
+            f'<div class="b3z-t"><h4>{title}</h4></div><p class="b3z-s">*bueno, desde {price_txt}</p>'
+            f'<div class="b3z-g"><span class="b3z-r"><b>3 x</b>$25.000</span>{cards}</div><p class="b3z-f">cositaslindas.co · liquidación de esquina</p></div></div>')
 
 
 def c_cartel(pid, line1, price, bg='pasto'):
-    return (f'<div class="z bz kraft">{st_top(ad=True)}<div class="bz-in"><div class="bz-fluo" style="--b:var(--{bg})"><small>¡oferta!</small><h4>{line1}</h4>'
-            f'<b>{price}</b><span>cada uno · en 3 cuotas</span></div><span class="bz-t big" style="--r:-3deg">{pimg(pid)}</span>'
-            f'<p class="bz-f">cositas lindas · abierto de 10 a 22 · se aceptan cuotas</p></div></div>')
+    """one cosita, one price: the offer card, straight and clean"""
+    return (f'<div class="z cz dots" style="--b:var(--{bg})">{st_top(ad=True)}<div class="zc-in">{logo()}<p class="zk1">¡oferta de esquina!</p>'
+            f'<h4 class="cz-h">{line1}</h4><div class="zph card cz-ph">{pimg(pid)}</div><b class="cz-p">{price}</b>'
+            f'<span class="cz-s">cada uno · 3 cuotas sin interés</span></div></div>')
 
 
 def c_clasif(items):
@@ -237,7 +237,7 @@ def c_ticket(pid, bg='chicle', k=0, pos='50% 50%'):
             f'<span>invitá a 3 amigas y subís 50 lugares</span><i class="tk-bar"></i></div>{link_st("pasarle el link a una amiga")}</div></div>')
 
 
-def c_ruleta(bg='uva', photo='media/s/cinco-en-el-cielo-v.jpg', pos='50% 100%'):
+def c_ruleta(bg='uva', photo='media/s/brisa-tenista-abuela-v.jpg', pos='50% 50%'):
     sl = ['10%', 'envío', '15%', 'pinzas', '5%', 'caja', '20%', 'otra']
     seg = ''.join(f'<i style="--k:{k}"><b>{t}</b></i>' for k, t in enumerate(sl))
     return (f'<div class="z full rl" style="--b:var(--{bg});--f:var(--crema)"><img class="zbgp" src="{photo}" alt="" loading="lazy" style="object-position:{pos}">'
@@ -375,12 +375,45 @@ if os.path.exists(os.path.join(HERE, S, 'foto-drop2-compu.jpg')):
                        [('foto-drop2-compu', 'en la compu y en el teléfono'), ('foto-drop2-tel', 'la palanca, la ruleta y los juegos')]))
 
 
+def _vid(n, poster):
+    return f'<video class="fill" src="{S}{n}" poster="{S}{poster}" muted loop playsinline autoplay preload="metadata" data-auto></video>'
+
+
+def _title(href):
+    import re
+    try:
+        t = re.search(r'<title>(.*?)</title>', open(os.path.join(HERE, href), encoding='utf-8').read(), re.S).group(1)
+        return re.sub(r'^Cositas Lindas Co\.\s*·\s*|\s*[·|—-]\s*Cositas Lindas Co\.?$', '', t.strip()).strip()
+    except Exception:
+        return href
+
+
 def shops():
+    """Moving mockups (scroll videos in a laptop and a phone) + photo mockups + the link, for every drop shop."""
+    from socio import laptop
     out = ''
     for href, k, t, d, fotos in DROP_SHOPS:
+        n = href[6:9].lstrip('0')
+        mv = ''
+        if os.path.exists(os.path.join(HERE, S, f'drop{n}-desk.mp4')):
+            mv = (f'<div class="dsh-mv"><div class="dsh-lp">{laptop(_vid(f"drop{n}-desk.mp4", f"drop{n}-desk.jpg"))}</div>'
+                  f'<div class="dsh-ph">{phone(_vid(f"drop{n}-tel.mp4", f"drop{n}-tel.jpg"))}</div></div>')
         figs = ''.join(f'<figure class="pf" style="flex:1.5 1 0"><img src="{S}{f}.jpg" width="1536" height="1024" loading="lazy" alt="{c}"><figcaption class="mn">{c}</figcaption></figure>' for f, c in fotos)
         out += (f'<div class="dsh"><div class="dsh-t"><span class="mn">{k}</span><b>{t}</b><p>{d}</p><a class="bt1" href="{href}">Abrir {t} ↗</a></div>'
-                f'<div class="pr">{figs}</div></div>')
+                f'{mv}<div class="pr">{figs}</div></div>')
+    # every other drop shop (v003 onwards): a phone that scrolls the page, its name and the link
+    import glob
+    more = sorted(f for f in glob.glob(os.path.join(HERE, 'drop-v0[0-9][0-9].html')) if not f.endswith(('v001.html', 'v002.html')))
+    if more:
+        cards = ''
+        for f in more:
+            h = os.path.basename(f); n = h[6:9].lstrip('0')
+            scr = _vid(f'drop{n}-tel.mp4', f'drop{n}-tel.jpg') if os.path.exists(os.path.join(HERE, S, f'drop{n}-tel.mp4')) else \
+                (f'<img class="fill" src="{S}drop{n}-tel.jpg" alt="" loading="lazy">' if os.path.exists(os.path.join(HERE, S, f'drop{n}-tel.jpg')) else '')
+            cards += (f'<figure>{phone(scr)}<div class="cp"><span class="mn">tienda {h[5:9]}</span><b>{esc(_title(h))}</b>'
+                      f'<p><a class="bt1 sm" href="{h}">Abrir ↗</a></p></div></figure>')
+        out += (f'<div class="dsh"><div class="dsh-t"><span class="mn">{len(more)} tiendas más</span><b>las otras tiendas de drops</b>'
+                f'<p>Cada una con otro header y otra forma de mostrar las cositas. Todas se abren y se compran.</p></div><div class="g4">{cards}</div></div>')
     return out
 
 
@@ -398,7 +431,11 @@ def sec_drops(sec):
            ('05', 'abr', 'la casa linda', 'cascada de humo y lámpara nube', ['incienso', 'nube'], 'menta'),
            ('06', 'may', 'las de barco', 'lava mini, medusa, hongo: preventa larga', ['lavamini', 'medusa', 'hongovidrio'], 'uva'),
            ('07', 'jul', 'vacaciones de invierno', 'cubos de valija y la alfombra', ['cubos', 'alfombra'], 'durazno'),
-           ('08', 'ago', 'día de las infancias', 'la caja sorpresa: serie propia', ['blind'], 'mandarina')]
+           ('08', 'ago', 'día de las infancias', 'la caja sorpresa: serie propia', ['blind'], 'mandarina'),
+           ('09', 'sep', 'primavera en la mesa de luz', 'lámpara nube y hongo de vidrio, en pastel', ['nube', 'hongovidrio'], 'pasto'),
+           ('10', 'oct', 'día de la madre', 'espejito, neceser y rulos: el combo de mamá', ['espejo', 'neceser', 'rulos'], 'chicle'),
+           ('11', 'nov', 'me fundí en cositas', 'la guía de regalos y la caja sorpresa navideña', ['lavamini', 'blind', 'llaverito'], 'lila'),
+           ('12', 'dic', 'vuelve el calor', 'los cinco ventiladores en colores nuevos', ['brisita', 'cuellito', 'pinzita'], 'mostaza')]
     calh = '<div class="dk-cal">' + ''.join(
         f'<article style="--b:var(--{bg})"><div class="dk-ph">' + ''.join(pimg(p) for p in ps) + f'</div><span class="mn">drop {n} · {m}</span><b>{t}</b><p>{d}</p></article>'
         for n, m, t, d, ps, bg in cal) + '</div>'
@@ -413,8 +450,8 @@ def sec_drops(sec):
         fig(s_full('brisita', '01', 'tinta', k=1, pos='50% 45%'), 'historia 8', 'foto entera', 'la foto de campaña manda y "nuevo drop" va en la pared libre'),
     ]
     st2 = [
-        fig(s_nuevo('espejo', '02', 'jueves 15 · 10 h', 'chicle', 'crema', 0, photo='flor', sky='cielo-vintage-rosa'), 'drop 02', 'en la flor, con cielo', 'el espejito dentro de la flor del logo, sobre el cielo de las fotos de campaña'),
-        fig(s_nuevo('camara', '03', 'jueves 12 de febrero', 'pileta', 'tinta', sky='cielo-vintage'), 'drop 03', 'nuevo drop · camarita', 'la vuelta al escritorio, sobre el cielo de campaña'),
+        fig(s_nuevo('espejo', '02', 'jueves 15 · 10 h', 'chicle', 'crema', 0, photo='flor', sky='cielo-rosa'), 'drop 02', 'en la flor, con cielo', 'el espejito dentro de la flor del logo, sobre el cielo de las fotos de campaña'),
+        fig(s_nuevo('camara', '03', 'jueves 12 de febrero', 'pileta', 'tinta', sky='cielo-azul'), 'drop 03', 'nuevo drop · camarita', 'la vuelta al escritorio, sobre el cielo de campaña'),
         fig(s_nuevo('flip', '02', 'jueves 15 · 10 h', 'menta', 'tinta', 1, photo='flor'), 'drop 02', 'en la flor · reloj flip', 'la flor gira; la foto queda derecha'),
         fig(s_nuevo('teclado', '03', 'jueves 12 de febrero', 'mostaza'), 'drop 03', 'nuevo drop · teclado', 'el Brisa del escritorio'),
         fig(s_nuevo('lavamini', '06', 'preventa hasta el 30/4', 'lila', 'crema', 0, photo='flor', sky='cielo-lila'), 'drop 06', 'en la flor · lava mini', 'va por barco: se reserva con seña'),
@@ -483,6 +520,50 @@ def q_museo(photo, obra, title, mat, price, pos='50% 70%', side='l'):
             f'<div class="mu-c {side}"><small>obra nº {obra}</small><b>{title}</b><p>{mat}</p><em>{price}</em></div></div>')
 
 
+# campaign 07 · me fundí en cositas (2026-12-03): the gift categories put to the test, as a card statement, excuses and a test
+def c_resumen(pids, bg='pileta'):
+    rows = ''.join(f'<li>{pimg(p, 0, "rs-ti")}<span>{d}<br><em>{esc(PR[p][1]).upper()} · CUOTA 1/3</em></span><b>{money(round(PR[p][2] / 3 / 100) * 100)}</b></li>'
+                   for d, p in zip(['02/12', '05/12', '09/12', '14/12'], pids))
+    return (f'<div class="z rs dots" style="--b:var(--{bg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">resumen de tarjeta · diciembre</p>'
+            f'<h4 class="rs-h">me fundí<br>en cositas</h4><div class="rs-c"><ul>{rows}</ul><p class="rs-t"><span>pago mínimo</span><b>una sonrisa</b></p></div>'
+            f'{link_st("en 3 cuotas sin interés")}</div></div>')
+
+
+def c_excusas(bg='mostaza'):
+    E = [('era para regalar', 'combo-regalo-v.jpg', '50% 55%'), ('eran 3 cuotas', 'llaverito-bolso-de-marea-v.jpg', '50% 60%'),
+         ('hacía 38°', 'brisa-cielo-de-mediodia-v.jpg', '50% 45%'), ('quedaban 14', 'cinco-en-la-vidriera-v.jpg', '50% 60%')]
+    rows = ''.join(f'<li><img src="{GP}{f}" alt="" loading="lazy" style="object-position:{pos}"><b>{t}</b></li>' for t, f, pos in E)
+    return (f'<div class="z ex dots" style="--b:var(--{bg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">elegí tu excusa</p>'
+            f'<h4 class="rs-h sm">excusas para<br>comprarte una cosita</h4><ul class="ex-l">{rows}</ul>{link_st("usar la mía")}</div></div>')
+
+
+def c_dilapido(bg='chicle'):
+    O = [('A', 'me queda para el súper', 'llaverito', 9900), ('B', 'me queda para el bondi', 'brisita', 19900), ('C', 'no me queda nada', 'lavamini', 39900)]
+    rows = ''.join(f'<li><i>{a}</i><span>{t}</span>{pimg(p, 0, "dlp-ti")}<b>{money(n)}</b></li>' for a, t, p, n in O)
+    return (f'<div class="z dlp dots" style="--b:var(--{bg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">test · 1 pregunta</p>'
+            f'<h4 class="rs-h sm">¿cuánto te queda<br>del sueldo?</h4><ul class="dlp-l">{rows}</ul><p class="zsm">tocá y te decimos qué cosita te toca</p></div></div>')
+
+
+# campaign 08 · el horóscopo cosita: one sign, one campaign photo, one cosita, every Monday
+def c_horo(sign, dates, photo, pos, pid, line, bg):
+    return (f'<div class="z ho" style="--b:var(--{bg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">horóscopo cosita · semana del 8</p>'
+            f'<h4 class="ho-h">{sign}</h4><span class="ho-d">{dates}</span><div class="zph card ho-ph"><img src="{GP}{photo}" alt="" loading="lazy" style="object-position:{pos}"></div>'
+            f'<p class="ho-l">{line}</p><span class="ho-p">tu cosita: <b>{esc(PR[pid][1])} · {money(PR[pid][2])}</b></span></div></div>')
+
+
+def em_img(f, pos='50% 50%', ratio='4/3'):
+    return f'<div class="em-ph wide" style="aspect-ratio:{ratio}"><img src="{GP}{f}" alt="" loading="lazy" style="object-position:{pos}"></div>'
+
+
+def em_tiles(T):
+    return '<div class="em-g">' + ''.join(f'<div>{em_img(f, pos, "1")}<b>{t}</b></div>' for t, f, pos in T) + '</div>'
+
+
+def em_stmt(pids):
+    rows = ''.join(f'<li><span>{esc(PR[p][1])}</span><b>{money(round(PR[p][2] / 3 / 100) * 100)} x 3</b></li>' for p in pids)
+    return f'<div class="em-st2"><small>resumen de diciembre</small><ul>{rows}</ul><p><span>pago mínimo</span><b>una sonrisa</b></p></div>'
+
+
 def sec_campanas(sec):
     C = [
         ('llame ya', 'el infomercial', 'Como la tele de las tres de la tarde: estrellas, "pero espere, hay más", el 0800. El chiste hace que se comparta, y el precio está siempre a la vista.', 'pileta',
@@ -503,6 +584,13 @@ def sec_campanas(sec):
          [c_museo('cinco-en-el-cielo', 1, 3, 'Cinco ventiladores en el Olimpo, 2027', 'Plástico, viento y batería USB-C. Los dioses también transpiran.', 'desde $9.900', '50% 50%'),
           c_museo('cuellito-cielo-rosa', 2, 14, 'El cuellito descansa', 'Ventilador de cuello sobre pedestal de terciopelo. Manos libres.', '$29.900', '50% 50%', 'r'),
           c_museo('marca-en-hielo', 3, 22, 'Naturaleza muerta con cereza', 'Hielo, cereza y guante de charol. Lo frío es la idea.', 'desde $9.900', '50% 50%')]),
+        ('me fundí en cositas', 'las categorías, a prueba', 'Las guías de regalo convertidas en chiste: el resumen de la tarjeta (pago mínimo: una sonrisa), las excusas para comprarse algo '
+         'y un test de una pregunta. Cada pieza lleva a una guía distinta y medimos cuál vende más: así sabemos qué categoría poner arriba en la tienda.', 'pileta',
+         [c_resumen(['espejo', 'lavamini', 'camara', 'neceser']), c_excusas(), c_dilapido()]),
+        ('el horóscopo cosita', 'todos los lunes', 'Un signo, una foto de campaña y la cosita que le toca. Se comparte solo (todos mandan el suyo) y usa las fotos enteras.', 'uva',
+         [c_horo('leo', '23 de julio – 22 de agosto', 'brisita-gafas-espejadas-v.jpg', '50% 35%', 'brisita', 'Esta semana brillás. Que no te agarre el calor sin tu brisita.', 'mostaza'),
+          c_horo('géminis', '21 de mayo – 20 de junio', 'cuellito-llamada-absurda-v.jpg', '50% 40%', 'cuellito', 'Hablás por dos teléfonos. Manos libres, cuello fresco.', 'chicle'),
+          c_horo('tauro', '20 de abril – 20 de mayo', 'un-postre-con-marca-v.jpg', '50% 45%', 'llaverito', 'Te merecés el postre y el aire. Las dos cosas.', 'menta')]),
     ]
     out = ''
     for k, (t, kick, d, bg, pcs) in enumerate(C, 1):
@@ -513,11 +601,13 @@ def sec_campanas(sec):
           q_lista('medusa', '8', 'regalos para el que tiene todo<br>(menos esto)', 'uva', fg='crema'), q_lista('llaverito', 'hasta 20 lucas', 'quedás bien y llegás a fin de mes', 'mostaza'),
           q_saves('lavamini'), q_lista('flip', '8', 'regalos para el escritorio de al lado', 'menta'),
           q_museo('llaverito-tetris', 7, 'El llaverito encaja', 'Encastre de goma eva y aire portátil.', '$9.900', '50% 78%'),
-          q_museo('pinzita-batalla-de-mesa', 9, 'Damas con viento a favor', 'La pinzita, de visitante.', '$29.900', '50% 55%', 'r')]
+          q_museo('pinzita-batalla-de-mesa', 9, 'Damas con viento a favor', 'La pinzita, de visitante.', '$29.900', '50% 55%', 'r'),
+          q_museo('zapato-en-bandeja', 12, 'Servido en bandeja', 'El brisa y un zapato rojo. Se sirve frío.', '$44.900', '50% 30%', 'l t'),
+          q_museo('pinzita-vermut', 15, 'Vermut con viento', 'La pinzita en la hora del aperitivo.', '$29.900', '50% 80%', 'l t')]
     out += '<h3 class="sub">las mismas campañas, en cuadrado</h3><div class="qg">' + ''.join(f'<div class="qw">{q}</div>' for q in sq) + '</div>'
     return sec('campanas', 11, 'campañas creativas', 'llame ya: 0800-cositas',
-               'Seis campañas con chiste, para que la gente las comparta. Toman formas que todo el mundo conoce: el infomercial, el cartel del bazar, '
-               'los clasificados, el pronóstico, la guía de regalos y el museo. Siempre con la cosita en foto y el precio a la vista.', '<div class="cmps">' + out + '</div>', 'crema')
+               'Ocho campañas con chiste, para que la gente las comparta. Toman formas que todo el mundo conoce: el infomercial, el cartel del bazar, '
+               'los clasificados, el pronóstico, la guía de regalos, el museo, el resumen de la tarjeta y el horóscopo. Siempre con la cosita en foto y el precio a la vista.', '<div class="cmps">' + out + '</div>', 'crema')
 
 
 def sec_imanes(sec):
@@ -596,8 +686,8 @@ def sec_mails(sec):
          [em_ph('cuellito', 1, 'wide stamp'), em_hero('agotado', 'Gracias. El cuellito se fue en cinco días. La próxima tanda llega en febrero, y la lista entra primero.', 'menta'),
           em_btn('Anotarme para la vuelta')]),
         ('carrito · 1 hora', 'Te quedó algo en el carrito', 'Y quedan pocas',
-         [em_hero('¿te lo guardamos?', 'Lo dejaste en el carrito. Te lo guardamos hasta mañana a las 10; después vuelve a la tienda.', 'lila'),
-          em_grid(['brisita']), em_p('Si tenés una duda, escribinos por WhatsApp y te contesta una persona.'), em_btn('Terminar la compra')]),
+         [em_hero('¿te lo<br>guardo?', 'Lo dejaste en el carrito. Te lo guardamos hasta mañana a las 10; después vuelve a la tienda.', 'lila'),
+          em_grid(['brisita', 'espejo']), em_p('Si tenés una duda, escribinos por WhatsApp y te contesta una persona.'), em_btn('Terminar la compra')]),
         ('después · día 7', '¿Cómo te llevás con tu cosita?', 'Una foto y te regalamos 10%',
          [em_hero('¿cómo te<br>llevás?', 'Mandanos una foto con tu cosita y una reseña de dos líneas. Te regalamos 10% para la próxima.', 'pileta', 'crema'),
           '<div class="em-st">★★★★★</div>', em_btn('Dejar mi reseña')]),
@@ -610,6 +700,20 @@ def sec_mails(sec):
         ('la vuelta · restock', 'Volvió el cuellito (vos primero)', 'Estabas en la lista: tenés 24 horas antes que el resto',
          [em_hero('volvió', 'El cuellito volvió en blanco, beige y verde. Como estabas en la lista, entrás 24 horas antes que el resto.', 'pileta', 'crema', 'la lista de la vuelta'),
           em_ph('cuellito', 1, 'wide'), em_btn('Llevarme el mío')]),
+        ('campaña · me fundí', 'Tu resumen de diciembre (no te asustes)', 'Pago mínimo: una sonrisa',
+         [em_hero('me fundí<br>en cositas', 'Tranqui: todo en 3 cuotas sin interés. Acá está tu resumen, y la guía para no fundirte más (o sí).', 'pileta', 'crema'),
+          em_stmt(['espejo', 'lavamini', 'camara']), em_btn('Ver la guía por precio')]),
+        ('campaña · horóscopo', 'Leo, esta semana brillás', 'Y tu cosita es la brisita',
+         [em_img('brisita-gafas-espejadas-h.jpg', '50% 40%'), em_hero('cada signo,<br>su cosita', 'Leo: brillás. Géminis: hablás por dos. Tauro: te merecés el postre. Cada signo tiene su cosita.', 'mostaza'),
+          em_btn('Ver mi signo')]),
+        ('campaña · museo', 'Abrió el museo de las cositas', 'Entrada libre, obras desde $9.900',
+         [em_img('cinco-en-el-cielo-h.jpg', '50% 50%'), em_hero('el museo<br>de las cositas', 'Cinco ventiladores en el Olimpo, el cuellito sobre terciopelo y una naturaleza muerta con cereza. Todo a la venta.', 'cielo'),
+          em_btn('Entrar al museo', 'uva')]),
+        ('regalos · por persona', '¿Para quién es?', 'Mamá, tu amiga, el de la oficina y el que tiene todo',
+         [em_hero('¿para<br>quién es?', 'Elegí a la persona y te mandamos la lista: ocho cositas para cada una, con caja y moño.', 'lila'),
+          em_tiles([('mamá', 'brisa-pronostico-en-el-living-v.jpg', '50% 30%'), ('tu amiga', 'cuellito-baile-en-la-fila-v.jpg', '50% 25%'),
+                    ('el de la oficina', 'brisita-siesta-de-escritorio-v.jpg', '50% 45%'), ('el que tiene todo', 'llaverito-joyero-v.jpg', '50% 50%')]),
+          em_btn('Armar mi lista')]),
         ('regalos · noviembre', 'La guía de regalos (por precio y por persona)', 'Para el amigo invisible, la suegra y vos',
          [em_hero('la guía<br>de regalos', 'Por precio y por persona, con caja y moño. Pedí hasta el 20 y llega antes de Navidad.', 'chicle'),
           em_grid(['llaverito', 'rulos', 'espejo', 'flip']), em_btn('Ver la guía')]),
@@ -636,7 +740,7 @@ def sec_ads(sec):
     g = '<div class="g4">' + ''.join(f'<figure>{phone(ad_feed(q, t, c), "", True)}<div class="cp"><span class="mn">anuncio {k:02d} · {a}</span><b>{esc(t.split(".")[0])}</b></div></figure>'
                                      for k, (q, t, c, a) in enumerate(A, 1)) + '</div>'
     S2 = [(c_tele('pinzita', 0, '¡llame ya!', 'oferta de televisión', 'chicle'), 'historia · llame ya'), (c_bazar(['llaverito', 'pinzita', 'brisita', 'cuellito'], '$9.900', 'pasto'), 'historia · bazar'),
-          (s_nuevo('camara', '03', 'jueves 12 · 10 h', 'pileta', sky='cielo-vintage'), 'historia · nuevo drop'), (c_pron('brisa', 'cielo-azul'), 'historia · calor')]
+          (s_nuevo('camara', '03', 'jueves 12 · 10 h', 'pileta', sky='cielo-azul'), 'historia · nuevo drop'), (c_pron('brisa', 'cielo-azul'), 'historia · calor')]
     g2 = '<div class="g4">' + ''.join(f'<figure>{phone(p)}<div class="cp"><span class="mn">anuncio en historias</span><b>{t}</b></div></figure>' for p, t in S2) + '</div>'
     return g + '<h3 class="sub">y en historias</h3>' + g2   # lives inside section 05 (anuncios) since 2026-12-03: one ads section
 
@@ -665,8 +769,8 @@ def s_trigger(pid, word, line, bg, fg='tinta', k=0):
 
 def s_guess(pid, bg='tinta'):
     return (f'<div class="z gs" style="--b:var(--{bg});--f:var(--crema)">{st_top()}<div class="zc-in">{logo()}<p class="zk1">drop 03 · adiviná</p>'
-            f'<h4 class="zbig sm">¿qué<br>es?</h4><div class="zph round sil">{pimg(pid)}</div>'
-            f'<p class="zsm">si adivinás, 10% off; si no, 5% igual</p></div><div class="zin gs-in"><span>tu respuesta…</span><b>enviar</b></div></div>')
+            f'<h4 class="zbig gs-h">¿qué es?</h4><div class="zph round sil">{pimg(pid)}</div>'
+            f'<p class="zsm gs-s">si adivinás, 10% off;<br>si no, 5% igual</p></div><div class="zin gs-in"><span>tu respuesta…</span><b>enviar</b></div></div>')
 
 
 def s_poll(pid, a, b, bg='crema'):
@@ -743,11 +847,11 @@ NAV = [('drops', 'Drops'), ('mensajes', 'Mensajes'), ('campanas', 'Campañas'), 
 # ---------------------------------------------------------------- 6 · more web headers (section 07), drawn live with the newest shoots (tandas 06 and 07)
 def nh_nav():
     return (f'<div class="nh-an">envío gratis desde $50.000 · 3 cuotas sin interés · drop 02 el jueves 15</div>'
-            f'<div class="nh-nv">{logo("nh-lg")}<span>Tienda · Drops · Combos · Para regalar · Ayuda</span><b>Carrito <i>0</i></b></div>')
+            f'<div class="nh-nv"><b class="nh-wm">Cositas Lindas Co.</b><span>Tienda · Drops · Combos · Para regalar · Ayuda</span><b>Carrito <i>0</i></b></div>')
 
 
 def nh_m_nav():
-    return f'<div class="nh-mn">{logo("nh-lg")}<b><i>0</i></b><b class="bg">≡</b></div>'
+    return f'<div class="nh-mn"><b class="nh-wm">Cositas Lindas Co.</b><b><i>0</i></b><b class="bg">≡</b></div>'
 
 
 def nh_text(kick, title, line, price, bg, fg='tinta', btn='Comprar'):
@@ -820,7 +924,7 @@ def nh3_desk(kind):
                 f'<div class="c3-q"><span>quedan 14 de 60 · el brisa a {money(44900)}</span><i><em style="width:23%"></em></i></div><span class="nh-bt">Avisame</span></div></div>')
     elif kind == 'gondola':
         cards = ''.join(f'<div class="g3-c">{pimg(p, 0, "g3-i")}<b>{PR[p][1]}</b><em>{money(PR[p][2])}</em></div>' for p in ('nube', 'incienso', 'rulos', 'neceser', 'blind'))
-        hero = (f'<div class="nh-hero n3 gond"><div class="g3-s"><span class="nh-k">liquidación de esquina</span><h3>todo por dos pesos*</h3><small>*bueno, desde $14.900</small></div>'
+        hero = (f'<div class="nh-hero n3 gond dots"><div class="g3-s"><span class="nh-k">liquidación de esquina</span><h3>todo por dos pesos*</h3><small>*bueno, desde $14.900</small></div>'
                 f'<div class="g3-r">{cards}</div></div>')
     else:  # sticker
         hero = (f'<div class="nh-hero n3 stk"><img class="nh-ph" src="media/s/cuellito-cielo-rosa-h.jpg" alt="" loading="lazy" style="object-position:50% 50%">'

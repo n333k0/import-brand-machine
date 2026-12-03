@@ -1,21 +1,26 @@
-/* Cositas Lindas Co. · la feria de drops, option 2. Everything stays in this browser (localStorage): nothing is charged or sent. */
+/* Cositas Lindas Co. · la feria de drops (drop-v002 … v012). Everything stays in this browser (localStorage, one prefix per
+   page): nothing is charged or sent. Nothing moves on its own: every motion here answers a tap (owner, 2026-12-03). */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var DATA = JSON.parse($('#d2-data').textContent);
+  var KP = 'cl-' + (DATA.k || 'd2') + '-';
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var money = function (n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
   var store = {
-    get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    get: function (k, d) { try { var v = localStorage.getItem(KP + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(KP + k, JSON.stringify(v)); } catch (e) {} }
   };
   var ymd = function (d) { d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   var TODAY = ymd(), YEST = ymd(new Date(Date.now() - 864e5));
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var rnd = function (n) { return Math.floor(Math.random() * n); };
+  var r100 = function (n) { return Math.round(n / 100) * 100; };
   var COLORS = ['#F2BD1D', '#EA7FA8', '#4C9DCC', '#22A84E', '#EB7A2F', '#7B4ECB', '#C9B3E2', '#FFF3E0'];
+  var daySeed = (function () { var s = 0; TODAY.split('').forEach(function (c) { s = (s * 31 + c.charCodeAt(0)) % 9973; }); return s; })();
 
-  /* ---------- fx: confetti, floating points, things that fly into the bag ---------- */
+  /* ---------- fx: confetti, floating points, things that fly into the bag (only after a tap) ---------- */
   var fx = $('.fx');
   function confetti(x, y, n) {
     if (RM) return;
@@ -27,9 +32,9 @@
       var a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 320;
       var dx = Math.cos(a) * v, dy = Math.sin(a) * v - 180;
       var an = c.animate([
-        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-        { transform: 'translate(' + dx * 0.7 + 'px,' + dy * 0.7 + 'px) rotate(' + (Math.random() * 360) + 'deg)', opacity: 1, offset: 0.45 },
-        { transform: 'translate(' + dx + 'px,' + (dy + 520) + 'px) rotate(' + (Math.random() * 900) + 'deg)', opacity: 0 }
+        { transform: 'translate(0,0)', opacity: 1 },
+        { transform: 'translate(' + dx * 0.7 + 'px,' + dy * 0.7 + 'px)', opacity: 1, offset: 0.45 },
+        { transform: 'translate(' + dx + 'px,' + (dy + 520) + 'px)', opacity: 0 }
       ], { duration: 1500 + Math.random() * 900, easing: 'cubic-bezier(.2,.6,.4,1)' });
       an.onfinish = (function (el) { return function () { el.remove(); }; })(c);
     }
@@ -39,8 +44,8 @@
     var r = el.getBoundingClientRect(), p = document.createElement('span');
     p.className = 'plus'; p.textContent = txt; p.style.left = (r.left + r.width / 2) + 'px'; p.style.top = (r.top) + 'px';
     fx.appendChild(p);
-    var an = p.animate([{ transform: 'translate(-50%,0) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-30px) scale(1.05)', opacity: 1, offset: 0.25 },
-      { transform: 'translate(-50%,-80px) scale(1)', opacity: 0 }], { duration: RM ? 600 : 1300, easing: 'ease-out' });
+    var an = p.animate([{ transform: 'translate(-50%,0)', opacity: 0 }, { transform: 'translate(-50%,-30px)', opacity: 1, offset: 0.25 },
+      { transform: 'translate(-50%,-80px)', opacity: 0 }], { duration: RM ? 600 : 1300, easing: 'ease-out' });
     an.onfinish = function () { p.remove(); };
   }
   function fly(fromEl, toEl, done) {
@@ -50,12 +55,12 @@
     c.style.left = a.left + 'px'; c.style.top = a.top + 'px'; c.style.width = a.width + 'px'; c.style.height = a.height + 'px';
     document.body.appendChild(c);
     var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    var an = c.animate([{ transform: 'translate(0,0) scale(1) rotate(0)', opacity: 1 },
-      { transform: 'translate(' + dx * 0.5 + 'px,' + (dy * 0.5 - 80) + 'px) scale(.55) rotate(-12deg)', opacity: 1, offset: 0.5 },
-      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.08) rotate(8deg)', opacity: 0.6 }], { duration: 850, easing: 'cubic-bezier(.5,0,.3,1)' });
+    var an = c.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: 'translate(' + dx * 0.5 + 'px,' + (dy * 0.5 - 80) + 'px) scale(.55)', opacity: 1, offset: 0.5 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.08)', opacity: 0.6 }], { duration: 850, easing: 'cubic-bezier(.5,0,.3,1)' });
     an.onfinish = function () { c.remove(); done && done(); };
   }
-  function bump(el) { el.classList.remove('pop-n'); void el.offsetWidth; el.classList.add('pop-n'); }
+  function bump(el) { if (!el) return; el.classList.remove('pop-n'); void el.offsetWidth; el.classList.add('pop-n'); }
 
   /* ---------- header: a row that becomes a floating pill; phone menu ---------- */
   var hd = $('.hd');
@@ -80,27 +85,27 @@
   }
 
   /* ---------- cositas puntos ---------- */
-  var coins = store.get('cl-d2-coins', 0);
+  var coins = store.get('coins', 0);
   var coinsBtn = $('.coins');
   function drawCoins() {
     $$('.coins-n').forEach(function (e) { e.textContent = coins.toLocaleString('es-AR'); });
     $$('.coins-pesos').forEach(function (e) { e.textContent = money(coins); });
   }
   function addCoins(n, el) {
-    coins += n; store.set('cl-d2-coins', coins); drawCoins(); bump(coinsBtn);
+    coins += n; store.set('coins', coins); drawCoins(); bump(coinsBtn);
     if (el) plus(el, '+' + n + ' puntos');
     renderBag();
   }
-  coinsBtn.addEventListener('click', function () { $('#juegos').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
+  coinsBtn.addEventListener('click', function () { var j = $('#juegos'); if (j) j.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
 
   /* ---------- the bag, the coupon and the prize bar ---------- */
   var bagBtn = $('.bag'), drawer = $('.drawer');
-  var bag = store.get('cl-d2-bag', []);
-  var coupon = store.get('cl-d2-coupon', null);
-  var earned = store.get('cl-d2-earned', {});
-  var useP = store.get('cl-d2-use', false);
+  var bag = store.get('bag', []);
+  var coupon = store.get('coupon', null);
+  var earned = store.get('earned', {});
+  var useP = store.get('use', false);
   var useBox = $('.dr-use'); useBox.checked = !!useP;
-  useBox.addEventListener('change', function () { useP = useBox.checked; store.set('cl-d2-use', useP); renderBag(); });
+  useBox.addEventListener('change', function () { useP = useBox.checked; store.set('use', useP); renderBag(); });
   var MILES = DATA.miles, GOAL = DATA.goal;
   function totals() {
     var sub = 0, n = 0;
@@ -112,6 +117,7 @@
     return { sub: sub, n: n, disc: disc, pts: pts, ship: ship, freeShip: freeShip, tot: Math.max(0, sub - disc - pts + ship) };
   }
   function nextMile(sub) { for (var i = 0; i < MILES.length; i++) if (sub < MILES[i][0]) return MILES[i]; return null; }
+  function setHTML(sel, h) { var e = $(sel); if (e) e.innerHTML = h; }
   function renderBag() {
     var t = totals();
     $('.bag-n').textContent = t.n;
@@ -134,7 +140,6 @@
     if (t.sub >= 80000 || (coupon && coupon.k === 'gift')) rows.push(['Llaverito de regalo', 'Gratis', 'neg']);
     var html = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd class="' + (r[2] || '') + '">' + r[1] + '</dd>'; }).join('');
     $('.dr-sum').innerHTML = html + '<dt class="tot">Total</dt><dd class="tot">' + money(t.tot) + '</dd>';
-    // prize bars
     var pct = Math.min(100, t.sub / GOAL * 100);
     $$('.track .fill').forEach(function (f) { f.style.width = pct + '%'; });
     $('.hd-bar i').style.width = pct + '%'; $('.hd-bar').classList.toggle('on', t.sub > 0);
@@ -143,11 +148,11 @@
     if (!t.sub) msg = 'Sumá tu primera cosita y empezamos a regalar.';
     else if (nm) msg = 'Te faltan <b>' + money(nm[0] - t.sub) + '</b> para ' + nm[1].toLowerCase() + '.';
     else msg = '<b>Ganaste todo:</b> caja con moño, envío gratis y un llaverito de regalo.';
-    $('.prz-msg').innerHTML = msg;
+    setHTML('.prz-msg', msg);
     $('.dr-pm').innerHTML = msg.replace(/<\/?b>/g, '');
   }
-  function saveBag() { store.set('cl-d2-bag', bag); }
-  function add(id, pr, btn, tag) {
+  function saveBag() { store.set('bag', bag); }
+  function add(id, pr, btn, tag, photo) {
     var p = DATA.p[id]; pr = pr || p.price;
     var it = bag.filter(function (x) { return x.id === id && x.pr === pr; })[0];
     if (it) it.q++; else bag.push({ id: id, pr: pr, q: 1, tag: tag || '' });
@@ -157,13 +162,14 @@
     if (btn) {
       var t0 = btn.textContent; btn.textContent = '¡Adentro!'; btn.classList.add('done');
       setTimeout(function () { btn.textContent = t0; btn.classList.remove('done'); }, 1300);
-      var card = btn.closest('.gp,.fc');
-      var ph = card && card.querySelector('figure img');
+      var card = btn.closest('.gp,.fc,.cb-d');
+      var ph = photo || (card && card.querySelector('img'));
       if (ph) fly(ph, bagBtn);
-    }
-    if (!earned[id]) { earned[id] = 1; store.set('cl-d2-earned', earned); setTimeout(function () { addCoins(50, btn || bagBtn); }, 300); }
-    MILES.forEach(function (m) { if (before < m[0] && after >= m[0]) { showToast('media/caras/1.jpg', '¡Desbloqueaste ' + m[1].toLowerCase() + '!', 'Ya está en tu bolsa. De nada.'); confettiAt(bagBtn, 40); } });
-    if (!MILES.some(function (m) { return before < m[0] && after >= m[0]; })) showToast('media/caras/8.jpg', 'Vos', 'te llevaste ' + p.name + '. Buena decisión.');
+    } else if (photo) fly(photo, bagBtn);
+    if (!earned[id]) { earned[id] = 1; store.set('earned', earned); setTimeout(function () { addCoins(50, btn || bagBtn); }, 300); }
+    var hit = MILES.filter(function (m) { return before < m[0] && after >= m[0]; });
+    if (hit.length) { showToast('media/caras/1.jpg', '¡Desbloqueaste ' + hit[0][1].toLowerCase() + '!', 'Ya está en tu bolsa. De nada.'); confettiAt(bagBtn, 40); }
+    else showToast('media/caras/8.jpg', 'Vos', 'te llevaste ' + p.name + '. Buena decisión.');
   }
   $('.dr-l').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-k]'); if (!b) return;
@@ -171,33 +177,40 @@
     if (bag[k].q <= 0) bag.splice(k, 1);
     saveBag(); renderBag();
   });
-  $$('.gp .add, .fc .add').forEach(function (b) {
-    b.addEventListener('click', function () { var c = b.closest('[data-id]'); add(c.getAttribute('data-id'), +c.getAttribute('data-pr'), b, c.classList.contains('fc') ? 'relámpago' : ''); });
+  $$('.gp .add, .fc .add, .cb-d .add').forEach(function (b) {
+    b.addEventListener('click', function () { var c = b.closest('[data-id]'); add(c.getAttribute('data-id'), +c.getAttribute('data-pr'), b, c.classList.contains('gp') ? '' : 'relámpago'); });
   });
   var openDrawer = function (o) { drawer.hidden = !o; if (o) $('.dr-x').focus(); };
   bagBtn.addEventListener('click', function () { openDrawer(true); });
   $('.dr-x').addEventListener('click', function () { openDrawer(false); });
   drawer.addEventListener('click', function (e) { if (e.target === drawer) openDrawer(false); });
   $('.dr-clear').addEventListener('click', function () { bag = []; saveBag(); renderBag(); });
-  $('.dr-cpx').addEventListener('click', function () { coupon = null; store.set('cl-d2-coupon', null); renderBag(); });
-  function setCoupon(c) { coupon = c; store.set('cl-d2-coupon', c); renderBag(); var cp = $('.dr-cp'); cp.classList.remove('land'); void cp.offsetWidth; cp.classList.add('land'); }
+  $('.dr-cpx').addEventListener('click', function () { coupon = null; store.set('coupon', null); renderBag(); });
+  function setCoupon(c) { coupon = c; store.set('coupon', c); renderBag(); var cp = $('.dr-cp'); cp.classList.remove('land'); void cp.offsetWidth; cp.classList.add('land'); }
+  // one place to hand out a prize: {t, k: coins|pct|ship|gift|box, v}
+  function grant(p, el, src, face) {
+    if (p.k === 'coins') { addCoins(p.v, el); return; }
+    setCoupon({ t: p.t, k: p.k, v: p.v, code: src.toUpperCase() + '-' + (100 + rnd(899)) });
+    showToast('media/caras/' + (face || 5) + '.jpg', 'Cupón pegado en la bolsa', p.t + ' · se aplica solo cuando pagás');
+  }
 
-  /* ---------- flash countdown (to midnight) and people watching ---------- */
-  var flEls = {}; $$('[data-fl]').forEach(function (e) { flEls[e.getAttribute('data-fl')] = e; });
+  /* ---------- countdowns (to midnight) and people watching ---------- */
+  var flEls = {}; $$('[data-fl]').forEach(function (e) { var u = e.getAttribute('data-fl'); (flEls[u] = flEls[u] || []).push(e); });
   var flTick = function () {
+    if (!flEls.h) return;
     var now = new Date(), end = new Date(now); end.setHours(24, 0, 0, 0);
-    var s = Math.max(0, Math.floor((end - now) / 1000));
-    flEls.h.textContent = pad(Math.floor(s / 3600)); flEls.m.textContent = pad(Math.floor(s % 3600 / 60)); flEls.s.textContent = pad(s % 60);
+    var s = Math.max(0, Math.floor((end - now) / 1000)), v = { h: pad(Math.floor(s / 3600)), m: pad(Math.floor(s % 3600 / 60)), s: pad(s % 60) };
+    Object.keys(flEls).forEach(function (u) { flEls[u].forEach(function (e) { e.textContent = v[u]; }); });
   };
   flTick(); setInterval(flTick, 1000);
   var eyes = $$('[data-w]');
-  setInterval(function () {
+  if (eyes.length) setInterval(function () {
     if (document.hidden) return;
-    for (var i = 0; i < 4; i++) {
-      var e = eyes[Math.floor(Math.random() * eyes.length)], b = +e.getAttribute('data-w');
-      var v = Math.max(2, b + Math.round((Math.random() - 0.45) * 6)); e.textContent = v;
+    for (var i = 0; i < 3; i++) {
+      var e = eyes[rnd(eyes.length)], b = +e.getAttribute('data-w');
+      e.textContent = Math.max(2, b + Math.round((Math.random() - 0.45) * 6));
     }
-  }, 2200);
+  }, 4000);
 
   /* ---------- gondola filter (category or price cap) ---------- */
   var tabs = $$('.tab'), gps = $$('.g-grid .gp'), gNote = $('.g-note');
@@ -213,80 +226,79 @@
   tabs.forEach(function (t) { t.addEventListener('click', function () { filter(t.getAttribute('data-f')); }); });
   $$('.ld').forEach(function (l) { l.addEventListener('click', function () { filter('all', +l.getAttribute('data-max')); }); });
 
-  /* ---------- the slot machine ---------- */
-  var slot = $('.slot'), reels = $$('.reel'), pullB = $('.pull'), pullN = $('.pull-n'), slotMsg = $('.slot-msg'), slotAdd = $('.slot-add');
-  var N = DATA.reel.length, rState = reels.map(function () { return 0; }), spinningSlot = false, last = [];
-  var orders = reels.map(function (r) { return r.querySelector('.strip').getAttribute('data-order').split(','); });
-  var cellH = function (r) { return r.clientHeight; };
-  function place(k, idx, dur) {
-    var s = reels[k].querySelector('.strip');
-    s.style.transition = dur ? 'transform ' + dur + 's cubic-bezier(.16,.84,.24,1.04)' : 'none';
-    s.style.transform = 'translate3d(0,' + (-idx * cellH(reels[k])) + 'px,0)';
-  }
-  function spinTo(ids, cb) {
-    spinningSlot = true; slot.classList.add('spinning', 'pulled');
-    setTimeout(function () { slot.classList.remove('pulled'); }, 450);
-    reels.forEach(function (r) { r.classList.remove('win'); });
-    var longest = 0;
-    ids.forEach(function (id, k) {
-      var target = (RM ? 1 : 3) * N + orders[k].indexOf(id), dur = RM ? 0.25 : 1.5 + k * 0.45;
-      longest = Math.max(longest, dur);
-      place(k, target, dur); rState[k] = target;
+  /* ---------- hero · the slot machine (v002) ---------- */
+  (function () {
+    var slot = $('.slot'); if (!slot) return;
+    var reels = $$('.reel'), pullB = $('.pull'), pullN = $('.pull-n'), slotMsg = $('.slot-msg'), slotAdd = $('.slot-add');
+    var N = DATA.reel.length, rState = reels.map(function (r, k) { return k * 2; }), spinning = false, last = [];
+    var orders = reels.map(function (r) { return r.querySelector('.strip').getAttribute('data-order').split(','); });
+    function place(k, idx, dur) {
+      var s = reels[k].querySelector('.strip');
+      s.style.transition = dur ? 'transform ' + dur + 's cubic-bezier(.16,.84,.24,1.04)' : 'none';
+      s.style.transform = 'translate3d(0,' + (-idx * reels[k].clientHeight) + 'px,0)';
+    }
+    function spinTo(ids, cb) {
+      spinning = true; slot.classList.add('spinning', 'pulled');
+      setTimeout(function () { slot.classList.remove('pulled'); }, 450);
+      reels.forEach(function (r) { r.classList.remove('win'); });
+      var longest = 0;
+      ids.forEach(function (id, k) {
+        var target = (RM ? 1 : 3) * N + orders[k].indexOf(id), dur = RM ? 0.25 : 1.5 + k * 0.45;
+        longest = Math.max(longest, dur); place(k, target, dur); rState[k] = target;
+      });
+      setTimeout(function () {
+        ids.forEach(function (id, k) { rState[k] = orders[k].indexOf(id); place(k, rState[k], 0); });
+        spinning = false; slot.classList.remove('spinning'); cb && cb();
+      }, longest * 1000 + 80);
+    }
+    window.addEventListener('resize', function () { if (!spinning) reels.forEach(function (r, k) { place(k, rState[k], 0); }); });
+    var pick = function () { return DATA.reel[rnd(N)]; };
+    var sl = store.get('slot', { d: '', n: 0, ever: 0 });
+    if (sl.d !== TODAY) { sl.d = TODAY; sl.n = 0; }
+    function drawPulls() {
+      var left = Math.max(0, 3 - sl.n);
+      pullN.textContent = left ? '· te quedan ' + left : '';
+      pullB.firstChild.textContent = left ? 'Tirar' : 'Volvé mañana';
+      pullB.disabled = !left;
+    }
+    drawPulls();
+    pullB.addEventListener('click', function () {
+      if (spinning || sl.n >= 3) return;
+      sl.n++; sl.ever = (sl.ever || 0) + 1; store.set('slot', sl); drawPulls();
+      slotAdd.hidden = true; slotMsg.textContent = 'Girando…';
+      var r = Math.random(), a = pick(), ids;
+      if (sl.ever === 1 || (r < 0.35 && r >= 0.15)) { var b = pick(); while (b === a) b = pick(); ids = [a, a, b]; ids.sort(function () { return Math.random() - 0.5; }); }
+      else if (r < 0.15) ids = [a, a, a];
+      else { ids = [a]; while (ids.length < 3) { var c = pick(); if (ids.indexOf(c) < 0) ids.push(c); } }
+      spinTo(ids, function () {
+        last = ids;
+        var cnt = {}; ids.forEach(function (x) { cnt[x] = (cnt[x] || 0) + 1; });
+        var max = Math.max.apply(null, Object.keys(cnt).map(function (k) { return cnt[k]; }));
+        if (max === 3) {
+          reels.forEach(function (r) { r.classList.add('win'); });
+          slotMsg.innerHTML = '<b>¡Tres ' + DATA.p[a].n.toLowerCase() + '!</b> Te ganaste 500 puntos. Festejamos todos.';
+          addCoins(500, pullB); confettiAt(slot, 110);
+        } else if (max === 2) {
+          ids.forEach(function (x, k) { if (cnt[x] === 2) reels[k].classList.add('win'); });
+          slotMsg.innerHTML = '<b>¡Dos iguales!</b> Cien puntos para vos. Casi, casi.';
+          addCoins(100, pullB); confettiAt(slot, 40);
+        } else {
+          var sum = ids.reduce(function (s, x) { return s + DATA.p[x].price; }, 0);
+          slotMsg.innerHTML = 'Salieron tres distintas. Te las dejamos juntas con 15%: <b>' + money(r100(sum * 0.85)) + '</b>';
+          slotAdd.hidden = false;
+        }
+      });
     });
-    setTimeout(function () {
-      ids.forEach(function (id, k) { rState[k] = orders[k].indexOf(id); place(k, rState[k], 0); });
-      spinningSlot = false; slot.classList.remove('spinning'); cb && cb();
-    }, longest * 1000 + 80);
-  }
-  window.addEventListener('resize', function () { if (!spinningSlot) reels.forEach(function (r, k) { place(k, rState[k], 0); }); });
-  var pick = function () { return DATA.reel[Math.floor(Math.random() * N)]; };
-  var sl = store.get('cl-d2-slot', { d: '', n: 0, ever: 0 });
-  if (sl.d !== TODAY) { sl.d = TODAY; sl.n = 0; }
-  function drawPulls() {
-    var left = Math.max(0, 3 - sl.n);
-    pullN.textContent = left ? '· te quedan ' + left : '';
-    pullB.firstChild.textContent = left ? 'Tirar' : 'Volvé mañana';
-    pullB.disabled = !left;
-  }
-  drawPulls();
-  pullB.addEventListener('click', function () {
-    if (spinningSlot || sl.n >= 3) return;
-    sl.n++; sl.ever = (sl.ever || 0) + 1; store.set('cl-d2-slot', sl); drawPulls();
-    slotAdd.hidden = true; slotMsg.textContent = 'Girando…';
-    var r = Math.random(), a = pick(), ids;
-    if (sl.ever === 1 || (r < 0.35 && r >= 0.15)) { var b = pick(); while (b === a) b = pick(); ids = [a, a, b]; ids.sort(function () { return Math.random() - 0.5; }); }
-    else if (r < 0.15) ids = [a, a, a];
-    else { ids = [a]; while (ids.length < 3) { var c = pick(); if (ids.indexOf(c) < 0) ids.push(c); } }
-    spinTo(ids, function () {
-      last = ids;
-      var cnt = {}; ids.forEach(function (x) { cnt[x] = (cnt[x] || 0) + 1; });
-      var max = Math.max.apply(null, Object.keys(cnt).map(function (k) { return cnt[k]; }));
-      if (max === 3) {
-        reels.forEach(function (r) { r.classList.add('win'); });
-        slotMsg.innerHTML = '<b>¡Tres ' + DATA.p[a].n.toLowerCase() + '!</b> Te ganaste 500 puntos. Festejamos todos.';
-        addCoins(500, pullB); confettiAt(slot, 110);
-      } else if (max === 2) {
-        ids.forEach(function (x, k) { if (cnt[x] === 2) reels[k].classList.add('win'); });
-        slotMsg.innerHTML = '<b>¡Dos iguales!</b> Cien puntos para vos. Casi, casi.';
-        addCoins(100, pullB); confettiAt(slot, 40);
-      } else {
-        var sum = ids.reduce(function (s, x) { return s + DATA.p[x].price; }, 0), deal = Math.round(sum * 0.85 / 100) * 100;
-        slotMsg.innerHTML = 'Salieron tres distintas. Te las dejamos juntas con 15%: <b>' + money(deal) + '</b>';
-        slotAdd.hidden = false;
-      }
+    slotAdd.addEventListener('click', function () {
+      last.forEach(function (id) { add(id, r100(DATA.p[id].price * 0.85), null, 'combo tragacositas'); });
+      slotAdd.hidden = true; slotMsg.innerHTML = '<b>Adentro las tres.</b> Mirá la bolsa.';
     });
-  });
-  slotAdd.addEventListener('click', function () {
-    last.forEach(function (id) { add(id, Math.round(DATA.p[id].price * 0.85 / 100) * 100, null, 'combo tragacositas'); });
-    slotAdd.hidden = true; slotMsg.innerHTML = '<b>Adentro las tres.</b> Mirá la bolsa.';
-  });
-  // first view: the reels roll once on their own (no prize, no pull used)
-  reels.forEach(function (r, k) { rState[k] = k * 2; place(k, rState[k], 0); });
-  setTimeout(function () { if (!spinningSlot) spinTo([DATA.reel[0], DATA.reel[3], DATA.reel[1]]); }, RM ? 0 : 700);
+    reels.forEach(function (r, k) { place(k, rState[k], 0); });   // still on arrival: the reels only roll when you pull
+  })();
 
-  /* ---------- the wheel: a pop-up on arrival (once) and from the gift button ---------- */
+  /* ---------- the wheel: a pop-up on arrival (once) and from the floating flower ---------- */
   var wm = $('.wm'), wg = $('.wh-g'), spinB = $('.spin'), cpn = $('.cpn'), W = DATA.w, WN = W.length, wRot = 0, wSpinning = false;
-  var spun = store.get('cl-d2-spin', null);   // {k, code, exp, used}
+  var spun = store.get('spin', null);
   var lastFocus = null;
   function cpnTimer() {
     if (!spun) return;
@@ -307,7 +319,7 @@
   }
   function openWheel() {
     if (!wm.hidden) return;
-    store.set('cl-d2-wm-seen', 1);
+    store.set('wm-seen', 1);
     lastFocus = document.activeElement;
     wm.hidden = false; requestAnimationFrame(function () { wm.classList.add('on'); });
     if (spun) showCoupon();
@@ -321,6 +333,33 @@
   $$('.open-wheel').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openWheel(); }); });
   var giftB = $('.gift');
   giftB.addEventListener('click', openWheel);
+  // the floating flower never covers a button (owner, 2026-12-03): when one passes under it, it steps aside until the way is clear
+  (function () {
+    var tick = 0, ctl = 'button, a, input, .btn, .tab, .bx, .mc, .bg-c, .lt-n, .ck-d, canvas';
+    function check() {
+      tick = 0;
+      var g = giftB.getBoundingClientRect(), m = 4, hit = false;
+      if (!g.width) return;
+      var els = document.querySelectorAll(ctl);
+      giftB.style.visibility = 'hidden';
+      for (var i = 0; i < els.length && !hit; i++) {
+        var e = els[i], r = e.getBoundingClientRect();
+        if (!r.width || r.bottom < g.top || r.top > g.bottom || r.right < g.left || r.left > g.right) continue;
+        if (e.closest('.wa, .toast, .gift, .hd, .ann, .mm, .drawer, .wm')) continue;
+        if (!(r.left < g.right - m && r.right > g.left + m && r.top < g.bottom - m && r.bottom > g.top + m)) continue;
+        // only if that control is really showing there (not scrolled away inside a strip)
+        var x = Math.min(innerWidth - 1, (Math.max(r.left, g.left) + Math.min(r.right, g.right)) / 2),
+          y = Math.min(innerHeight - 1, (Math.max(r.top, g.top) + Math.min(r.bottom, g.bottom)) / 2), top = document.elementFromPoint(x, y);
+        if (top && (top === e || e.contains(top))) hit = true;
+      }
+      giftB.style.visibility = '';
+      giftB.classList.toggle('away', hit);
+    }
+    var ask = function () { if (!tick) tick = requestAnimationFrame(check); };
+    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask);
+    setTimeout(check, 300);
+    setInterval(function () { if (!document.hidden) ask(); }, 350);   // cards that rise in move after the scroll stops
+  })();
   $('.wm-x').addEventListener('click', closeWheel);
   $('.wm-no').addEventListener('click', closeWheel);
   wm.addEventListener('click', function (e) { if (e.target === wm) closeWheel(); });
@@ -336,142 +375,416 @@
     wg.style.transform = 'rotate(' + wRot + 'deg)';
     setTimeout(function () {
       wSpinning = false;
-      spun = { k: k, code: 'RULETA-' + (1000 + Math.floor(Math.random() * 8999)), exp: Date.now() + 864e5, used: 0 };
-      store.set('cl-d2-spin', spun);
+      spun = { k: k, code: 'RULETA-' + (1000 + rnd(8999)), exp: Date.now() + 864e5, used: 0 };
+      store.set('spin', spun);
       confettiAt($('.wheel'), 120);
       setTimeout(showCoupon, RM ? 0 : 650);
+      var whMsg = $('.wh-msg'); if (whMsg) whMsg.textContent = 'Ya giraste: ' + W[k].t;
     }, RM ? 350 : 5100);
   });
   $('.stick').addEventListener('click', function () {
     var p = W[spun.k], st = this;
     if (spun.used) { if (p.k !== 'coins') { closeWheel(); setTimeout(function () { openDrawer(true); }, 320); } return; }
-    spun.used = 1; store.set('cl-d2-spin', spun);
+    spun.used = 1; store.set('spin', spun);
     if (p.k === 'coins') {
       fly($('.cpn-in'), coinsBtn, function () { addCoins(p.v, coinsBtn); });
       st.textContent = 'Ya están en tus puntos'; st.disabled = true;
       setTimeout(closeWheel, 900);
       return;
     }
-    var target = window.innerWidth > 0 ? bagBtn : giftB;
-    fly($('.cpn-in'), target, function () {
+    fly($('.cpn-in'), bagBtn, function () {
       setCoupon({ t: p.t, k: p.k, v: p.v, code: spun.code, exp: spun.exp });
       bump(bagBtn);
       showToast('media/caras/3.jpg', 'Cupón pegado en la bolsa', p.t + ' · se aplica solo cuando pagás');
     });
     setTimeout(closeWheel, 700);
   });
-  if (!store.get('cl-d2-wm-seen', 0)) setTimeout(function () { if (drawer.hidden && !document.body.classList.contains('mm-open')) openWheel(); }, 2500);
-  else setTimeout(function () { giftB.classList.add('nudge'); }, 4000);
+  if (!store.get('wm-seen', 0)) setTimeout(function () { if (drawer.hidden && !document.body.classList.contains('mm-open')) openWheel(); }, 2500);
+  var whMsg0 = $('.wh-msg');
+  if (whMsg0) whMsg0.textContent = spun ? 'Ya giraste: ' + W[spun.k].t : 'Tenés una vuelta';
 
   /* ---------- daily check-in ---------- */
-  var ck = store.get('cl-d2-ck', { last: '', streak: 0 }), CK = DATA.ck, ckDays = $$('.ck-d'), ckMsg = $('.ck-msg');
-  function ckState() {
-    var claimed = ck.last === TODAY, cont = ck.last === YEST;
-    if (claimed) return { claimed: true, got: (ck.streak - 1) % 7 + 1, idx: -1 };
-    var s = cont ? ck.streak % 7 : 0;
-    return { claimed: false, got: s, idx: s };
-  }
-  function drawCk() {
-    var st = ckState();
+  (function () {
+    var ckDays = $$('.ck-d'); if (!ckDays.length) return;
+    var ck = store.get('ck', { last: '', streak: 0 }), CK = DATA.ck, ckMsg = $('.ck-msg');
+    function ckState() {
+      var claimed = ck.last === TODAY, cont = ck.last === YEST;
+      if (claimed) return { claimed: true, got: (ck.streak - 1) % 7 + 1, idx: -1 };
+      var s = cont ? ck.streak % 7 : 0;
+      return { claimed: false, got: s, idx: s };
+    }
+    function drawCk() {
+      var st = ckState();
+      ckDays.forEach(function (d, i) { d.classList.toggle('got', i < st.got); d.classList.toggle('today', i === st.idx); d.disabled = i !== st.idx; });
+      ckMsg.textContent = st.claimed ? 'Cobrado. Volvé mañana por +' + CK[st.got % 7] + ' puntos.' : 'Tocá el día ' + (st.idx + 1) + ' y cobrá +' + CK[st.idx] + '.';
+    }
     ckDays.forEach(function (d, i) {
-      d.classList.toggle('got', i < st.got);
-      d.classList.toggle('today', i === st.idx);
-      d.disabled = i !== st.idx;
+      d.addEventListener('click', function () {
+        if (d.disabled) return;
+        ck.streak = ckState().idx + 1; ck.last = TODAY; store.set('ck', ck);
+        addCoins(CK[i], d); confettiAt(d, 30); drawCk();
+      });
     });
-    ckMsg.textContent = st.claimed ? 'Cobrado. Volvé mañana por +' + CK[st.got % 7] + ' puntos.' : 'Tocá el día ' + (st.idx + 1) + ' y cobrá +' + CK[st.idx] + '.';
-  }
-  ckDays.forEach(function (d, i) {
-    d.addEventListener('click', function () {
-      if (d.disabled) return;
-      ck.streak = ckState().idx + 1; ck.last = TODAY; store.set('cl-d2-ck', ck);
-      addCoins(CK[i], d); confettiAt(d, 30); drawCk();
-    });
+    drawCk();
+  })();
+
+  /* ---------- scratch cards (the small one in the game zone, the giant one in the v003 hero) ---------- */
+  var SC_SETS = {
+    sc: [{ t: '200 puntos', k: 'coins', v: 200 }, { t: 'Envío gratis', k: 'ship', v: 0 }, { t: '12% OFF', k: 'pct', v: 12 }, { t: '80 puntos', k: 'coins', v: 80 }],
+    hsc: [{ t: '15% OFF', k: 'pct', v: 15, l: 'en toda la bolsa, hoy' }, { t: '20% OFF', k: 'pct', v: 20, l: 'en toda la bolsa, hoy' },
+      { t: 'Envío gratis', k: 'ship', v: 0, l: 'a todo el país, hoy' }, { t: '400 puntos', k: 'coins', v: 400, l: '400 pesos menos en la bolsa' }]
+  };
+  $$('.sc-x').forEach(function (box) {
+    var g = box.getAttribute('data-g'), P = SC_SETS[g], big = g === 'hsc';
+    var cv = $('.sc-c', box), ctx = cv.getContext('2d'), msg = $('.sc-msg', box.parentNode) || $('.sc-msg', box), moves = 0, down = false, lp = null;
+    var sc = store.get(g, null);
+    if (!sc || sc.d !== TODAY) { sc = { d: TODAY, p: rnd(P.length), done: 0 }; store.set(g, sc); }
+    $('.sc-p', box).textContent = P[sc.p].t;
+    var sl = $('.sc-l', box); if (sl) sl.textContent = P[sc.p].l || '';
+    function paint() {
+      var r = box.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#141114'; ctx.fillRect(0, 0, r.width, r.height);
+      ctx.fillStyle = big ? '#EA7FA8' : '#F2BD1D';
+      var st = big ? 40 : 28;
+      for (var x = st / 2; x < r.width; x += st) for (var y = st / 2; y < r.height; y += st) { ctx.beginPath(); ctx.arc(x + ((y / st) % 2 ? st / 2 : 0), y, big ? 4 : 3, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#FFF3E0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '900 ' + Math.round(Math.min(big ? 96 : 44, r.width / (big ? 6.5 : 8))) + 'px Jost, sans-serif';
+      ctx.fillText('RASPÁ ACÁ', r.width / 2, r.height / 2 - (big ? 14 : 6));
+      ctx.font = '500 ' + (big ? 15 : 12) + 'px "DM Mono", monospace'; ctx.fillText('abajo hay un premio para hoy', r.width / 2, r.height / 2 + (big ? 44 : 28));
+    }
+    function done() {
+      if (sc.done) return;
+      sc.done = 1; store.set(g, sc); box.classList.add('done');
+      var p = P[sc.p]; grant(p, box, big ? 'RASPA' : 'RASPI');
+      confettiAt(box, big ? 90 : 50);
+      msg.textContent = (p.k === 'coins' ? 'Listo: +' + p.t + ' sumados.' : 'Listo: ' + p.t + ' pegado en la bolsa.') + ' Mañana hay otra.';
+    }
+    function ratio() {
+      var d = ctx.getImageData(0, 0, cv.width, cv.height).data, clear = 0, tot = 0;
+      for (var i = 3; i < d.length; i += 64) { tot++; if (d[i] < 40) clear++; }
+      return clear / tot;
+    }
+    function scratch(e) {
+      var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = big ? 70 : 46; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(lp ? lp.x : x, lp ? lp.y : y); ctx.lineTo(x, y); ctx.stroke();
+      lp = { x: x, y: y };
+      if (++moves % 6 === 0 && ratio() > 0.45) done();
+    }
+    if (sc.done) { box.classList.add('done'); msg.textContent = 'Hoy te tocó ' + P[sc.p].t + '. Mañana hay otra.'; return; }
+    paint();
+    msg.textContent = 'Pasá el dedo por encima.';
+    window.addEventListener('resize', function () { if (!sc.done && !moves) paint(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!moves) paint(); });
+    cv.addEventListener('pointerdown', function (e) { down = true; lp = null; cv.setPointerCapture(e.pointerId); scratch(e); });
+    cv.addEventListener('pointermove', function (e) { if (down) scratch(e); });
+    cv.addEventListener('pointerup', function () { down = false; lp = null; if (ratio() > 0.45) done(); });
+    cv.addEventListener('pointercancel', function () { down = false; lp = null; });
   });
-  drawCk();
 
-  /* ---------- scratch card ---------- */
-  var SC_P = [{ t: '200 puntos', k: 'coins', v: 200 }, { t: 'Envío gratis', k: 'ship', v: 0 }, { t: '12% OFF', k: 'pct', v: 12 }, { t: '80 puntos', k: 'coins', v: 80 }];
-  var sc = store.get('cl-d2-sc', null);
-  if (!sc || sc.d !== TODAY) { sc = { d: TODAY, p: Math.floor(Math.random() * SC_P.length), done: 0 }; store.set('cl-d2-sc', sc); }
-  var scBox = $('.sc'), cv = $('.sc-c'), ctx = cv.getContext('2d'), scMsg = $('.sc-msg'), moves = 0, scDown = false, lp = null;
-  $('.sc-p').textContent = SC_P[sc.p].t;
-  function paintCover() {
-    var r = scBox.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#141114'; ctx.fillRect(0, 0, r.width, r.height);
-    ctx.fillStyle = '#F2BD1D';
-    for (var x = 14; x < r.width; x += 28) for (var y = 14; y < r.height; y += 28) { ctx.beginPath(); ctx.arc(x + ((y / 28) % 2 ? 14 : 0), y, 3, 0, 7); ctx.fill(); }
-    ctx.fillStyle = '#FFF3E0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '900 ' + Math.round(Math.min(44, r.width / 8)) + 'px Jost, sans-serif';
-    ctx.fillText('RASPÁ ACÁ', r.width / 2, r.height / 2 - 6);
-    ctx.font = '500 12px "DM Mono", monospace'; ctx.fillText('abajo siempre hay algo', r.width / 2, r.height / 2 + 28);
-  }
-  function scDone() {
-    if (sc.done) return;
-    sc.done = 1; store.set('cl-d2-sc', sc); scBox.classList.add('done');
-    var p = SC_P[sc.p];
-    if (p.k === 'coins') addCoins(p.v, scBox);
-    else { setCoupon({ t: p.t, k: p.k, v: p.v, code: 'RASPA-' + (100 + Math.floor(Math.random() * 899)) }); showToast('media/caras/5.jpg', 'Cupón pegado en la bolsa', p.t + ' de la raspadita'); }
-    confettiAt(scBox, 50);
-    scMsg.textContent = (p.k === 'coins' ? 'Listo: +' + p.t + ' sumados.' : 'Listo: ' + p.t + ' pegado en la bolsa.') + ' Mañana hay otra.';
-  }
-  function ratio() {
-    var d = ctx.getImageData(0, 0, cv.width, cv.height).data, clear = 0, tot = 0;
-    for (var i = 3; i < d.length; i += 64) { tot++; if (d[i] < 40) clear++; }
-    return clear / tot;
-  }
-  function scratch(e) {
-    var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 46; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(lp ? lp.x : x, lp ? lp.y : y); ctx.lineTo(x, y); ctx.stroke();
-    lp = { x: x, y: y };
-    if (++moves % 6 === 0 && ratio() > 0.45) scDone();
-  }
-  if (sc.done) { scBox.classList.add('done'); scMsg.textContent = 'Hoy te tocó ' + SC_P[sc.p].t + '. Mañana hay otra.'; }
-  else {
-    paintCover();
-    scMsg.textContent = 'Pasá el dedo por encima.';
-    window.addEventListener('resize', function () { if (!sc.done && !moves) paintCover(); });
-    cv.addEventListener('pointerdown', function (e) { scDown = true; lp = null; cv.setPointerCapture(e.pointerId); scratch(e); });
-    cv.addEventListener('pointermove', function (e) { if (scDown) scratch(e); });
-    cv.addEventListener('pointerup', function () { scDown = false; lp = null; if (ratio() > 0.45) scDone(); });
-    cv.addEventListener('pointercancel', function () { scDown = false; lp = null; });
-  }
+  /* ---------- surprise boxes (game zone and the v007 hero) ---------- */
+  $$('.bxs').forEach(function (root) {
+    var g = root.getAttribute('data-g'), wrap = root.parentNode, bxs = $$('.bx', root), msg = $('.bx-msg', wrap), addB = $('.bx-add', wrap);
+    var bx = store.get(g, null);
+    function price(b) { return r100(DATA.p[b.getAttribute('data-id')].price * (100 - +b.getAttribute('data-off')) / 100); }
+    function draw(anim) {
+      if (!bx || bx.d !== TODAY) { msg.textContent = 'Elegí una. Sin espiar.'; return; }
+      var b = bxs[bx.k], id = b.getAttribute('data-id');
+      bxs.forEach(function (x, i) { x.disabled = true; if (i === bx.k) x.classList.add('open'); });
+      setTimeout(function () { bxs.forEach(function (x, i) { if (i !== bx.k) x.classList.add('open', 'dim'); }); }, anim ? 900 : 0);
+      msg.textContent = 'Te tocó ' + DATA.p[id].name + ' a ' + money(price(b)) + '.';
+      addB.hidden = !!bx.added;
+      addB.textContent = 'Sumarla con ' + b.getAttribute('data-off') + '%';
+    }
+    bxs.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        if (bx && bx.d === TODAY) return;
+        bx = { d: TODAY, k: i, added: 0 }; store.set(g, bx); draw(true);
+        setTimeout(function () { confettiAt(b, 40); }, 450);
+      });
+    });
+    addB.addEventListener('click', function () {
+      var b = bxs[bx.k], id = b.getAttribute('data-id');
+      add(id, price(b), null, 'caja sorpresa -' + b.getAttribute('data-off') + '%', $('img', b));
+      bx.added = 1; store.set(g, bx); addB.hidden = true; msg.textContent = 'Adentro de la bolsa, con su descuento.';
+    });
+    draw(false);
+  });
 
-  /* ---------- surprise box ---------- */
-  var bx = store.get('cl-d2-box', null), bxs = $$('.bx'), bxMsg = $('.bx-msg'), bxAdd = $('.bx-add');
-  function bxPrice(id) { return Math.round(DATA.p[id].price * 0.7 / 100) * 100; }
-  function drawBox(anim) {
-    if (!bx || bx.d !== TODAY) { bxMsg.textContent = 'Elegí una. Sin espiar.'; return; }
-    var id = DATA.box[bx.k];
-    bxs.forEach(function (b, i) { b.disabled = true; if (i === bx.k) b.classList.add('open'); });
-    setTimeout(function () { bxs.forEach(function (b, i) { if (i !== bx.k) b.classList.add('open', 'dim'); }); }, anim ? 900 : 0);
-    bxMsg.textContent = 'Te tocó ' + DATA.p[id].name + ' a ' + money(bxPrice(id)) + '.';
-    bxAdd.hidden = !!bx.added;
-  }
-  bxs.forEach(function (b, i) {
+  /* ---------- the quiniela (lottery ticket) ---------- */
+  (function () {
+    var root = $('.lt'); if (!root) return;
+    var nums = $$('.lt-n', root), go = $('.lt-go'), msg = $('.lt-msg'), st = store.get('lot', null), sel = [];
+    function show() {
+      nums.forEach(function (n) {
+        var id = n.getAttribute('data-id');
+        n.classList.toggle('on', (st ? st.pick : sel).indexOf(id) >= 0);
+        n.classList.toggle('hit', !!st && st.draw.indexOf(id) >= 0);
+        n.setAttribute('aria-pressed', (st ? st.pick : sel).indexOf(id) >= 0 ? 'true' : 'false');
+        n.disabled = !!st;
+      });
+      if (st) {
+        var m = st.pick.filter(function (x) { return st.draw.indexOf(x) >= 0; }).length;
+        msg.textContent = 'Salieron ' + st.draw.map(function (x) { return DATA.p[x].n; }).join(', ') + '. Acertaste ' + m + '. Mañana hay otro billete.';
+        go.disabled = true; go.textContent = 'Mañana otro';
+      } else { msg.textContent = sel.length < 3 ? 'Marcá ' + (3 - sel.length) + ' más.' : 'Listo, sorteá.'; go.disabled = sel.length < 3; }
+    }
+    if (st && st.d !== TODAY) st = null;
+    nums.forEach(function (n) {
+      n.addEventListener('click', function () {
+        var id = n.getAttribute('data-id'), i = sel.indexOf(id);
+        if (i >= 0) sel.splice(i, 1); else if (sel.length < 3) sel.push(id);
+        show();
+      });
+    });
+    go.addEventListener('click', function () {
+      if (st || sel.length < 3) return;
+      var pool = nums.map(function (n) { return n.getAttribute('data-id'); }), draw = [];
+      while (draw.length < 3) { var x = pool[rnd(pool.length)]; if (draw.indexOf(x) < 0) draw.push(x); }
+      st = { d: TODAY, pick: sel.slice(), draw: draw }; store.set('lot', st); show();
+      var m = st.pick.filter(function (x) { return draw.indexOf(x) >= 0; }).length;
+      if (m === 3) { grant({ t: '25% OFF', k: 'pct', v: 25 }, go, 'QUINI'); confettiAt(root, 110); }
+      else if (m === 2) { addCoins(200, go); confettiAt(root, 50); }
+      else if (m === 1) addCoins(50, go);
+    });
+    show();
+  })();
+
+  /* ---------- hero · the claw machine (v004) ---------- */
+  (function () {
+    var root = $('.claw'); if (!root) return;
+    var arm = $('.cl-arm', root), box = $('.cl-box', root), toys = $$('.toy', root), go = $('.cl-go', root), msg = $('.cl-msg', root), addB = $('.cl-add', root), nEl = $('.cl-n', root);
+    var x = 50, busy = false, st = store.get('claw', null), won = null;
+    if (!st || st.d !== TODAY) st = { d: TODAY, n: 0, won: [] };
+    st.won.forEach(function (id) { var t = $('.toy[data-id="' + id + '"]', root); if (t) t.classList.add('gone'); });
+    function draw() { var left = 3 - st.n; nEl.textContent = left ? 'te quedan ' + left : 'volvé mañana'; go.disabled = !left || busy; }
+    function move(d) { if (busy) return; x = Math.max(8, Math.min(92, x + d)); arm.style.setProperty('--x', x + '%'); }
+    $('.cl-l', root).addEventListener('click', function () { move(-8); });
+    $('.cl-r', root).addEventListener('click', function () { move(8); });
+    root.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') move(-8); if (e.key === 'ArrowRight') move(8); });
+    go.addEventListener('click', function () {
+      if (busy || st.n >= 3) return;
+      busy = true; st.n++; store.set('claw', st); draw(); addB.hidden = true;
+      var best = null, bd = 99;
+      toys.forEach(function (t) { if (t.classList.contains('gone')) return; var d = Math.abs(parseFloat(t.style.getPropertyValue('--x')) - x); if (d < bd) { bd = d; best = t; } });
+      var grab = best && bd < 9 && Math.random() < 0.72;
+      var br = box.getBoundingClientRect(), drop = best && bd < 14 ? best.getBoundingClientRect().top - br.top - 46 : box.clientHeight - 110;
+      root.classList.add('down'); arm.style.setProperty('--d', Math.max(60, drop) + 'px');
+      setTimeout(function () {
+        if (grab) { best.classList.add('held'); arm.appendChild(best); }
+        arm.style.setProperty('--d', '0px');
+        setTimeout(function () {
+          root.classList.remove('down');
+          if (grab) {
+            arm.style.setProperty('--x', '8%');
+            setTimeout(function () {
+              var id = best.getAttribute('data-id'); won = id;
+              best.classList.remove('held'); best.classList.add('gone'); st.won.push(id); store.set('claw', st);
+              msg.innerHTML = '<b>¡Agarraste ' + DATA.p[id].name + '!</b> Te la dejamos a ' + money(r100(DATA.p[id].price * 0.75)) + '.';
+              addB.hidden = false; confettiAt(root, 80); x = 8; busy = false; draw();
+            }, RM ? 50 : 700);
+          } else {
+            msg.innerHTML = best && bd < 9 ? 'Se le resbaló. <b>+40 puntos</b> por el intento.' : 'Bajó al aire. <b>+40 puntos</b> igual, por valiente.';
+            addCoins(40, go); busy = false; draw();
+          }
+        }, RM ? 50 : 900);
+      }, RM ? 50 : 1000);
+    });
+    addB.addEventListener('click', function () {
+      if (!won) return;
+      add(won, r100(DATA.p[won].price * 0.75), null, 'la grúa -25%'); addB.hidden = true; msg.innerHTML = '<b>Adentro.</b> Si te queda un intento, probá otra.'; won = null;
+    });
+    draw();
+  })();
+
+  /* ---------- hero · bingo (v005) ---------- */
+  (function () {
+    var root = $('.bg-card'); if (!root) return;
+    var cells = $$('.bg-c', root), go = $('.bg-go'), ball = $('.ball'), bn = $('.ball-n'), bl = $('.ball-l'), msg = $('.bg-msg'), left = $('.bg-left');
+    var ids = Object.keys(DATA.p), MAX = 12;
+    var st = store.get('bingo', null);
+    if (!st || st.d !== TODAY) st = { d: TODAY, drawn: [], won: 0 };
+    var LINES = [];
+    for (var i = 0; i < 4; i++) { LINES.push([i * 4, i * 4 + 1, i * 4 + 2, i * 4 + 3]); LINES.push([i, i + 4, i + 8, i + 12]); }
+    LINES.push([0, 5, 10, 15]); LINES.push([3, 6, 9, 12]);
+    function marked(k) { return st.drawn.indexOf(cells[k].getAttribute('data-id')) >= 0; }
+    function draw() {
+      cells.forEach(function (c, k) { c.classList.toggle('on', marked(k)); c.classList.remove('line'); });
+      var line = LINES.filter(function (l) { return l.every(marked); })[0];
+      if (line) line.forEach(function (k) { cells[k].classList.add('line'); });
+      var n = MAX - st.drawn.length;
+      left.textContent = st.won ? 'bingo cobrado · volvé mañana' : n ? 'quedan ' + n + ' bolillas hoy' : 'sin bolillas · volvé mañana';
+      go.disabled = !n || !!st.won;
+      if (st.drawn.length) { var last = st.drawn[st.drawn.length - 1]; bn.textContent = st.drawn.length; bl.textContent = DATA.p[last].n; ball.style.setProperty('--b', 'url("' + new URL(DATA.p[last].img, location.href).href + '")'); ball.classList.add('has'); }
+      return line;
+    }
+    go.addEventListener('click', function () {
+      if (st.drawn.length >= MAX || st.won) return;
+      var pool = ids.filter(function (x) { return st.drawn.indexOf(x) < 0; }), id = pool[rnd(pool.length)];
+      st.drawn.push(id); store.set('bingo', st);
+      ball.classList.remove('pop-n'); void ball.offsetWidth; ball.classList.add('pop-n');
+      var onCard = DATA.bingo.indexOf(id) >= 0, line = draw();
+      if (line) {
+        st.won = 1; store.set('bingo', st); draw();
+        msg.innerHTML = '<b>¡Bingo!</b> 20% OFF pegado en la bolsa y 300 puntos.';
+        grant({ t: '20% OFF', k: 'pct', v: 20 }, go, 'BINGO'); addCoins(300, ball); confettiAt(root, 120);
+      } else msg.innerHTML = onCard ? '<b>¡' + DATA.p[id].n + '!</b> Está en tu cartón.' : DATA.p[id].n + '. No está en tu cartón, seguí.';
+    });
+    draw();
+    if (st.won) msg.innerHTML = '<b>Hoy ya cantaste bingo.</b> Mañana, cartón nuevo.';
+  })();
+
+  /* ---------- hero · memory (v006) ---------- */
+  (function () {
+    var root = $('.memo'); if (!root) return;
+    var cards = $$('.mc', root), mv = $('.mm-mv'), pr = $('.mm-pr'), msg = $('.mm-msg'), open = [], moves = 0, pairs = 0, lock = false;
+    var st = store.get('memo', null);
+    // shuffle with the day's seed, so the board is the same all day
+    var order = cards.map(function (c, i) { return i; }), s = daySeed;
+    for (var i = order.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; var j = Math.floor(s / 233280 * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+    order.forEach(function (k) { root.appendChild(cards[k]); });
+    function stat() { mv.textContent = moves; pr.textContent = pairs + '/6'; }
+    if (st && st.d === TODAY) {
+      cards.forEach(function (c) { c.classList.add('up', 'ok'); c.disabled = true; });
+      msg.textContent = 'Hoy lo terminaste en ' + st.m + ' movimientos. Mañana, tablero nuevo.'; moves = st.m; pairs = 6; stat(); return;
+    }
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () {
+        if (lock || c.classList.contains('up')) return;
+        c.classList.add('up'); open.push(c);
+        if (open.length < 2) return;
+        moves++; stat(); lock = true;
+        var a = open[0], b = open[1]; open = [];
+        if (a.getAttribute('data-id') === b.getAttribute('data-id')) {
+          a.classList.add('ok'); b.classList.add('ok'); a.disabled = b.disabled = true; pairs++; stat(); lock = false;
+          msg.textContent = '¡Par de ' + DATA.p[a.getAttribute('data-id')].n.toLowerCase() + '!';
+          if (pairs === 6) {
+            var pts = moves <= 10 ? 300 : 120; store.set('memo', { d: TODAY, m: moves });
+            msg.textContent = 'Terminaste en ' + moves + ' movimientos: +' + pts + ' puntos.'; addCoins(pts, root); confettiAt(root, 110);
+          }
+        } else setTimeout(function () { a.classList.remove('up'); b.classList.remove('up'); lock = false; msg.textContent = 'No eran. Otra.'; }, 900);
+      });
+    });
+    stat();
+  })();
+
+  /* ---------- hero · the price is right (v009) ---------- */
+  (function () {
+    var root = $('.gs'); if (!root) return;
+    var id = DATA.guess[daySeed % DATA.guess.length], p = DATA.p[id];
+    var img = $('img', root), r = $('.gs-r', root), out = $('.gs-v', root), go = $('.gs-go', root), msg = $('.gs-msg', root), addB = $('.gs-add', root);
+    img.src = p.img; img.alt = p.name; $('.gs-n', root).textContent = p.n;
+    var st = store.get('guess', null), deal = 0;
+    var show = function () { out.textContent = money(+r.value); };
+    r.addEventListener('input', show); show();
+    function result(g) {
+      var d = Math.abs(g - p.price) / p.price;
+      deal = d <= 0.1 ? 25 : d <= 0.25 ? 15 : 0;
+      msg.innerHTML = 'Dijiste ' + money(g) + '. Sale <b>' + money(p.price) + '</b>. ' +
+        (deal ? (deal === 25 ? '¡Clavado! ' : 'Cerca. ') + 'Te la dejamos con ' + deal + '%: <b>' + money(r100(p.price * (100 - deal) / 100)) + '</b>.' : 'Lejos, pero ganaste 100 puntos. Mañana otra.');
+      r.disabled = true; go.disabled = true; go.textContent = 'Mañana otra'; addB.hidden = !deal || st.added;
+    }
+    if (st && st.d === TODAY) { r.value = st.g; show(); result(st.g); }
+    go.addEventListener('click', function () {
+      if (st && st.d === TODAY) return;
+      st = { d: TODAY, g: +r.value, added: 0 }; store.set('guess', st); result(st.g);
+      if (deal) confettiAt(root, deal === 25 ? 110 : 50); else addCoins(100, go);
+    });
+    addB.addEventListener('click', function () {
+      add(id, r100(p.price * (100 - deal) / 100), null, 'precio justo -' + deal + '%', img); st.added = 1; store.set('guess', st); addB.hidden = true;
+    });
+  })();
+
+  /* ---------- hero · plinko (v010) ---------- */
+  (function () {
+    var root = $('.plinko'); if (!root) return;
+    var board = $('.pk-b', root), ball = $('.pk-ball', root), slots = $$('.pk-s', root), go = $('.pk-go', root), msg = $('.pk-msg', root), nEl = $('.pk-n', root);
+    var st = store.get('plinko', null), busy = false, PZ = DATA.plinko;
+    if (!st || st.d !== TODAY) st = { d: TODAY, n: 0 };
+    function draw() { var l = 3 - st.n; nEl.textContent = l ? 'te quedan ' + l : 'volvé mañana'; go.disabled = !l || busy; }
+    go.addEventListener('click', function () {
+      if (busy || st.n >= 3) return;
+      busy = true; st.n++; store.set('plinko', st); draw(); slots.forEach(function (s) { s.classList.remove('win'); });
+      var W = board.clientWidth, Hh = board.clientHeight, slotsH = $('.pk-slots', root).offsetHeight, rows = 6;
+      var pos = 3, frames = [{ transform: 'translate(' + (W / 2) + 'px,-10px)' }];
+      for (var r = 0; r < rows; r++) {
+        pos += Math.random() < 0.5 ? -0.5 : 0.5;
+        frames.push({ transform: 'translate(' + ((pos + 0.5) / 7 * W) + 'px,' + ((r + 0.7) / 7.2 * (Hh - slotsH) - 13) + 'px)' });
+      }
+      var k = Math.max(0, Math.min(6, Math.round(pos)));
+      frames.push({ transform: 'translate(' + ((k + 0.5) / 7 * W) + 'px,' + (Hh - slotsH / 2) + 'px)' });
+      ball.classList.add('on');
+      var an = ball.animate(frames, { duration: RM ? 300 : 2200, easing: 'ease-in', fill: 'forwards' });
+      an.onfinish = function () {
+        var p = PZ[k]; slots[k].classList.add('win'); busy = false; draw();
+        msg.innerHTML = 'Cayó en <b>' + p.t + '</b>.' + (p.k === 'coins' ? ' Sumados a tus puntos.' : ' Pegado en la bolsa.');
+        grant(p, slots[k], 'PLINKO'); confettiAt(slots[k], p.k === 'coins' ? 30 : 80);
+      };
+    });
+    draw();
+  })();
+
+  /* ---------- hero · compra en grupo (v011) ---------- */
+  (function () {
+    var root = $('.gr-card'); if (!root) return;
+    var f = $('.gr-f', root), inp = $('#gr-n'), fr = $('.gr-fr', root), buy = $('.gr-buy', root), steps = $$('.gr-st li', root), copyB = $('.gr-copy', root);
+    var id = buy.getAttribute('data-id'), base = DATA.p[id].price, ST = DATA.gstep;
+    var friends = store.get('group', []);
+    function price() { return r100(base * (100 - ST[Math.min(3, friends.length)]) / 100); }
+    function draw() {
+      fr.innerHTML = friends.map(function (n, k) { return '<span class="gr-a" style="--c:var(--' + ['chicle', 'pileta', 'mandarina'][k] + ')"><b>' + n.charAt(0).toUpperCase() + '</b>' + n + '<button type="button" data-k="' + k + '" aria-label="Sacar a ' + n + '">×</button></span>'; }).join('');
+      steps.forEach(function (s) { s.classList.toggle('on', +s.getAttribute('data-n') === Math.min(3, friends.length)); });
+      buy.textContent = 'Comprar a ' + money(price());
+      f.hidden = friends.length >= 3;
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var n = inp.value.trim().slice(0, 18); if (!n || friends.length >= 3) return;
+      friends.push(n); store.set('group', friends); inp.value = ''; draw(); plus(buy, '-' + ST[friends.length] + '%');
+      if (friends.length === 3) confettiAt(root, 80);
+    });
+    fr.addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (!b) return; friends.splice(+b.getAttribute('data-k'), 1); store.set('group', friends); draw(); });
+    buy.addEventListener('click', function () { add(id, price(), buy, friends.length ? 'en grupo con ' + friends.join(', ') : '', $('.pol img')); });
+    copyB.addEventListener('click', function () {
+      var done = function () { copyB.textContent = 'Link copiado'; setTimeout(function () { copyB.textContent = 'Copiar el link'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href.split('#')[0]).then(done, done); else done();
+    });
+    draw();
+  })();
+
+  /* ---------- hero · the bottle (v012) ---------- */
+  (function () {
+    var root = $('.bt'); if (!root) return;
+    var b = $('.bt-spin', root), items = $$('.bt-i', root), msg = $('.bt-msg'), addB = $('.bt-add'), rot = 0, busy = false, won = null;
+    var st = store.get('bottle', null);
+    if (!st || st.d !== TODAY) st = { d: TODAY, n: 0 };
+    function draw() { if (st.n >= 2 && !busy) { b.disabled = true; if (!won) msg.textContent = 'Ya giraste dos veces hoy. Mañana más.'; } }
     b.addEventListener('click', function () {
-      if (bx && bx.d === TODAY) return;
-      bx = { d: TODAY, k: i, added: 0 }; store.set('cl-d2-box', bx); drawBox(true);
-      setTimeout(function () { confettiAt(b, 40); }, 450);
+      if (busy || st.n >= 2) return;
+      busy = true; st.n++; store.set('bottle', st); addB.hidden = true; items.forEach(function (i) { i.classList.remove('win'); });
+      var k = rnd(items.length);
+      rot = rot - (rot % 360) + 360 * (RM ? 1 : 5) + k * 45;
+      b.style.transition = 'transform ' + (RM ? 0.3 : 3.4) + 's cubic-bezier(.12,.6,.1,1)';
+      b.style.transform = 'rotate(' + rot + 'deg)';
+      msg.textContent = 'Girando…';
+      setTimeout(function () {
+        busy = false; won = items[k].getAttribute('data-id'); items[k].classList.add('win');
+        msg.innerHTML = 'Apuntó a <b>' + DATA.p[won].name + '</b>: ' + money(r100(DATA.p[won].price * 0.8)) + ' con 20%.';
+        addB.hidden = false; confettiAt(items[k], 60); draw();
+      }, RM ? 350 : 3500);
     });
-  });
-  bxAdd.addEventListener('click', function () {
-    var id = DATA.box[bx.k]; add(id, bxPrice(id), null, 'caja sorpresa -30%');
-    bx.added = 1; store.set('cl-d2-box', bx); bxAdd.hidden = true; bxMsg.textContent = 'Adentro de la bolsa, con su 30%.';
-  });
-  drawBox(false);
-  var whMsg = $('.wh-msg');
-  if (whMsg) whMsg.textContent = spun ? 'Ya giraste hoy: ' + W[spun.k].t : 'Tenés una vuelta';
+    addB.addEventListener('click', function () { if (!won) return; add(won, r100(DATA.p[won].price * 0.8), null, 'la botellita -20%', $('img', $('.bt-i.win'))); addB.hidden = true; won = null; draw(); });
+    draw();
+  })();
 
   /* ---------- club ---------- */
   $('.club-f').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = $('#cl-w').value.trim(), ok = $('.club-ok'); ok.hidden = false;
     if (v.length < 6) { ok.textContent = 'Ponenos un WhatsApp o un mail y listo.'; return; }
-    if (!store.get('cl-d2-club', 0)) { store.set('cl-d2-club', 1); addCoins(300, this.querySelector('.btn')); confettiAt(this, 50); ok.textContent = 'Adentro. 300 puntos en tu cuenta.'; }
+    if (!store.get('club', 0)) { store.set('club', 1); addCoins(300, this.querySelector('.btn')); confettiAt(this, 50); ok.textContent = 'Adentro. 300 puntos en tu cuenta.'; }
     else ok.textContent = 'Ya estabas adentro. Te escribimos antes del jueves.';
   });
 
@@ -480,19 +793,35 @@
   setTimeout(function loop() {
     if (!document.hidden && wm.hidden && drawer.hidden) {
       var t = DATA.toasts[ti % DATA.toasts.length]; ti++;
-      showToast('media/caras/' + ((ti % 7) + 1) + '.jpg', t[0] + ' de ' + t[1], 'se llevó ' + DATA.p[t[2]].name + ' · hace ' + (1 + ti % 6) + ' min');
+      showToast('media/caras/' + t[3] + '.jpg', t[0] + ' de ' + t[1], 'se llevó ' + DATA.p[t[2]].name + ' · hace ' + (1 + ti % 6) + ' min');
     }
-    setTimeout(loop, 14000);
-  }, 9000);
+    setTimeout(loop, 16000);
+  }, 11000);
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (!wm.hidden) closeWheel(); if (!drawer.hidden) openDrawer(false); if (document.body.classList.contains('mm-open')) setMenu(false);
   });
 
+  /* ---------- words that fit the width: the footer wordmark (one line, edge to edge) and giant hero words ---------- */
+  function fitAll() {
+    $$('.ft-w, [data-fit]').forEach(function (box) {
+      var t = box.classList.contains('ft-w') ? $('.ft-wi', box) : box;
+      if (!t) return;
+      t.style.fontSize = '100px';
+      var cs = getComputedStyle(box), w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var rg = document.createRange(); rg.selectNodeContents(t);
+      var tw = rg.getBoundingClientRect().width;
+      if (tw) t.style.fontSize = Math.min(box.hasAttribute('data-fit') ? (innerWidth > 900 ? 230 : 160) : 9999, 100 * w / tw * 0.99) + 'px';
+    });
+  }
+  fitAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  window.addEventListener('resize', fitAll);
+
   drawCoins(); renderBag();
 
-  /* ---------- rise in on scroll ---------- */
+  /* ---------- rise in on scroll (once, when it enters) ---------- */
   if (!RM && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });

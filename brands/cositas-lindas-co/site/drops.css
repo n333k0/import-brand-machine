@@ -663,3 +663,82 @@
 .dsh-t b{font:800 clamp(1.6rem,2.6vw,2.4rem)/1 var(--ff);letter-spacing:-.04em}
 .dsh-t p{margin:0;flex:1 1 320px;max-width:60ch}
 .dsh-t .bt1{margin:0}
+/* ===== owner 2026-12-03: everything straight ("volvamos todo derechito"); only the infomercial keeps its tilt ===== */
+.zph.stamp,.zburst,.bz-sign,.bz-t,.bz-t::before,.bz-f,.bz-fluo,.bq-in,.cl-x,.bq-tape.a,.bq-tape.b,.qq-b,.gx-tk,.gx-c em,.b2-sign,.b2-sign p,.b2-p,.b2-tag,.g3-s,.s3-st,.h5s{transform:none!important}
+.zstamp,.em-ph.stamp::after{transform:translate(-50%,-50%)!important}
+.cl-i.hit::before{transform:none}
+.pl3-c.c0,.pl3-c.c1,.pl3-c.c2{transform:translateY(-50%)!important}
+.bz-fluo{clip-path:none}
+/* texture: soft dots of a deeper tone of the same colour (colour + texture, still flat) */
+.z.dots{background-color:var(--b);background-image:radial-gradient(circle,rgba(20,17,20,.09) 18%,transparent 20%);background-size:4.2cqw 4.2cqw}
+/* todo por dos pesos, back to basics */
+.b3z .zc-in{padding-top:26cqw;gap:0}
+.b3z-t{position:relative;margin-top:3cqw}
+.b3z-t h4{font:900 15.5cqw/.84 var(--jo);text-transform:uppercase;letter-spacing:-.02em;color:var(--tinta);margin:0}
+.b3z-r{position:absolute;right:-9cqw;bottom:-7cqw;width:21cqw;aspect-ratio:1;border-radius:50%;background:var(--mostaza);color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 4cqw/1 var(--jo);box-shadow:0 0 0 .8cqw var(--crema)}
+.b3z-r b{font-size:5.4cqw}
+.b3z-s{margin:2.6cqw 0 0;background:var(--tinta);color:var(--crema);font:700 3.4cqw/1 var(--ff);padding:1.8cqw 3.6cqw;border-radius:99px}
+.b3z-g{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw;width:80cqw;margin-top:5cqw}
+.b3z-c{background:var(--crema);border-radius:3.4cqw;padding:1.8cqw;display:flex;flex-direction:column;gap:1.6cqw}
+.b3z-ph{display:block;aspect-ratio:1;border-radius:2.4cqw;overflow:hidden;background:#fff}.b3z-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.b3z-n{display:flex;justify-content:space-between;align-items:baseline;font:600 3cqw/1 var(--ff);padding:0 .8cqw .4cqw;color:var(--tinta)}.b3z-n b{font:900 3.6cqw/1 var(--jo)}
+.b3z-f{margin:4cqw 0 0;font:500 2.6cqw/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta)}
+/* oferta de esquina */
+.cz .zc-in{padding-top:26cqw;gap:3cqw}
+.cz-h{font:900 12cqw/.86 var(--jo);text-transform:uppercase;margin:0;color:var(--tinta)}
+.cz .cz-ph{width:72cqw;aspect-ratio:1;border-radius:5cqw;overflow:hidden;background:#fff}.cz .cz-ph img{width:100%;height:100%;object-fit:cover}
+.cz-p{font:900 16cqw/.9 var(--jo);color:var(--tinta);letter-spacing:-.02em}
+.cz-s{background:var(--crema);color:var(--tinta);font:700 3.2cqw/1 var(--ff);padding:1.8cqw 3.6cqw;border-radius:99px}
+/* ¿qué es? in one line, the small line with air */
+.gs-h{font-size:14cqw!important;white-space:nowrap}
+.gs .gs-s{margin-top:3cqw;line-height:1.35}
+/* the wheel imán on a person photo: logo high, wheel centred under her face */
+.rl .zc-in.top{padding-top:24cqw}.rl .rl-w{margin-top:auto;margin-bottom:32cqw}
+.rl .zc-in.top{height:100%;box-sizing:border-box}
+.b3z .zc-in{padding-top:28cqw}
+.b3z-t h4{font-size:12.4cqw;white-space:nowrap}
+.b3z-r{right:-6cqw;bottom:-6cqw;width:19cqw}
+.b3z-g{margin-top:4.4cqw}
+.b3z-g{position:relative}.b3z-r{right:-5cqw;top:-7cqw;bottom:auto;width:18cqw;z-index:2}
+/* headers: the logo as type only (owner: the black flower reads as a blob) */
+.nh-wm{font:800 2.2cqw/1 var(--ff);letter-spacing:-.04em;white-space:nowrap;background:none!important;color:var(--tinta)!important;padding:0!important;width:auto!important;height:auto!important;display:block!important;border-radius:0!important}
+.nh-mn .nh-wm{font-size:5.4cqw;flex:1}
+/* header 17: straight, no band; header 18: big round price, straight, centred */
+.n3.gond.dots{background-color:var(--mostaza);background-image:radial-gradient(circle,rgba(20,17,20,.08) 18%,transparent 20%);background-size:1.4cqw 1.4cqw}
+.g3-s{background:none;padding:0}.g3-s h3{font-size:6.4cqw}.g3-s small{background:var(--tinta);color:var(--mostaza);padding:.6cqw 1.4cqw;border-radius:99px}
+.g3-r{border-bottom:0;padding-bottom:0}
+.s3-st{width:17cqw;left:30cqw;top:6%}.s3-st i{animation:none}.s3-st b{font-size:2.8cqw}.s3-st span{font-size:1.2cqw}
+.s3-st{left:5cqw;top:auto;bottom:7%;width:15cqw}
+.q.mu .mu-c.t{top:6cqw;bottom:auto}
+/* campaign 07 · me fundí en cositas */
+.rs .zc-in,.ex .zc-in,.dl .zc-in,.ho .zc-in{padding-top:28cqw;gap:3cqw}
+.rs-h{font:900 12cqw/.86 var(--jo);text-transform:uppercase;margin:0;color:var(--tinta)}.rs-h.sm{font-size:8.6cqw}
+.rs-c{background:var(--crema);color:var(--tinta);width:80cqw;border-radius:3cqw;padding:4cqw;font:500 2.6cqw/1.3 var(--m);text-align:left}
+.rs-c ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2.4cqw}
+.rs-c li{display:grid;grid-template-columns:9cqw 1fr auto;gap:2.4cqw;align-items:center}
+.rs-ti{width:9cqw;height:9cqw;object-fit:cover;border-radius:1.6cqw;background:#fff}
+.rs-c li em{font-style:normal;font-weight:700}.rs-c li b{font:900 3.6cqw var(--jo)}
+.rs-t{display:flex;justify-content:space-between;align-items:baseline;border-top:.4cqw dashed rgba(20,17,20,.35);margin:3cqw 0 0;padding-top:2.6cqw}.rs-t b{font:900 5cqw/1 var(--jo);color:var(--chicle)}
+.ex-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw;width:80cqw}
+.ex-l li{background:var(--crema);border-radius:3cqw;padding:1.8cqw;display:flex;flex-direction:column;gap:1.4cqw}
+.ex-l img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2cqw;display:block}.ex-l b{font:800 3.6cqw/1.05 var(--ff);color:var(--tinta)}
+.dlp-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2.4cqw;width:80cqw}
+.dlp-l li{background:var(--crema);color:var(--tinta);border-radius:99px;display:grid;grid-template-columns:8cqw 1fr 10cqw auto;align-items:center;gap:2.4cqw;padding:1.6cqw 3.4cqw 1.6cqw 1.6cqw;text-align:left}
+.dlp-l i{font-style:normal;width:8cqw;height:8cqw;border-radius:50%;background:var(--tinta);color:var(--crema);display:grid;place-items:center;font:800 3.6cqw/1 var(--ff)}
+.dlp-l span{font:700 3.2cqw/1.1 var(--ff)}.dlp-ti{width:10cqw;height:10cqw;border-radius:50%;object-fit:cover;background:#fff}.dlp-l b{font:900 3.4cqw var(--jo)}
+/* campaign 08 · horóscopo */
+.ho-h{font:900 16cqw/.84 var(--jo);text-transform:uppercase;margin:0;color:var(--tinta)}
+.ho-d{font:500 2.8cqw/1 var(--m);letter-spacing:.08em;text-transform:uppercase;margin-top:-1cqw}
+.zph.card.ho-ph{width:72cqw;aspect-ratio:4/5;border-radius:5cqw;overflow:hidden}.ho-ph img{width:100%;height:100%;object-fit:cover}
+.ho-l{font:600 3.8cqw/1.25 var(--ff);margin:0;max-width:72cqw;text-wrap:balance;color:var(--tinta)}
+.ho-p{background:var(--tinta);color:var(--crema);border-radius:99px;padding:2cqw 4cqw;font:500 3cqw/1 var(--ff)}
+/* mail: card statement */
+.em-st2{background:var(--crema);border-radius:4cqw;padding:5cqw;font:500 3.4cqw/1.3 var(--m)}
+.em-st2 small{text-transform:uppercase;letter-spacing:.08em;opacity:.7}.em-st2 ul{list-style:none;margin:2cqw 0;padding:0;display:flex;flex-direction:column;gap:1.6cqw}
+.em-st2 li,.em-st2 p{display:flex;justify-content:space-between;margin:0}.em-st2 p{border-top:.4cqw dashed rgba(20,17,20,.35);padding-top:2cqw}.em-st2 p b{color:var(--chicle);font:900 4.4cqw var(--jo)}
+.dlp-l{gap:3cqw}.dlp-l li{padding:2.2cqw 3.6cqw 2.2cqw 2.2cqw;grid-template-columns:9cqw 1fr 11cqw auto}.dlp-l i{width:9cqw;height:9cqw;font-size:4cqw}.dlp-l span{font-size:3.8cqw}.dlp-ti{width:11cqw;height:11cqw}.dlp-l b{font-size:4cqw}
+.dlp-l{background:none!important;padding:0!important;box-shadow:none!important;margin-top:4cqw}.dlp .rs-h.sm{font-size:10.4cqw}.dlp .zc-in{gap:3.4cqw}.dlp-l li{min-height:15cqw}
+.dsh-mv{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end;background:var(--lila,#C9B3E2);border-radius:clamp(18px,2vw,28px);padding:clamp(18px,3.4vw,56px)}
+.dsh-lp .dl{width:100%}.dsh-ph .dp{width:100%;max-width:300px;margin:0 auto}
+@media(max-width:760px){.dsh-mv{grid-template-columns:1fr}.dsh-ph .dp{max-width:260px}}
+.bt1.sm{padding:.55em 1.1em;font-size:.85rem}

@@ -407,3 +407,7 @@ img{display:block}
 .h5s::before,.h5s::after{content:"";position:absolute;top:-6cqw;width:.25cqw;height:6cqw;background:var(--tinta);left:22%}.h5s::after{left:auto;right:22%}
 .h5s h2{font-size:3.6cqw}.h5s p{margin-inline:auto}.h5s .hx-cd,.h5s .hx-b{justify-content:center}
 .h5t{position:absolute;bottom:1.6cqw;left:1.6cqw;background:var(--b);color:var(--f);border-radius:99px;padding:.9cqw 1.4cqw .75cqw;font:600 1.05cqw/1 var(--ff)}.h5t.r{left:auto;right:1.6cqw}
+/* header 05 v3: straight card on the free left sky */
+.h5f .h5s{left:4cqw;top:50%;transform:translateY(-50%)!important;width:36cqw;align-items:flex-start;text-align:left}
+.h5f .h5s::before,.h5f .h5s::after{display:none}
+.h5f .h5s .hx-cd,.h5f .h5s .hx-b{justify-content:flex-start}.h5f .h5s p{margin-inline:0}

@@ -526,10 +526,8 @@ def hero(kind):
         cards = ''.join(f'<div class="hx-pc"><div class="hx-ph">{ph(SHOTS[k][0], "50% 45%")}</div><b>{P[k]["name"]}</b><em>{m(P[k]["price"])}</em></div>' for k in ORDER)
         return (f'<div class="hx hx4"><h2>cositas<br>lindas</h2><p class="hx-l">cinco ventiladores sin cable · desde $9.900 · 3 cuotas sin interés</p><div class="hx-row">{cards}</div></div>')
     if kind == 'reserva':
-        # owner 2026-12-03: full photos, the info on a sign on top (no small framed product squares, no "foto del proveedor")
-        return (f'<div class="hx hx5 h5f"><img class="ph h5a" src="media/socio/p/flip-2.jpg" alt="Reloj flip pastel" style="object-position:50% 55%">'
-                f'<img class="ph h5b" src="media/socio/p/espejo-2.jpg" alt="Espejito ondulado" style="object-position:40% 50%">'
-                f'<span class="h5t" style="{v("crema")}">reloj flip · <b>$39.900</b></span><span class="h5t r" style="{v("crema")}">espejito · <b>$29.900</b></span>'
+        # owner 2026-12-03: one full campaign photo, the info on a straight card on the free sky (no tilt, no product squares)
+        return (f'<div class="hx hx5 h5f">{ph("llaverito-cielo-dorado-h", "70% 50%")}'
                 f'<div class="h5s" style="{v("uva")}"><span class="mn">drop 02 · enero</span><h2>lo próximo<br>lo elegís vos</h2>'
                 f'<p>Reservá gratis el reloj flip o el espejito. Si llegamos a 60 reservas, los traemos.</p>'
                 f'<div class="hx-cd"><span><b>18</b>días</span><span><b>04</b>horas</span><span><b>51</b>min</span></div>{btns("Reservar sin pagar", "Cómo funciona")}</div></div>')
@@ -560,7 +558,7 @@ def headers():
          ('gigante', 'palabra gigante', 'El nombre enorme y los cinco con precio debajo: la tienda entera en la primera pantalla.',
           m_hero('cinco-en-la-vidriera-v', '50% 60%', 'cinco cositas', 'cositas lindas', 'Ventiladores sin cable.', 'desde $9.900', 'pileta'), 'crema'),
          ('reserva', 'drop 02, reservas', 'El header para la puerta falsa: cuenta regresiva, las dos fotos y un solo botón.',
-          m_hero('ESPEJO2', '40% 50%', 'drop 02 · enero', 'lo próximo lo elegís vos', 'Reservá gratis el reloj flip o el espejito.', 'sin pagar', 'uva', 'Reservar'), 'uva'),
+          m_hero('llaverito-cielo-dorado-v', '50% 40%', 'drop 02 · enero', 'lo próximo lo elegís vos', 'Reservá gratis el reloj flip o el espejito.', 'sin pagar', 'uva', 'Reservar'), 'uva'),
          ('slider', 'slider de drops', 'Tres héroes que pasan solos cada 5 segundos, con flechas. Cada uno con su tarjeta de color.',
           m_hero('llaverito-club-de-los-pines-h', '58% 40%', 'el llaverito', 'el aire más chiquito', 'Se engancha en la mochila.', '$9.900', 'lila', 'Comprar'), 'pileta')]
     body = ''

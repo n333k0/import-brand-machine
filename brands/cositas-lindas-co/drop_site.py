@@ -9,7 +9,7 @@ from build_site import flor, esc, FONTS, LOGO
 from socio_drops import PR, money
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = '4'  # bump when site/drop.css or site/drop.js change
+V = '7'  # bump when site/drop.css or site/drop.js change
 OUT = 'drop-v001.html'
 OG = 'https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og/drop.jpg?v=1'
 D, P = 'media/drop/', 'media/socio/p/'
@@ -110,6 +110,10 @@ DROPS = [  # n, title, line, colour, ink, state, when, main photo, products
     ('08', 'Caja sorpresa', 'Doce personajes, una caja, cero pistas. Se fue en 9 minutos. Volvé el próximo drop.',
      'tinta', 'crema', 'out', 'vuelve en abril', P + 'blind-1.jpg', ['blind']),
 ]
+# the face photos (media/caras/N.jpg): 1, 3, 5, 7 women; 2, 4, 6 men; 8 an older woman. A name always gets a face of its gender.
+FACE = {'Caro': 1, 'Juli': 3, 'Meli': 5, 'Sofi': 7, 'Tomi': 2, 'Flor': 8, 'Agus': 4, 'Lu': 3}
+TOASTS = [['Caro', 'Palermo', 'lavamini'], ['Juli', 'Rosario', 'espejo'], ['Meli', 'Caballito', 'flip'], ['Sofi', 'La Plata', 'brisita'],
+          ['Tomi', 'Córdoba', 'llaverito'], ['Flor', 'Mendoza', 'medusa'], ['Agus', 'Mar del Plata', 'camara'], ['Lu', 'Tigre', 'nube']]
 STATE = {'live': ('Ya está', 'Comprar'), 'res': ('Reservá', 'Reservar mi lugar'), 'soon': ('Próximamente', 'Avisame'),
          'out': ('Agotado', 'Avisame si vuelve')}
 
@@ -283,10 +287,10 @@ GIFTS = [  # axis, key, tile label, tile photo, photo position, guide headline, 
     ('cuando', 'egresados', 'Egresados', D + 'llaverito-aventura.jpg', '50% 30%', '4 regalos para el viaje de egresados (lo que pase allá, queda allá)', ['llaverito', 'cuellito', 'cubos', 'camara']),
     ('cuando', 'fiestas', 'Navidad y Reyes', S + 'cinco-en-el-fichin-v.jpg', '50% 50%', '8 regalos para el arbolito que hacen quedar como Papá Noel', ['brisa', 'camara', 'teclado', 'lavamini', 'medusa', 'flip', 'llaverito', 'blind']),
     ('cuando', 'porque', 'Porque sí', S + 'brisita-cielo-lavanda-v.jpg', '50% 40%', '8 regalos porque sí, que son los mejores', ['brisita', 'espejo', 'nube', 'llaverito', 'hongovidrio', 'rulos', 'medusa', 'pinzita']),
-    ('plata', 'p15', 'Hasta $20.000', D + 'llaverito-manos.jpg', '50% 50%', 'Hasta 20 lucas: quedás bien y llegás a fin de mes', None),
-    ('plata', 'p30', 'Hasta $30.000', D + 'brisita-muneca.jpg', '50% 50%', 'Hasta 30 lucas: el regalo que parece más caro', None),
-    ('plata', 'p50', 'Hasta $50.000', S + 'correo-aereo-v.jpg', '50% 50%', 'Hasta 50 lucas: para alguien que te importa en serio', None),
-    ('plata', 'pmas', 'Sin techo', S + 'cinco-en-el-fichin-v.jpg', '50% 50%', 'Sin techo: por esto no llego a fin de mes', None),
+    ('plata', 'p15', 'Hasta 20 lucas', D + 'llaverito-manos.jpg', '50% 50%', 'Hasta 20 lucas: quedás bien y llegás a fin de mes', None),
+    ('plata', 'p30', 'Hasta 30 lucas', D + 'brisita-muneca.jpg', '50% 50%', 'Hasta 30 lucas: el regalo que parece más caro', None),
+    ('plata', 'p50', 'Hasta 50 lucas', S + 'correo-aereo-v.jpg', '50% 50%', 'Hasta 50 lucas: para alguien que te importa en serio', None),
+    ('plata', 'pmas', 'Sin techo', S + 'brisa-servicio-a-la-habitacion-v.jpg', '50% 55%', 'Sin techo: por esto no llego a fin de mes', None),
     ('onda', 'risa', 'Para reírse', S + 'llamada-en-espera-v.jpg', '50% 30%', '8 regalos que hacen reír antes de abrirlos', ['blind', 'medusa', 'flip', 'hongovidrio', 'llaverito', 'pinzita', 'nube', 'parlante']),
     ('onda', 'retro', 'Retro', P + 'teclado-2.jpg', '50% 50%', '4 regalos que parecen de los 80 y cargan por USB-C', ['teclado', 'camara', 'flip', 'parlante']),
     ('onda', 'brillan', 'Que brillan', P + 'nube-2.jpg', '50% 50%', '4 regalos que brillan más que tu ex en Instagram', ['lavamini', 'medusa', 'nube', 'hongovidrio']),
@@ -407,7 +411,7 @@ def quiz():
 def reviews():
     cards = ''.join(
         f'<figure class="rv" style="--c:var(--{["mostaza", "chicle", "cielo", "menta", "lila", "durazno"][k]})"><blockquote>“{esc(t)}”</blockquote>'
-        f'<figcaption>{im(f"media/caras/{k + 1}.jpg", n, "face")}<span><b>{esc(n)}</b><i>{esc(w)} · compró {esc(PR[p][1].lower())}</i></span>{stars()}</figcaption>'
+        f'<figcaption>{im(f"media/caras/{FACE.get(n, 7)}.jpg", n, "face")}<span><b>{esc(n)}</b><i>{esc(w)} · compró {esc(PR[p][1].lower())}</i></span>{stars()}</figcaption>'
         f'<span class="rv-p">{im(pic(p), PR[p][0])}</span></figure>' for k, (n, w, p, t) in enumerate(REVIEWS))
     return ('<section class="revs" id="resenas"><div class="sec-h"><p class="mono">10 · lo que dicen</p><h2>4,9 de 5<span class="dot">.</span> '
             '<span class="soft">y el 0,1 fue el correo.</span></h2></div>'
@@ -450,9 +454,9 @@ def floating():
 
 def page():
     data = {'p': {p: {'n': PR[p][1], 'name': PR[p][0], 'price': PR[p][2], 'img': pic(p), 'line': LINE[p]} for p in PR},
+            'order': ORDER, 'g': {key: ids for a, key, lab, src, pos, h, ids in GIFTS if a == 'quien'},
             'q': QRES, 'w': [w[0] for w in WHEEL],
-            'toasts': [['Caro', 'Palermo', 'lavamini'], ['Juli', 'Rosario', 'espejo'], ['Meli', 'Caballito', 'flip'], ['Sofi', 'La Plata', 'brisita'],
-                       ['Tomi', 'Córdoba', 'llaverito'], ['Flor', 'Mendoza', 'medusa'], ['Agus', 'Mar del Plata', 'camara'], ['Lu', 'Tigre', 'nube']]}
+            'toasts': [t + [FACE[t[0]]] for t in TOASTS]}
     title = 'Cositas Lindas Co. · la tienda de drops'
     desc = 'Cositas lindas, raras y chiquitas que llegan de a tandas y se agotan. Ocho drops, la ruleta, la fila y el club.'
     head = ('<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
@@ -469,7 +473,575 @@ def page():
     return head + body + tail
 
 
+# =================================================================================================================
+# ten more shops of this kind: drop-v013.html … drop-v022.html (owner, 2026-12-03: "probando diferentes headers…
+# mandale mecha, jugá fuerte"). Same data, same bag, same JS; each one has its own header (from the header library in
+# headers-v001.html and socio-v001.html, all straight and still), its own palette, its own section order, its own joke
+# category names and its own way of putting the gift guides to work. One run of this file writes v001 and v013–v022.
+# =================================================================================================================
+SH, SP = 'media/socio/h/', 'media/socio/p/'
+DOT, DESDE, ON = '<span class="dot">.</span>', '<i class="mono">desde</i>', ' class="on"'
+GOND_L = 'Veinte cositas, precios de verdad, stock de verdad. Lo que dice "quedan 4" es porque quedan 4.'
+CAT_KEYS = ['aire', 'luz', 'escritorio', 'tech', 'pelo', 'casa', 'viaje', 'sorpresa']
+CAT_PH = {k: src for k, n, src, c, s in CATS}
+CAT_COL = {k: c for k, n, src, c, s in CATS}
+COMBOS = [('Combo oficina', 'Para fingir productividad con estilo', ['flip', 'teclado', 'pinzita'], 'cielo'),
+          ('Combo siesta', 'Para no hacer nada, pero divina', ['brisita', 'nube', 'rulos'], 'lila'),
+          ('Combo cartera', 'Para salir y volver igual de linda', ['llaverito', 'espejo', 'neceser'], 'durazno')]
+BEST = [('brisa', 412), ('lavamini', 287), ('flip', 251), ('brisita', 236), ('espejo', 198)]
+PEOPLE = ['mama', 'abuela', 'amiga', 'pareja', 'oficina', 'vos']
+
+
+def tr(p):  # the transfer price: 10% off, rounded down to the hundred
+    return int(p * 0.9 / 100) * 100
+
+
+def cuota(p):
+    return int(math.ceil(p / 30.0)) * 10
+
+
+def combo_price(ids):
+    return int(round(sum(PR[p][2] for p in ids) * 0.85 / 1000.0)) * 1000 - 100
+
+
+def pbox(price, frm=False, w=None):
+    w = w or was(price)
+    return (f'<div class="xp">{DESDE if frm else ""}<b>{money(price)}</b><s>{money(w)}</s>'
+            f'<span class="off">-{round((1 - price / w) * 100)}%</span></div>'
+            f'<div class="xpay"><span class="q">3 cuotas sin interés de {money(cuota(price))}</span><span class="t">{money(tr(price))} por transferencia</span></div>')
+
+
+def pict(base, pd='50% 50%', pm='50% 50%', alt='', eager=True, folder=S):
+    """a campaign photo: the horizontal cut on computers, the vertical one on phones"""
+    mv = f'{folder}{base}-v.jpg' if os.path.exists(os.path.join(HERE, f'{folder}{base}-v.jpg')) else f'{folder}{base}-h.jpg'
+    return (f'<picture><source media="(max-width:900px)" srcset="{mv}"><img src="{folder}{base}-h.jpg" alt="{esc(alt)}" '
+            f'style="--pd:{pd};--pm:{pm}"' + ('' if eager else ' loading="lazy"') + ' decoding="async"></picture>')
+
+
+def xtext(h, tag='h1'):
+    b1 = (f'<button class="btn add-h" type="button" data-add="{h["pid"]}">Sumar a la bolsa</button>' if h.get('pid')
+          else f'<a class="btn" href="{h.get("href", "#gondola")}">{esc(h.get("btn", "Ver todo"))}</a>')
+    b2 = f'<a class="btn ghost" href="{h.get("href2", "#gondola")}">{esc(h.get("btn2", "Ver las veinte"))}</a>'
+    return (f'<p class="mono xk">{flor("kf")} {esc(h["kick"])}</p><{tag} class="xt">{h["title"]}</{tag}><p class="xl">{esc(h["line"])}</p>'
+            f'{pbox(h["price"], h.get("frm", False), h.get("was"))}<div class="xb">{b1}{b2}</div>'
+            f'<p class="proof">{stars()} <b>4,9</b> · 1.284 reseñas</p>')
+
+
+def countdown(lab='Próximo drop'):
+    cd = ''.join(f'<span><b data-cd="{u}">00</b><i>{l}</i></span>' for u, l in [('d', 'días'), ('h', 'horas'), ('m', 'min'), ('s', 'seg')])
+    return f'<div class="cd"><span class="mono cd-l">{esc(lab)}</span><div class="cd-n">{cd}</div></div>'
+
+
+def pcard(p, rank=None, extra=''):
+    name, short, price, _ = PR[p]
+    s = STICK.get(p)
+    stk = STOCK[p]
+    out = stk == 0
+    bar = '' if out else f'<span class="stk"><i style="width:{max(8, min(100, stk * 3))}%"></i></span><span class="mono stk-l">{"quedan " + str(stk) if stk < 12 else "hay stock"}</span>'
+    lab = (f'<span class="sk rk">Nº{rank}</span>' if rank else (f'<span class="sk" style="--c:var(--{s[1]})">{esc(s[0])}</span>' if s else ''))
+    return (f'<article class="gp{" out" if out else ""}" data-cat="{CAT[p]}" data-id="{p}" data-pr="{price}"><figure>{im(pic(p), name)}{lab}</figure>'
+            f'<div class="gp-t"><h3>{esc(short)}</h3><p>{esc(LINE[p])}</p>{extra}'
+            f'<p class="pr"><s>{money(was(price))}</s><b>{money(price)}</b><span class="off">-{round((1 - price / was(price)) * 100)}%</span></p>{bar}'
+            f'<button class="btn sm add" type="button"{" disabled" if out else ""}>{"Agotado" if out else "Sumar a la bolsa"}</button></div></article>')
+
+
+def xsec(kick, title, line='', left=False, extra=''):
+    return (f'<div class="sec-h{" left" if left else ""} xs-h"><div><p class="mono">{esc(kick)}</p><h2>{title}</h2>'
+            + (f'<p class="sec-s">{esc(line)}</p>' if line else '') + f'</div>{extra}</div>')
+
+
+# ---- the ten headers ----------------------------------------------------------------------------------------------
+def h_card(v):
+    h = v['h']
+    return (f'<section class="xh xh-card side-{h.get("side", "r")}" id="top"><figure class="xh-ph">{pict(h["ph"], h["pd"], h["pm"], h["alt"])}</figure>'
+            f'<div class="xh-c" style="--c:var(--{h["cc"]})">{xtext(h)}</div></section>')
+
+
+def h_split(v):
+    h = v['h']
+    return (f'<section class="xh xh-split" id="top"><div class="xh-c" style="--c:var(--{h["cc"]})">{xtext(h)}</div>'
+            f'<figure class="xh-ph">{pict(h["ph"], h["pd"], h["pm"], h["alt"])}</figure></section>')
+
+
+def h_trip(v):
+    h = v['h']
+    cols = ''.join(f'<figure class="xh-tp">{im(S + f + "-v.jpg", PR[p][0], pos=pos, eager=True)}'
+                   f'<a class="tg" href="#gondola" style="--c:var(--{c})"><b>{esc(PR[p][1])}</b> {money(PR[p][2])}</a></figure>'
+                   for f, pos, p, c in h['cols'])
+    return (f'<section class="xh xh-trip" id="top"><div class="xh-c" style="--c:var(--{h["cc"]})">{xtext(h)}</div>'
+            f'<div class="xh-tps">{cols}</div></section>')
+
+
+def h_giant(v):
+    h = v['h']
+    row = ''.join(f'<a class="xg-c" href="#p-{p}"><span class="xg-i">{im(pic(p), PR[p][0], eager=True)}</span><b>{esc(PR[p][1])}</b>'
+                  f'<span class="xg-p"><s>{money(was(PR[p][2]))}</s> {money(PR[p][2])}</span></a>' for p in h['row'])
+    return (f'<section class="xh xh-giant" id="top"><p class="mono xk">{flor("kf")} {esc(h["kick"])}</p>'
+            f'<h1 class="xg-w"><span class="xg-dk"><span class="fitw">cositas lindas</span></span><span class="xg-mo"><span class="fitw">cositas</span><span class="fitw">lindas</span></span></h1>'
+            f'<div class="xg-m"><p class="xl">{esc(h["line"])}</p>{pbox(h["price"], True)}<div class="xb"><a class="btn" href="#gondola">Ver las veinte</a>'
+            f'<a class="btn ghost" href="#buscador">Buscar un regalo</a></div></div><div class="xg-row">{row}</div></section>')
+
+
+def h_bento(v):
+    h = v['h']
+    tiles = ''.join(f'<a class="bt-p" href="#p-{p}" style="--c:var(--{c})"><span class="bt-i">{im(pic(p), PR[p][0], eager=True)}</span>'
+                    f'<span class="bt-t"><b>{esc(PR[p][1])}</b><span><s>{money(was(PR[p][2]))}</s> {money(PR[p][2])}</span></span></a>'
+                    for p, c in h['tiles'])
+    return (f'<section class="xh xh-bento" id="top"><div class="bt-a"><p class="mono xk">{flor("kf")} {esc(h["kick"])}</p><h1 class="xt">{h["title"]}</h1>'
+            f'<p class="xl">{esc(h["line"])}</p>{countdown("Abre en")}<div class="bt-q"><span class="mono">quedan 112 de 300 lugares</span><span class="stk"><i style="width:37%"></i></span></div>'
+            f'{pbox(h["price"], True)}<div class="xb"><a class="btn inv" href="#gondola">Reservar mi lugar</a></div></div>'
+            f'<figure class="bt-ph">{pict(h["ph"], h["pd"], h["pm"], h["alt"])}</figure><div class="bt-ps">{tiles}</div></section>')
+
+
+def h_pola(v):
+    h = v['h']
+    pols = ''.join(f'<figure class="pl">{im(S + f + "-v.jpg", PR[p][0], pos=pos, eager=True)}<figcaption><b>{esc(PR[p][1])}</b> {money(PR[p][2])}</figcaption></figure>'
+                   for f, pos, p in h['pols'])
+    return (f'<section class="xh xh-pola" id="top"><div class="pl-t" style="--c:var(--{h["tc"]})">{pols}</div>'
+            f'<div class="xh-c" style="--c:var(--{h["cc"]})">{xtext(h)}</div></section>')
+
+
+def h_count(v):
+    h = v['h']
+    return (f'<section class="xh xh-count" id="top"><figure class="xh-ph">{pict(h["ph"], h["pd"], h["pm"], h["alt"])}</figure>'
+            f'<div class="xc-bar"><div class="xc-t"><p class="mono xk">{flor("kf")} {esc(h["kick"])}</p><h1 class="xt">{h["title"]}</h1><p class="xl">{esc(h["line"])}</p></div>'
+            f'<div class="xc-m">{countdown("Se termina en")}<div class="xc-q"><span class="mono">quedan 37 de 300</span><span class="stk"><i style="width:12%"></i></span>'
+            f'<span class="proof">{stars()} <b>4,9</b> · 1.284 reseñas</span></div></div><div class="xc-p">{pbox(h["price"])}'
+            f'<button class="btn add-h" type="button" data-add="{h["pid"]}">Sumar a la bolsa</button></div></div></section>')
+
+
+def h_shelf(v):
+    h = v['h']
+    def row(ids):
+        return '<div class="sh-row">' + ''.join(
+            f'<a class="sh-i" href="#p-{p}"><span class="sh-im">{im(pic(p), PR[p][0], eager=True)}</span><span class="sh-tag">{money(PR[p][2])}</span>'
+            f'<b>{esc(PR[p][1])}</b></a>' for p in ids) + '</div><div class="sh-board" aria-hidden="true"></div>'
+    return (f'<section class="xh xh-shelf" id="top"><div class="sh-h"><p class="mono xk">{flor("kf")} {esc(h["kick"])}</p>'
+            f'<h1 class="sh-sign">{h["title"]}</h1><p class="xl">{esc(h["line"])}</p>{pbox(h["price"], True)}'
+            f'<div class="xb"><a class="btn" href="#gondola">Ver la góndola entera</a><a class="btn ghost" href="#combos">Armar un combo</a></div></div>'
+            f'<div class="sh-sh">{row(h["r1"])}{row(h["r2"])}</div></section>')
+
+
+def h_stick(v):
+    h = v['h']
+    return (f'<section class="xh xh-stick" id="top"><figure class="xh-ph">{pict(h["ph"], h["pd"], h["pm"], h["alt"])}</figure>'
+            f'<div class="xh-c">{xtext(h)}<span class="xs-st" aria-hidden="true">{flor("sf")}<em>{money(h["price"])}<small>en 3 cuotas</small></em></span></div></section>')
+
+
+def h_slider(v):
+    sl = []
+    for s in v['h']['slides']:
+        kind = s['kind']
+        tx = xtext(s, 'h1' if not sl else 'h2')
+        if kind == 'panel':
+            sl.append(f'<div class="xsl-s k-panel"><div class="xh-c" style="--c:var(--{s["cc"]})">{tx}</div><figure class="xh-ph">{pict(s["ph"], s["pd"], s["pm"], s["alt"], not sl)}</figure></div>')
+        else:
+            sl.append(f'<div class="xsl-s k-{kind} side-{s.get("side", "r")}"><figure class="xh-ph">{pict(s["ph"], s["pd"], s["pm"], s["alt"], not sl)}</figure>'
+                      f'<div class="xh-c" style="--c:var(--{s["cc"]})">{tx}</div></div>')
+    dots = ''.join(f'<button type="button" aria-label="Ir a la {k + 1}"{ON if k == 0 else ""}></button>' for k in range(len(sl)))
+    return (f'<section class="xh xh-slider" id="top"><div class="xsl"><div class="xsl-v"><div class="xsl-t">{"".join(sl)}</div></div>'
+            f'<div class="xsl-c"><button class="xsl-p" type="button" aria-label="Anterior">←</button><span class="xsl-d">{dots}</span>'
+            f'<button class="xsl-n" type="button" aria-label="Siguiente">→</button></div></div></section>')
+
+
+HEROS = {'card': h_card, 'split': h_split, 'trip': h_trip, 'giant': h_giant, 'bento': h_bento, 'pola': h_pola,
+         'count': h_count, 'shelf': h_shelf, 'stick': h_stick, 'slider': h_slider}
+
+
+# ---- merchandising blocks -----------------------------------------------------------------------------------------
+def s_best(v):
+    cards = ''.join(pcard(p, k + 1, f'<p class="mono sold">{n} vendidos esta semana</p>') for k, (p, n) in enumerate(BEST))
+    return (f'<section class="xbest" id="mas">{xsec("los que más se llevan", v["t_best"] + DOT, "Los cinco que más salieron esta semana. Si dudás, empezá por acá.")}'
+            f'<div class="xrow">{cards}</div></section>')
+
+
+def s_gond(v):
+    names = v['cats']
+    tabs = '<button class="tab on" data-f="all" type="button">Todo</button>' + ''.join(
+        f'<button class="tab" data-f="{k}" type="button">{esc(names[k])}</button>' for k in CAT_KEYS)
+    chips = ''
+    if v.get('chips'):
+        chips = '<div class="pchips"><span class="mono">cuánta plata:</span>' + ''.join(
+            f'<button class="pchip{" on" if lo == 0 and hi > 10 ** 8 else ""}" type="button" data-lo="{lo}" data-hi="{hi}">{esc(t)}</button>'
+            for t, lo, hi in [('Toda', 0, 999999999), ('Hasta 20 lucas', 0, 20000), ('Hasta 30 lucas', 0, 30000),
+                              ('Hasta 50 lucas', 0, 50000), ('Sin techo', 50001, 999999999)]) + '</div>'
+    cards = ''.join(pcard(p).replace('<article class="gp', f'<article id="p-{p}" class="gp', 1) for p in v.get('order_p', ORDER))
+    return (f'<section class="gond" id="gondola">{xsec("la góndola", v["t_gond"] + DOT, GOND_L, True)}'
+            f'<div class="tabs" role="tablist">{tabs}</div>{chips}<div class="g-grid">{cards}</div></section>')
+
+
+def s_cats(v):
+    names = v['cats']
+    rows = ''.join(
+        f'<a class="cm-r" href="#gondola" data-f="{k}" data-src="{CAT_PH[k]}" style="--c:var(--{CAT_COL[k]})"><span class="cm-i">{im(CAT_PH[k], names[k])}</span>'
+        f'<span class="cm-n">{esc(names[k])}</span><span class="mono cm-k">{sum(1 for x in CAT.values() if x == k):02d}</span>'
+        '<span class="cm-a" aria-hidden="true">→</span></a>' for k in CAT_KEYS)
+    return (f'<section class="cats xcats" id="categorias">{xsec("por dónde empezar", "Elegí tu<br>vicio" + DOT, "", True)}'
+            f'<div class="cm">{rows}</div><figure class="cm-ph" aria-hidden="true"><img alt=""></figure></section>')
+
+
+def s_gift(v):
+    axes = v.get('axes', [a for a, t in GIFT_AX])
+    ax = ''.join(f'<button class="ga{" on" if k == 0 else ""}" type="button" data-a="{a}">{esc(t)}</button>' for k, (a, t) in enumerate(GIFT_AX) if a in axes)
+    first = next(key for a, key, *_ in GIFTS if a == axes[0])
+    tiles = ''.join(f'<button class="gt{" on" if key == first else ""}" type="button" data-a="{a}" data-g="{key}"{"" if a == axes[0] else " hidden"}>'
+                    f'<span class="gt-i">{im(src, lab, pos=pos)}</span><b>{esc(lab)}</b></button>'
+                    for a, key, lab, src, pos, h, ids in GIFTS if a in axes)
+    res = ''.join(f'<div class="gr{" on" if key == first else ""}" data-g="{key}"{"" if key == first else " hidden"}><div class="gr-h"><p class="mono">guía de regalos · {esc(lab.lower())}</p>'
+                  f'<h3>{esc(h)}</h3></div><div class="gr-g">' + ''.join(gift_card(p, key) for p in gift_ids(key, ids)) + '</div></div>'
+                  for a, key, lab, src, pos, h, ids in GIFTS if a in axes)
+    axrow = f'<div class="gift-ax" role="tablist">{ax}</div>' if len(axes) > 1 else '<div class="gift-ax"></div>'
+    return (f'<section class="gift" id="regalos"><div class="sec-h left gift-h xs-h"><div><p class="mono">para regalar</p>'
+            f'<h2>{v["t_gift"]}<span class="dot">.</span></h2><p class="sec-s">{esc(v.get("l_gift", "Elegí y te armamos la lista. Todos van con caja y moño si lo pedís."))}</p></div>'
+            f'<button class="btn gift-rnd" type="button">Sorprendeme</button></div>{axrow}<div class="gift-t">{tiles}</div><div class="gift-r">{res}</div></section>')
+
+
+def s_ticket(v):
+    keys = v.get('tickets', ['amiga', 'oficina', 'vos', 'pmas'])
+    G = {key: (lab, h, gift_ids(key, ids)) for a, key, lab, src, pos, h, ids in GIFTS}
+    tabs = ''.join(f'<button class="tkt-tab{" on" if k == 0 else ""}" type="button">{esc(G[key][0])}</button>' for k, key in enumerate(keys))
+    recs = ''
+    for k, key in enumerate(keys):
+        lab, h, ids = G[key]
+        ids = ids[:6]
+        tot = sum(PR[p][2] for p in ids)
+        lines = ''.join(f'<li><span>{esc(PR[p][1])}</span><i></i><b>{money(PR[p][2])}</b></li>' for p in ids)
+        recs += (f'<div class="tkt-r"{"" if k == 0 else " hidden"}><p class="tkt-top">{LOGO}<span class="mono">ticket nº 00{214 + k * 37} · para: {esc(lab.lower())}</span></p>'
+                 f'<ul>{lines}</ul><p class="tkt-s"><span>Subtotal</span><b>{money(tot)}</b></p><p class="tkt-s"><span>Descuento por quererte (10% transferencia)</span><b>-{money(tot - tr(tot))}</b></p>'
+                 f'<p class="tkt-t"><span>Total</span><b>{money(tr(tot))}</b></p><p class="mono tkt-v">vuelto: $0 · no llego a fin de mes · gracias, vuelva prontos</p>'
+                 f'<button class="btn" type="button" data-add="{" ".join(p for p in ids if STOCK[p])}">Sumar todo a la bolsa</button></div>')
+    return (f'<section class="tkt" id="ticket"><div class="tkt-in"><div class="tkt-l">{xsec("el ticket de la vergüenza", v.get("t_ticket", "Por esto no<br>llego a fin<br>de mes") + DOT, "Elegí para quién y mirá el ticket. Spoiler: vale cada peso.", True)}'
+            f'<div class="tkt-tabs">{tabs}</div></div><div class="tkt-p">{recs}</div></div></section>')
+
+
+def s_sueldo(v):
+    ids = ['brisita', 'llaverito', 'espejo', 'flip', 'lavamini', 'camara', 'teclado', 'nube', 'medusa', 'parlante', 'rulos', 'hongovidrio']
+    chips = ''.join(f'<button class="sld-c" type="button" aria-pressed="false" data-id="{p}" data-pr="{PR[p][2]}">{im(pic(p), PR[p][0])}<b>{esc(PR[p][1])}</b><span>{money(PR[p][2])}</span></button>' for p in ids)
+    return (f'<section class="sld" id="sueldo"><div class="sld-in">{xsec("simulador sin culpa", "Dilapido<br>mi sueldo" + DOT, "Poné cuánto cobrás, tocá lo que te llevarías y mirá cuánto del sueldo se va en cositas lindas.", True)}'
+            f'<div class="sld-b"><label class="sld-r"><span class="mono">mi sueldo</span><b class="sld-v">$900.000</b>'
+            f'<input type="range" min="300000" max="3000000" step="50000" value="900000" aria-label="Tu sueldo"></label>'
+            f'<div class="sld-g">{chips}</div><div class="sld-meter"><p><span class="mono">en la bolsa</span><b class="sld-t">$0</b><span class="sld-pct">0%</span></p>'
+            f'<span class="sld-bar"><i></i></span><p class="sld-m"></p><button class="btn sld-add" type="button">Sumar lo elegido</button></div></div></div></section>')
+
+
+def s_finder(v):
+    G = {key: (lab, src, pos) for a, key, lab, src, pos, h, ids in GIFTS}
+    who = ''.join(f'<button class="gfd-w" type="button" data-who="{k}"><span>{im(G[k][1], G[k][0], pos=G[k][2])}</span><b>{esc(G[k][0])}</b></button>' for k in PEOPLE)
+    money_ = ''.join(f'<button class="btn ghost" type="button" data-max="{m}">{esc(t)}</button>' for t, m in
+                     [('Hasta 20 lucas', 20000), ('Hasta 30 lucas', 30000), ('Hasta 50 lucas', 50000), ('Sin techo', 999999999)])
+    return (f'<section class="gfd" id="buscador"><div class="gfd-in">{xsec("el buscador de regalos", v.get("t_finder", "¿Para quién<br>es el regalo?") + DOT, "Dos preguntas y te damos la lista. Sin vueltas, sin bata.")}'
+            f'<div class="gfd-s"><p class="mono">1/2 · para quién</p><div class="gfd-ws">{who}</div></div>'
+            f'<div class="gfd-s" hidden><p class="mono">2/2 · cuánta plata</p><div class="gfd-ms">{money_}</div><button class="lnk gfd-back" type="button">volver</button></div>'
+            f'<div class="gfd-r" hidden><h3 class="gfd-h"></h3><div class="gfd-g"></div><button class="lnk gfd-back" type="button">buscar otro regalo</button></div></div></section>')
+
+
+def s_combos(v):
+    cards = ''
+    for t, l, ids, c in COMBOS:
+        tot = sum(PR[p][2] for p in ids)
+        pr = combo_price(ids)
+        ph = ''.join(f'<span>{im(pic(p), PR[p][0])}</span>' for p in ids)
+        cards += (f'<article class="cb" style="--c:var(--{c})"><div class="cb-ph">{ph}</div><h3>{esc(t)}</h3><p>{esc(l)}</p>'
+                  f'<p class="cb-l">{" + ".join(esc(PR[p][1]) for p in ids)}</p><p class="pr"><s>{money(tot)}</s><b>{money(pr)}</b><span class="off">-15%</span></p>'
+                  f'<button class="btn" type="button" data-add="{" ".join(ids)}">Sumar el combo</button></article>')
+    return f'<section class="cbs" id="combos">{xsec("de a tres sale mejor", "Armá tu<br>combo" + DOT, "Tres cositas que se llevan bien, 15% menos. Como las amigas, pero más baratas.")}<div class="cb-g">{cards}</div></section>'
+
+
+def s_agota(v):
+    ids = sorted([p for p in ORDER if 0 < STOCK[p] < 12], key=lambda p: STOCK[p])[:4]
+    cards = ''.join(f'<article class="ag gp" data-id="{p}"><figure>{im(pic(p), PR[p][0])}</figure><div class="ag-t"><p class="ag-n">quedan <b>{STOCK[p]}</b></p>'
+                    f'<span class="stk"><i style="width:{STOCK[p] * 8}%"></i></span><h3>{esc(PR[p][1])}</h3><p class="pr"><s>{money(was(PR[p][2]))}</s><b>{money(PR[p][2])}</b></p>'
+                    f'<button class="btn sm add" type="button">Sumar a la bolsa</button></div></article>' for p in ids)
+    return f'<section class="agota" id="seagota">{xsec("lo que se agota", "Corré" + DOT, "Lo que queda en la góndola de estas cuatro cabe en una mano. Literal.")}<div class="ag-g">{cards}</div></section>'
+
+
+def s_compare(v):
+    opts = ''.join(f'<option value="{p}">{esc(PR[p][1])} · {money(PR[p][2])}</option>' for p in ORDER if STOCK[p])
+    col = ('<div class="cmp-c"><select aria-label="Elegí una cosita">{o}</select><figure><img alt=""></figure><h3 class="cmp-n"></h3><p class="cmp-l"></p>'
+           '<dl><dt>Precio</dt><dd class="cmp-p"></dd><dt>En 3 cuotas</dt><dd class="cmp-c3"></dd><dt>Para</dt><dd class="cmp-k"></dd><dt>Stock</dt><dd class="cmp-q"></dd></dl>'
+           '<button class="btn sm cmp-add" type="button">Sumar a la bolsa</button></div>')
+    a = col.replace('{o}', opts.replace(f'value="{v.get("cmp", ("flip", "lavamini"))[0]}"', f'value="{v.get("cmp", ("flip", "lavamini"))[0]}" selected'))
+    b = col.replace('{o}', opts.replace(f'value="{v.get("cmp", ("flip", "lavamini"))[1]}"', f'value="{v.get("cmp", ("flip", "lavamini"))[1]}" selected'))
+    return (f'<section class="cmpw" id="comparar">{xsec("no sé cuál", "Comparalas" + DOT, "Poné dos cositas una al lado de la otra. Después llevate las dos, como todos.")}'
+            f'<div class="cmp">{a}<span class="cmp-vs" aria-hidden="true">vs</span>{b}<p class="cmp-v mono"></p></div></section>')
+
+
+def s_edit(v, k=0):
+    ph, pos, kick, title, line, pid, c = v['edit'][k]
+    return (f'<section class="edit"><div class="ed-in" style="--c:var(--{c})"><div class="ed-t"><p class="mono">{esc(kick)}</p><h2>{title}</h2><p class="sec-s">{esc(line)}</p>'
+            f'<p class="pr ed-p"><b>{money(PR[pid][2])}</b><s>{money(was(PR[pid][2]))}</s></p><div class="xb"><button class="btn" type="button" data-add="{pid}">Sumar a la bolsa</button>'
+            f'<a class="btn ghost" href="#gondola">Ver más cositas</a></div></div><figure class="ed-ph">{im(ph, PR[pid][0], pos=pos)}</figure></div></section>')
+
+
+def s_edit2(v):
+    return s_edit(v, 1)
+
+
+def s_club(v):
+    ph, pos = v['club']
+    return ('<section class="club xclub" id="club"><figure class="club-ph">' + im(ph, 'El club cosita', pos=pos) + '</figure>'
+            '<div class="club-t"><p class="mono">el club cosita</p><h2>Enterate<br>antes que tu<br>amiga envidiosa<span class="dot">.</span></h2>'
+            '<ul><li>Te avisamos 24 h antes que al resto</li><li>10% en todo, siempre</li><li>Una cosita de regalo en tu cumple</li></ul>'
+            '<form class="club-f" novalidate><label for="cl-w" class="sr">Tu WhatsApp o tu mail</label><div class="fld"><input id="cl-w" type="text" placeholder="Tu WhatsApp o tu mail">'
+            '<button class="btn" type="button" onclick="this.form.requestSubmit()">Quiero entrar</button></div><p class="club-ok mono" hidden>Adentro. Te escribimos antes del jueves.</p></form></div></section>')
+
+
+SECS = {'perks': lambda v: perks(), 'best': s_best, 'gond': s_gond, 'cats': s_cats, 'gift': s_gift, 'ticket': s_ticket, 'sueldo': s_sueldo,
+        'finder': s_finder, 'combos': s_combos, 'agota': s_agota, 'compare': s_compare, 'edit': s_edit, 'edit2': s_edit2,
+        'drops': lambda v: drops(), 'big': lambda v: bigwords(), 'rul': lambda v: ruleta(), 'tele': lambda v: tele(), 'fila': lambda v: fila(),
+        'quiz': lambda v: quiz(), 'revs': lambda v: reviews(), 'club': s_club}
+ANCHOR = {'best': ('Más vendidos', '#mas'), 'gond': ('Góndola', '#gondola'), 'cats': ('Categorías', '#categorias'), 'gift': ('Regalos', '#regalos'),
+          'ticket': ('El ticket', '#ticket'), 'sueldo': ('Mi sueldo', '#sueldo'), 'finder': ('Regalos', '#buscador'), 'combos': ('Combos', '#combos'),
+          'agota': ('Se agota', '#seagota'), 'compare': ('Comparar', '#comparar'), 'drops': ('Drops', '#drops'), 'rul': ('Ruleta', '#ruleta'),
+          'tele': ('Llame ya', '#llame'), 'fila': ('La fila', '#fila'), 'quiz': ('¿Qué cosita sos?', '#quiz'), 'revs': ('Reseñas', '#resenas'), 'club': ('Club', '#club')}
+
+
+def v_header(v):
+    nav = [ANCHOR[s] for s in v['nav']]
+    bag = ('<button class="bag" type="button" aria-label="Ver la bolsa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+           '<path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg><b class="bag-n">0</b></button>')
+    links = ''
+    for t, h in nav:
+        if t == 'Regalos' and v.get('mega'):
+            links += f'<span class="hd-g"><a href="{h}">Regalos</a>{gift_menu()}</span>'
+        else:
+            links += f'<a href="{h}">{esc(t)}</a>'
+    row2 = ''
+    if v['hd'] == 'rows':
+        if v.get('row2') == 'people':
+            G = {key: lab for a, key, lab, *_ in GIFTS}
+            row2 = ('<nav class="hd2" aria-label="Regalos por persona"><span class="mono">regalos para</span>'
+                    + ''.join(f'<a href="#regalos" data-g="{k}">{esc(G[k])}</a>' for k in ['mama', 'abuela', 'amiga', 'pareja', 'oficina', 'todo', 'viaja', 'vos']) + '</nav>')
+        else:
+            row2 = ('<nav class="hd2" aria-label="Categorías"><span class="mono">góndola</span>'
+                    + ''.join(f'<a href="#gondola" data-f="{k}">{esc(v["cats"][k])}</a>' for k in CAT_KEYS) + '</nav>')
+    lg = f'<a class="lg" href="#top" aria-label="Cositas Lindas Co., arriba">{LOGO}</a>'
+    nv = f'<nav class="hd-n" aria-label="Principal">{links}</nav>'
+    rt = (f'<div class="hd-r"><a class="btn sm hd-cta" href="#club">Avisame</a>{bag}'
+          '<button class="burger" type="button" aria-label="Abrir el menú" aria-expanded="false"><i></i><i></i></button></div>')
+    inner = (nv + lg + rt) if v['hd'] == 'center' else (lg + nv + rt)
+    mm = ('<div class="mm" aria-hidden="true"><nav>' + ''.join(f'<a href="{h}" style="--d:{k}">{esc(t)}</a>' for k, (t, h) in enumerate(nav))
+          + '</nav><div class="mm-b"><a href="https://www.instagram.com/" rel="noopener">Instagram</a><a href="#club">Contacto</a></div></div>')
+    return f'<header class="hd hd-{v["hd"]}{" hd-dark" if v.get("dark") else ""}">{inner}{row2}</header>' + mm
+
+
+def v_footer(v):
+    have = [s for s in v['order'] if s in ANCHOR]
+    shop = [ANCHOR[s] for s in have if s in ('best', 'gond', 'cats', 'combos', 'agota', 'compare', 'drops')]
+    play = [ANCHOR[s] for s in have if s in ('gift', 'finder', 'ticket', 'sueldo', 'rul', 'tele', 'fila', 'quiz')]
+    cols = [('Tienda', shop), ('Regalos y juegos', play), ('Ayuda', [('Envíos y cambios', '#club'), ('WhatsApp', '#club'), ('Instagram', 'https://www.instagram.com/')])]
+    c = ''.join(f'<div><p class="mono">{t}</p>' + ''.join(f'<a href="{h}">{esc(x)}</a>' for x, h in ls) + '</div>' for t, ls in cols)
+    return (f'<footer class="ft"><div class="ft-c">{c}<div class="ft-pay"><p class="mono">Pagás como quieras</p><span class="pay g">3 cuotas sin interés</span>'
+            '<span class="pay b">10% por transferencia</span></div></div>'
+            f'<p class="ft-w" aria-label="Cositas Lindas Co.">{LOGO}</p>'
+            '<p class="ft-s mono">Cositas Lindas Co. · Buenos Aires · drops todos los jueves</p></footer>')
+
+
+def v_ann(v):
+    row = ''.join(f'<span>{esc(t)}</span>{flor("af")}' for t in v['ann'])
+    return f'<div class="ann" role="note"><div class="ann-t">{row}{row}{row}</div></div>'
+
+
+SEC_BG = {'big': 'tinta', 'gift': 'lila', 'rul': 'chicle', 'tele': 'mostaza', 'quiz': 'menta', 'club': 'uva', 'ticket': 'pileta', 'sueldo': 'mostaza',
+          'finder': 'menta', 'drops': None, 'gond': None, 'best': None, 'cats': None, 'combos': None, 'agota': None, 'compare': None, 'edit': None,
+          'edit2': None, 'perks': None, 'fila': None, 'revs': None}
+SEC_ID = {'gift': '#regalos', 'rul': '#ruleta', 'tele': '#llame', 'quiz': '#quiz', 'club': '#club', 'ticket': '#ticket', 'sueldo': '#sueldo', 'finder': '#buscador', 'big': '#manifiesto'}
+
+
+def v_style(v):
+    """the palette of the variant and the colour of each coloured band; two neighbouring bands never share a colour"""
+    pal = v['pal']
+    css = ':root{' + ''.join(f'--{k}:{c};' for k, c in pal.items()) + '}'
+    bgs = []
+    for s in v['order']:
+        c = v.get('sec', {}).get(s, SEC_BG.get(s))
+        bgs.append(c)
+        if c and s in SEC_ID:
+            ink = 'crema' if c in ('tinta', 'uva', 'pileta', 'pasto') else 'tinta'
+            css += f'{SEC_ID[s]}{{background:var(--{c});color:var(--{ink})}}'
+    for a, b in zip(bgs, bgs[1:]):
+        assert not (a and a == b), (v['n'], a)
+    return f'<style>{css}</style>'
+
+
+def vpage(v):
+    gl = {key: ids for a, key, lab, src, pos, h, ids in GIFTS if a == 'quien'}
+    data = {'p': {p: {'n': PR[p][1], 'name': PR[p][0], 'price': PR[p][2], 'img': pic(p), 'line': LINE[p], 'stock': STOCK[p], 'cat': v['cats'][CAT[p]]} for p in PR},
+            'order': ORDER, 'g': gl, 'q': QRES, 'w': [w[0] for w in WHEEL],
+            'toasts': [t + [FACE[t[0]]] for t in TOASTS]}
+    title, desc = v['title'], v['desc']
+    head = ('<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="noindex"><meta name="theme-color" content="{v["pal"]["bg"]}">'
+            f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{OG}">'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+            f'{FONTS}<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;800;900&display=swap" rel="stylesheet">'
+            f'<link rel="stylesheet" href="site/drop.css?v={V}">{v_style(v)}</head>\n<body class="dp-site xv x{v["n"]}">\n')
+    body = v_ann(v) + v_header(v) + '<main>' + HEROS[v['hero']](v) + ''.join(SECS[s](v) for s in v['order']) + '</main>' + v_footer(v) + floating()
+    tail = (f'\n<script id="dp-data" type="application/json">{json.dumps(data, ensure_ascii=False)}</script>'
+            f'\n<script src="site/drop.js?v={V}" defer></script>'
+            '\n<script src="../../hub/nav.js?v=5" data-pos="bottom" data-min="1" defer></script>\n</body></html>\n')
+    html = head + body + tail
+    assert '<svg class="drw' not in html
+    return html
+
+
+def T(s):  # the order every variant shows its eight categories in
+    return dict(zip(CAT_KEYS, s))
+
+
+VARIANTS = [
+    {'n': '013', 'hero': 'card', 'hd': 'pill', 'mega': True,
+     'title': 'Cositas Lindas Co. · el brisa en el cielo', 'desc': 'El Brisa sobre una columna en el cielo: teclas de antes, aire de ahora. Veinte cositas con precio, guías de regalo y el club.',
+     'pal': {'bg': '#F3ECFA', 'papel': '#FFFBF4'},
+     'h': {'ph': 'brisa-cielo-de-mediodia', 'pd': '18% 50%', 'pm': '50% 62%', 'alt': 'El Brisa sobre una columna, en el cielo', 'cc': 'crema',
+           'kick': 'el brisa · el más vendido', 'title': 'teclas de antes,<br>aire de ahora', 'line': 'Tres velocidades, ocho horas de batería y cero cables. El ventilador que tu abuela te va a querer robar.',
+           'price': 44900, 'pid': 'brisa'},
+     'ann': ['El Brisa vuelve a estar en stock', 'Envío gratis desde $50.000', '3 cuotas sin interés', 'Caja con moño si es para regalar', 'Te contesta una persona por WhatsApp'],
+     'nav': ['best', 'gond', 'gift', 'drops', 'club'], 'order': ['perks', 'best', 'gond', 'gift', 'edit', 'drops', 'tele', 'revs', 'club'],
+     't_best': 'Lo que todos se llevan', 't_gond': 'Todo lo que hay hoy', 't_gift': 'Por esto no llego a fin de mes',
+     'l_gift': 'Regalos para toda la gente que querés, y para la suegra. Elegí para quién, para cuándo, cuánta plata o qué onda.',
+     'cats': T(['Para no transpirar', 'Lámparas con opinión', 'Para hacer que trabajás', 'Botones que suenan', 'Para la cartera infinita', 'El living con chiste', 'Valija prolija', 'Ni idea, sorprendeme']),
+     'edit': [(SH + 'solarium-h.jpg', '70% 50%', 'vacaciones en miniatura', 'Tomá sol en<br>tu escritorio', 'El Brisa sopla y la bañista no se queja. Para la oficina que no tiene ventana.', 'brisa', 'chicle')],
+     'sec': {'tele': 'mostaza'}, 'club': (D + 'cuellito-sol.jpg', '50% 30%')},
+
+    {'n': '014', 'hero': 'split', 'hd': 'center',
+     'title': 'Cositas Lindas Co. · el ticket de la vergüenza', 'desc': 'El cuellito en lila y lima, la góndola con veinte cositas y el ticket de todo lo que no deberías comprarte (y vas a comprar).',
+     'pal': {'bg': '#FFF6D9', 'papel': '#FFFCF2'},
+     'h': {'ph': 'cuellito-lila-y-lima', 'pd': '50% 40%', 'pm': '50% 28%', 'alt': 'Una señora con el cuellito colgado, en lila y lima', 'cc': 'lila',
+           'kick': 'el cuellito · manos libres', 'title': 'cuello fresco,<br>dignidad intacta', 'line': 'Se cuelga, sopla y no despeina. Para el bondi, la oficina y la fila del banco.',
+           'price': 29900, 'pid': 'cuellito'},
+     'ann': ['Llegó el cuellito en tres colores', '3 cuotas sin interés', 'Envío 24/48 h a todo el país', 'Cambio sin drama', 'Si pica, se agota'],
+     'nav': ['gond', 'ticket', 'combos', 'rul', 'club'], 'order': ['perks', 'gond', 'ticket', 'combos', 'cats', 'rul', 'revs', 'club'],
+     't_gond': 'La góndola', 'tickets': ['mama', 'amiga', 'oficina', 'pmas'],
+     'cats': T(['Aire de bolsillo', 'Velador con drama', 'Escritorio de revista', 'Nostalgia con USB-C', 'Peinate que salimos', 'Casa con onda', 'Me voy de viaje', 'La lotería']),
+     'sec': {'ticket': 'pileta', 'rul': 'chicle', 'club': 'uva'}, 'club': (D + 'abuela-canal.jpg', '50% 30%')},
+
+    {'n': '015', 'hero': 'trip', 'hd': 'rows', 'row2': 'people',
+     'title': 'Cositas Lindas Co. · regalos para toda tu gente', 'desc': 'Tres fotos, tres cositas, y las guías de regalo como menú: para mamá, la abuela, tu amiga, tu pareja, la oficina y vos.',
+     'pal': {'bg': '#FDEBF1', 'papel': '#FFFAF6'},
+     'h': {'cc': 'chicle', 'kick': 'verano 2027 · aire para llevar', 'title': 'tres maneras<br>de no transpirar', 'line': 'En la mano, colgado o enganchado. Elegí tu manera y no te despeines nunca más.',
+           'price': 9900, 'frm': True, 'href': '#gondola', 'btn': 'Ver los ventiladores', 'href2': '#regalos', 'btn2': 'Buscar un regalo',
+           'cols': [('brisita-pinball', '50% 45%', 'brisita', 'mostaza'), ('llaverito-tetris', '50% 55%', 'llaverito', 'cielo'), ('pinzita-vermut', '50% 55%', 'pinzita', 'menta')]},
+     'ann': ['Regalos para toda tu gente, con caja y moño', '3 cuotas sin interés', 'Envío gratis desde $50.000', 'Cambio sin drama', 'Nuevo drop el jueves 20 h'],
+     'nav': ['gift', 'gond', 'agota', 'quiz', 'club'], 'order': ['gift', 'gond', 'agota', 'big', 'quiz', 'revs', 'fila', 'club'],
+     't_gond': 'Todo, con precio', 't_gift': 'Un regalo para cada persona', 'axes': ['quien', 'cuando'],
+     'l_gift': 'Arriba de todo están las personas. Tocá una y te armamos la lista, con caja y moño si lo pedís.',
+     'cats': T(['Viento a favor', 'Luz de novela', 'Oficina feliz', 'Tech de la abuela', 'Espejito, espejito', 'Decoración con chiste', 'Vacaciones prolijas', 'Caja misteriosa']),
+     'sec': {'gift': 'lila', 'quiz': 'menta'}, 'club': (S + 'cuellito-retrato-con-ruleros-s.jpg', '50% 30%')},
+
+    {'n': '016', 'hero': 'giant', 'hd': 'pill',
+     'title': 'Cositas Lindas Co. · la tienda entera en una pantalla', 'desc': 'Cositas lindas, en grande. Las cinco más buscadas con precio en la primera pantalla y un buscador de regalos de dos preguntas.',
+     'pal': {'bg': '#EAF5FB', 'papel': '#FFFDF8'},
+     'h': {'kick': 'veinte cositas · desde $9.900', 'line': 'Lindas, raras y chiquitas. Llegan de a tandas y se van rápido.', 'price': 9900,
+           'row': ['brisa', 'flip', 'lavamini', 'camara', 'espejo']},
+     'ann': ['Veinte cositas, una tienda', 'Desde $9.900', '3 cuotas sin interés', 'Envío gratis desde $50.000', 'Te contesta una persona por WhatsApp'],
+     'nav': ['finder', 'gond', 'drops', 'combos', 'club'], 'order': ['finder', 'gond', 'edit', 'drops', 'combos', 'revs', 'club'],
+     't_gond': 'Las veinte', 't_finder': '¿Para quién<br>es el regalo?',
+     'cats': T(['Soplan', 'Brillan', 'Hacen clac', 'Hacen ruido', 'Te peinan', 'Decoran', 'Viajan', 'Sorprenden']),
+     'edit': [(SH + 'motel-h.jpg', '50% 50%', 'el llaverito', 'Cabe en la llave<br>del hotel', 'Y en la tuya. Un ventilador del tamaño de un chisme que se engancha en todo.', 'llaverito', 'lila')],
+     'sec': {'finder': 'mostaza', 'club': 'pileta'}, 'club': (SH + 'brisita-v.jpg', '50% 40%')},
+
+    {'n': '017', 'hero': 'bento', 'hd': 'center',
+     'title': 'Cositas Lindas Co. · dilapido mi sueldo', 'desc': 'El drop 02 en un bento: cuenta regresiva, cuatro cositas con precio, filtros por plata y el simulador para dilapidar el sueldo sin culpa.',
+     'pal': {'bg': '#EDF6EF', 'papel': '#FFFCF5'},
+     'h': {'kick': 'drop 02 · jueves 20 h', 'title': 'nuevo<br>drop', 'line': 'El reloj que hace clac, el espejo ondulado, el teclado de antes y la camarita con grano.',
+           'price': 29900, 'ph': 'combo-oficina', 'pd': '50% 45%', 'pm': '50% 40%', 'alt': 'Tres amigas en la oficina con sus cositas',
+           'tiles': [('flip', 'cielo'), ('espejo', 'menta'), ('teclado', 'chicle'), ('camara', 'lila')]},
+     'ann': ['Drop 02: el jueves 20 h', 'Reservá sin pagar', '3 cuotas sin interés', 'Envío 24/48 h', 'Si pica, se agota'],
+     'nav': ['gond', 'sueldo', 'gift', 'best', 'club'], 'order': ['gond', 'sueldo', 'gift', 'best', 'tele', 'revs', 'club'], 'chips': True,
+     't_gond': 'Filtrá por plata', 't_best': 'Los cinco de siempre', 't_gift': 'Regalos según tu bolsillo', 'axes': ['plata'],
+     'l_gift': 'Cuatro bolsillos, cuatro listas. Ninguna te deja sin comer.',
+     'cats': T(['Calor, no', 'Para mirar fijo', 'Productividad cero', 'Analógico pero lindo', 'Salgo divina', 'Casa de revista', 'Valija de influencer', 'A ciegas']),
+     'sec': {'sueldo': 'mostaza', 'gift': 'chicle', 'tele': 'cielo'}, 'club': (D + 'siesta-limpia.jpg', '50% 58%')},
+
+    {'n': '018', 'hero': 'pola', 'hd': 'pill', 'mega': True,
+     'title': 'Cositas Lindas Co. · el verano en tres fotos', 'desc': 'Tres polaroids derechitas sobre la mesa lila, las fechas para regalar y veinte cositas con precio.',
+     'pal': {'bg': '#FBEDE4', 'papel': '#FFFBF6'},
+     'h': {'tc': 'lila', 'cc': 'mostaza', 'kick': 'el álbum de este verano', 'title': 'el verano<br>en tres fotos', 'line': 'Un llaverito con peluca, un cuellito con perlas y un Brisa debajo de la mesa. Así se ve la temporada.',
+           'price': 9900, 'frm': True, 'href': '#mas', 'btn': 'Ver los más vendidos', 'href2': '#regalos', 'btn2': 'Fechas para regalar',
+           'pols': [('llaverito-peluca-roja', '50% 38%', 'llaverito'), ('perlas-y-cuellito', '50% 45%', 'cuellito'), ('brisa-bajo-la-mesa', '50% 22%', 'brisa')]},
+     'ann': ['Fechas para regalar: cumple, madre, amigo invisible', '3 cuotas sin interés', 'Caja con moño sin cargo', 'Envío gratis desde $50.000', 'Cambio sin drama'],
+     'nav': ['best', 'gond', 'gift', 'fila', 'club'], 'order': ['best', 'gond', 'gift', 'edit', 'fila', 'quiz', 'revs', 'club'],
+     't_best': 'Los favoritos', 't_gond': 'La góndola completa', 't_gift': 'Para cada fecha, una lista', 'axes': ['cuando', 'quien'],
+     'l_gift': 'Cumple, Día de la Madre, amigo invisible, San Valentín o porque sí. Elegí la fecha y listo.',
+     'cats': T(['Chau calor', 'Lucecitas para llorar lindo', 'Escritorio de revista', 'Juguetes para grandes', 'Pelo de peluquería', 'El nido', 'La que viaja liviana', 'Ruleta rusa (pero linda)']),
+     'edit': [(SH + 'cabina-h.jpg', '40% 40%', 'la pinzita', 'Abierto todo<br>el verano', 'Se engancha en la remera, en el bolso o en la reposera, y te sigue a la pileta.', 'pinzita', 'pileta')],
+     'sec': {'gift': 'menta', 'quiz': 'cielo', 'club': 'uva'}, 'club': (S + 'brisita-la-cartera-tiene-viento-s.jpg', '50% 40%')},
+
+    {'n': '019', 'hero': 'count', 'hd': 'pill', 'dark': True,
+     'title': 'Cositas Lindas Co. · el verano se agota', 'desc': 'La valija en el pasto y una barra negra con la cuenta regresiva y cuántas quedan. Lo que se agota primero, la góndola y los drops.',
+     'pal': {'bg': '#F4F1EA', 'papel': '#FFFCF6'},
+     'h': {'ph': 'equipaje-de-verano', 'pd': '50% 62%', 'pm': '50% 60%', 'alt': 'Piernas con medias rojas arriba de una valija turquesa en el pasto',
+           'kick': 'drop 01 · los que soplan', 'title': 'el verano<br>se agota', 'line': 'Quedan 37 brisitas de 300. Después, hasta el drop que viene.', 'price': 19900, 'pid': 'brisita'},
+     'ann': ['Quedan 37 brisitas', 'Se termina el jueves 20 h', '3 cuotas sin interés', 'Envío gratis desde $50.000', 'Si pica, se agota'],
+     'nav': ['agota', 'gond', 'drops', 'ticket', 'club'], 'order': ['agota', 'gond', 'drops', 'ticket', 'rul', 'revs', 'club'],
+     't_gond': 'Mientras haya', 't_ticket': 'Dilapido<br>mi sueldo', 'tickets': ['vos', 'pareja', 'todo', 'pmas'],
+     'cats': T(['Antitranspirantes', 'Lámparas antibajón', 'Antiaburrimiento', 'Antiguos', 'Antifrizz', 'Antifeo', 'Antidesorden', 'Antirrutina']),
+     'sec': {'ticket': 'uva', 'rul': 'mostaza', 'club': 'chicle'}, 'club': (S + 'combo-viajero-s.jpg', '50% 40%')},
+
+    {'n': '020', 'hero': 'shelf', 'hd': 'rows', 'row2': 'cats',
+     'title': 'Cositas Lindas Co. · precios de bazar', 'desc': 'La góndola en el header: diez cositas en dos estantes con su precio colgado, combos de a tres y el simulador para dilapidar el sueldo.',
+     'pal': {'bg': '#F2F7E6', 'papel': '#FFFDF6'},
+     'h': {'kick': 'el bazar de las cositas', 'title': 'precios de bazar,<br>cositas de diseño', 'line': 'Todo con precio a la vista, como en la góndola del barrio. Pero más lindo.',
+           'price': 9900, 'r1': ['llaverito', 'blind', 'brisita', 'rulos', 'neceser'], 'r2': ['espejo', 'nube', 'parlante', 'incienso', 'cubos']},
+     'ann': ['Precios de bazar', '3 cuotas sin interés', '10% por transferencia', 'Combos de a tres: 15% menos', 'Te contesta una persona por WhatsApp'],
+     'nav': ['gond', 'combos', 'sueldo', 'cats', 'club'], 'order': ['perks', 'combos', 'gond', 'sueldo', 'cats', 'tele', 'revs', 'club'],
+     't_gond': 'La góndola',
+     'cats': T(['Aire a precio de bazar', 'Luz de bazar', 'Escritorio de bazar', 'Bazar tecnológico', 'Peluquería de bazar', 'Bazar de living', 'Bazar de valija', 'Bazar sorpresa']),
+     'sec': {'sueldo': 'chicle', 'tele': 'mostaza', 'club': 'pileta'}, 'club': (SH + 'llaverito-v.jpg', '50% 50%')},
+
+    {'n': '021', 'hero': 'stick', 'hd': 'center',
+     'title': 'Cositas Lindas Co. · ¿cuál me llevo?', 'desc': 'El cuellito en el cielo rosa con el precio en una flor quieta, el comparador de cositas y las guías por onda.',
+     'pal': {'bg': '#EEF0FB', 'papel': '#FFFCF7'},
+     'h': {'ph': 'cuellito-cielo-rosa', 'pd': '30% 60%', 'pm': '50% 70%', 'alt': 'El cuellito sobre una caja roja en el cielo rosa',
+           'kick': 'el cuellito · en el cielo', 'title': 'aire rosa<br>para el cuello', 'line': 'Se cuelga como un collar y sopla como una brisa. Tres velocidades, ocho horas.', 'price': 29900, 'pid': 'cuellito'},
+     'ann': ['¿No sabés cuál? Comparalas', '3 cuotas sin interés', 'Envío gratis desde $50.000', 'Caja con moño', 'Cambio sin drama'],
+     'nav': ['gond', 'compare', 'gift', 'finder', 'club'], 'order': ['gond', 'compare', 'gift', 'finder', 'big', 'revs', 'club'],
+     't_gond': 'Todas las cositas', 't_gift': 'Regalos según la onda', 'axes': ['onda', 'plata'], 't_finder': '¿Y si es<br>para regalar?',
+     'l_gift': 'Para reírse, retro, que brillan, que soplan, para la cartera o para la casa.',
+     'cats': T(['Para el bondi', 'Para la mesa de luz', 'Para el home office', 'Para el nostálgico', 'Para el espejo', 'Para el living', 'Para la valija', 'Para el curioso']),
+     'sec': {'gift': 'menta', 'finder': 'mostaza', 'club': 'uva'}, 'cmp': ('lavamini', 'medusa'), 'club': (SH + 'portera-v.jpg', '50% 50%')},
+
+    {'n': '022', 'hero': 'slider', 'hd': 'pill', 'mega': True,
+     'title': 'Cositas Lindas Co. · cuatro vidrieras', 'desc': 'Un slider que vende: el llaverito, la pinzita, el cuellito y el combo, cada cinco segundos. Más vendidos, combos y la guía de regalos completa.',
+     'pal': {'bg': '#F7F1E8', 'papel': '#FFFCF7'},
+     'h': {'slides': [
+         {'kind': 'panel', 'cc': 'pileta', 'ph': 'llaverito-club-de-los-pines', 'pd': '60% 40%', 'pm': '50% 40%', 'alt': 'Una chica con el llaverito colgado de la mochila',
+          'kick': 'el llaverito', 'title': 'el aire más<br>chiquito', 'line': 'Se engancha en la mochila, en las llaves o en el cinturón.', 'price': 9900, 'pid': 'llaverito'},
+         {'kick': 'la pinzita', 'kind': 'card', 'cc': 'crema', 'side': 'r', 'ph': 'pinzita-en-el-cubertero', 'pd': '20% 50%', 'pm': '50% 50%', 'alt': 'La pinzita en un cubertero, sobre naranja',
+          'title': 'se engancha<br>en todo', 'line': 'En la remera, en el monitor o en el cubertero. Sopla donde la pongas.', 'price': 29900, 'pid': 'pinzita'},
+         {'kind': 'panel', 'cc': 'lila', 'ph': 'cuellito-parada-del-60', 'pd': '42% 40%', 'pm': '50% 35%', 'alt': 'Un chico con el cuellito en la parada del colectivo',
+          'kick': 'el cuellito', 'title': 'manos libres,<br>cuello fresco', 'line': 'Para la parada del 60 a las seis de la tarde.', 'price': 29900, 'pid': 'cuellito'},
+         {'kind': 'panel', 'cc': 'chicle', 'ph': 'cinco-en-el-tablero', 'pd': '50% 55%', 'pm': '50% 60%', 'alt': 'Los cinco ventiladores sobre un tablero',
+          'kick': 'combo de a tres', 'title': 'armá<br>tu combo', 'line': 'Tres cositas que se llevan bien, 15% menos.', 'price': combo_price(['flip', 'teclado', 'pinzita']), 'was': sum(PR[p][2] for p in ['flip', 'teclado', 'pinzita']),
+          'href': '#combos', 'btn': 'Ver los combos', 'href2': '#gondola', 'btn2': 'Ver todo'}]},
+     'ann': ['Cuatro vidrieras, veinte cositas', '3 cuotas sin interés', 'Combos de a tres: 15% menos', 'Envío gratis desde $50.000', 'Caja con moño'],
+     'nav': ['best', 'gond', 'combos', 'gift', 'club'], 'order': ['best', 'gond', 'combos', 'edit', 'gift', 'quiz', 'revs', 'club'],
+     't_best': 'Lo más llevado', 't_gond': 'Todo lo que hay', 't_gift': 'Por esto no llego a fin de mes',
+     'cats': T(['Sudar es de otra época', 'Luces que no son de Navidad', 'El escritorio que te merecés', 'Antes era mejor', 'Divina sin plancha', 'La casa de tus historias', 'Lo que no entra, entra', 'Que sea lo que sea']),
+     'edit': [(SH + 'patinadora-h.jpg', '62% 50%', 'la brisita', 'Patina sola,<br>sopla sola', 'Chiquita, liviana y siempre en la cartera de alguien. Ahora en la tuya.', 'brisita', 'menta')],
+     'sec': {'gift': 'lila', 'quiz': 'mostaza', 'club': 'pasto'}, 'club': (SH + 'pileta-v.jpg', '50% 50%')},
+]
+for _v in VARIANTS:
+    _v['n'] = _v['n']
+    _v.setdefault('t_gond', 'Todo lo que hay hoy')
+
+
+def check_guides():
+    """every guide shows 4 or 8 cositas, and a headline that counts them says the same number"""
+    for a, key, lab, src, pos, h, ids in GIFTS:
+        n = len(gift_ids(key, ids))
+        assert n in (4, 8), (key, n)
+        if h[0].isdigit():
+            assert h.startswith(str(n) + ' '), (key, h)
+
 if __name__ == '__main__':
+    check_guides()
     with open(os.path.join(HERE, OUT), 'w') as f:
         f.write(page())
     print('wrote', OUT)
+    for v in VARIANTS:  # drop-v013 … drop-v022
+        out = f'drop-v{v["n"]}.html'
+        with open(os.path.join(HERE, out), 'w') as f:
+            f.write(vpage(v))
+        print('wrote', out)
