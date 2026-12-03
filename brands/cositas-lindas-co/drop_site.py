@@ -9,7 +9,7 @@ from build_site import flor, esc, FONTS, LOGO
 from socio_drops import PR, money
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = '2'  # bump when site/drop.css or site/drop.js change
+V = '3'  # bump when site/drop.css or site/drop.js change
 OUT = 'drop-v001.html'
 OG = 'https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og/drop.jpg?v=1'
 D, P = 'media/drop/', 'media/socio/p/'
@@ -164,14 +164,14 @@ NAV = [('Drops', '#drops'), ('Góndola', '#gondola'), ('Ruleta', '#ruleta'), ('L
 
 
 def header():
-    links = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)
+    links = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV[:2]) + f'<span class="hd-g"><a href="#regalos">Regalos</a>{gift_menu()}</span>' + ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV[2:])
     bag = ('<button class="bag" type="button" aria-label="Ver la bolsa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
            '<path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg><b class="bag-n">0</b></button>')
     return (f'<header class="hd"><a class="lg" href="#top" aria-label="Cositas Lindas Co., arriba">{LOGO}</a>'
             f'<nav class="hd-n" aria-label="Principal">{links}</nav>'
             f'<div class="hd-r"><a class="btn sm hd-cta" href="#club">Avisame</a>{bag}'
             '<button class="burger" type="button" aria-label="Abrir el menú" aria-expanded="false"><i></i><i></i></button></div></header>'
-            '<div class="mm" aria-hidden="true"><nav>' + ''.join(f'<a href="{h}" style="--d:{k}">{t}</a>' for k, (t, h) in enumerate(NAV + [('Categorías', '#categorias'), ('¿Qué cosita sos?', '#quiz')]))
+            '<div class="mm" aria-hidden="true"><nav>' + ''.join(f'<a href="{h}" style="--d:{k}">{t}</a>' for k, (t, h) in enumerate(NAV[:2] + [('Regalos', '#regalos')] + NAV[2:] + [('Categorías', '#categorias'), ('¿Qué cosita sos?', '#quiz')]))
             + '</nav><div class="mm-b"><a href="https://www.instagram.com/" rel="noopener">Instagram</a><a href="#club">Contacto</a></div></div>')
 
 
@@ -263,6 +263,84 @@ def categories():
             f'<div class="cm">{rows}</div><figure class="cm-ph" aria-hidden="true"><img alt=""></figure></section>')
 
 
+# ---- para regalar: guides by who, when, budget and vibe (each guide = a headline and its cositas) ---------------------
+S = 'media/s/'
+GIFT_AX = [('quien', 'Para quién'), ('cuando', 'Para cuándo'), ('plata', 'Cuánta plata'), ('onda', 'Qué onda')]
+GIFTS = [  # axis, key, tile label, tile photo, photo position, guide headline, cositas
+    ('quien', 'mama', 'Mamá', S + 'brisa-pronostico-en-el-living-v.jpg', '50% 30%', '8 regalos para mamá que no son otra bata', ['espejo', 'lavamini', 'nube', 'neceser', 'incienso', 'flip', 'brisa', 'rulos']),
+    ('quien', 'abuela', 'La abuela', S + 'brisa-tenista-abuela-v.jpg', '50% 35%', '4 regalos para la abuela que juega mejor que vos', ['brisa', 'flip', 'parlante', 'incienso']),
+    ('quien', 'amiga', 'Tu amiga', S + 'cuellito-baile-en-la-fila-v.jpg', '50% 30%', '8 regalos para la amiga que comparte todo menos el postre', ['brisita', 'espejo', 'rulos', 'neceser', 'cuellito', 'llaverito', 'camara', 'blind']),
+    ('quien', 'pareja', 'Tu novio, tu novia', S + 'brisita-gafas-espejadas-v.jpg', '50% 30%', '8 regalos para tu pareja (o lo que sea que son)', ['camara', 'parlante', 'teclado', 'lavamini', 'medusa', 'flip', 'espejo', 'nube']),
+    ('quien', 'oficina', 'El de la oficina', S + 'brisita-siesta-de-escritorio-v.jpg', '50% 45%', '8 regalos para el escritorio de al lado que no parecen chupamedias', ['flip', 'teclado', 'pinzita', 'brisita', 'parlante', 'hongovidrio', 'camara', 'lavamini']),
+    ('quien', 'todo', 'El que tiene todo', S + 'llaverito-joyero-v.jpg', '50% 50%', '8 regalos para el que tiene todo (menos esto)', ['medusa', 'hongovidrio', 'teclado', 'camara', 'lavamini', 'blind', 'alfombra', 'nube']),
+    ('quien', 'viaja', 'La que viaja', D + 'valija.jpg', '50% 50%', '4 regalos para la que tiene la valija siempre a medio hacer', ['cubos', 'neceser', 'cuellito', 'llaverito']),
+    ('quien', 'vos', 'Vos', D + 'siesta.jpg', '50% 40%', 'Porque te lo merecés y nadie te lo va a regalar: 8 para vos', ['lavamini', 'nube', 'espejo', 'rulos', 'brisita', 'incienso', 'medusa', 'neceser']),
+    ('cuando', 'cumple', 'Cumpleaños', S + 'cinco-de-gala-v.jpg', '50% 50%', '8 regalos de cumple que no van a terminar en un cajón', ['camara', 'espejo', 'lavamini', 'brisa', 'parlante', 'nube', 'medusa', 'blind']),
+    ('cuando', 'madre', 'Día de la Madre', S + 'la-marca-de-los-ruleros-v.jpg', '50% 30%', '8 regalos para el Día de la Madre que le van a durar más que el enojo', ['rulos', 'espejo', 'neceser', 'incienso', 'nube', 'brisa', 'lavamini', 'flip']),
+    ('cuando', 'invisible', 'Amigo invisible', S + 'combo-regalo-v.jpg', '50% 50%', '8 regalos de amigo invisible por menos de 30 lucas y cero vergüenza', ['llaverito', 'blind', 'brisita', 'rulos', 'neceser', 'pinzita', 'espejo', 'cuellito']),
+    ('cuando', 'amor', 'San Valentín', S + 'labios-v.jpg', '50% 45%', '8 regalos de San Valentín más lindos que el mensaje que le mandaste', ['lavamini', 'nube', 'camara', 'espejo', 'parlante', 'medusa', 'flip', 'hongovidrio']),
+    ('cuando', 'mudanza', 'Casa nueva', D + 'familia-vitrina.jpg', '50% 50%', '8 regalos para la casa nueva (que todavía tiene cajas)', ['alfombra', 'incienso', 'hongovidrio', 'nube', 'lavamini', 'flip', 'cubos', 'parlante']),
+    ('cuando', 'egresados', 'Egresados', D + 'llaverito-aventura.jpg', '50% 30%', '4 regalos para el viaje de egresados (lo que pase allá, queda allá)', ['llaverito', 'cuellito', 'cubos', 'camara']),
+    ('cuando', 'fiestas', 'Navidad y Reyes', S + 'cinco-en-el-fichin-v.jpg', '50% 50%', '8 regalos para el arbolito que hacen quedar como Papá Noel', ['brisa', 'camara', 'teclado', 'lavamini', 'medusa', 'flip', 'llaverito', 'blind']),
+    ('cuando', 'porque', 'Porque sí', S + 'brisita-cielo-lavanda-v.jpg', '50% 40%', '8 regalos porque sí, que son los mejores', ['brisita', 'espejo', 'nube', 'llaverito', 'hongovidrio', 'rulos', 'medusa', 'pinzita']),
+    ('plata', 'p15', 'Hasta $20.000', D + 'llaverito-manos.jpg', '50% 50%', 'Hasta 20 lucas: quedás bien y llegás a fin de mes', None),
+    ('plata', 'p30', 'Hasta $30.000', D + 'brisita-muneca.jpg', '50% 50%', 'Hasta 30 lucas: el regalo que parece más caro', None),
+    ('plata', 'p50', 'Hasta $50.000', S + 'correo-aereo-v.jpg', '50% 50%', 'Hasta 50 lucas: para alguien que te importa en serio', None),
+    ('plata', 'pmas', 'Sin techo', S + 'cinco-en-el-fichin-v.jpg', '50% 50%', 'Sin techo: por esto no llego a fin de mes', None),
+    ('onda', 'risa', 'Para reírse', S + 'llamada-en-espera-v.jpg', '50% 30%', '8 regalos que hacen reír antes de abrirlos', ['blind', 'medusa', 'flip', 'hongovidrio', 'llaverito', 'pinzita', 'nube', 'parlante']),
+    ('onda', 'retro', 'Retro', P + 'teclado-2.jpg', '50% 50%', '4 regalos que parecen de los 80 y cargan por USB-C', ['teclado', 'camara', 'flip', 'parlante']),
+    ('onda', 'brillan', 'Que brillan', P + 'nube-2.jpg', '50% 50%', '4 regalos que brillan más que tu ex en Instagram', ['lavamini', 'medusa', 'nube', 'hongovidrio']),
+    ('onda', 'soplan', 'Que soplan', D + 'brisita-neon.jpg', '50% 50%', '4 ventiladores para regalar en pleno enero', ['brisa', 'brisita', 'cuellito', 'llaverito']),
+    ('onda', 'cartera', 'Para la cartera', S + 'llaverito-bolso-de-marea-v.jpg', '50% 50%', '8 cositas que entran en la cartera (y en el presupuesto)', ['llaverito', 'espejo', 'brisita', 'neceser', 'rulos', 'pinzita', 'cuellito', 'blind']),
+    ('onda', 'casa', 'Para la casa', P + 'alfombra-2.jpg', '50% 50%', '8 regalos para la casa que no son otra vela', ['alfombra', 'incienso', 'nube', 'lavamini', 'hongovidrio', 'flip', 'parlante', 'medusa']),
+]
+BUDGET = {'p15': (0, 20000), 'p30': (20001, 30000), 'p50': (30001, 50000), 'pmas': (50001, 10 ** 9)}
+
+
+def gift_ids(key, ids):
+    if ids:
+        return ids
+    lo, hi = BUDGET[key]
+    r = sorted([p for p in ORDER if lo <= PR[p][2] <= hi], key=lambda p: PR[p][2])
+    return r[:8] if len(r) >= 8 else r[:4]
+
+
+def saves(p, key):  # a steady, made-up-looking number of hearts per cosita and guide
+    return 37 + (sum(map(ord, p + key)) * 53) % 1900
+
+
+def gift_card(p, key):
+    name, short, price, _ = PR[p]
+    out = STOCK[p] == 0
+    return (f'<article class="gc gp" data-id="{p}"><figure>{im(pic(p), name)}'
+            f'<button class="gc-h" type="button" aria-label="Guardar {esc(short)}" aria-pressed="false">♥</button></figure>'
+            f'<div class="gc-t"><h4>{esc(short)}</h4><p>{esc(LINE[p])}</p>'
+            f'<p class="gc-p"><b>{money(price)}</b><span class="gc-s mono">♥ <i>{saves(p, key)}</i> guardados</span></p>'
+            f'<button class="btn sm add" type="button"{" disabled" if out else ""}>{"Vuelve en abril" if out else "Lo quiero"}</button></div></article>')
+
+
+def gifts():
+    ax = ''.join(f'<button class="ga{" on" if k == 0 else ""}" type="button" data-a="{a}">{esc(t)}</button>' for k, (a, t) in enumerate(GIFT_AX))
+    tiles = ''.join(f'<button class="gt{" on" if k == 0 else ""}" type="button" data-a="{a}" data-g="{key}"{"" if a == "quien" else " hidden"}>'
+                    f'<span class="gt-i">{im(src, lab, pos=pos)}</span><b>{esc(lab)}</b></button>'
+                    for k, (a, key, lab, src, pos, h, ids) in enumerate(GIFTS))
+    res = ''.join(f'<div class="gr{" on" if k == 0 else ""}" data-g="{key}"{"" if k == 0 else " hidden"}><div class="gr-h"><p class="mono">guía de regalos · {esc(lab.lower())}</p>'
+                  f'<h3>{esc(h)}</h3></div><div class="gr-g">' + ''.join(gift_card(p, key) for p in gift_ids(key, ids)) + '</div></div>'
+                  for k, (a, key, lab, src, pos, h, ids) in enumerate(GIFTS))
+    return ('<section class="gift" id="regalos"><div class="sec-h left gift-h"><div><p class="mono">05 · para regalar</p>'
+            '<h2>Por esto no llego a fin de mes<span class="dot">.</span></h2><p class="sec-s">Regalos para toda la gente que querés, y para la suegra. '
+            'Elegí para quién, para cuándo, cuánta plata o qué onda, y te armamos la lista. Todos van con caja y moño si lo pedís.</p></div>'
+            '<button class="btn gift-rnd" type="button">Sorprendeme</button></div>'
+            f'<div class="gift-ax" role="tablist">{ax}</div><div class="gift-t">{tiles}</div><div class="gift-r">{res}</div></section>')
+
+
+def gift_menu():
+    cols = ''.join(f'<div><p class="mono">{esc(t)}</p>' + ''.join(f'<a href="#regalos" data-g="{key}">{esc(lab)}</a>' for a2, key, lab, *_ in GIFTS if a2 == a) + '</div>'
+                   for a, t in GIFT_AX)
+    return (f'<div class="mega" aria-label="Regalos"><div class="mega-in">{cols}<figure class="mega-ph">{im(S + "combo-regalo-v.jpg", "Cositas para regalar")}'
+            '<figcaption><b>¿No sabés qué regalar?</b><a class="btn sm" href="#regalos" data-g="rnd">Sorprendeme</a></figcaption></figure></div></div>')
+
+
 def wheel_svg():
     n = len(WHEEL)
     segs, labels = [], []
@@ -279,7 +357,7 @@ def wheel_svg():
 
 
 def ruleta():
-    return ('<section class="rul" id="ruleta"><div class="rul-t"><p class="mono">05 · la ruleta</p><h2>Girá.<br>Ganás seguro<span class="dot">.</span></h2>'
+    return ('<section class="rul" id="ruleta"><div class="rul-t"><p class="mono">06 · la ruleta</p><h2>Girá.<br>Ganás seguro<span class="dot">.</span></h2>'
             '<p class="sec-s">Una vuelta por persona. Todas las porciones tienen premio, hasta la que dice "otra vuelta", '
             'que es un premio para los ansiosos.</p>'
             '<div class="rul-out" hidden><p class="mono">te tocó</p><p class="rul-p"></p>'
@@ -295,7 +373,7 @@ def tele():
     return ('<section class="tele" id="llame"><div class="tv"><div class="tv-s">' + im(D + 'neon-cereza.jpg', 'El Brisa bajo el neón')
             + '<span class="scan" aria-hidden="true"></span><span class="tv-live mono">● en vivo</span>'
             '<span class="tv-pr"><s>$54.900</s><b>$44.900</b></span></div><div class="tv-k"><i></i><i></i><i></i></div></div>'
-            '<div class="tele-t"><p class="mono">06 · un mensaje de nuestros auspiciantes (nosotros)</p>'
+            '<div class="tele-t"><p class="mono">07 · un mensaje de nuestros auspiciantes (nosotros)</p>'
             '<h2 class="tv-h">¡Llame<br>ya!</h2><p class="tv-n">0800-COSITAS</p>'
             '<p class="tv-q">¿Cansada de ventiladores que pesan como una heladera? ¿Harta de lámparas sin personalidad? '
             '<b>¡Se terminó!</b></p><p class="tv-mas">Pero espere, <span>hay más</span></p>'
@@ -305,7 +383,7 @@ def tele():
 
 
 def fila():
-    return ('<section class="fila" id="fila"><div class="fl-t"><p class="mono">07 · la fila</p><h2>Tu lugar<br>en la fila<span class="dot">.</span></h2>'
+    return ('<section class="fila" id="fila"><div class="fl-t"><p class="mono">08 · la fila</p><h2>Tu lugar<br>en la fila<span class="dot">.</span></h2>'
             '<p class="sec-s">El drop 02 tiene 300 unidades y 1.284 personas esperando. Hacé la cuenta. '
             'Cada amiga que entra con tu link te pasa diez lugares adelante.</p>'
             '<ul class="fl-r"><li><b>Top 50</b> 15% off en todo el drop</li><li><b>Top 10</b> envío gratis y caja con moño</li><li><b>El #1</b> el drop entero, de regalo</li></ul></div>'
@@ -320,7 +398,7 @@ def fila():
 def quiz():
     qs = ''.join(f'<fieldset class="qz-q{" on" if k == 0 else ""}" data-k="{k}"><legend><span class="mono">{k + 1}/3</span> {esc(q)}</legend>'
                  + ''.join(f'<button type="button" data-v="{v}">{esc(t)}</button>' for t, v in opts) + '</fieldset>' for k, (q, opts) in enumerate(QUIZ))
-    return ('<section class="quiz" id="quiz"><div class="sec-h"><p class="mono">08 · test serio</p><h2>¿Qué cosita sos?</h2>'
+    return ('<section class="quiz" id="quiz"><div class="sec-h"><p class="mono">09 · test serio</p><h2>¿Qué cosita sos?</h2>'
             '<p class="sec-s">Tres preguntas. Cero ciencia. Mucha precisión.</p></div>'
             f'<div class="qz"><div class="qz-qs">{qs}</div><div class="qz-r" hidden><figure><img alt=""></figure><div><p class="mono">el resultado</p><h3></h3><p class="qz-l"></p>'
             '<p class="pr"><b></b></p><div class="qz-b"><button class="btn add" type="button">La quiero</button><button class="btn ghost qz-again" type="button">Otra vez</button></div></div></div></div></section>')
@@ -331,21 +409,21 @@ def reviews():
         f'<figure class="rv" style="--c:var(--{["mostaza", "chicle", "cielo", "menta", "lila", "durazno"][k]})"><blockquote>“{esc(t)}”</blockquote>'
         f'<figcaption>{im(f"media/caras/{k + 1}.jpg", n, "face")}<span><b>{esc(n)}</b><i>{esc(w)} · compró {esc(PR[p][1].lower())}</i></span>{stars()}</figcaption>'
         f'<span class="rv-p">{im(pic(p), PR[p][0])}</span></figure>' for k, (n, w, p, t) in enumerate(REVIEWS))
-    return ('<section class="revs" id="resenas"><div class="sec-h"><p class="mono">09 · lo que dicen</p><h2>4,9 de 5<span class="dot">.</span> '
+    return ('<section class="revs" id="resenas"><div class="sec-h"><p class="mono">10 · lo que dicen</p><h2>4,9 de 5<span class="dot">.</span> '
             '<span class="soft">y el 0,1 fue el correo.</span></h2></div>'
             f'<div class="rv-g">{cards}</div></section>')
 
 
 def club():
     return ('<section class="club" id="club"><figure class="club-ph">' + im(D + 'siesta.jpg', 'Siesta con la Brisita', pos='50% 0%') + '</figure>'
-            '<div class="club-t"><p class="mono">10 · el club cosita</p><h2>Enterate<br>antes que tu<br>amiga envidiosa<span class="dot">.</span></h2>'
+            '<div class="club-t"><p class="mono">11 · el club cosita</p><h2>Enterate<br>antes que tu<br>amiga envidiosa<span class="dot">.</span></h2>'
             '<ul><li>Te avisamos 24 h antes que al resto</li><li>10% en todo, siempre</li><li>Una cosita de regalo en tu cumple</li></ul>'
             '<form class="club-f" novalidate><label for="cl-w" class="sr">Tu WhatsApp o tu mail</label><div class="fld"><input id="cl-w" type="text" placeholder="Tu WhatsApp o tu mail">'
             '<button class="btn" type="submit">Quiero entrar</button></div><p class="club-ok mono" hidden>Adentro. Te escribimos antes del jueves.</p></form></div></section>')
 
 
 def footer():
-    cols = [('Tienda', [('Drops', '#drops'), ('Góndola', '#gondola'), ('Categorías', '#categorias')]),
+    cols = [('Tienda', [('Drops', '#drops'), ('Góndola', '#gondola'), ('Regalos', '#regalos'), ('Categorías', '#categorias')]),
             ('Jugar', [('Ruleta', '#ruleta'), ('La fila', '#fila'), ('¿Qué cosita sos?', '#quiz')]),
             ('Ayuda', [('Envíos y cambios', '#club'), ('WhatsApp', '#club'), ('Instagram', 'https://www.instagram.com/')])]
     c = ''.join(f'<div><p class="mono">{t}</p>' + ''.join(f'<a href="{h}">{esc(x)}</a>' for x, h in ls) + '</div>' for t, ls in cols)
@@ -383,7 +461,7 @@ def page():
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
             f'{FONTS}<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;800;900&display=swap" rel="stylesheet">'
             f'<link rel="stylesheet" href="site/drop.css?v={V}"></head>\n<body class="dp-site">\n')
-    body = (ann() + header() + '<main>' + hero() + perks() + bigwords() + drops() + gondola() + categories() + ruleta() + tele()
+    body = (ann() + header() + '<main>' + hero() + perks() + bigwords() + drops() + gondola() + categories() + gifts() + ruleta() + tele()
             + fila() + quiz() + reviews() + club() + '</main>' + footer() + floating())
     tail = (f'\n<script id="dp-data" type="application/json">{json.dumps(data, ensure_ascii=False)}</script>'
             f'\n<script src="site/drop.js?v={V}" defer></script>'

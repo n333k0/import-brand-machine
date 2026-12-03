@@ -79,6 +79,13 @@ is done. Balance and composition come first: every piece should feel as settled 
 - Brand kits look like award-winning Behance identity cases with photographic mockups. No code-drawn tees, caps or
   billboards; no odd details (a spinning badge on a t-shirt).
 
+- Never a drawn or illustrated product (code-drawn mirror, flip clock or any other SVG of the product) anywhere on the
+  site: kits, stories, headers, reservation pages, mails. Products are always real or supplier photos (owner, 2026-12-03,
+  asked four times). Before delivering, grep for drawn-product classes (`<svg class="drw`): zero.
+- Stacked blocks always keep air between them (mail blocks, cards, bands): never two coloured, rounded blocks touching.
+  Run `tools/gap-check.js` on every changed page at 1500 and 390: zero issues (owner, 2026-12-03).
+- Text never sits over a face, including faces in mirror reflections inside product photos.
+
 ## 7. Presentation
 - Never delete earlier work: new rounds are new versioned pages.
 - Keep it unified: every new page also shows on the home (`index.html`, rebuilt by `g4/build_g4.py hub_inject`) and

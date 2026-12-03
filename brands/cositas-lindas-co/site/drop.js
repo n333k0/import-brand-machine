@@ -96,7 +96,7 @@
   onBig(); onCards();
 
   /* gondola filter */
-  var tabs = $$('.tab'), gps = $$('.gp');
+  var tabs = $$('.tab'), gps = $$('.g-grid .gp');
   var filter = function (f) {
     tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-f') === f); });
     gps.forEach(function (g) { g.classList.toggle('hide', f !== 'all' && g.getAttribute('data-cat') !== f); });
@@ -148,6 +148,40 @@
     if (btn) { var t = btn.textContent; btn.textContent = '¡Adentro!'; setTimeout(function () { btn.textContent = t; }, 1300); }
     showToast({ face: 'media/caras/8.jpg', b: 'Vos', s: 'te llevaste ' + DATA.p[id].name + '. Buena decisión.' });
   };
+  /* para regalar: axis tabs, tiles, guides, hearts, surprise */
+  var gAx = $$('.ga'), gTiles = $$('.gt'), gRes = $$('.gr');
+  var showGuide = function (key) {
+    var t = $('.gt[data-g="' + key + '"]'); if (!t) return;
+    var a = t.getAttribute('data-a');
+    gAx.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-a') === a); });
+    gTiles.forEach(function (b) { b.hidden = b.getAttribute('data-a') !== a; b.classList.toggle('on', b === t); });
+    gRes.forEach(function (r) { var on = r.getAttribute('data-g') === key; r.hidden = !on; r.classList.toggle('on', on); });
+  };
+  gAx.forEach(function (b) { b.addEventListener('click', function () { showGuide($('.gt[data-a="' + b.getAttribute('data-a') + '"]').getAttribute('data-g')); }); });
+  gTiles.forEach(function (b) { b.addEventListener('click', function () { showGuide(b.getAttribute('data-g')); }); });
+  var saved = store.get('cl-drop-saved', {});
+  $$('.gc-h').forEach(function (h) {
+    var id = h.closest('.gc').getAttribute('data-id'), n = h.closest('.gc').querySelector('.gc-s i');
+    if (saved[id]) { h.setAttribute('aria-pressed', 'true'); n.textContent = +n.textContent + 1; }
+    h.addEventListener('click', function () {
+      var on = h.getAttribute('aria-pressed') !== 'true';
+      h.setAttribute('aria-pressed', on ? 'true' : 'false'); n.textContent = +n.textContent + (on ? 1 : -1);
+      if (on) saved[id] = 1; else delete saved[id]; store.set('cl-drop-saved', saved);
+    });
+  });
+  var surprise = function () {
+    var keys = gTiles.map(function (t) { return t.getAttribute('data-g'); });
+    var key = keys[Math.floor(Math.random() * keys.length)]; showGuide(key);
+    var cards = $$('.gr[data-g="' + key + '"] .gc');
+    $$('.gc.hit').forEach(function (c) { c.classList.remove('hit'); });
+    var c = cards[Math.floor(Math.random() * cards.length)]; if (c) c.classList.add('hit');
+    $('#regalos').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('.gift-rnd').addEventListener('click', surprise);
+  $$('.mega a[data-g]').forEach(function (l) {
+    l.addEventListener('click', function () { var g = l.getAttribute('data-g'); if (g === 'rnd') { surprise(); } else { showGuide(g); } l.blur(); });
+  });
+
   $$('.gp .add').forEach(function (b) { b.addEventListener('click', function () { add(b.closest('.gp').getAttribute('data-id'), b); }); });
   var openDrawer = function (o) { drawer.hidden = !o; };
   bagBtn.addEventListener('click', function () { openDrawer(true); });
@@ -284,6 +318,6 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.sec-h, .gp, .rv, .cm-r, .rul-t, .tele-t, .tk, .fl-t, .club-t').forEach(function (el) { el.classList.add('rv-in'); io.observe(el); });
+    $$('.sec-h, .g-grid .gp, .rv, .cm-r, .rul-t, .tele-t, .tk, .fl-t, .club-t').forEach(function (el) { el.classList.add('rv-in'); io.observe(el); });
   }
 })();

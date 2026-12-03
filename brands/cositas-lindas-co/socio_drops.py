@@ -285,8 +285,8 @@ def q_drop(pid, drop, bg, fg='tinta', k=0):
             f'<div class="q-ph">{pimg(pid, k)}</div><span class="q-n">{esc(PR[pid][1])} · {money(PR[pid][2])}</span></div>')
 
 
-def q_photo(pid, line, bg, k=1, pos='50% 40%'):
-    return (f'<div class="q ph" style="--b:var(--{bg})">{pimg(pid, k, "zbgp", pos)}<h5 class="q-on">{line}</h5>'
+def q_photo(pid, line, bg, k=1, pos='50% 40%', dark=False):
+    return (f'<div class="q ph{" dk" if dark else ""}" style="--b:var(--{bg})">{pimg(pid, k, "zbgp", pos)}<h5 class="q-on">{line}</h5>'
             f'<span class="q-n on">{esc(PR[pid][1])} · {money(PR[pid][2])}</span></div>')
 
 
@@ -413,6 +413,43 @@ def sec_drops(sec):
                'Cada drop tiene las mismas ocho historias, sus posts y sus mails; cambian la cosita, el color y la fecha.', body, 'papel')
 
 
+# ---------------------------------------------------------------- campaign 05 · gift guides ("por esto no llego a fin de mes")
+GP = 'media/s/'
+
+
+def c_gasto(pids, bg='chicle'):
+    """the confession: a supermarket ticket of everything you bought as gifts"""
+    rows = ''.join(f'<li>{pimg(p, 0, "gx-ti")}<span>{esc(PR[p][1]).upper()}</span><b>{money(PR[p][2])}</b></li>' for p in pids)
+    return (f'<div class="z gx" style="--b:var(--{bg})">{st_top()}<div class="zc-in">{logo()}<h4 class="gx-h">por esto no llego a fin de mes</h4>'
+            f'<div class="gx-tk"><p>COSITAS LINDAS CO. · TICKET 0001<br>REGALOS DE DICIEMBRE</p><ul>{rows}</ul>'
+            f'<p class="gx-tot"><span>TOTAL</span><b>lo vale</b></p><p>GRACIAS POR SU COMPRA · VUELVA PRONTO</p></div>'
+            f'{link_st("la guía de regalos")}</div></div>')
+
+
+def c_puntaje(pids, who='la suegra', line='regalos que te suben el puntaje', bg='lila'):
+    cells = ''.join(f'<span class="gx-c">{pimg(p)}<i>{money(PR[p][2])}</i><em>+{(10, 25, 15, 50)[k % 4]}</em></span>' for k, p in enumerate(pids))
+    return (f'<div class="z gx" style="--b:var(--{bg})">{st_top()}<div class="zc-in">{logo()}<p class="zk1">guía de regalos · {who}</p>'
+            f'<h4 class="gx-h sm">{line}</h4><div class="gx-g">{cells}</div>{link_st("ver los ocho")}</div></div>')
+
+
+def c_quien(bg='mostaza'):
+    T = [('mamá', 'brisa-pronostico-en-el-living-v.jpg', '50% 30%'), ('tu amiga', 'cuellito-baile-en-la-fila-v.jpg', '50% 25%'),
+         ('el de la oficina', 'brisita-siesta-de-escritorio-v.jpg', '50% 45%'), ('el que tiene todo', 'llaverito-joyero-v.jpg', '50% 50%')]
+    cells = ''.join(f'<span class="gx-q"><img src="{GP}{f}" alt="" loading="lazy" style="object-position:{pos}"><b>{t}</b></span>' for t, f, pos in T)
+    return (f'<div class="z gx" style="--b:var(--{bg})">{st_top()}<div class="zc-in">{logo()}<h4 class="gx-h">¿para quién es?</h4>'
+            f'<div class="gx-g q4">{cells}</div><p class="gx-s">tocá y te armamos la lista</p></div></div>')
+
+
+def q_lista(pid, n, title, bg, k=0, fg='tinta'):
+    return (f'<div class="q gxl" style="--b:var(--{bg});--f:var(--{fg})"><b class="gxl-n">{n}</b><h5>{title}</h5><div class="q-ph">{pimg(pid, k)}</div>'
+            f'<span class="q-n">guía de regalos · cositas lindas</span></div>')
+
+
+def q_saves(pid, n='1.011', bg='crema'):
+    return (f'<div class="q gxs" style="--b:var(--{bg})"><div class="q-ph big">{pimg(pid)}<span class="gxs-h">♥</span></div>'
+            f'<span class="q-n">♥ {n} lo guardaron esta semana</span><span class="q-k">{esc(PR[pid][1])} · {money(PR[pid][2])}</span></div>')
+
+
 def sec_campanas(sec):
     C = [
         ('llame ya', 'el infomercial', 'Como la tele de las tres de la tarde: estrellas, "pero espere, hay más", el 0800. El chiste hace que se comparta, y el precio está siempre a la vista.', 'pileta',
@@ -425,17 +462,22 @@ def sec_campanas(sec):
           c_busca('espejo'), c_busca('lavamini', 'lila')]),
         ('pronóstico extendido', 'el clima vende', 'Los días de calor fuerte (más de 32°) se prenden solos los anuncios de ventiladores, con el pronóstico como pieza.', 'cielo',
          [c_pron('cuellito'), c_pron('brisita', 'cielo-rosa', 0, '37°', 'viernes'), c_pron('pinzita', 'cielo-lila', 0, '34°', 'jueves')]),
+        ('por esto no llego a fin de mes', 'la guía de regalos', 'La confesión de todo el que regala: el ticket de lo que compraste para los demás. Abajo, guías por persona, por ocasión, por plata y por onda, '
+         'cada una con su título con chiste ("8 regalos para el que tiene todo, menos esto"). Sale en noviembre y vuelve para el Día de la Madre, San Valentín y el amigo invisible.', 'lila',
+         [c_gasto(['espejo', 'lavamini', 'camara', 'llaverito']), c_puntaje(['incienso', 'espejo', 'nube', 'brisa']), c_quien()]),
     ]
     out = ''
     for k, (t, kick, d, bg, pcs) in enumerate(C, 1):
         out += (f'<article class="cmp" style="--fb:var(--{bg})"><div class="cmp-h"><span class="mn">campaña {k:02d} · {kick}</span><b>{t}</b><p>{d}</p></div>'
                 f'<div class="tr">' + ''.join(phone(p) for p in pcs) + '</div></article>')
     sq = [q_tele('brisa'), q_tele('cuellito', 'chicle'), q_vs('brisita'), q_review('espejo', 'me lo regalaron y ahora me miro más', 'Cami, Rosario'),
-          q_review('cuellito', 'en el subte sos la persona más fresca', 'Flor, CABA', 'mostaza'), q_photo('brisa', 'teclas<br>de antes', 'tinta', 1, '50% 40%'), q_tele('llaverito', 'mandarina'), q_photo('llaverito', 'chiquito,<br>pero sopla', 'pileta', 1, '50% 30%')]
+          q_review('cuellito', 'en el subte sos la persona más fresca', 'Flor, CABA', 'mostaza'), q_photo('teclado', 'teclas<br>de antes', 'tinta', 1, '50% 60%', dark=True), q_tele('llaverito', 'mandarina'), q_photo('llaverito', 'chiquito,<br>pero sopla', 'pileta', 1, '50% 30%'),
+          q_lista('medusa', '8', 'regalos para el que tiene todo<br>(menos esto)', 'uva', fg='crema'), q_lista('llaverito', 'hasta 20 lucas', 'quedás bien y llegás a fin de mes', 'mostaza'),
+          q_saves('lavamini'), q_lista('flip', '8', 'regalos para el escritorio de al lado', 'menta')]
     out += '<h3 class="sub">las mismas campañas, en cuadrado</h3><div class="qg">' + ''.join(f'<div class="qw">{q}</div>' for q in sq) + '</div>'
     return sec('campanas', 11, 'campañas creativas', 'llame ya: 0800-cositas',
-               'Cuatro campañas con chiste, para que la gente las comparta. Toman formas que todo el mundo conoce: el infomercial, el cartel del bazar, '
-               'los clasificados y el pronóstico. Siempre con la cosita en foto y el precio a la vista.', '<div class="cmps">' + out + '</div>', 'crema')
+               'Cinco campañas con chiste, para que la gente las comparta. Toman formas que todo el mundo conoce: el infomercial, el cartel del bazar, '
+               'los clasificados, el pronóstico y la guía de regalos. Siempre con la cosita en foto y el precio a la vista.', '<div class="cmps">' + out + '</div>', 'crema')
 
 
 def sec_imanes(sec):

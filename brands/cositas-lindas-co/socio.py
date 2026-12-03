@@ -6,7 +6,7 @@ Re-capture the screens after the kit changes (scratchpad scripts cap.js, shop.js
 from build_site import flor, esc, FONTS, write
 import socio_drops
 
-V = '10'  # bump when site/socio.css changes
+V = '11'  # bump when site/socio.css changes
 LOGO = '<span class="lw"><span class="k">C</span>ositas Lindas <span class="k">C</span>o.</span>'
 S = 'media/socio/'
 
