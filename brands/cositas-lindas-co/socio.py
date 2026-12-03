@@ -74,8 +74,8 @@ def build():
             f'<p>La tienda, la estrategia, siete feeds, historias, anuncios y mails; y ahora cómo se dropea: el calendario, "nuevo drop", las ventas por mensaje, '
             f'campañas con chiste, ocho imanes de contactos, el plan de cada drop, doce mails y doce anuncios más.</p>'
             f'<div class="hr-k"><span><b>5</b>cositas</span><span><b>$9.900</b>desde</span><span><b>4</b>semanas para abrir</span><span><b>60</b>reservas = traemos</span></div></div>'
-            f'<figure class="hr-ph"><img src="{S}foto-escritorio.jpg" width="1536" height="1024" alt="La tienda en la compu y en el teléfono, sobre una mesa">'
-            f'<figcaption class="mn">la tienda, hoy, en compu y teléfono</figcaption></figure></section>\n')
+            f'<div class="hr-v">{laptop(video("tienda-compu.mp4", "tienda-compu.jpg"))}'
+            f'{phone(video("tienda-tel.mp4", "tienda-tel.jpg"), "hr-p1", False)}{phone(roll("feed-4.jpg"), "hr-p2")}</div></section>\n')
 
     idx = ('<section class="ix"><div class="ix-g">' + ''.join(
         f'<a href="#{a}"><span class="mn">{k + 1:02d}</span><b>{t}</b></a>' for k, (a, t) in enumerate(nav)) + '</div></section>\n')
@@ -97,10 +97,10 @@ def build():
         return (f'<figure class="pf" style="flex:{w/h:.3f} 1 0"><img src="{S}{src}.jpg" width="{w}" height="{h}" loading="lazy" '
                 f'alt="{tag}"><figcaption class="mn">{tag}</figcaption></figure>')
     W, P = (1536, 1024), (1122, 1402)
-    rows = [[('foto-compu', *W, 'el inicio de la tienda'), ('foto-drop', *P, 'nuevo drop: el espejito')],
+    rows = [[('foto-escritorio', *W, 'la tienda en compu y en el teléfono'), ('foto-drop', *P, 'nuevo drop: el espejito')],
             [('foto-perfil', *P, 'el perfil'), ('foto-feed', *P, 'el feed'), ('foto-llameya', *P, 'llame ya: el infomercial')],
             [('foto-chat', *P, 'la fila por mensaje'), ('foto-bazar', *P, 'todo por dos pesos'), ('foto-anuncio', *P, 'un anuncio en historias')],
-            [('foto-historias', *W, 'una tanda de historias'), ('foto-mail', *P, 'el mail del lanzamiento')]]
+            [('foto-compu', *W, 'el inicio de la tienda'), ('foto-historias', *W, 'una tanda de historias'), ('foto-mail', *P, 'el mail del lanzamiento')]]
     s0 = '<div class="pg">' + ''.join('<div class="pr">' + ''.join(ph(*f) for f in r) + '</div>' for r in rows) + '</div>'
     body = sec('real', 0, 'en la vida real', 'así se ve en la mano',
                'Las mismas piezas de abajo, puestas en fotos: la tienda, el perfil, el nuevo drop, el infomercial, la fila por mensaje, el mail y las historias, como las va a ver la gente.',
@@ -110,8 +110,7 @@ def build():
                s1, 'crema')
 
     # 02 tienda
-    s2 = (f'<div class="stage"><div class="hr-v">{laptop(video("tienda-compu.mp4", "tienda-compu.jpg"))}'
-          f'{phone(video("tienda-tel.mp4", "tienda-tel.jpg"), "hr-p1", False)}{phone(roll("feed-1.jpg"), "hr-p2")}</div></div>'
+    s2 = (f'<div class="stage">{laptop(video("tienda-compu.mp4", "tienda-compu.jpg"), "big")}</div>'
           '<div class="trio3">' + ''.join(f'<figure>{phone(still(i, web=True))}<figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for i, t, d in [
               ('shop-home.jpg', 'la home', 'slider vendedor, las cinco con precio, combos'), ('shop-producto.jpg', 'el producto', 'galería, colores, cuotas y la píldora de compra'),
               ('shop-carrito.jpg', 'el carrito', 'descuentos por cantidad y envío gratis desde $50.000')]) + '</div>'

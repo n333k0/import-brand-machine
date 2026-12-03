@@ -316,4 +316,5 @@
 .tv-ph img{border-radius:50%}
 .tvq .zburst.qb{position:absolute;right:12cqw;top:38cqw;width:26cqw}
 /* hero: the photo column is wider than the old device cluster, so the title is measured against its own column */
-@media (min-width:901px){.hr-t h1{font-size:clamp(3.4rem,6.1vw,6.4rem)}}
+/* (hero title size back to socio.css: the device cluster is back) */
+@media (min-width:901px){.hr-t h1{font-size:clamp(3.4rem,6.4vw,6.8rem)}}
