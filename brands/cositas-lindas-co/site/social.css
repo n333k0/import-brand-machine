@@ -400,3 +400,10 @@ img{display:block}
 /* air between mail blocks (owner, 2026-12-03): the block shorthands (margin:0 4cqw) used to cancel it; only the deliberate joins stay flush */
 .em.em>*+*{margin-top:3cqw}
 .em.em>.e-lg,.em.em>.e-nav,.em.em>.e-pre+.e-lg,.em.em>.e-blk+.e-pg,.em.em>.e-door+.e-blk{margin-top:0}
+/* header 05, full photos + sign (2026-12-03) */
+.hx5.h5f{display:block;overflow:hidden;border-radius:2cqw}
+.h5f .ph.h5a{right:50%;width:50%}.h5f .ph.h5b{left:50%;width:50%}
+.h5s{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);background:var(--b);color:var(--f);border-radius:2cqw;padding:2.6cqw 3.2cqw;width:34cqw;display:flex;flex-direction:column;align-items:center;text-align:center}
+.h5s::before,.h5s::after{content:"";position:absolute;top:-6cqw;width:.25cqw;height:6cqw;background:var(--tinta);left:22%}.h5s::after{left:auto;right:22%}
+.h5s h2{font-size:3.6cqw}.h5s p{margin-inline:auto}.h5s .hx-cd,.h5s .hx-b{justify-content:center}
+.h5t{position:absolute;bottom:1.6cqw;left:1.6cqw;background:var(--b);color:var(--f);border-radius:99px;padding:.9cqw 1.4cqw .75cqw;font:600 1.05cqw/1 var(--ff)}.h5t.r{left:auto;right:1.6cqw}

@@ -526,11 +526,13 @@ def hero(kind):
         cards = ''.join(f'<div class="hx-pc"><div class="hx-ph">{ph(SHOTS[k][0], "50% 45%")}</div><b>{P[k]["name"]}</b><em>{m(P[k]["price"])}</em></div>' for k in ORDER)
         return (f'<div class="hx hx4"><h2>cositas<br>lindas</h2><p class="hx-l">cinco ventiladores sin cable · desde $9.900 · 3 cuotas sin interés</p><div class="hx-row">{cards}</div></div>')
     if kind == 'reserva':
-        return (f'<div class="hx hx5"><div class="hx-pan" style="{v("uva")}"><span class="mn">drop 02 · enero</span><h2>lo próximo lo elegís vos</h2>'
+        # owner 2026-12-03: full photos, the info on a sign on top (no small framed product squares, no "foto del proveedor")
+        return (f'<div class="hx hx5 h5f"><img class="ph h5a" src="media/socio/p/flip-2.jpg" alt="Reloj flip pastel" style="object-position:50% 55%">'
+                f'<img class="ph h5b" src="media/socio/p/espejo-2.jpg" alt="Espejito ondulado" style="object-position:40% 50%">'
+                f'<span class="h5t" style="{v("crema")}">reloj flip · <b>$39.900</b></span><span class="h5t r" style="{v("crema")}">espejito · <b>$29.900</b></span>'
+                f'<div class="h5s" style="{v("uva")}"><span class="mn">drop 02 · enero</span><h2>lo próximo<br>lo elegís vos</h2>'
                 f'<p>Reservá gratis el reloj flip o el espejito. Si llegamos a 60 reservas, los traemos.</p>'
-                f'<div class="hx-cd"><span><b>18</b>días</span><span><b>04</b>horas</span><span><b>51</b>min</span></div>{btns("Reservar sin pagar", "Cómo funciona")}</div>'
-                f'<div class="hx-art" style="{v("lila")}">{flip_svg()}<small>foto del proveedor · llega en enero</small></div>'
-                f'<div class="hx-art" style="{v("menta")}">{mirror_svg()}<small>foto del proveedor · llega en enero</small></div></div>')
+                f'<div class="hx-cd"><span><b>18</b>días</span><span><b>04</b>horas</span><span><b>51</b>min</span></div>{btns("Reservar sin pagar", "Cómo funciona")}</div></div>')
     if kind == 'slider':
         sl = []
         for slug, pos, kick, title, price, bg in [('llaverito-club-de-los-pines-h', '58% 40%', 'el llaverito', 'el aire más chiquito', '$9.900', 'lila'),
@@ -542,8 +544,9 @@ def hero(kind):
 
 
 def m_hero(slug, pos, kicker, title, line, price, bg='mostaza', btn='Ver las cinco'):
+    mph = ph(slug, pos) if slug != 'ESPEJO2' else f'<img class="ph" src="media/socio/p/espejo-2.jpg" alt="" style="object-position:{pos}">'
     return (f'<div class="mh"><div class="mh-h"><b>{LOGO}</b><span class="wh-c"><i>0</i></span><span class="mh-bg"><i></i><i></i></span></div>'
-            f'<div class="mh-ph">{ph(slug, pos)}</div><div class="mh-t" style="{v(bg)}"><span class="mn">{kicker}</span><h2>{title}</h2><p>{line}</p>'
+            f'<div class="mh-ph">{mph}</div><div class="mh-t" style="{v(bg)}"><span class="mn">{kicker}</span><h2>{title}</h2><p>{line}</p>'
             f'<div class="hx-pr"><em>{price}</em></div><div class="hx-p"><span class="q">3 cuotas sin interés</span></div><span class="hb1">{btn}</span></div></div>')
 
 
@@ -557,7 +560,7 @@ def headers():
          ('gigante', 'palabra gigante', 'El nombre enorme y los cinco con precio debajo: la tienda entera en la primera pantalla.',
           m_hero('cinco-en-la-vidriera-v', '50% 60%', 'cinco cositas', 'cositas lindas', 'Ventiladores sin cable.', 'desde $9.900', 'pileta'), 'crema'),
          ('reserva', 'drop 02, reservas', 'El header para la puerta falsa: cuenta regresiva, las dos fotos y un solo botón.',
-          m_hero('llaverito-joyero-v', '50% 50%', 'drop 02 · enero', 'lo próximo lo elegís vos', 'Reservá gratis el reloj flip o el espejito.', 'sin pagar', 'uva', 'Reservar'), 'uva'),
+          m_hero('ESPEJO2', '40% 50%', 'drop 02 · enero', 'lo próximo lo elegís vos', 'Reservá gratis el reloj flip o el espejito.', 'sin pagar', 'uva', 'Reservar'), 'uva'),
          ('slider', 'slider de drops', 'Tres héroes que pasan solos cada 5 segundos, con flechas. Cada uno con su tarjeta de color.',
           m_hero('llaverito-club-de-los-pines-h', '58% 40%', 'el llaverito', 'el aire más chiquito', 'Se engancha en la mochila.', '$9.900', 'lila', 'Comprar'), 'pileta')]
     body = ''
@@ -596,7 +599,10 @@ RES = {
 def reserva(key):
     r = RES[key]
     o = RES[r['other']]
-    art = flip_svg(body='rb') if key == 'flip' else mirror_svg(frame='rb', glass='lila')
+    pics = ['media/socio/p/flip-%d.jpg' % i for i in (2, 1, 3)] if key == 'flip' else ['media/socio/p/espejo-%d.jpg' % i for i in (1, 2, 3, 4)]
+    art = f'<img class="rv-main" src="{pics[0]}" alt="{r["kind"]}">'
+    thumbs = ''.join(f'<button type="button" class="rv-th{" on" if k == 0 else ""}" data-src="{u}" aria-label="Foto {k + 1}"><img src="{u}" alt="" loading="lazy"></button>' for k, u in enumerate(pics))
+    got = 38 if key == 'flip' else 44
     sw = ''.join(f'<label class="rv-sw"><input type="radio" name="color" value="{n}"{" checked" if k == 0 else ""} data-c="{hx}"><i style="background:{hx}"></i>{n}</label>'
                  for k, (_, n, hx) in enumerate(r['colors']))
     facts = ''.join(f'<div><span class="mono">{a}</span><b>{b}</b></div>' for a, b in r['facts'])
@@ -612,9 +618,9 @@ def reserva(key):
         ('¿Puedo cambiar el color después?', 'Sí. Cuando abramos la preventa elegís de nuevo el color, o te bajás si ya no lo querés.')])
     body = (ann() + header() +
             f'<main class="rv" style="--rb:var(--{r["colors"][0][0]})">'
-            f'<section class="rv-hero"><div class="rv-art" style="--b:var(--{r["art"]})"><span class="rv-chip">drop 02 · enero</span>{art}'
-            f'<small class="mono">foto del proveedor · las nuestras llegan con las muestras</small></div>'
+            f'<section class="rv-hero"><div class="rv-art" style="--b:var(--{r["art"]})"><span class="rv-chip">drop 02 · enero</span>{art}<div class="rv-ths">{thumbs}</div></div>'
             f'<div class="rv-box"><span class="mono">{r["kind"]}</span><h1>reservá {r["name"]}</h1><p class="rv-l">{r["line"]}</p><p>{r["intro"]}</p>'
+            f'<div class="rv-goal"><div class="rv-gt"><b>{got} de 60</b><span class="mono">reservas · cierra el 20/12</span></div><div class="rv-gb"><i style="width:{got * 100 // 60}%"></i></div></div>'
             f'<div class="rv-pr"><span><small class="mono">precio estimado</small><b>{money(r["price"])}</b></span><span><small class="mono">preventa para quien reserva</small>'
             f'<b>{money(round(r["price"] * .85 / 100) * 100)}</b></span></div>'
             f'<form class="rv-f" data-k="{key}" data-nm="{r["short"]}"><fieldset><legend class="mono">color</legend><div class="rv-sws">{sw}</div></fieldset>'
@@ -629,6 +635,7 @@ def reserva(key):
             f'<a class="btn" href="{o["file"]}">Reservar {o["name"]}</a></section></main>' + foot())
     gf = json.dumps(GFORM if GFORM.get('action') else None)
     js = ('<script>(function(){var G=' + gf + ',f=document.querySelector(".rv-f"),m=document.querySelector(".rv"),b=f.querySelector("button");'
+          'document.querySelectorAll(".rv-th").forEach(function(t){t.addEventListener("click",function(){document.querySelector(".rv-main").src=t.dataset.src;document.querySelectorAll(".rv-th").forEach(function(x){x.classList.toggle("on",x===t)});});});'
           'f.addEventListener("change",function(e){if(e.target.name==="color")m.style.setProperty("--rb",e.target.dataset.c);});'
           'function done(r){var ok=document.querySelector(".rv-ok");ok.querySelector("p").textContent="Reservaste el "+f.dataset.nm+" en "+r.c.toLowerCase()+", "+r.n+". Te escribimos por WhatsApp cuando abramos la preventa.";f.hidden=true;ok.hidden=false;}'
           'f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),r={k:f.dataset.nm,c:d.get("color"),n:d.get("nombre"),w:d.get("wa"),t:Date.now()};'
@@ -638,7 +645,7 @@ def reserva(key):
           'f.querySelector(".rv-n").textContent="No pudimos guardar la reserva. Probá de nuevo o escribinos por WhatsApp.";});});})();</script>')
     h = head(f'Reservá {r["name"]} · Cositas Lindas Co.', f'{r["kind"]} para enero. Reservá gratis, sin pagar: si llegamos a 60 reservas, lo traemos.', 'og/estudio-v3.jpg?v=1',
              f'Cositas Lindas Co.: reservá {r["name"]}')
-    h = h.replace('</head>', '<link rel="stylesheet" href="site/reserva.css?v=3"></head>')
+    h = h.replace('</head>', '<link rel="stylesheet" href="site/reserva.css?v=4"></head>')
     write(r['file'], h + body + tail(extra=js))
 
 

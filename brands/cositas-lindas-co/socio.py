@@ -6,7 +6,7 @@ Re-capture the screens after the kit changes (scratchpad scripts cap.js, shop.js
 from build_site import flor, esc, FONTS, write
 import socio_drops
 
-V = '11'  # bump when site/socio.css changes
+V = '12'  # bump when site/socio.css changes
 LOGO = '<span class="lw"><span class="k">C</span>ositas Lindas <span class="k">C</span>o.</span>'
 S = 'media/socio/'
 
@@ -100,7 +100,10 @@ def build():
     rows = [[('foto-escritorio', *W, 'la tienda en compu y en el teléfono'), ('foto-drop', *P, 'nuevo drop: el espejito')],
             [('foto-perfil', *P, 'el perfil'), ('foto-feed', *P, 'el feed'), ('foto-llameya', *P, 'llame ya: el infomercial')],
             [('foto-chat', *P, 'la fila por mensaje'), ('foto-bazar', *P, 'todo por dos pesos'), ('foto-anuncio', *P, 'un anuncio en historias')],
-            [('foto-compu', *W, 'el inicio de la tienda'), ('foto-historias', *W, 'una tanda de historias'), ('foto-mail', *P, 'el mail del lanzamiento')]]
+            [('foto-compu', *W, 'el inicio de la tienda'), ('foto-historias', *W, 'una tanda de historias'), ('foto-mail', *P, 'el mail del lanzamiento')],
+            [('foto-drop1-compu', *W, 'la tienda de drops'), ('foto-drop1-tel', *W, 'drops: la home, la ruleta y los regalos')]]
+    if __import__('os').path.exists(__import__('os').path.join(socio_drops.HERE, S, 'foto-drop2-compu.jpg')):
+        rows.append([('foto-drop2-compu', *W, 'la tienda que es un juego'), ('foto-drop2-tel', *W, 'la ruleta que salta y los juegos')])
     s0 = '<div class="pg">' + ''.join('<div class="pr">' + ''.join(ph(*f) for f in r) + '</div>' for r in rows) + '</div>'
     body = sec('real', 0, 'en la vida real', 'así se ve en la mano',
                'Las mismas piezas de abajo, puestas en fotos: la tienda, el perfil, el nuevo drop, el infomercial, la fila por mensaje, el mail y las historias, como las va a ver la gente.',
@@ -184,7 +187,7 @@ def build():
          (3, 'tríptico', 'tres fotos, tres cositas'), (4, 'palabra gigante', 'el nombre enorme y las cinco con precio abajo'),
          (5, 'drop 02, reservas', 'el header de la puerta falsa con cuenta regresiva'), (6, 'slider de drops', 'tres héroes que pasan solos cada 5 segundos')]
     s7 = ('<div class="g2">' + ''.join(f'<figure class="wv">{window(f"head-{i}.jpg")}{phone(still(f"head-{i}-m.jpg", web=True), "wv-p")}{cap(f"header {i:02d}", n, d)}</figure>'
-                                   for i, n, d in H) + socio_drops.headers2(cap) + '</div><a class="bt1" href="headers-v001.html">Ver los primeros seis en grande</a>')
+                                   for i, n, d in H) + socio_drops.headers2(cap) + socio_drops.headers3(cap) + '</div><a class="bt1" href="headers-v001.html">Ver los primeros seis en grande</a>')
     body += sec('web', 7, 'el principio de la tienda', 'doce headers con las fotos nuevas',
                 'Solo diseño: cómo se vería la primera pantalla con la campaña nueva, en compu y en teléfono. Elegimos uno y se arma en la tienda.', s7, 'crema')
 

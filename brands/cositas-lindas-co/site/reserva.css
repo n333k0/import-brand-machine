@@ -44,3 +44,14 @@
 .rv-ok[hidden],.rv-f[hidden]{display:none}
 .rv-faq details:not([open])>p{display:none}
 .rv-art .drw.real{display:block;width:80%;aspect-ratio:1;object-fit:cover;border-radius:24px;height:auto}
+/* 2026-12-03: the photo fills the whole square, no frame, no "foto del proveedor"; photo picker; reservations goal */
+.rv-art{padding:0;overflow:hidden;display:block}
+.rv-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-chip{z-index:2}
+.rv-ths{position:absolute;left:50%;bottom:clamp(14px,2vw,24px);transform:translateX(-50%);display:flex;gap:8px;background:rgba(255,243,224,.82);backdrop-filter:blur(8px);border-radius:18px;padding:6px;z-index:2}
+.rv-th{width:clamp(46px,5vw,64px);aspect-ratio:1;border-radius:12px;overflow:hidden;padding:0;border:2px solid transparent;cursor:pointer;background:none}
+.rv-th img{width:100%;height:100%;object-fit:cover;display:block}.rv-th.on{border-color:var(--tinta)}
+.rv-goal{background:var(--crema);border-radius:18px;padding:14px 16px;margin:6px 0 18px}
+.rv-gt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.rv-gt b{font:800 1.5rem/1 var(--f);letter-spacing:-.03em}
+.rv-gb{height:12px;border-radius:99px;background:rgba(20,17,20,.1);overflow:hidden}.rv-gb i{display:block;height:100%;background:var(--uva);border-radius:99px}
+@media (max-width:900px){.rv-art{aspect-ratio:1}}

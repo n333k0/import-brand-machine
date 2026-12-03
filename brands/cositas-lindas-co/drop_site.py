@@ -9,7 +9,7 @@ from build_site import flor, esc, FONTS, LOGO
 from socio_drops import PR, money
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = '3'  # bump when site/drop.css or site/drop.js change
+V = '4'  # bump when site/drop.css or site/drop.js change
 OUT = 'drop-v001.html'
 OG = 'https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og/drop.jpg?v=1'
 D, P = 'media/drop/', 'media/socio/p/'
@@ -415,7 +415,7 @@ def reviews():
 
 
 def club():
-    return ('<section class="club" id="club"><figure class="club-ph">' + im(D + 'siesta.jpg', 'Siesta con la Brisita', pos='50% 0%') + '</figure>'
+    return ('<section class="club" id="club"><figure class="club-ph">' + im(D + 'siesta-limpia.jpg', 'Siesta con la Brisita', pos='50% 58%') + f'<span class="club-lg" aria-hidden="true">{LOGO}</span></figure>'
             '<div class="club-t"><p class="mono">11 · el club cosita</p><h2>Enterate<br>antes que tu<br>amiga envidiosa<span class="dot">.</span></h2>'
             '<ul><li>Te avisamos 24 h antes que al resto</li><li>10% en todo, siempre</li><li>Una cosita de regalo en tu cumple</li></ul>'
             '<form class="club-f" novalidate><label for="cl-w" class="sr">Tu WhatsApp o tu mail</label><div class="fld"><input id="cl-w" type="text" placeholder="Tu WhatsApp o tu mail">'

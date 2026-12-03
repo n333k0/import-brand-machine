@@ -165,8 +165,9 @@ THEMES = [
     ]),
     ('cositas-redes', 'Redes y newsletter', 'Redes y newsletter', 'Cositas Lindas Co.: el kit de lanzamiento con las fotos nuevas. Newsletter, feeds de Instagram, historias y destacadas, anuncios y headers para la web.', 'otras', [
         ('socio', 'Para el socio', [
+            ('La tienda que es un juego (drop v002)', 'brands/cositas-lindas-co/drop-v002.html', 'La segunda tienda de drops, como un juego: la ruleta salta como ventana al entrar, misiones, monedas, cajitas sorpresa y ofertas relámpago.'),
             ('La tienda de drops (v001)', 'brands/cositas-lindas-co/drop-v001.html', 'La tienda como máquina de drops: palabra que cambia de color, ocho drops que se apilan, la góndola con veinte cositas, ruleta, pop-up de descuento, la fila, el test y el infomercial, todo en teléfono.'),
-            ('El lanzamiento, todo junto (v001)', 'brands/cositas-lindas-co/socio-v001.html', 'Presentación para el socio: la tienda en video, la estrategia, los drops con sus historias y campañas, siete feeds, dieciocho anuncios, dieciocho mails, doce headers y la puerta falsa, en teléfonos y compu.')]),
+            ('El lanzamiento, todo junto (v001)', 'brands/cositas-lindas-co/socio-v001.html', 'Presentación para el socio: la tienda en video, la estrategia, los drops con sus historias y campañas, siete feeds, dieciocho anuncios, dieciocho mails, dieciocho headers, el museo de las cositas, las dos tiendas de drops en fotos y la puerta falsa, en teléfonos y compu.')]),
         ('kit', 'Kit de lanzamiento', [
             ('Newsletter · seis mails (v001)', 'brands/cositas-lindas-co/newsletter-v001.html', 'Lanzamiento, campaña, reservas de enero, regalos, bienvenida al club y última llamada, en la compu y en el teléfono.'),
             ('Instagram · siete feeds (v001)', 'brands/cositas-lindas-co/instagram-v001.html', 'Siete grids de doce posts en el perfil, con el orden de publicación, cuatro carruseles y posts sueltos.'),
