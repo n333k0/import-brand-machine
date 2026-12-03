@@ -26,10 +26,11 @@ window.HUB_SITE = {
    "short": "Cositas",
    "color": "#EA7FA8",
    "ink": "#2A0716",
-   "line": "Objetos lindos: estudio de mercado, tienda y marca.",
+   "line": "Objetos lindos: estudio de mercado, tienda, redes y marca.",
    "groups": [
     "cositas-mercado",
     "cositas-tienda",
+    "cositas-redes",
     "cositas-marca"
    ]
   }
@@ -83,6 +84,11 @@ window.HUB_SITE = {
   {
    "id": "cositas-tienda",
    "label": "Tienda",
+   "brand": "cositas"
+  },
+  {
+   "id": "cositas-redes",
+   "label": "Redes y newsletter",
    "brand": "cositas"
   },
   {
@@ -1308,10 +1314,82 @@ window.HUB_SITE = {
    "menu": true
   },
   {
+   "id": "cositas-tienda-reservas-0",
+   "href": "brands/cositas-lindas-co/reservar-reloj-flip.html",
+   "label": "Reservá el reloj flip",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-tienda-reservas-1",
+   "href": "brands/cositas-lindas-co/reservar-espejito.html",
+   "label": "Reservá el espejito",
+   "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
    "id": "cositas-tienda-carrito-0",
    "href": "brands/cositas-lindas-co/web-carrito.html",
    "label": "Carrito",
    "group": "cositas-tienda",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "tema-cositas-redes",
+   "href": "secciones/cositas-redes.html",
+   "label": "Redes y newsletter · ver todo",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-kit-0",
+   "href": "brands/cositas-lindas-co/newsletter-v001.html",
+   "label": "Newsletter · seis mails (v001)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-kit-1",
+   "href": "brands/cositas-lindas-co/instagram-v001.html",
+   "label": "Instagram · siete feeds (v001)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-kit-2",
+   "href": "brands/cositas-lindas-co/historias-v001.html",
+   "label": "Historias y destacadas (v001)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-kit-3",
+   "href": "brands/cositas-lindas-co/ads-v001.html",
+   "label": "Anuncios · seis caminos (v001)",
+   "group": "cositas-redes",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-redes-kit-4",
+   "href": "brands/cositas-lindas-co/headers-v001.html",
+   "label": "Headers para la web (v001)",
+   "group": "cositas-redes",
    "stop": 0,
    "exists": true,
    "menu": true

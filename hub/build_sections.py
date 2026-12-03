@@ -157,8 +157,19 @@ THEMES = [
             ('El Cuellito', 'brands/cositas-lindas-co/web-producto-cuellito.html', 'Ventilador de cuello con placa fría.'),
             ('La Pinzita', 'brands/cositas-lindas-co/web-producto-pinzita.html', 'Ventilador con clip.'),
             ('El Llaverito', 'brands/cositas-lindas-co/web-producto-llaverito.html', 'Mini ventilador con mosquetón.')]),
+        ('reservas', 'Reservas de enero (puerta falsa)', [
+            ('Reservá el reloj flip', 'brands/cositas-lindas-co/reservar-reloj-flip.html', 'Drop 02: reserva gratis, sin pagar. Si llegan 60 reservas, se trae en enero.'),
+            ('Reservá el espejito', 'brands/cositas-lindas-co/reservar-espejito.html', 'Drop 02: el espejito ondulado de mesa, reserva gratis para enero.')]),
         ('carrito', 'Carrito', [
             ('Carrito', 'brands/cositas-lindas-co/web-carrito.html', 'Carrito para todas las cositas: 2 iguales con 15% off, combo de 3 con 10% off, códigos y envío gratis.')]),
+    ]),
+    ('cositas-redes', 'Redes y newsletter', 'Redes y newsletter', 'Cositas Lindas Co.: el kit de lanzamiento con las fotos nuevas. Newsletter, feeds de Instagram, historias y destacadas, anuncios y headers para la web.', 'otras', [
+        ('kit', 'Kit de lanzamiento', [
+            ('Newsletter · seis mails (v001)', 'brands/cositas-lindas-co/newsletter-v001.html', 'Lanzamiento, campaña, reservas de enero, regalos, bienvenida al club y última llamada, en la compu y en el teléfono.'),
+            ('Instagram · siete feeds (v001)', 'brands/cositas-lindas-co/instagram-v001.html', 'Siete grids de doce posts en el perfil, con el orden de publicación, cuatro carruseles y posts sueltos.'),
+            ('Historias y destacadas (v001)', 'brands/cositas-lindas-co/historias-v001.html', 'Seis caminos de tres historias con stickers, y cinco juegos de tapas de destacadas hechas con la flor.'),
+            ('Anuncios · seis caminos (v001)', 'brands/cositas-lindas-co/ads-v001.html', 'Feed, historia y cuadrado de cada anuncio, con texto, título, botón y público.'),
+            ('Headers para la web (v001)', 'brands/cositas-lindas-co/headers-v001.html', 'Seis direcciones para el principio de la tienda, en compu y teléfono. Solo diseño.')]),
     ]),
     ('cositas-marca', 'Marca', 'Marca', 'Cositas Lindas Co.: el manual de marca.', 'otras', [
         ('manual', 'Manual de marca', [
@@ -182,8 +193,8 @@ THEMES = [
 BRANDS = [
     ('inu', 'INU by ikon', 'INU', '#7B93FF', '#0B0B2A', 'Correas y paseo: marca, campañas, redes, fotos, web, negocio y sus estudios.',
      ['marca', 'campanas', 'redes', 'fotos', 'web', 'negocio', 'herramientas', 'otras'], False),
-    ('cositas', 'Cositas Lindas Co.', 'Cositas', '#EA7FA8', '#2A0716', 'Objetos lindos: estudio de mercado, tienda y marca.',
-     ['cositas-mercado', 'cositas-tienda', 'cositas-marca'], True),
+    ('cositas', 'Cositas Lindas Co.', 'Cositas', '#EA7FA8', '#2A0716', 'Objetos lindos: estudio de mercado, tienda, redes y marca.',
+     ['cositas-mercado', 'cositas-tienda', 'cositas-redes', 'cositas-marca'], True),
 ]
 THEME_BY_ID = {t[0]: t for t in THEMES}
 BRAND_OF = {tid: b for b in BRANDS for tid in b[6]}
@@ -350,6 +361,7 @@ ROW_THUMBS = {
     'fotos': [B_ + 'images/_thumbs/17-poodle-sky.jpg', B_ + 'images/_thumbs/63-sheepdog-stack-pink.jpg', B_ + 'images/_thumbs/31-dalmatian-jump-cobalt.jpg', B_ + 'images/_thumbs/69-basset-ears-sky.jpg'],
     'cositas-mercado': [C_ + 'media/fotos/color-beige.jpg', C_ + 'media/fotos/color-verde.jpg', C_ + 'media/productos/cuellito-trio.jpg', C_ + 'media/fotos/par.jpg'],
     'cositas-tienda': [C_ + 'media/fotos/te.jpg', C_ + 'media/productos/brisita-mano.jpg', C_ + 'media/productos/cuellito-hombro.jpg', C_ + 'media/fotos/peluqueria.jpg'],
+    'cositas-redes': [C_ + 'media/s/brisa-tenista-abuela-v.jpg', C_ + 'media/s/pinzita-barman-de-dia-v.jpg', C_ + 'media/s/llaverito-peluca-roja-v.jpg', C_ + 'media/s/cuellito-aerobics-lunar-v.jpg'],
     'cositas-marca': [C_ + 'media/mockups/box.jpg', C_ + 'media/mockups/bag.jpg', C_ + 'media/mockups/card.jpg', C_ + 'media/mockups/tote.jpg'],
     'web': ['hub/shots/brands-inu-by-ikon-heroes-v004-0.jpg', 'hub/shots/brands-inu-by-ikon-heroes-v004-1.jpg', 'hub/shots/brands-inu-by-ikon-heroes-v002-1.jpg', 'hub/shots/brands-inu-by-ikon-heroes-v002-0.jpg'],
 }
