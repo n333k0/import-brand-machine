@@ -141,6 +141,7 @@ THEMES = [
     # ---- Cositas Lindas Co. (brand #2)
     ('cositas-mercado', 'Estudio de mercado', 'Estudio de mercado', 'Cositas Lindas Co.: qué traer y por qué. Los números de Mercado Libre y de afuera, el mark-up, el costo ciego, cómo ganarle a Temu y la cuenta del avión.', 'otras', [
         ('estudio', 'Qué traer después', [
+            ('Qué más traer · el estudio grande (v003)', 'brands/cositas-lindas-co/proximos-productos-v003.html', '27 cositas medidas contra Mercado Libre, el avión y la aduana: puntaje, catálogo ideal, la caja de cositas, preventa y drops, y un drop para cada fecha de 2027.'),
             ('Por qué estas cinco · estudio de mercado (v002)', 'brands/cositas-lindas-co/proximos-productos-v002.html', 'Para el socio: por qué traemos cada producto, mark-up y costo ciego, cómo ganarle a Temu, las pruebas por avión y la cuenta del avión.'),
             ('Qué traer después (v001)', 'brands/cositas-lindas-co/proximos-productos-v001.html', 'Catálogo de GZ Yunmai contra el mercado argentino: la familia beige y verde del Brisa y los cuatro modelos a sumar.')]),
     ]),
