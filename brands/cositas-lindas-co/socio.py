@@ -5,7 +5,7 @@ Long screens (feeds, mails) scroll by themselves inside the phone; the shop play
 Re-capture the screens after the kit changes (scratchpad scripts cap.js, shop.js, frames.js), then:  python3 socio.py"""
 from build_site import flor, esc, FONTS, write
 
-V = '3'  # bump when site/socio.css changes
+V = '4'  # bump when site/socio.css changes
 LOGO = '<span class="lw"><span class="k">C</span>ositas Lindas <span class="k">C</span>o.</span>'
 S = 'media/socio/'
 
@@ -91,7 +91,19 @@ def build():
     s1 = ('<div class="stt">' + ''.join(f'<div style="--c:var(--{c})"><b>{a}</b><span class="mn">{b}</span><p>{t}</p></div>' for a, b, t, c in st) + '</div>'
           '<div class="wk">' + ''.join(f'<div><span class="mn">{a}</span><b>{b}</b><p>{t}</p></div>' for a, b, t in weeks) + '</div>'
           '<a class="bt1" href="estrategia-v001.html">Ver la estrategia completa, con las calculadoras</a>')
-    body = sec('estrategia', 1, 'lo que le importa al negocio', 'abrir, probar, medir y traer más',
+    # 00 · real-photo mockups (generated photos with blank screens, the real captures composited in perspective)
+    def ph(src, w, h, tag):
+        return (f'<figure class="pf" style="flex:{w/h:.3f} 1 0"><img src="{S}{src}.jpg" width="{w}" height="{h}" loading="lazy" '
+                f'alt="{tag}"><figcaption class="mn">{tag}</figcaption></figure>')
+    W, P = (1536, 1024), (1122, 1402)
+    rows = [[('foto-escritorio', *W, 'la tienda en compu y en el teléfono'), ('foto-perfil', *P, 'el perfil')],
+            [('foto-feed', *P, 'el feed'), ('foto-anuncio', *P, 'un anuncio en historias'), ('foto-mail', *P, 'el mail del lanzamiento')],
+            [('foto-compu', *W, 'el inicio de la tienda'), ('foto-historias', *W, 'una tanda de historias')]]
+    s0 = '<div class="pg">' + ''.join('<div class="pr">' + ''.join(ph(*f) for f in r) + '</div>' for r in rows) + '</div>'
+    body = sec('real', 0, 'en la vida real', 'así se ve en la mano',
+               'Las mismas piezas de abajo, puestas en fotos: la tienda, el perfil, un anuncio, el mail y las historias, como las va a ver la gente.',
+               s0, 'papel')
+    body += sec('estrategia', 1, 'lo que le importa al negocio', 'abrir, probar, medir y traer más',
                'El plan corto. La versión completa tiene la escalera de testeo con umbrales, los doce KPIs, la cuenta de cuánto podemos gastar por venta y la calculadora que avisa cuándo recomprar.',
                s1, 'crema')
 
