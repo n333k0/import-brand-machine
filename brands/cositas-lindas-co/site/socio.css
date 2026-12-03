@@ -39,7 +39,7 @@ img{display:block}
 
 /* index */
 .ix{background:var(--tinta);color:var(--crema);padding:clamp(18px,2vw,26px) var(--g)}
-.ix-g{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.ix-g{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 .ix a{text-decoration:none;border-radius:14px;padding:12px 12px 14px;background:rgba(255,243,224,.06);transition:background .2s,color .2s}
 .ix a:hover{background:var(--mostaza);color:var(--tinta)}
 .ix a .mn{opacity:.6}
@@ -254,3 +254,7 @@ img{display:block}
 .pf img{display:block;width:100%;height:auto}
 .pf figcaption{position:absolute;left:14px;bottom:14px;background:var(--crema);color:var(--tinta);padding:6px 11px;border-radius:99px;font-size:11px}
 @media (max-width:700px){.pr{flex-wrap:wrap}.pf{flex:1 1 100%!important}}
+/* hero photo (the full photo mockup replaces the device cluster, which moved to #tienda) */
+.hr-ph{position:relative;border-radius:var(--r);overflow:hidden;background:var(--tinta)}
+.hr-ph img{width:100%;height:auto}
+.hr-ph figcaption{position:absolute;left:14px;bottom:14px;background:var(--crema);color:var(--tinta);padding:6px 11px;border-radius:99px;font-size:11px}

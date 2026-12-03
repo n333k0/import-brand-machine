@@ -4,8 +4,9 @@ the shop and the two fake doors) in media/socio/, placed in phone, laptop and br
 Long screens (feeds, mails) scroll by themselves inside the phone; the shop plays as a recorded scroll.
 Re-capture the screens after the kit changes (scratchpad scripts cap.js, shop.js, frames.js), then:  python3 socio.py"""
 from build_site import flor, esc, FONTS, write
+import socio_drops
 
-V = '4'  # bump when site/socio.css changes
+V = '5'  # bump when site/socio.css changes
 LOGO = '<span class="lw"><span class="k">C</span>ositas Lindas <span class="k">C</span>o.</span>'
 S = 'media/socio/'
 
@@ -63,18 +64,18 @@ def cap(n, name, line, href=None):
 
 def build():
     nav = [('estrategia', 'Estrategia'), ('tienda', 'Tienda'), ('instagram', 'Instagram'), ('historias', 'Historias'), ('anuncios', 'Anuncios'),
-           ('newsletter', 'Newsletter'), ('web', 'Web'), ('reservas', 'Reservas'), ('decidir', 'Qué decidimos')]
+           ('newsletter', 'Newsletter'), ('web', 'Web'), ('reservas', 'Reservas')] + socio_drops.NAV + [('decidir', 'Qué decidimos')]
     top = (f'<header class="tb"><a class="tb-l" href="#top">{flor("tb-f", "var(--mostaza)")}{LOGO}</a>'
            f'<nav>{"".join(f"<a href=#{a}>{t}</a>" for a, t in nav)}</nav><span class="tb-t">para el socio</span></header>\n')
 
     # hero
     hero = (f'<section class="hr" id="top"><div class="hr-t"><span class="mn">cositas lindas co. · drop 01 · diciembre 2026</span>'
             f'<h1>el lanzamiento, todo junto</h1>'
-            f'<p>La tienda, la estrategia, siete feeds de Instagram, historias, seis anuncios, seis mails y la prueba de enero. '
-            f'Todo hecho con las fotos nuevas y listo para elegir.</p>'
+            f'<p>La tienda, la estrategia, siete feeds, historias, anuncios y mails; y ahora cómo se dropea: el calendario, "nuevo drop", las ventas por mensaje, '
+            f'campañas con chiste, ocho imanes de contactos, el plan de cada drop, doce mails y doce anuncios más.</p>'
             f'<div class="hr-k"><span><b>5</b>cositas</span><span><b>$9.900</b>desde</span><span><b>4</b>semanas para abrir</span><span><b>60</b>reservas = traemos</span></div></div>'
-            f'<div class="hr-v">{laptop(video("tienda-compu.mp4", "tienda-compu.jpg"))}'
-            f'{phone(video("tienda-tel.mp4", "tienda-tel.jpg"), "hr-p1", False)}{phone(roll("feed-1.jpg"), "hr-p2")}</div></section>\n')
+            f'<figure class="hr-ph"><img src="{S}foto-escritorio.jpg" width="1536" height="1024" alt="La tienda en la compu y en el teléfono, sobre una mesa">'
+            f'<figcaption class="mn">la tienda, hoy, en compu y teléfono</figcaption></figure></section>\n')
 
     idx = ('<section class="ix"><div class="ix-g">' + ''.join(
         f'<a href="#{a}"><span class="mn">{k + 1:02d}</span><b>{t}</b></a>' for k, (a, t) in enumerate(nav)) + '</div></section>\n')
@@ -96,19 +97,21 @@ def build():
         return (f'<figure class="pf" style="flex:{w/h:.3f} 1 0"><img src="{S}{src}.jpg" width="{w}" height="{h}" loading="lazy" '
                 f'alt="{tag}"><figcaption class="mn">{tag}</figcaption></figure>')
     W, P = (1536, 1024), (1122, 1402)
-    rows = [[('foto-escritorio', *W, 'la tienda en compu y en el teléfono'), ('foto-perfil', *P, 'el perfil')],
-            [('foto-feed', *P, 'el feed'), ('foto-anuncio', *P, 'un anuncio en historias'), ('foto-mail', *P, 'el mail del lanzamiento')],
-            [('foto-compu', *W, 'el inicio de la tienda'), ('foto-historias', *W, 'una tanda de historias')]]
+    rows = [[('foto-compu', *W, 'el inicio de la tienda'), ('foto-drop', *P, 'nuevo drop: el espejito')],
+            [('foto-perfil', *P, 'el perfil'), ('foto-feed', *P, 'el feed'), ('foto-llameya', *P, 'llame ya: el infomercial')],
+            [('foto-chat', *P, 'la fila por mensaje'), ('foto-bazar', *P, 'todo por dos pesos'), ('foto-anuncio', *P, 'un anuncio en historias')],
+            [('foto-historias', *W, 'una tanda de historias'), ('foto-mail', *P, 'el mail del lanzamiento')]]
     s0 = '<div class="pg">' + ''.join('<div class="pr">' + ''.join(ph(*f) for f in r) + '</div>' for r in rows) + '</div>'
     body = sec('real', 0, 'en la vida real', 'así se ve en la mano',
-               'Las mismas piezas de abajo, puestas en fotos: la tienda, el perfil, un anuncio, el mail y las historias, como las va a ver la gente.',
+               'Las mismas piezas de abajo, puestas en fotos: la tienda, el perfil, el nuevo drop, el infomercial, la fila por mensaje, el mail y las historias, como las va a ver la gente.',
                s0, 'papel')
     body += sec('estrategia', 1, 'lo que le importa al negocio', 'abrir, probar, medir y traer más',
                'El plan corto. La versión completa tiene la escalera de testeo con umbrales, los doce KPIs, la cuenta de cuánto podemos gastar por venta y la calculadora que avisa cuándo recomprar.',
                s1, 'crema')
 
     # 02 tienda
-    s2 = (f'<div class="stage">{laptop(video("tienda-compu.mp4", "tienda-compu.jpg"), "big")}</div>'
+    s2 = (f'<div class="stage"><div class="hr-v">{laptop(video("tienda-compu.mp4", "tienda-compu.jpg"))}'
+          f'{phone(video("tienda-tel.mp4", "tienda-tel.jpg"), "hr-p1", False)}{phone(roll("feed-1.jpg"), "hr-p2")}</div></div>'
           '<div class="trio3">' + ''.join(f'<figure>{phone(still(i, web=True))}<figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for i, t, d in [
               ('shop-home.jpg', 'la home', 'slider vendedor, las cinco con precio, combos'), ('shop-producto.jpg', 'el producto', 'galería, colores, cuotas y la píldora de compra'),
               ('shop-carrito.jpg', 'el carrito', 'descuentos por cantidad y envío gratis desde $50.000')]) + '</div>'
@@ -201,7 +204,8 @@ def build():
          ('el cobro', 'con qué pasarela cobramos cuotas y transferencia'), ('enero', 'si el reloj flip y el espejito entran a la puerta falsa con anuncios')]
     s9 = ('<div class="dc">' + ''.join(f'<label><input type="checkbox" data-d="{k}"><span></span><div><b>{a}</b><p>{b}</p></div></label>' for k, (a, b) in enumerate(D))
           + '</div><p class="dc-n">Las marcas que pongas quedan guardadas en este navegador.</p>')
-    body += sec('decidir', 9, 'para la reunión', 'qué decidimos juntos', 'Ocho decisiones para pasar del diseño a la apertura.', s9, 'mostaza')
+    body += socio_drops.all_sections(sec)
+    body += sec('decidir', 16, 'para la reunión', 'qué decidimos juntos', 'Ocho decisiones para pasar del diseño a la apertura.', s9, 'mostaza')
 
     foot = ('<footer class="ft"><div>' + flor('ft-f', 'var(--mostaza)') + LOGO + '<p>El lanzamiento, todo junto · 3 de diciembre de 2026</p></div><nav>'
             + ''.join(f'<a href="{h}">{t}</a>' for h, t in [('estrategia-v001.html', 'Estrategia'), ('index.html', 'Tienda'), ('instagram-v001.html', 'Instagram'),
@@ -217,7 +221,7 @@ document.querySelectorAll("video[data-auto]").forEach(function(v){if(!still)io.o
 function fit(r){var t=r.querySelector(".roll-t"),d=t.scrollHeight-r.clientHeight;if(d<20){r.classList.add("no");return}
  r.style.setProperty("--d",-d+"px");r.style.setProperty("--t",Math.max(8,d/(r.clientWidth*.12))+"s")}
 document.querySelectorAll(".roll").forEach(function(r){var ims=r.querySelectorAll("img"),n=ims.length;
- function go(){if(--n<=0){fit(r);if(!still)io.observe(r)}}ims.forEach(function(i){i.loading="eager";if(i.complete)go();else{i.onload=go;i.onerror=go}})});
+ function go(){if(--n<=0){fit(r);if(!still)io.observe(r)}}if(!n){n=1;go()}ims.forEach(function(i){i.loading="eager";if(i.complete)go();else{i.onload=go;i.onerror=go}})});
 addEventListener("resize",function(){document.querySelectorAll(".roll").forEach(fit)});
 var K="clc-socio-decide",st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 document.querySelectorAll("[data-d]").forEach(function(c){c.checked=!!st[c.dataset.d];c.addEventListener("change",function(){st[c.dataset.d]=c.checked;localStorage.setItem(K,JSON.stringify(st))})});
@@ -225,12 +229,12 @@ var tb=document.querySelector(".tb");addEventListener("scroll",function(){tb.cla
 })();</script>'''
 
     title = 'Cositas Lindas Co. · el lanzamiento, todo junto'
-    desc = 'Para el socio: la tienda, la estrategia, siete feeds, historias, seis anuncios, seis mails y la puerta falsa de enero, en una página.'
+    desc = 'Para el socio: la tienda, la estrategia, los feeds, historias, anuncios y mails, y el sistema de drops con sus campañas, mensajes, imanes y plan, en una página.'
     og = 'https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og/socio.jpg?v=1'
     head = (f'<!doctype html>\n<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="noindex">'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{og}">'
-            f'<meta name="twitter:card" content="summary_large_image">{FONTS}<link rel="stylesheet" href="site/socio.css?v={V}"></head>\n<body class="so">\n')
+            f'<meta name="twitter:card" content="summary_large_image">{FONTS}<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;800;900&family=Bowlby+One&family=Caveat+Brush&family=Instrument+Serif&display=swap" rel="stylesheet"><link rel="stylesheet" href="site/socio.css?v={V}"><link rel="stylesheet" href="site/drops.css?v={V}"></head>\n<body class="so">\n')
     write('socio-v001.html', head + top + '<main>\n' + hero + idx + body + '</main>\n' + foot + js
           + '\n<script src="../../hub/nav.js?v=5" data-pos="bottom" data-min="1" defer></script>\n</body></html>\n')
 
