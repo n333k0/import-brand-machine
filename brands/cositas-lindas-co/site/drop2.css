@@ -63,10 +63,10 @@ section{position:relative}
 .hd-n a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.98rem}
 .hd-n a:hover{background:var(--tinta);color:var(--crema)}
 .hd-r{display:flex;align-items:center;gap:8px;margin-left:auto}
-.coins{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 15px 0 13px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--tinta) 22%,transparent);background:transparent;color:var(--tinta);transition:background .2s,border-color .2s}
-.coins:hover{background:var(--mostaza);border-color:var(--mostaza)}
+.coins{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 15px 0 13px;border-radius:999px;border:0;background:var(--chicle);color:var(--tinta);transition:background .2s}
+.coins:hover{background:var(--mostaza)}
 .coins:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mostaza);flex:none}
-.coins:hover:before{background:var(--tinta)}
+.coins:hover:before{background:var(--chicle)}
 .coins b{font:800 1rem/1 var(--f);font-variant-numeric:tabular-nums;position:relative;top:.08em}
 .coins-l{font-size:.85rem;opacity:.7;position:relative;top:.08em}
 .coins.pop-n{animation:bump .5s var(--ease)}

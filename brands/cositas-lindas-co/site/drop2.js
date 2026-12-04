@@ -338,8 +338,10 @@
     var tick = 0, ctl = 'button, a, input, .btn, .tab, .bx, .mc, .bg-c, .lt-n, .ck-d, canvas';
     function check() {
       tick = 0;
-      var g = giftB.getBoundingClientRect(), m = 4, hit = false;
-      if (!g.width) return;
+      // measure the bubble where it sits, without the step-aside shift, so it does not flip back and forth
+      var ow = giftB.offsetWidth, oh = giftB.offsetHeight, m = 4, hit = false;
+      if (!ow) return;
+      var g = { left: giftB.offsetLeft, top: giftB.offsetTop, right: giftB.offsetLeft + ow, bottom: giftB.offsetTop + oh + 30 }; // +30: cards rise 26px as they appear
       var els = document.querySelectorAll(ctl);
       giftB.style.visibility = 'hidden';
       for (var i = 0; i < els.length && !hit; i++) {
@@ -348,9 +350,13 @@
         if (e.closest('.wa, .toast, .gift, .hd, .ann, .mm, .drawer, .wm')) continue;
         if (!(r.left < g.right - m && r.right > g.left + m && r.top < g.bottom - m && r.bottom > g.top + m)) continue;
         // only if that control is really showing there (not scrolled away inside a strip)
-        var x = Math.min(innerWidth - 1, (Math.max(r.left, g.left) + Math.min(r.right, g.right)) / 2),
-          y = Math.min(innerHeight - 1, (Math.max(r.top, g.top) + Math.min(r.bottom, g.bottom)) / 2), top = document.elementFromPoint(x, y);
-        if (top && (top === e || e.contains(top))) hit = true;
+        // probe a few points of the overlap: one of them may sit on the WhatsApp button or another layer
+        var x0 = Math.max(r.left, g.left) + 3, x1 = Math.min(r.right, g.right, innerWidth) - 3,
+          y0 = Math.max(r.top, g.top) + 3, y1 = Math.min(r.bottom, g.bottom, innerHeight) - 3;
+        for (var a = 0; a < 3 && !hit; a++) for (var c = 0; c < 3 && !hit; c++) {
+          var top = document.elementFromPoint(x0 + (x1 - x0) * a / 2, y0 + (y1 - y0) * c / 2);
+          if (top && (top === e || e.contains(top))) hit = true;
+        }
       }
       giftB.style.visibility = '';
       giftB.classList.toggle('away', hit);

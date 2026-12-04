@@ -13,7 +13,7 @@ from socio_drops import PR, money
 from drop_site import LINE, CAT, STICK, STOCK, ORDER, REVIEWS, COL, was, im, stars
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = '16'  # bump when site/drop2.css or site/drop2.js change
+V = '20'  # bump when site/drop2.css or site/drop2.js change
 OG = 'https://n333k0.github.io/import-brand-machine/brands/cositas-lindas-co/media/og/drop.jpg?v=1'
 D, P, S, H, Q = 'media/drop/', 'media/socio/p/', 'media/s/', 'media/socio/h/', 'media/productos/'
 DARK = ('tinta', 'uva', 'pileta', 'pasto')
@@ -82,7 +82,7 @@ LADDER = [  # label, price cap, photo, position, colour, line
     ('Hasta 10 lucas', 10000, S + 'llaverito-lo-que-sale-del-bolsillo-v.jpg', '50% 55%', 'chicle', 'Para quedar bien sin pedir prestado.'),
     ('Hasta 30 lucas', 30000, S + 'pinzita-desayuno-en-la-pileta-v.jpg', '50% 50%', 'pileta', 'El regalo que parece más caro.'),
     ('Hasta 50 lucas', 50000, S + 'brisa-servicio-a-la-habitacion-v.jpg', '50% 60%', 'mandarina', 'Para alguien que te importa en serio.'),
-    ('Sin techo', 10 ** 9, P + 'teclado-2.jpg', '50% 50%', 'uva', 'Por esto no llego a fin de mes.'),
+    ('Sin techo', 10 ** 9, S + 'cinco-en-el-tablero-v.jpg', '50% 62%', 'uva', 'Por esto no llego a fin de mes.'),
 ]
 
 # wheel: every slice wins something. prize, kind, value, colour, ink, weight
