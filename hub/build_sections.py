@@ -198,7 +198,9 @@ THEMES = [
             ('Plan para vender ya (v001)', 'brands/cositas-lindas-co/plan-v001.html', 'La mirada de socia: qué cambiaría de la estrategia, diez días para la primera venta antes de Navidad y las tres decisiones que faltan.'),
             ('Apertura, testeo y KPIs (v001)', 'brands/cositas-lindas-co/estrategia-v001.html', 'Para el socio: las cuatro semanas de apertura, la escalera de testeo, doce KPIs con umbrales, la cuenta de cuánto gastar y cómo recomprar rápido si un producto pica.')]),
     ]),
-    ('cositas-marca', 'Marca', 'Marca', 'Cositas Lindas Co.: el manual de marca.', 'otras', [
+    ('cositas-marca', 'Marca', 'Marca', 'Cositas Lindas Co.: el caso de marca y el manual.', 'otras', [
+        ('caso', 'Caso de marca', [
+            ('Caso de marca (v001)', 'brands/cositas-lindas-co/caso-v001.html', 'La presentación completa, plato por plato: logo, tipografía, color, afiches, las dos tiendas, redes, componentes y mockups de calle, packaging y bandera.')]),
         ('manual', 'Manual de marca', [
             ('Manual de marca', 'brands/cositas-lindas-co/manual-v001.html', 'Idea, nombre, logo, color, tipografía, gráfica, tono de voz y el primer producto.')]),
     ]),

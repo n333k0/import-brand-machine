@@ -25,6 +25,8 @@ CARDS = {
     'estudio': ('pileta', 'tinta', 'mostaza', 'por qué<br>estas cinco', 'El estudio de mercado: qué traer,<br>cuánto le ganamos y Temu.',
                 ['media/productos/brisita-beige.jpg', 'media/productos/cuellito-hombro.jpg', 'media/productos/llaverito-cuatro.jpg',
                  'media/fotos/color-beige.jpg', 'media/productos/pinzita-trio.jpg'], '', '50% 40%'),
+    'caso': ('tinta', 'crema', 'mostaza', 'el caso<br>de marca', 'La identidad, las dos tiendas<br>y las campañas, en una página.',
+             ['media/caso/m-poster.jpg'], 'v001', '50% 50%'),
 }
 
 FLOWER = ('<svg viewBox="0 0 100 100"><g fill="{c}"><circle cx="50" cy="27" r="23"/><circle cx="72" cy="43" r="23"/>'
