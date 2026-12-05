@@ -12,7 +12,7 @@ from PIL import Image
 from build_site import flor, LOGO, FONTS, esc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = '1'
+V = '3'
 S, SO, DR, SH, CA, PR = 'media/s/', 'media/socio/', 'media/drop/', 'media/caso/shots/', 'media/caso/', 'media/productos/'
 ART = len(sys.argv) > 1 and sys.argv[1] == 'art'
 USED = []
@@ -71,6 +71,42 @@ WALL = [('llegó', 'f', '--mostaza', 'el brisa', 'c', '--chicle', 'clic'), ('se 
         ('brisita', 'p', '--mandarina', 'aire lindo', 'f', '--mostaza', 'a'), ('raras', 'f', '--lila', 'chiquitas', 'c', '--chicle', 'lindas'),
         ('veinte', 'h', '--mostaza', 'cositas', 'f', '--pileta', 'cero'), ('llegó', 'c', '--chicle', 'el brisa', 'f', '--mostaza', 'clic'),
         ('se agota', 'f', '--mandarina', 'cuellito', 'p', '--lila', 'ya')]
+
+
+HEROES = [
+    ('pinzita-sombra-portatil-h.jpg', 'sombra portátil,<br>brisa incluida.', 'La pinzita se agarra de la sombrilla, la reposera o el cochecito.', 'cd', 'var(--mostaza)', '60% 40%'),
+    ('brisita-oficina-al-reves-h.jpg', 'la oficina,<br>pero al revés.', 'El brisita entra en una mano y aguanta la reunión entera.', '', 'var(--crema)', '50% 50%'),
+    ('cuellito-parada-del-60-h.jpg', 'esperando el 60,<br>fresquito.', 'El cuellito se cuelga y te deja las manos libres.', 'cd', 'var(--lila)', '60% 40%'),
+    ('llaverito-club-de-los-pines-h.jpg', 'el club<br>de los pines.', 'El llaverito va en la mochila, al lado de tus pines.', 'cd', 'var(--chicle)', '60% 40%'),
+    ('cuellito-llamada-absurda-h.jpg', 'atendé,<br>es el verano.', 'El cuellito llega de a tandas, los jueves a las 20, y se agota.', 'sp', 'var(--pileta)', '50% 50%'),
+    ('pinzita-cielo-de-tormenta-h.jpg', 'que venga<br>la tormenta.', 'La pinzita gira, se inclina y no afloja.', 'sp', 'var(--tinta)', '50% 50%'),
+]
+
+
+def hero(k, ar='16/9'):
+    """a shop header: nav pill, one big 80s photo and the selling text on its free wall"""
+    photo, t, p, kind, c, pos = HEROES[k]
+    dark = c == 'var(--tinta)'
+    return (f'<div class="hh {kind}{" dk" if dark else ""}" style="--ar:{ar};--c:{c};--p:{pos}"><div class="im">{img(S + photo, 1600)}</div>'
+            f'<div class="nv">{LOGO}<span class="lk"><u>Drops</u><u>Cositas</u><u>Combos</u><u>Club</u></span><b>Carrito · 2</b></div>'
+            f'<div class="tx"><span class="mono">Drop 0{k + 2} · jueves 20 h</span><h4>{t}</h4><p>{p}</p><b class="bt">Ver el drop</b></div></div>')
+
+
+def wide(kind):
+    """horizontal street pieces"""
+    if kind == 'metro':
+        return (f'<div class="wd3" style="aspect-ratio:1398/386"><div class="im">{img(S + "llaverito-y-sorbete-h.jpg", 1600)}</div>'
+                f'<div class="mid">{LOGO}<h4>aire lindo<br>a precio de bazar<sup>©</sup></h4><span class="mono">Nuevo drop · jueves 20 h · cositaslindas.co</span></div>'
+                f'<div class="im">{img(S + "correo-aereo-h.jpg", 1600)}</div></div>')
+    if kind == 'wallh':
+        return (f'<div class="wdf" style="aspect-ratio:1233/444">{img(S + "marca-en-hielo-h.jpg", 2000)}'
+                f'<div class="t">{LOGO}<h4>se derrite<br>por vos.</h4><span class="mono">Nuevo drop · jueves 20 h</span></div><div class="st">se<br>agota</div></div>')
+    if kind == 'h0':
+        return f'<div class="wdp" style="--c:var(--mostaza)"><div class="im">{img(S + "equilibrio-de-tenis-h.jpg", 1600)}</div><div class="ft">{LOGO}<span class="mono">Cosas lindas, raras y chiquitas</span></div></div>'
+    if kind == 'h1':
+        return (f'<div class="wdp ty"><div class="tp">{LOGO}<span class="mono">©2026</span></div><h4>nuevo drop<br><em>jueves 20 h</em></h4>'
+                f'<div class="ft"><span class="mono">Llegan de a tandas</span><span class="mono">cositaslindas.co</span></div>{flor("flor", "var(--chicle)")}</div>')
+    return f'<div class="wdp" style="--c:var(--lila)"><div class="im">{img(S + "brisita-cielo-lavanda-h.jpg", 1600)}</div><div class="ft">{LOGO}<span class="mono">Se agotan rápido</span></div></div>'
 
 
 def shape(k, c):
@@ -265,7 +301,7 @@ def page():
     A(f'<section class="sec c2">{L("Paleta primaria y secundaria")}<div class="wrap"><div class="pal rv">'
       + sw('var(--mostaza)', 'var(--tinta)', 'Mostaza', 'C — 001', '#F2BD1D', '242, 189, 29') + sw('var(--chicle)', 'var(--tinta)', 'Chicle', 'C — 002', '#EA7FA8', '234, 127, 168')
       + sw('var(--crema)', 'var(--tinta)', 'Crema', 'C — 003', '#FFF3E0', '255, 243, 224') + '</div>'
-      f'<div class="rings rv"><i style="--d:86%;--c:var(--lila)"></i><i style="--d:62%;--c:var(--gris)"></i><i style="--d:44%;--c:var(--mostaza)"></i><i style="--d:30%;--c:var(--tinta)"></i>{LOGO}</div>'
+      f'<div class="rings rv"><i style="--d:86%;--c:var(--lila);--n:0"></i><i style="--d:68%;--c:var(--gris);--n:1"></i><i style="--d:53%;--c:var(--mostaza);--n:2"></i><i style="--d:39%;--c:var(--tinta);--n:3"></i>{LOGO}</div>'
       '<div class="pal s rv">' + sw('var(--lila)', 'var(--tinta)', 'Lila', 'C — 004', '#C9B3E2', '201, 179, 226') + sw('var(--pileta)', 'var(--tinta)', 'Pileta', 'C — 005', '#4C9DCC', '76, 157, 204')
       + sw('var(--pasto)', 'var(--tinta)', 'Pasto', 'C — 006', '#22A84E', '34, 168, 78') + sw('var(--mandarina)', 'var(--tinta)', 'Mandarina', 'C — 007', '#EB7A2F', '235, 122, 47')
       + sw('var(--uva)', 'var(--crema)', 'Uva', 'C — 008', '#7B4ECB', '123, 78, 203') + sw('var(--durazno)', 'var(--tinta)', 'Durazno', 'C — 009', '#D9A08F', '217, 160, 143') + '</div></div></section>')
@@ -330,7 +366,7 @@ def page():
     A(f'<section class="sec gr">{L("Hojas del sistema")}<div class="sheets3 wrap"><div class="rv">{sheet_buttons()}</div><div class="rv d1">{sheet_type()}</div><div class="rv d2">{sheet_colors()}</div></div></section>')
 
     # 20 photo + card
-    A(f'<section class="sec flush pcover">{img(S + "llamada-en-espera-h.jpg", 2000, "Una mujer atiende un teléfono verde junto a un cartel de Cositas Lindas Co.")}'
+    A(f'<section class="sec flush pcover" style="background:#c80c17">{img(S + "combo-oficina-h.jpg", 2000, "Cuatro oficinistas ochentosos festejan alrededor de las cositas de la marca")}'
       f'<div class="kcard rv"><h3>aire lindo a <em>precio de bazar©</em></h3>{img(S + "logo-en-la-lengua-v.jpg", 700, "El logo de la marca apoyado en una lengua")}'
       f'<p class="mono">Cositas Lindas Co. · ©2026<br>Cosas lindas, raras y chiquitas</p></div></section>')
 
@@ -375,6 +411,12 @@ def page():
       f'<div class="win rv">{img(SH + "index-d-full.jpg", 1400, "La página de inicio de la tienda, de arriba abajo")}</div>'
       f'<p class="nt r"><span class="mono">7.418 px de alto</span>Un manifiesto que se prende al leerlo, regalos, preguntas y el club.</p></div></section>')
 
+    # 25b headers with the 80s photos
+    bw = lambda k, i: f'<div class="bw rv d{i % 2}"><div class="bar"><i></i><i></i><i></i><b>cositaslindas.co</b></div>{hero(k)}</div>'
+    A(f'<section class="sec k">{L("Portadas de la tienda · una por drop")}<div class="heros wrap">{bw(0, 0)}{bw(1, 1)}{bw(4, 0)}{bw(3, 1)}</div></section>')
+    A(f'<section class="sec flush mock"><img src="{CA}m-monitor.jpg" alt="Un monitor en un escritorio oscuro muestra la portada de la tienda: esperando el 60, fresquito" loading="lazy"><span class="cap mono">Portada · drop 04</span><span class="cap r mono">Escritorio</span></section>')
+    A(f'<section class="sec flush mock"><img src="{CA}m-laptop.jpg" alt="Una notebook sobre un pedestal negro, con fondo mostaza, muestra la portada: que venga la tormenta" loading="lazy"></section>')
+
     # 26 banners
     sh = [('ar', 'brisa-servicio-a-la-habitacion-h.jpg'), ('ci', 'brisita-fuera-de-menu-h.jpg'), ('sq', 'cuellito-cielo-rosa-h.jpg'), ('ci', 'llaverito-joyero-h.jpg'), ('pl', 'pinzita-vermut-h.jpg'), ('fl', 'combo-regalo-v.jpg')]
     def shp(k, f, i):
@@ -394,6 +436,9 @@ def page():
     A(f'<section class="sec flush mock"><img src="{CA}m-street.jpg" alt="Cuatro afiches de la marca pegados en una pared de ladrillo, de noche" loading="lazy"><span class="cap r mono">Pegatina · 4 afiches</span></section>')
 
     # 29 packaging
+    A(f'<section class="sec flush mock"><img src="{CA}m-metro.jpg" alt="Un cartel largo de la marca en la pared de un andén de subte" loading="lazy"><span class="cap mono">Subte · andén</span><span class="cap r mono">Formato 3,6 : 1</span></section>')
+    A(f'<section class="sec flush mock"><img src="{CA}m-wallh.jpg" alt="Un cartel horizontal en una medianera, de noche: se derrite por vos" loading="lazy"><span class="cap mono">Medianera</span></section>')
+    A(f'<section class="sec flush mock"><img src="{CA}m-hoard.jpg" alt="Tres carteles apaisados de la marca sobre un vallado negro" loading="lazy"><span class="cap r mono">Vallado · 3 piezas</span></section>')
     A(f'<section class="sec flush mock"><img src="{CA}m-pack.jpg" alt="El packaging: caja negra con papel de seda, tarjeta, cinta, stickers, etiqueta y bolsa de tela con la flor" loading="lazy"><span class="cap mono">Packaging</span></section>')
 
     # 30 flag (closing mockup)
@@ -441,6 +486,9 @@ def art_page():
     WALL_A = wall().replace('class="pst wall flat"', 'class="pst wall flat" style="aspect-ratio:635/889"')
     body = (f'<div id="wall" style="width:1270px">{WALL_A}</div>' + ''.join(f'<div id="st{i}" style="width:1005px">{p}</div>' for i, p in enumerate(street))
             + f'<div id="bb" style="width:2588px">{billboard()}</div><div id="flag" style="width:2400px">{flag()}</div>'
+            + f'<div id="hm" style="width:1944px">{hero(2, "972/550")}</div><div id="hl" style="width:1672px">{hero(5, "836/498")}</div>'
+            + f'<div id="metro" style="width:2600px">{wide("metro")}</div><div id="wallh" style="width:2466px">{wide("wallh")}</div>'
+            + ''.join(f'<div id="h{i}" style="width:1020px">{wide("h" + str(i))}</div>' for i in range(3))
             + f'<div id="lg-cream" style="display:inline-block;padding:20px;font-size:120px;color:#FFF3E0;background:#000">{LOGO}</div>'
             + f'<div id="lg-ink" style="display:inline-block;padding:20px;font-size:120px;color:#141114;background:#fff">{LOGO}</div>'
             + f'<div id="mono-ink" style="display:inline-block;padding:20px;background:#fff;color:#141114;font:500 40px/1.5 var(--m);letter-spacing:.08em;text-transform:uppercase;text-align:center">Cosas lindas,<br>raras y chiquitas<br>©2026 · Buenos Aires</div>'
@@ -456,6 +504,6 @@ if __name__ == '__main__':
         print('art page written')
     else:
         html = (head('Cositas Lindas Co. · caso de marca', 'La identidad, las dos tiendas, las campañas y las piezas de Cositas Lindas Co., en una sola presentación.')
-                + page() + '\n' + JS + '\n<script src="../../hub/nav.js?v=5" defer></script>\n</body></html>\n')
+                + page() + '\n' + JS + '\n<script src="../../hub/nav.js?v=5" data-min="1" defer></script>\n</body></html>\n')
         open(os.path.join(HERE, 'caso-v001.html'), 'w').write(html)
         print('caso-v001.html', len(html) // 1024, 'KB')

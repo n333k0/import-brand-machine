@@ -13,7 +13,7 @@ G = os.path.join(HERE, 'media/caso/gen/')
 A = os.path.join(HERE, 'media/caso/art/')
 OUT = os.path.join(HERE, 'media/caso/')
 PW = '/Users/mymac/.npm/_npx/e41f203b7505f1fb/node_modules/playwright'
-IDS = ['wall', 'st0', 'st1', 'st2', 'st3', 'bb', 'flag', 'lg-cream', 'lg-ink', 'mono-ink', 'tape']
+IDS = ['wall', 'st0', 'st1', 'st2', 'st3', 'bb', 'flag', 'lg-cream', 'lg-ink', 'mono-ink', 'tape', 'hm', 'hl', 'metro', 'wallh', 'h0', 'h1', 'h2']
 
 
 def shoot():
@@ -81,6 +81,32 @@ def billboard():
     base = up(Image.open(G + 'billboard-b/billboard-b.png').convert('RGB'))
     onto(base, Image.open(A + 'bb.png'), (191 * 2, 127 * 2, 1485 * 2, 608 * 2))
     save(base, 'm-billboard.jpg')
+
+
+def panel(name, boxes, arts, out):
+    base = up(Image.open(G + name + '/out.png').convert('RGB'))
+    for (x0, y0, x1, y1), a in zip(boxes, arts):
+        onto(base, Image.open(A + a + '.png'), (x0 * 2, y0 * 2, x1 * 2, y1 * 2))
+    save(base, out)
+
+
+def screen(name, art, out):
+    """a lit screen: the artwork replaces the green, following the mask's own (rounded) edge"""
+    im = up(Image.open(G + name + '/out.png').convert('RGB'))
+    a = np.asarray(im).astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    green = ndi.binary_fill_holes(ndi.binary_opening((g > 140) & (r < 150) & (b < 150) & (g > np.maximum(r, b) * 1.25), iterations=2))
+    lab, n = ndi.label(green)
+    green = lab == (1 + np.argmax(ndi.sum(green, lab, range(1, n + 1))))
+    ys, xs = np.where(green)
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    art = np.asarray(Image.open(A + art + '.png').convert('RGB').resize((x1 - x0, y1 - y0), Image.LANCZOS)).astype(np.float32)
+    full = np.zeros_like(a); full[y0:y1, x0:x1] = art
+    m = ndi.gaussian_filter(ndi.binary_dilation(green, iterations=3).astype(np.float32), 1.2)[..., None]
+    near = ndi.binary_dilation(green, iterations=40) & ~green
+    spill = near & (g > np.maximum(r, b) * 1.06)
+    a[..., 1] = np.where(spill, (r + b) / 2 * 1.02, g)
+    save(Image.fromarray(np.clip(a * (1 - m) + full * m, 0, 255).astype(np.uint8)), out, 2800, 88)
 
 
 def flag():
@@ -156,3 +182,7 @@ def pack():
 if __name__ == '__main__':
     shoot()
     stage(); poster(); street(); billboard(); flag(); pack()
+    panel('metro-b', [(137, 258, 1535, 644)], ['metro'], 'm-metro.jpg')
+    panel('wallh-a', [(229, 198, 1462, 642)], ['wallh'], 'm-wallh.jpg')
+    panel('hoard-a', [(50, 290, 559, 612), (582, 290, 1092, 612), (1115, 290, 1624, 612)], ['h0', 'h1', 'h2'], 'm-hoard.jpg')
+    screen('monitor-a', 'hm', 'm-monitor.jpg'); screen('laptop-a', 'hl', 'm-laptop.jpg')
