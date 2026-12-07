@@ -199,9 +199,10 @@ THEMES = [
             ('Apertura, testeo y KPIs (v001)', 'brands/cositas-lindas-co/estrategia-v001.html', 'Para el socio: las cuatro semanas de apertura, la escalera de testeo, doce KPIs con umbrales, la cuenta de cuánto gastar y cómo recomprar rápido si un producto pica.')]),
     ]),
     ('cositas-marca', 'Marca', 'Marca', 'Cositas Lindas Co.: el caso de marca y el manual.', 'otras', [
-        ('caso', 'Caso de marca', [
-            ('Caso de marca (v002)', 'brands/cositas-lindas-co/caso-v002.html', 'Segunda versión: 15 portadas limpias, los seis caminos de portada con foto grande, la intro de barras, un tablero de animaciones, anillos que se expanden, seis mails y más mockups (tablet, teléfonos, marquesina, subte, medianera).'),
-            ('Caso de marca (v001)', 'brands/cositas-lindas-co/caso-v001.html', 'La presentación completa, plato por plato: logo, tipografía, color, afiches, las dos tiendas, redes, componentes y mockups de calle, packaging y bandera.')]),
+        ('caso', 'Presentación de marca', [
+            ('Presentación de marca', 'brands/cositas-lindas-co/presentacion-de-marca.html', 'El caso completo de la marca, plato por plato: las tiendas, los seis caminos de portada, la intro, las animaciones, el logo, la tipografía, el color, redes, mails y mockups de calle, packaging y bandera. Este es el link para mostrar.'),
+            ('Caso de marca v002', 'brands/cositas-lindas-co/caso-v002.html', '(archivo) Segunda versión: 15 portadas limpias, los seis caminos de portada con foto grande, la intro de barras, un tablero de animaciones, anillos que se expanden, seis mails y más mockups (tablet, teléfonos, marquesina, subte, medianera).'),
+            ('Caso de marca v001', 'brands/cositas-lindas-co/caso-v001.html', '(archivo) La presentación completa, plato por plato: logo, tipografía, color, afiches, las dos tiendas, redes, componentes y mockups de calle, packaging y bandera.')]),
         ('manual', 'Manual de marca', [
             ('Manual de marca', 'brands/cositas-lindas-co/manual-v001.html', 'Idea, nombre, logo, color, tipografía, gráfica, tono de voz y el primer producto.')]),
     ]),
@@ -309,7 +310,7 @@ def theme_page(t):
                 f = idx.get(h.split('#')[0]) or []
                 return f'<img src="{up}{f[0]["src"]}" alt="" loading="lazy">' if f else ''
             arch = '<div class="arch">' + ''.join(
-                f'<a href="{up}{h}">{thumb(h)}<span class="n">{"También" if i < 2 else "Archivo"}</span><b>{esc(n)}</b><span>{esc(l)}</span></a>'
+                f'<a href="{up}{h}">{thumb(h)}<span class="n">{"También" if i < 2 and "archivo" not in (n + l).lower() else "Archivo"}</span><b>{esc(n)}</b><span>{esc(l)}</span></a>'
                 for i, (n, h, l) in enumerate(items[1:])) + '</div>'
         body += f'<section class="cat" id="{cid}"><h2>{esc(ctitle)}</h2><div class="lead">{prev}{info}</div>{arch}</section>'
     doc = f"""<!doctype html>

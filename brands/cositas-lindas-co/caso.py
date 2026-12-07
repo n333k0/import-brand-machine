@@ -3,7 +3,7 @@ A portfolio case page in the manner of the DROP identity case on Behance (owner'
 full-width plates, device mockups, type and colour plates, posters, guideline slides, social grid, components,
 photographic mockups. Everything shown is ours: the two shops, the campaign photos, League Spartan + DM Mono.
 
-Run: python3 caso.py            -> caso-v001.html
+Run: python3 caso.py            -> presentacion-de-marca.html (v001, v002 frozen as archive)
      python3 caso.py art        -> also writes the artboard page used by caso_mock.py (posters, billboard, flag)
 Photographic mockups: blank photos generated with ChatGPT (media/caso/gen), artwork composited by caso_mock.py.
 """
@@ -12,7 +12,7 @@ from PIL import Image
 from build_site import flor, LOGO, FONTS, esc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = '6'
+V = '7'
 S, SO, DR, SH, CA, PR = 'media/s/', 'media/socio/', 'media/drop/', 'media/caso/shots/', 'media/caso/', 'media/productos/'
 ART = len(sys.argv) > 1 and sys.argv[1] == 'art'
 USED = []
@@ -483,7 +483,7 @@ def page():
     A(f'<section class="sec k closing"><h2>gracias por<span>mirar cositas.</span></h2>'
       '<div class="mono"><b>Seguir mirando</b><a href="index.html">La tienda →</a><a href="drop-v001.html">La tienda de drops →</a><a href="manual-v001.html">El manual de marca →</a><a href="socio-v001.html">La presentación para el socio →</a></div>'
       '<div class="mono"><b>Créditos</b>Marca, tiendas, fotos y piezas: Brand Machine<br>Fotos de producto: proveedor<br>Tipografías: League Spartan, DM Mono</div>'
-      f'<div class="end mono"><span>Cositas Lindas Co. · caso de marca v002</span><span>Buenos Aires · diciembre 2026</span></div></section>')
+      f'<div class="end mono"><span>Cositas Lindas Co. · presentación de marca</span><span>Buenos Aires · diciembre 2026</span></div></section>')
     return '\n'.join(o)
 
 
@@ -539,7 +539,8 @@ if __name__ == '__main__':
         open(os.path.join(HERE, CA, 'art', 'art.html'), 'w').write(art_page())
         print('art page written')
     else:
-        html = (head('Cositas Lindas Co. · caso de marca', 'La identidad, las dos tiendas, las campañas y las piezas de Cositas Lindas Co., en una sola presentación.')
+        html = (head('Cositas Lindas Co. · presentación de marca', 'La identidad, las dos tiendas, las campañas y las piezas de Cositas Lindas Co., en una sola presentación.')
                 + page() + '\n' + JS + '\n<script src="../../hub/nav.js?v=6" data-min="1" defer></script>\n</body></html>\n')
-        open(os.path.join(HERE, 'caso-v002.html'), 'w').write(html)
-        print('caso-v002.html', len(html) // 1024, 'KB')
+        # the main, stable link; caso-v001/v002.html are frozen archive copies with their own CSS
+        open(os.path.join(HERE, 'presentacion-de-marca.html'), 'w').write(html)
+        print('presentacion-de-marca.html', len(html) // 1024, 'KB')

@@ -1630,8 +1630,8 @@ window.HUB_SITE = {
   },
   {
    "id": "cositas-marca-caso-0",
-   "href": "brands/cositas-lindas-co/caso-v002.html",
-   "label": "Caso de marca (v002)",
+   "href": "brands/cositas-lindas-co/presentacion-de-marca.html",
+   "label": "Presentación de marca",
    "group": "cositas-marca",
    "stop": 0,
    "exists": true,
@@ -1639,8 +1639,17 @@ window.HUB_SITE = {
   },
   {
    "id": "cositas-marca-caso-1",
+   "href": "brands/cositas-lindas-co/caso-v002.html",
+   "label": "Caso de marca v002",
+   "group": "cositas-marca",
+   "stop": 0,
+   "exists": true,
+   "menu": true
+  },
+  {
+   "id": "cositas-marca-caso-2",
    "href": "brands/cositas-lindas-co/caso-v001.html",
-   "label": "Caso de marca (v001)",
+   "label": "Caso de marca v001",
    "group": "cositas-marca",
    "stop": 0,
    "exists": true,

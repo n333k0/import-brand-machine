@@ -176,7 +176,7 @@ h1,h2,h3,p{margin:0}
 .rings i{position:absolute;left:50%;top:50%;width:118%;aspect-ratio:1;border-radius:50%;background:var(--c);transform:translate(-50%,-50%) scale(0);animation:grow 10s linear infinite;animation-delay:calc(var(--n)*-2s)}
 .rings b{position:absolute;left:50%;top:50%;width:37%;aspect-ratio:1;border-radius:50%;background:var(--tinta);transform:translate(-50%,-50%);z-index:8}
 @keyframes grow{0%{transform:translate(-50%,-50%) scale(0);z-index:6}20%{z-index:5}40%{z-index:4}60%{z-index:3}80%{z-index:2}100%{transform:translate(-50%,-50%) scale(1);z-index:1}}
-.rings .logo-w{z-index:9;position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);font-size:5.2cqw;color:var(--crema)}
+.rings .logo-w{z-index:9;position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);font-size:3.1cqw;color:var(--crema);white-space:nowrap}
 
 /* posters */
 .pst{container-type:inline-size;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:3cqw;background:var(--b);color:var(--i);flex:none}
