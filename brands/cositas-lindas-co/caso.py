@@ -12,19 +12,45 @@ from PIL import Image
 from build_site import flor, LOGO, FONTS, esc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = '7'
+V = '8'
 S, SO, DR, SH, CA, PR = 'media/s/', 'media/socio/', 'media/drop/', 'media/caso/shots/', 'media/caso/', 'media/productos/'
 ART = len(sys.argv) > 1 and sys.argv[1] == 'art'
 USED = []
 
 
+import numpy as np
+TRIM_ALL = os.environ.get("TRIM_ALL") == "1"
+
+
+def trim_edges(im):
+    """cut a 1-6 px line of another colour off any side (a border or the next block caught in a screenshot);
+    owner 2026-12-07: no stray pixels on the sides. tools/edge-check.py finds what is left."""
+    a = np.asarray(im, dtype=np.int16); h, w = a.shape[:2]
+    if w < 60 or h < 60: return im
+    def rows(side, d):
+        if side == 't': return a[d, w // 10: -w // 10]
+        if side == 'b': return a[h - 1 - d, w // 10: -w // 10]
+        if side == 'l': return a[h // 10: -h // 10, d]
+        return a[h // 10: -h // 10, w - 1 - d]
+    cut = {}
+    for side in 'tblr':
+        ref = rows(side, 8).mean(0); k = 0
+        for d in range(6, -1, -1):
+            if np.abs(rows(side, d).mean(0) - ref).max() > 14: k = d + 1; break
+        if k and np.abs(rows(side, 7).mean(0) - ref).max() < 10: cut[side] = k + 1
+    if not cut: return im
+    return im.crop((cut.get('l', 0), cut.get('t', 0), w - cut.get('r', 0), h - cut.get('b', 0)))
+
+
 def web(src, w=1400, q=84):
-    """a lighter copy of a big image for the page (media/caso/web/), made once"""
+    """a lighter copy of a big image for the page (media/caso/web/), remade when the source changes"""
     out = f'{CA}web/{os.path.basename(src).rsplit(".", 1)[0]}-{w}.jpg'
-    dst = os.path.join(HERE, out)
-    if not os.path.exists(dst):
+    dst = os.path.join(HERE, out); s = os.path.join(HERE, src)
+    if not os.path.exists(dst) or os.path.getmtime(s) > os.path.getmtime(dst) or TRIM_ALL:
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        im = Image.open(os.path.join(HERE, src)).convert('RGB')
+        im = Image.open(s).convert('RGB')
+        if '/shots/' in src or '/socio/' in src or '/social/' in src:   # screenshots, never photos
+            im = trim_edges(im)
         if im.width > w:
             im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         im.save(dst, quality=q, optimize=True, progressive=True)
@@ -121,7 +147,7 @@ def wall(flat=True):
 
 def billboard():
     return (f'<div class="bb big">{LOGO}<h4>llegó<br>el drop.</h4><span class="mono">Jueves 20 h · se agota rápido · cositaslindas.co</span>'
-            f'<div class="st">nuevo<br>nuevito</div><div class="ph2">{img(S + "cinco-en-el-tablero-h.jpg", 2000)}</div></div>')
+            f'<div class="st">{flor("sf", "var(--chicle)")}<b>nuevo<br>nuevito</b></div><div class="ph2">{img(S + "cinco-en-el-tablero-h.jpg", 2000)}</div></div>')
 
 
 def sign():
@@ -277,7 +303,7 @@ def page():
     name = ''.join('<span class="sp"></span>' if ch == ' ' else f'<span style="--i:{k}">{ch}</span>' for k, ch in enumerate('Cositas Lindas Co.'))
     BARS = ['var(--mostaza)', 'var(--chicle)', 'var(--pileta)', 'var(--pasto)', 'var(--mandarina)', 'var(--uva)', 'var(--lila)']
     bars = ''.join(f'<i style="--i:{k};--c:{c}"></i>' for k, c in enumerate(BARS))
-    A(f'<section class="sec k">{L("La intro · así arranca la tienda")}<div class="wrap intro2"><div class="bw rv"><div class="bar"><i></i><i></i><i></i><b>cositaslindas.co</b></div>'
+    A(f'<section class="sec k" style="--b:#4E464C">{L("La intro · así arranca la tienda")}<div class="wrap intro2"><div class="bw rv"><div class="bar"><i></i><i></i><i></i><b>cositaslindas.co</b></div>'
       f'<div class="plo">{img(SH + "c-index.jpg", 1600, "La tienda, apenas termina la intro")}<div class="plk">{flor("fl")}<div class="nm">{name}</div></div><div class="bars">{bars}</div></div></div>'
       f'<p class="mono">01 caen las letras · 02 gira la flor · 03 suben siete barras de color · 04 se levanta el telón</p></div></section>')
     # 04d motion board

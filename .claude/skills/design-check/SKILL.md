@@ -331,3 +331,15 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
 - A brand case has ONE stable link to show (`presentacion-de-marca.html`, "Presentación de marca" in the hub); numbered
   rounds (`caso-v001`, `caso-v002`) are frozen copies with their own CSS, listed below it as archive (owner, 2026-12-07).
 - Text inside a circle (rings plate) keeps clear margin to the circle's edge: the logo is about 3/4 of the circle's width.
+- Owner's round of 2026-12-07 on the presentation page (each one is checked by a tool now):
+  - No stray pixels: screenshots and crops never carry a 1–6 px line of another colour on a side (a border, the next
+    block caught in the shot). `caso.py web()` trims them from screenshots; `python3 tools/edge-check.py <page>` lists
+    what is left (photos that just run to the edge can show up there: look before cutting).
+  - Content inside a rounded tile (motion squares, counters, cards) keeps air to the edges; a framed plate (browser
+    frame, intro animation) never has the colour of the block behind it, so its edge reads; text in a circle keeps clear
+    margin. `tools/case-check.js` (pad / melt / circle) in the page at 1500, 390 and 375: 0 issues.
+  - A header photo under a text card: the card never covers the product, a face or words printed in the photo (a logo
+    in chrome, a sign). Pick a photo whose free side sits under the card; never a photo already used on the page.
+  - Cover titles (the brand-manual cover) are big: about twice the size of a normal slide title.
+  - Stickers/badges ("nuevo nuevito") take the brand symbol's shape (the flower) in a brand colour, not a plain black circle.
+  - A photo inside a card is not too vertical: square or landscape unless the card is a story.

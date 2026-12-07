@@ -58,6 +58,7 @@ python3 hub/build_sections.py && python3 hub/build_hub_data.py && python3 hub/ch
 Then in the browser pane (1500×1100) on each changed page:
 `eval(await (await fetch('/tools/balance-check.js?'+Date.now())).text())` and look at screenshots after videos load.
 Bump the `?v=` on `g4/g4.css` and `g4/fit.js` when they change (browsers cache them).
+Presentation/case pages: also `tools/case-check.js` in the page (1500/390/375, 0 issues) and `python3 tools/edge-check.py <page>`.
 Shops (any brand): also run `eval(await (await fetch('/tools/shop-check.js?'+Date.now())).text())` at 1500, 390 and
 375 px on home, product and cart; zero issues. Cositas Lindas Co.: `cd brands/cositas-lindas-co && python3 build_site.py`
 (writes the shop and the manual; bump `V` when `site/clc.css` or `site/clc.js` change).
