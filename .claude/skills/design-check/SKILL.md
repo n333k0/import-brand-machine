@@ -26,7 +26,18 @@ is done. Balance and composition come first: every piece should feel as settled 
 - Round badges sit at the right and step a little onto the last line of the title (owner's later correction), never
   stranded at the bottom and never over a face.
 - Letters are never clipped: any reveal mask or `overflow:hidden` around type leaves room for accents and descenders
-  (p, j, g, q, y); check lowercase titles in every font.
+  (p, j, g, q, y); check lowercase titles in every font. The owner had to repeat this (RASA proposal, 2026-12-07:
+  "Thank you", "A ×", a rolling "12"), so it is a hard rule for every page with motion:
+  - Word masks clip only up and down (`overflow-x:visible; overflow-y:clip`), never the sides: tight negative
+    tracking makes the first and last letters overhang their box. Pad the mask about .12em above and .26em below,
+    with matching negative margins, and start the hidden word far enough down (translateY ~150%) that it hides.
+  - Digit rolls (odometer numbers): each digit window is taller than the glyph (about 1.3em), clips only vertically,
+    and lands on the right digit. No `span` rule from the parent may change the digits' size (a "12" shrank to 5 px
+    wide because `.big span` hit the roll).
+  - Block reveals with `clip-path: inset()` end with negative insets on every side, so text wider than its box is
+    never cut once shown.
+  - Run `tools/clip-check.js` after the reveals settle, at desktop and 375 px, on every plate or section:
+    zero findings before delivering.
 - Neighbouring blocks never share a background colour (`check()` in `g4/build_web.py`).
 - Sales pages are e-commerce first: the third block shows every product with price; the header pill is long, with the
   lockup well apart from the links; closing blocks have a big dog (centred, or text left and dog right).
@@ -265,6 +276,10 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
    `eval(await (await fetch('/tools/shop-check.js?'+Date.now())).text())` → `{issues, info}`. Zero issues before
    delivering. When the owner corrects something new, add the rule to section 9 AND a measurement to
    `tools/shop-check.js`, so it can't happen again on the next page.
+2c. Any page with motion or masks (any brand): force every reveal to its end state, then run
+   `eval(await (await fetch('/tools/clip-check.js?'+Date.now())).text())` on each section at 1440×900 and 375 px.
+   It lists text cut by an `overflow`/`clip-path` box, text wider than its own box, and digit rolls that did not land.
+   Zero findings before delivering.
 3. In every hero and every piece with a dog, look for the product first: is the collar, leash or harness fully visible at
    1440×900 and at 375 px, with the page's bars and menus on screen? If not, re-frame before anything else.
 3b. Screenshot every changed section after the videos and lazy images have loaded (wait a few seconds) and check by
@@ -280,6 +295,7 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
 - [ ] Condensed lines never touch each other; rounded lines tight.
 - [ ] Badge at the right, stepping a little onto the title; never over a face, never stranded at the bottom.
 - [ ] Words inside blocks or circles keep their margins; nothing kisses an edge.
+- [ ] No letter or digit cut by a mask, a clip-path or an edge, after the animation ends: `tools/clip-check.js` returns `[]` at desktop and 375 px.
 - [ ] Clip blocks keep the clip's shape (dog whole); two blocks, not three, unless the design asks for it.
 - [ ] Product visible in every dog image: collar / leash / harness inside the frame and above the fold, nothing on top of it.
 - [ ] No pure white: titles and buttons in cream `#FBEAD0`, never `#fff`.
