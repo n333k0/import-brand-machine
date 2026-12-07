@@ -200,6 +200,7 @@ THEMES = [
     ]),
     ('cositas-marca', 'Marca', 'Marca', 'Cositas Lindas Co.: el caso de marca y el manual.', 'otras', [
         ('caso', 'Caso de marca', [
+            ('Caso de marca (v002)', 'brands/cositas-lindas-co/caso-v002.html', 'Segunda versión: 15 portadas limpias, los seis caminos de portada con foto grande, la intro de barras, un tablero de animaciones, anillos que se expanden, seis mails y más mockups (tablet, teléfonos, marquesina, subte, medianera).'),
             ('Caso de marca (v001)', 'brands/cositas-lindas-co/caso-v001.html', 'La presentación completa, plato por plato: logo, tipografía, color, afiches, las dos tiendas, redes, componentes y mockups de calle, packaging y bandera.')]),
         ('manual', 'Manual de marca', [
             ('Manual de marca', 'brands/cositas-lindas-co/manual-v001.html', 'Idea, nombre, logo, color, tipografía, gráfica, tono de voz y el primer producto.')]),

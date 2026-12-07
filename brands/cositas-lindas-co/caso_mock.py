@@ -13,7 +13,7 @@ G = os.path.join(HERE, 'media/caso/gen/')
 A = os.path.join(HERE, 'media/caso/art/')
 OUT = os.path.join(HERE, 'media/caso/')
 PW = '/Users/mymac/.npm/_npx/e41f203b7505f1fb/node_modules/playwright'
-IDS = ['wall', 'st0', 'st1', 'st2', 'st3', 'bb', 'flag', 'lg-cream', 'lg-ink', 'mono-ink', 'tape', 'hm', 'hl', 'metro', 'wallh', 'h0', 'h1', 'h2']
+IDS = ['wall', 'st0', 'st1', 'st2', 'st3', 'bb', 'flag', 'lg-cream', 'lg-ink', 'mono-ink', 'tape', 'hm', 'hl', 'metro', 'wallh', 'h0', 'h1', 'h2', 'ht', 'sign']
 
 
 def shoot():
@@ -80,7 +80,7 @@ def street():
 def billboard():
     base = up(Image.open(G + 'billboard-b/billboard-b.png').convert('RGB'))
     onto(base, Image.open(A + 'bb.png'), (191 * 2, 127 * 2, 1485 * 2, 608 * 2))
-    save(base, 'm-billboard.jpg')
+    save(base, 'm-billboard2.jpg')
 
 
 def panel(name, boxes, arts, out):
@@ -107,6 +107,42 @@ def screen(name, art, out):
     spill = near & (g > np.maximum(r, b) * 1.06)
     a[..., 1] = np.where(spill, (r + b) / 2 * 1.02, g)
     save(Image.fromarray(np.clip(a * (1 - m) + full * m, 0, 255).astype(np.uint8)), out, 2800, 88)
+
+
+def screens(name, arts, out):
+    """several lit screens: the biggest green areas take the artworks (cropped from the top to each screen's shape);
+    smaller green areas under them are their reflections on a glossy surface"""
+    im = up(Image.open(G + name + '/out.png').convert('RGB'))
+    a = np.asarray(im).astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    green = ndi.binary_opening((g > 140) & (r < 150) & (b < 150) & (g > np.maximum(r, b) * 1.25), iterations=2)
+    lab, n = ndi.label(green)
+    regs = sorted([(int((lab == k + 1).sum()), k + 1, sl) for k, sl in enumerate(ndi.find_objects(lab))], reverse=True)
+    regs = [x for x in regs if x[0] > 4000]
+    main = sorted(regs[:len(arts)], key=lambda x: x[2][1].start)
+    full = np.zeros_like(a); mask = np.zeros(a.shape[:2], bool)
+    placed = []
+    for (_, k, sl), art in zip(main, arts):
+        reg = ndi.binary_fill_holes(lab == k)
+        ys, xs = np.where(reg); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+        w, h = x1 - x0, y1 - y0
+        art = art.convert('RGB'); ah = round(art.width * h / w)
+        art = art.crop((0, 0, art.width, min(art.height, ah))).resize((w, h), Image.LANCZOS)
+        full[y0:y1, x0:x1] = np.asarray(art); mask |= reg; placed.append((x0, x1, y1, art))
+    for (_, k, sl) in regs[len(arts):]:
+        reg = lab == k
+        ys, xs = np.where(reg); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+        src = min(placed, key=lambda p: abs((p[0] + p[1]) / 2 - (x0 + x1) / 2))[3]
+        ref = src.transpose(Image.FLIP_TOP_BOTTOM).crop((0, 0, src.width, max(1, round(src.width * (y1 - y0) / (x1 - x0))))).resize((x1 - x0, y1 - y0), Image.LANCZOS)
+        full[y0:y1, x0:x1] = np.asarray(ref).astype(np.float32) * .28; mask |= reg
+    mk = ndi.gaussian_filter(ndi.binary_dilation(mask, iterations=3).astype(np.float32), 1.2)[..., None]
+    near = ndi.binary_dilation(mask, iterations=40) & ~mask
+    spill = near & (g > np.maximum(r, b) * 1.06)
+    a[..., 1] = np.where(spill, (r + b) / 2 * 1.02, g)
+    # fill art under the feathered edge so no black halo shows
+    idx = ndi.distance_transform_edt(~mask, return_distances=False, return_indices=True)
+    full = full[idx[0], idx[1]]
+    save(Image.fromarray(np.clip(a * (1 - mk) + full * mk, 0, 255).astype(np.uint8)), out, 2800, 88)
 
 
 def flag():
@@ -184,5 +220,10 @@ if __name__ == '__main__':
     stage(); poster(); street(); billboard(); flag(); pack()
     panel('metro-b', [(137, 258, 1535, 644)], ['metro'], 'm-metro.jpg')
     panel('wallh-a', [(229, 198, 1462, 642)], ['wallh'], 'm-wallh.jpg')
-    panel('hoard-a', [(50, 290, 559, 612), (582, 290, 1092, 612), (1115, 290, 1624, 612)], ['h0', 'h1', 'h2'], 'm-hoard.jpg')
+    panel('hoard-a', [(50, 290, 559, 612), (582, 290, 1092, 612), (1115, 290, 1624, 612)], ['h0', 'h1', 'h2', 'ht', 'sign'], 'm-hoard.jpg')
     screen('monitor-a', 'hm', 'm-monitor.jpg'); screen('laptop-a', 'hl', 'm-laptop.jpg')
+    SOC = os.path.join(HERE, 'media/socio/')
+    screens('tablet-a', [Image.open(A + 'ht.png')], 'm-tablet.jpg')
+    screens('phones2-a', [Image.open(SOC + 'nl-1.jpg'), Image.open(SOC + 'nl-4.jpg')], 'm-phones.jpg')
+    screens('phonehand-a', [Image.open(SOC + 'nl-6.jpg')], 'm-hand.jpg')
+    panel('shop-a', [(308, 66, 1363, 316)], ['sign'], 'm-shop.jpg')

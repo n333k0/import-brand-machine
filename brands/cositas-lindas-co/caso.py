@@ -12,7 +12,7 @@ from PIL import Image
 from build_site import flor, LOGO, FONTS, esc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = '3'
+V = '4'
 S, SO, DR, SH, CA, PR = 'media/s/', 'media/socio/', 'media/drop/', 'media/caso/shots/', 'media/caso/', 'media/productos/'
 ART = len(sys.argv) > 1 and sys.argv[1] == 'art'
 USED = []
@@ -120,8 +120,13 @@ def wall(flat=True):
 
 
 def billboard():
-    return (f'<div class="bb">{LOGO}<h4>llegó<br>el drop.</h4><span class="mono">Jueves 20 h · se agota rápido</span><span class="mono r">cositaslindas.co</span>'
-            f'<div class="st">nuevo<br>nuevito</div><div class="fm">{flor_img(S + "cinco-en-el-tablero-h.jpg", "bbf", 1000, -37)}</div></div>')
+    return (f'<div class="bb big">{LOGO}<h4>llegó<br>el drop.</h4><span class="mono">Jueves 20 h · se agota rápido · cositaslindas.co</span>'
+            f'<div class="st">nuevo<br>nuevito</div><div class="ph2">{img(S + "cinco-en-el-tablero-h.jpg", 2000)}</div></div>')
+
+
+def sign():
+    f = lambda c: flor("flor", c)
+    return f'<div class="sgn">{f("var(--chicle)")}{f("var(--mostaza)")}{LOGO}{f("var(--pileta)")}{f("var(--uva)")}</div>'
 
 
 def flag():
@@ -254,10 +259,41 @@ def page():
       f'<div class="rv">{tab(vid(SO + "drop1-desk.mp4", SO + "drop1-desk.jpg"), "min(78vw,1400px)")}</div></section>')
 
     # 04 screens grid
-    scr = ['drop-v001-d00', 'drop-v002-d00', 'index-d00', 'drop-v001-d07', 'web-v001-d00', 'drop-v002-d02', 'drop-v014-d00', 'drop-v001-d05', 'drop-v003-d00',
-           'index-d05', 'drop-v005-d00', 'web-producto-d00', 'drop-v012-d00', 'drop-v016-d03', 'drop-v001-d11']
-    CB = ['drop-v001-d05', 'drop-v016-d03', 'drop-v002-d02', 'drop-v001-d07', 'drop-v001-d11']
-    A(f'<section class="sec li">{L("Diseño web · 15 pantallas")}<div class="screens wrap">' + ''.join(f'<div class="rv d{i % 3}{" cb" if s in CB else ""}">{img(SH + s + ".jpg", 1000, "Pantalla de la tienda")}</div>' for i, s in enumerate(scr))
+    scr = ['drop-v001', 'drop-v002', 'index', 'drop-v014', 'drop-v013', 'drop-v022', 'drop-v008', 'drop-v017', 'drop-v021', 'drop-v003', 'drop-v019', 'drop-v015',
+           'web-v001', 'drop-v012', 'drop-v018']
+    A(f'<section class="sec li">{L("Diseño web · 15 pantallas")}<div class="screens wrap">' + ''.join(f'<div class="rv d{i % 3}">{img(SH + "c-" + p + ".jpg", 1200, "Portada de una de las tiendas")}</div>' for i, p in enumerate(scr))
+      + '</div></section>')
+    # 04b the big-photo headers, right under the screens
+    CAM = ['Foto y tarjeta', 'Mitad y mitad', 'Tríptico', 'Palabra gigante', 'Drop y reservas', 'Slider de drops']
+    A(f'<section class="sec cr">{L("Portadas · seis caminos")}<div class="heros wrap">' + ''.join(f'<figure class="cam rv d{i % 2}">{img(SH + f"hc-{i}.jpg", 1600, "Portada de la tienda: " + t.lower())}<figcaption class="mono"><b>Camino 0{i + 1}</b>{t}</figcaption></figure>' for i, t in enumerate(CAM))
+      + '</div></section>')
+    bw = lambda k, i: f'<div class="bw rv d{i % 2}"><div class="bar"><i></i><i></i><i></i><b>cositaslindas.co</b></div>{hero(k)}</div>'
+    A(f'<section class="sec k">{L("Portadas de la tienda · una por drop")}<div class="heros wrap">{bw(0, 0)}{bw(1, 1)}{bw(4, 0)}{bw(3, 1)}</div></section>')
+    A(f'<section class="sec flush mock"><img src="{CA}m-monitor.jpg" alt="Un monitor en un escritorio oscuro muestra la portada de la tienda: esperando el 60, fresquito" loading="lazy"><span class="cap mono">Portada · drop 04</span><span class="cap r mono">Escritorio</span></section>')
+    A(f'<section class="sec flush mock"><img src="{CA}m-laptop.jpg" alt="Una notebook sobre un pedestal negro, con fondo mostaza, muestra la portada: que venga la tormenta" loading="lazy"></section>')
+
+    A(f'<section class="sec flush mock"><img src="{CA}m-tablet.jpg" alt="Una tablet sobre fondo lila muestra la portada: sombra portátil, brisa incluida" loading="lazy"><span class="cap mono" style="color:var(--tinta)">Portada · tablet</span></section>')
+    # 04c the intro: letters drop, seven bars lift the curtain
+    name = ''.join('<span class="sp"></span>' if ch == ' ' else f'<span style="--i:{k}">{ch}</span>' for k, ch in enumerate('Cositas Lindas Co.'))
+    BARS = ['var(--mostaza)', 'var(--chicle)', 'var(--pileta)', 'var(--pasto)', 'var(--mandarina)', 'var(--uva)', 'var(--lila)']
+    bars = ''.join(f'<i style="--i:{k};--c:{c}"></i>' for k, c in enumerate(BARS))
+    A(f'<section class="sec k">{L("La intro · así arranca la tienda")}<div class="wrap intro2"><div class="bw rv"><div class="bar"><i></i><i></i><i></i><b>cositaslindas.co</b></div>'
+      f'<div class="plo">{img(SH + "c-index.jpg", 1600, "La tienda, apenas termina la intro")}<div class="plk">{flor("fl")}<div class="nm">{name}</div></div><div class="bars">{bars}</div></div></div>'
+      f'<p class="mono">01 caen las letras · 02 gira la flor · 03 suben siete barras de color · 04 se levanta el telón</p></div></section>')
+    # 04d motion board
+    wd = 'lindas' + flor("flor", "var(--mostaza)") + 'raras' + flor("flor", "var(--chicle)") + 'chiquitas' + flor("flor", "var(--pileta)")
+    dig = lambda a: '<span class="dg"><i>' + '</i><i>'.join(a) + '</i></span>'
+    tiles = [
+        ('Intro · barras', 'k', f'<div class="t-bars">{bars}</div>'),
+        ('Intro · anillos', 'mandarina', '<div class="t-rings">' + ''.join(f'<i style="--n:{k};--c:{c}"></i>' for k, c in enumerate(['var(--lila)', 'var(--mostaza)', 'var(--chicle)', 'var(--pileta)'])) + '</div>'),
+        ('La flor', 'crema', f'<div class="t-flor">{flor("flor")}</div>'),
+        ('Letras que caen', 'uva', '<div class="t-let">' + ''.join(f'<span style="--i:{k}">{ch}</span>' for k, ch in enumerate('clac.')) + '</div>'),
+        ('Cinta de palabras', 'lila', f'<div class="t-run"><div>{wd}{wd}</div><div class="b">{wd}{wd}</div></div>'),
+        ('Cuenta del drop', 'mostaza', f'<div class="t-cnt">{dig(["03"])}<u>:</u>{dig(["08", "07"])}<u>:</u>{dig(["14", "13", "12", "11", "10", "09", "08"])}</div>'),
+        ('Aviso de compra', 'pileta', f'<div class="t-toast"><div>{img("media/caras/1.jpg", 120)}<p><b>Sofi de Rosario</b>se llevó un Brisa beige</p></div></div>'),
+        ('Quedan pocas', 'chicle', '<div class="t-stock"><b>quedan 4</b><div><i></i></div><span class="mono">de 300 · se agota</span></div>'),
+    ]
+    A(f'<section class="sec gr">{L("Movimiento · ocho piezas")}<div class="mboard wrap">' + ''.join(f'<figure class="mt rv d{i % 4}"><div class="mq" style="--b:var(--{"tinta" if b == "k" else b})">{h}</div><figcaption class="mono">{i + 1:02d} · {t}</figcaption></figure>' for i, (t, b, h) in enumerate(tiles))
       + '</div></section>')
 
     # 05 scattered devices (the calm shop)
@@ -301,7 +337,7 @@ def page():
     A(f'<section class="sec c2">{L("Paleta primaria y secundaria")}<div class="wrap"><div class="pal rv">'
       + sw('var(--mostaza)', 'var(--tinta)', 'Mostaza', 'C — 001', '#F2BD1D', '242, 189, 29') + sw('var(--chicle)', 'var(--tinta)', 'Chicle', 'C — 002', '#EA7FA8', '234, 127, 168')
       + sw('var(--crema)', 'var(--tinta)', 'Crema', 'C — 003', '#FFF3E0', '255, 243, 224') + '</div>'
-      f'<div class="rings rv"><i style="--d:86%;--c:var(--lila);--n:0"></i><i style="--d:68%;--c:var(--gris);--n:1"></i><i style="--d:53%;--c:var(--mostaza);--n:2"></i><i style="--d:39%;--c:var(--tinta);--n:3"></i>{LOGO}</div>'
+      f'<div class="rings rv">' + ''.join(f'<i style="--n:{k};--c:var(--{c})"></i>' for k, c in enumerate(['lila', 'mostaza', 'chicle', 'pileta', 'gris'])) + f'<b></b>{LOGO}</div>'
       '<div class="pal s rv">' + sw('var(--lila)', 'var(--tinta)', 'Lila', 'C — 004', '#C9B3E2', '201, 179, 226') + sw('var(--pileta)', 'var(--tinta)', 'Pileta', 'C — 005', '#4C9DCC', '76, 157, 204')
       + sw('var(--pasto)', 'var(--tinta)', 'Pasto', 'C — 006', '#22A84E', '34, 168, 78') + sw('var(--mandarina)', 'var(--tinta)', 'Mandarina', 'C — 007', '#EB7A2F', '235, 122, 47')
       + sw('var(--uva)', 'var(--crema)', 'Uva', 'C — 008', '#7B4ECB', '123, 78, 203') + sw('var(--durazno)', 'var(--tinta)', 'Durazno', 'C — 009', '#D9A08F', '217, 160, 143') + '</div></div></section>')
@@ -407,15 +443,9 @@ def page():
     A(f'<section class="sec k" style="overflow:hidden">{L("Componentes")}<div class="float wrap">{"".join(it)}</div></section>')
 
     # 25 long page
-    A(f'<section class="sec ye">{L("La página completa")}<div class="longp wrap"><p class="nt"><span class="mono">Inicio</span>Slider que vende, las cinco cositas, los combos y lo que dicen en casa.</p>'
+    A(f'<section class="sec ye" style="--b:#F9E7A8">{L("La página completa")}<div class="longp wrap"><p class="nt"><span class="mono">Inicio</span>Slider que vende, las cinco cositas, los combos y lo que dicen en casa.</p>'
       f'<div class="win rv">{img(SH + "index-d-full.jpg", 1400, "La página de inicio de la tienda, de arriba abajo")}</div>'
       f'<p class="nt r"><span class="mono">7.418 px de alto</span>Un manifiesto que se prende al leerlo, regalos, preguntas y el club.</p></div></section>')
-
-    # 25b headers with the 80s photos
-    bw = lambda k, i: f'<div class="bw rv d{i % 2}"><div class="bar"><i></i><i></i><i></i><b>cositaslindas.co</b></div>{hero(k)}</div>'
-    A(f'<section class="sec k">{L("Portadas de la tienda · una por drop")}<div class="heros wrap">{bw(0, 0)}{bw(1, 1)}{bw(4, 0)}{bw(3, 1)}</div></section>')
-    A(f'<section class="sec flush mock"><img src="{CA}m-monitor.jpg" alt="Un monitor en un escritorio oscuro muestra la portada de la tienda: esperando el 60, fresquito" loading="lazy"><span class="cap mono">Portada · drop 04</span><span class="cap r mono">Escritorio</span></section>')
-    A(f'<section class="sec flush mock"><img src="{CA}m-laptop.jpg" alt="Una notebook sobre un pedestal negro, con fondo mostaza, muestra la portada: que venga la tormenta" loading="lazy"></section>')
 
     # 26 banners
     sh = [('ar', 'brisa-servicio-a-la-habitacion-h.jpg'), ('ci', 'brisita-fuera-de-menu-h.jpg'), ('sq', 'cuellito-cielo-rosa-h.jpg'), ('ci', 'llaverito-joyero-h.jpg'), ('pl', 'pinzita-vermut-h.jpg'), ('fl', 'combo-regalo-v.jpg')]
@@ -428,17 +458,21 @@ def page():
     A(f'<section class="sec k flush" style="overflow:hidden"><div class="bans">{ban(sh[0:2], 56, i=0)}{ban(sh[2:4], 64, True, 2)}{ban(sh[4:6], 52, i=4)}</div></section>')
 
     # 27 mails
-    A(f'<section class="sec gr">{L("Mails")}<div class="trio rv">' + ''.join(ph(f'<div class="scroll" style="--vh:{v}%;--t:{t}s">{img(SO + f + ".jpg", 700, "Un mail de la marca")}</div>', 'clamp(110px,20vw,370px)')
-                                                                        for f, v, t in [('nl-1', 44.6, 40), ('nl-4', 44.6, 46), ('nl-6', 44.6, 43)]) + '</div></section>')
+    ML = [('nl-1', 'Llegaron las cositas'), ('nl-2', 'Una cosita por carta'), ('nl-3', 'Reservá enero'), ('nl-4', 'Para regalar, por precio'), ('nl-5', 'Bienvenida al club'), ('nl-6', 'Última llamada')]
+    A(f'<section class="sec gr">{L("Mails · seis envíos")}<div class="mails wrap">' + ''.join(f'<figure class="rv d{i % 3}"><div class="ml" style="--t:{34 + i * 3}s">{img(SO + f + ".jpg", 700, "Mail de la marca: " + t.lower())}</div><figcaption class="mono"><b>0{i + 1}</b>{t}</figcaption></figure>' for i, (f, t) in enumerate(ML))
+      + '</div></section>')
+    A(f'<section class="sec flush mock"><img src="{CA}m-phones.jpg" alt="Dos teléfonos sobre fondo rosa muestran dos mails de la marca" loading="lazy"><span class="cap mono" style="color:var(--tinta)">Mails · en el teléfono</span></section>')
+    A(f'<section class="sec flush mock"><img src="{CA}m-hand.jpg" alt="Una mano con guante rojo sostiene un teléfono con el mail de última llamada" loading="lazy"></section>')
 
     # 28 street: billboard + posters
-    A(f'<section class="sec flush mock"><img src="{CA}m-billboard.jpg" alt="Un cartel amarillo de Cositas Lindas Co. en una terraza al atardecer: llegó el drop" loading="lazy"><span class="cap mono">Vía pública</span></section>')
+    A(f'<section class="sec flush mock"><img src="{CA}m-billboard2.jpg" alt="Un cartel amarillo de Cositas Lindas Co. en una terraza al atardecer: llegó el drop" loading="lazy"><span class="cap mono">Vía pública</span></section>')
     A(f'<section class="sec flush mock"><img src="{CA}m-street.jpg" alt="Cuatro afiches de la marca pegados en una pared de ladrillo, de noche" loading="lazy"><span class="cap r mono">Pegatina · 4 afiches</span></section>')
 
     # 29 packaging
     A(f'<section class="sec flush mock"><img src="{CA}m-metro.jpg" alt="Un cartel largo de la marca en la pared de un andén de subte" loading="lazy"><span class="cap mono">Subte · andén</span><span class="cap r mono">Formato 3,6 : 1</span></section>')
     A(f'<section class="sec flush mock"><img src="{CA}m-wallh.jpg" alt="Un cartel horizontal en una medianera, de noche: se derrite por vos" loading="lazy"><span class="cap mono">Medianera</span></section>')
     A(f'<section class="sec flush mock"><img src="{CA}m-hoard.jpg" alt="Tres carteles apaisados de la marca sobre un vallado negro" loading="lazy"><span class="cap r mono">Vallado · 3 piezas</span></section>')
+    A(f'<section class="sec flush mock"><img src="{CA}m-shop.jpg" alt="La marquesina iluminada de un local con el logo de Cositas Lindas Co." loading="lazy"><span class="cap mono">Marquesina · local</span></section>')
     A(f'<section class="sec flush mock"><img src="{CA}m-pack.jpg" alt="El packaging: caja negra con papel de seda, tarjeta, cinta, stickers, etiqueta y bolsa de tela con la flor" loading="lazy"><span class="cap mono">Packaging</span></section>')
 
     # 30 flag (closing mockup)
@@ -487,6 +521,7 @@ def art_page():
     body = (f'<div id="wall" style="width:1270px">{WALL_A}</div>' + ''.join(f'<div id="st{i}" style="width:1005px">{p}</div>' for i, p in enumerate(street))
             + f'<div id="bb" style="width:2588px">{billboard()}</div><div id="flag" style="width:2400px">{flag()}</div>'
             + f'<div id="hm" style="width:1944px">{hero(2, "972/550")}</div><div id="hl" style="width:1672px">{hero(5, "836/498")}</div>'
+            + f'<div id="ht" style="width:1900px">{hero(0, "726/477")}</div><div id="sign" style="width:2110px">{sign()}</div>'
             + f'<div id="metro" style="width:2600px">{wide("metro")}</div><div id="wallh" style="width:2466px">{wide("wallh")}</div>'
             + ''.join(f'<div id="h{i}" style="width:1020px">{wide("h" + str(i))}</div>' for i in range(3))
             + f'<div id="lg-cream" style="display:inline-block;padding:20px;font-size:120px;color:#FFF3E0;background:#000">{LOGO}</div>'
@@ -505,5 +540,5 @@ if __name__ == '__main__':
     else:
         html = (head('Cositas Lindas Co. · caso de marca', 'La identidad, las dos tiendas, las campañas y las piezas de Cositas Lindas Co., en una sola presentación.')
                 + page() + '\n' + JS + '\n<script src="../../hub/nav.js?v=5" data-min="1" defer></script>\n</body></html>\n')
-        open(os.path.join(HERE, 'caso-v001.html'), 'w').write(html)
-        print('caso-v001.html', len(html) // 1024, 'KB')
+        open(os.path.join(HERE, 'caso-v002.html'), 'w').write(html)
+        print('caso-v002.html', len(html) // 1024, 'KB')

@@ -290,3 +290,22 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
 - [ ] Menus shrink on scroll into a centred, rounded, floating pill; FAQ centred; best sellers centred between the title and "Ver toda la tienda".
 - [ ] Scrolling strips (announcement bar, tickers, word streams) never leave empty space: text repeats to cover any width, also before fonts load (`web/shop.js`, `web/strips.js`). Check at 2400 px wide.
 - [ ] Wait for the GitHub Pages deploy to finish before saying something is live; check the phone (390 px) top to bottom without asking.
+
+## 10. Brand case pages (owner, 2026-12-05 → 12-07, Cositas Lindas Co. case)
+- Screens of our own sites shown in a grid: shoot them clean. Hide pop-ups, roulette/welcome modals, purchase toasts, WhatsApp
+  and floating buttons, and the Brand Machine tab; stop sliders (reduced motion) so no hero is caught mid-slide; each cell
+  shows a whole first screen (same aspect as the shot, nothing cropped half-way). Script: `shoot3.cjs` pattern in the case notes.
+- Show ALL the good landings, with the big-photo headers first; the owner's favourites lead (photo + card heroes).
+- The 80s campaign photos go big: one header per photo, in browser frames and on device photo mockups, and in horizontal
+  street pieces (subway panel, wall, hoarding, shop sign) — not only vertical posters. Branding mockups sit high on the page.
+- Motion is shown, not described: the site intro (letters drop, colour bars lift) as a looping plate, and a board of small
+  square tiles with each animated piece (bars, rings, flower, falling letters, word strip, countdown, toast, stock bar).
+- Ring/circle animations expand outward from the centre and keep growing (new rings are born in the middle); never a
+  shrink-and-grow pulse.
+- Mails and newsletters get their own plate with every mail, plus phone mockups.
+- A floating card never sits glued to the edge and never covers the subject or the logo in the photo.
+- Fanned cards: on hover the card comes out and moves to the front.
+- A screenshot on a section of its own colour needs contrast: soften the section colour (e.g. light mustard behind a page
+  that has mustard blocks).
+- The Brand Machine menu starts collapsed on case pages (`data-min="1"` on the nav.js script).
+- A big change = a new version (caso-v002); the earlier one stays, frozen with its own CSS copy.
