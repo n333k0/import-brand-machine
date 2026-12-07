@@ -1,5 +1,5 @@
 ---
-name: inu-design-check
+name: design-check
 description: Design rules and the validation pass for every Brand Machine brand (INU by ikon, Cositas Lindas Co. and the next ones) — graphic pieces (stories, posts, posters, web heroes, campaigns, brand kit, brand manuals) and selling shops (home, product, cart). Use before delivering or publishing any visual piece in this repo, and whenever the owner asks to review, validate, balance or fix compositions. Covers composition and balance, type placement, faces, Instagram safe zones, backgrounds and video edges, logo use, colour, mockups and how the presentation is organised.
 ---
 
@@ -309,3 +309,6 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
   that has mustard blocks).
 - The Brand Machine menu starts collapsed on case pages (`data-min="1"` on the nav.js script).
 - A big change = a new version (caso-v002); the earlier one stays, frozen with its own CSS copy.
+- Stacked/fanned cards (posts fan): the box is sized from the cards (card width × steps), so the last card is whole with
+  air under it at every width; never a fixed height that crops the last photo. The cards deal in one by one when the
+  block enters the screen (owner, 2026-12-07).

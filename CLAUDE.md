@@ -5,7 +5,7 @@ The graphic system lives in `brands/inu-by-ikon/g4/` (g4.py pieces, surreal.py c
 build_g4.py page builders + `hub_inject` for the home).
 
 ## Before any visual work: load the skill
-Use the `inu-design-check` skill (`.claude/skills/inu-design-check/SKILL.md`) for every story, post, poster, hero,
+Use the `design-check` skill (`.claude/skills/design-check/SKILL.md`) for every story, post, poster, hero,
 campaign, mockup, brand-kit, manual or shop change, for EVERY brand (INU, Cositas Lindas Co., the next ones). It holds
 the owner's rules (balance, faces, IG safe zones, flat backgrounds, logo, colour, mockups, presentation, and section 9:
 shop rules) and the validation pass. The owner is tired of correcting the same things: read it first, apply it while
