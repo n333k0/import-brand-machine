@@ -12,7 +12,7 @@ from PIL import Image
 from build_site import flor, LOGO, FONTS, esc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = '5'
+V = '6'
 S, SO, DR, SH, CA, PR = 'media/s/', 'media/socio/', 'media/drop/', 'media/caso/shots/', 'media/caso/', 'media/productos/'
 ART = len(sys.argv) > 1 and sys.argv[1] == 'art'
 USED = []
@@ -315,6 +315,8 @@ def page():
       f'<i class="v" style="--x:0"></i><i class="v" style="--x:100%"></i><span class="tg" style="left:0;top:2.6cqw">Altura de mayúscula</span><span class="tg" style="right:0;top:2.6cqw">League Spartan ExtraBold · −0,05 em</span>'
       f'<span class="tg" style="left:0;bottom:2.6cqw">Línea de base</span><span class="tg" style="right:0;bottom:2.6cqw">Par C–o · −0,085 em</span></div></div></div></section>')
 
+    # packaging, right after the logo (owner 2026-12-07: branding mockups higher up)
+    A(f'<section class="sec flush mock"><img src="{CA}m-pack.jpg" alt="El packaging: caja negra con papel de seda, tarjeta, cinta, stickers, etiqueta y bolsa de tela con la flor" loading="lazy"><span class="cap mono">Packaging</span></section>')
     # 08 typography
     ring = '<div class="ring3d" aria-hidden="true"><div>' + ''.join(f'<svg viewBox="0 0 100 100">{cons_fl()}</svg>' for _ in range(5)) + '</div></div>'
     rows1 = [('Título', 'League Spartan ExtraBold', 'viento a favor', 'clamp(2.4rem,8vw,9.6rem)', 800), ('Subtítulo', 'League Spartan Bold', 'Se carga como hoy, se siente como los 80.', 'clamp(1.4rem,3.6vw,4.4rem)', 700),
@@ -473,7 +475,6 @@ def page():
     A(f'<section class="sec flush mock"><img src="{CA}m-wallh.jpg" alt="Un cartel horizontal en una medianera, de noche: se derrite por vos" loading="lazy"><span class="cap mono">Medianera</span></section>')
     A(f'<section class="sec flush mock"><img src="{CA}m-hoard.jpg" alt="Tres carteles apaisados de la marca sobre un vallado negro" loading="lazy"><span class="cap r mono">Vallado · 3 piezas</span></section>')
     A(f'<section class="sec flush mock"><img src="{CA}m-shop.jpg" alt="La marquesina iluminada de un local con el logo de Cositas Lindas Co." loading="lazy"><span class="cap mono">Marquesina · local</span></section>')
-    A(f'<section class="sec flush mock"><img src="{CA}m-pack.jpg" alt="El packaging: caja negra con papel de seda, tarjeta, cinta, stickers, etiqueta y bolsa de tela con la flor" loading="lazy"><span class="cap mono">Packaging</span></section>')
 
     # 30 flag (closing mockup)
     A(f'<section class="sec flush mock"><img src="{CA}m-flag.jpg" alt="Una bandera negra de raso con la frase cosas lindas, raras y chiquitas" loading="lazy"></section>')
@@ -482,7 +483,7 @@ def page():
     A(f'<section class="sec k closing"><h2>gracias por<span>mirar cositas.</span></h2>'
       '<div class="mono"><b>Seguir mirando</b><a href="index.html">La tienda →</a><a href="drop-v001.html">La tienda de drops →</a><a href="manual-v001.html">El manual de marca →</a><a href="socio-v001.html">La presentación para el socio →</a></div>'
       '<div class="mono"><b>Créditos</b>Marca, tiendas, fotos y piezas: Brand Machine<br>Fotos de producto: proveedor<br>Tipografías: League Spartan, DM Mono</div>'
-      f'<div class="end mono"><span>Cositas Lindas Co. · caso de marca v001</span><span>Buenos Aires · diciembre 2026</span></div></section>')
+      f'<div class="end mono"><span>Cositas Lindas Co. · caso de marca v002</span><span>Buenos Aires · diciembre 2026</span></div></section>')
     return '\n'.join(o)
 
 
