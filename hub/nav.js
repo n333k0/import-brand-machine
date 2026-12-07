@@ -273,7 +273,7 @@
     // the way back, unmissable: a fixed "← Brand Machine" at the top-left when the page has no
     // bar of its own up there; otherwise the pill's own button gets bigger.
     if (bottom) nav.classList.add('bm-big');
-    else {
+    else if (me.getAttribute('data-min') !== '1') {   // pages that start tucked away keep only the side tab (owner, 2026-12-07)
       var back = el('a', 'bm-back');
       back.href = ROOT + 'index.html';
       back.appendChild(el('span', 'bm-arrow', '←'));

@@ -539,6 +539,6 @@ if __name__ == '__main__':
         print('art page written')
     else:
         html = (head('Cositas Lindas Co. · caso de marca', 'La identidad, las dos tiendas, las campañas y las piezas de Cositas Lindas Co., en una sola presentación.')
-                + page() + '\n' + JS + '\n<script src="../../hub/nav.js?v=5" data-min="1" defer></script>\n</body></html>\n')
+                + page() + '\n' + JS + '\n<script src="../../hub/nav.js?v=6" data-min="1" defer></script>\n</body></html>\n')
         open(os.path.join(HERE, 'caso-v002.html'), 'w').write(html)
         print('caso-v002.html', len(html) // 1024, 'KB')
