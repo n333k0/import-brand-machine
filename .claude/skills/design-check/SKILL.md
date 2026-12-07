@@ -312,3 +312,6 @@ checked by eye. Reference build: `brands/cositas-lindas-co/build_site.py` + `sit
 - Stacked/fanned cards (posts fan): the box is sized from the cards (card width × steps), so the last card is whole with
   air under it at every width; never a fixed height that crops the last photo. The cards deal in one by one when the
   block enters the screen (owner, 2026-12-07).
+- A brand case has ONE stable link to show (`presentacion-de-marca.html`, "Presentación de marca" in the hub); numbered
+  rounds (`caso-v001`, `caso-v002`) are frozen copies with their own CSS, listed below it as archive (owner, 2026-12-07).
+- Text inside a circle (rings plate) keeps clear margin to the circle's edge: the logo is about 3/4 of the circle's width.
